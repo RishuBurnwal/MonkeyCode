@@ -2332,3 +2332,12 @@ ALTER TABLE knowledge_base_documents ADD CONSTRAINT knowledge_base_documents_fil
 ALTER TABLE rules ADD COLUMN IF NOT EXISTS audit_safe boolean, ADD COLUMN IF NOT EXISTS audit_reason text;
 
 ALTER TABLE skills ADD COLUMN IF NOT EXISTS audit_safe boolean, ADD COLUMN IF NOT EXISTS audit_reason text;
+
+CREATE TABLE IF NOT EXISTS expert_session_scopes (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    session_id uuid NOT NULL,
+    expert_id uuid REFERENCES experts(id) ON DELETE CASCADE,
+    revision bigint NOT NULL CHECK (revision > 0),
+    scope_id uuid NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+    PRIMARY KEY (user_id, session_id)
+);
