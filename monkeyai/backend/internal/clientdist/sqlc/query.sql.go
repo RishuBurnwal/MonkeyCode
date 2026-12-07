@@ -26,22 +26,14 @@ func (q *Queries) Activate(ctx context.Context, arg ActivateParams) (int64, erro
 	return result.RowsAffected(), nil
 }
 
-const activeDownload = `-- name: ActiveDownload :one
-SELECT coalesce(r.downloads ->> $1::text, '')::text AS url
-FROM client_distribution s JOIN client_releases r ON r.id=s.active WHERE s.singleton AND s.mode='offline'
-`
-
-func (q *Queries) ActiveDownload(ctx context.Context, platform string) (string, error) {
-	row := q.db.QueryRow(ctx, activeDownload, platform)
-	var url string
-	err := row.Scan(&url)
-	return url, err
-}
-
 const downloads = `-- name: Downloads :one
 SELECT (CASE WHEN s.mode='online' THEN $1::jsonb ELSE coalesce((
-    SELECT jsonb_object_agg(platform, $2::text || platform)
-    FROM jsonb_object_keys(r.downloads) AS keys(platform)
+    SELECT jsonb_object_agg(key, CASE
+        WHEN (starts_with(value, r.root_url || 'desktop/') OR starts_with(value, r.root_url || 'mobile/'))
+             AND strpos(value, '?') = 0
+        THEN $2::text || substr(value, length(r.root_url) + 1)
+        ELSE value END)
+    FROM jsonb_each_text(r.downloads)
 ), '{}'::jsonb) END)::jsonb
 FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE s.singleton
 `

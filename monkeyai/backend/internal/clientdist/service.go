@@ -4,7 +4,6 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json"
-	"errors"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/clientdist/sqlc"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/enginehost"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/identity"
@@ -26,6 +25,7 @@ import (
 var official json.RawMessage
 
 const vendor = "https://release.monkeycode-ai.com/public/monkeyai/"
+const publicObjects = "/client-objects/"
 
 type Uploads interface {
 	WithClientUpload(context.Context, string, string, bool, func(pgx.Tx, io.ReaderAt, int64, string) error) error
@@ -318,6 +318,8 @@ func (s *Service) Updates(ctx context.Context) (any, error) {
 	}
 	if mode == "online" {
 		root = vendor
+	} else if root != "" && validEndpoint(s.public, true) {
+		root = strings.TrimRight(s.public, "/") + publicObjects
 	}
 	feeds := map[string]string{}
 	if root != "" {
@@ -326,42 +328,36 @@ func (s *Service) Updates(ctx context.Context) (any, error) {
 	return resource.Object{"mode": mode, "feed_urls": feeds}, nil
 }
 func (s *Service) RegisterPublic(r chi.Router) {
-	const latest = "/client-dl/latest/"
 	r.Get("/downloads.json", func(w http.ResponseWriter, r *http.Request) {
-		raw, e := sqlc.New(s.db).Downloads(r.Context(), sqlc.DownloadsParams{Official: official, Prefix: latest})
+		raw, e := sqlc.New(s.db).Downloads(r.Context(), sqlc.DownloadsParams{Official: official, Prefix: publicObjects})
 		v := json.RawMessage(raw)
 		respond(w, r, v, e)
 	})
-	latestDownload := func(w http.ResponseWriter, r *http.Request) {
+	redirect := func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
-		target, err := sqlc.New(s.db).ActiveDownload(r.Context(), chi.URLParam(r, "platform"))
-		if errors.Is(err, pgx.ErrNoRows) || (err == nil && target == "") {
-			err = resource.NotFound
+		name, ok := strings.CutPrefix(r.URL.Path, publicObjects)
+		if !ok {
+			name = strings.TrimPrefix(r.URL.Path, "/client-dl/")
 		}
-		if err != nil {
-			resource.Fail(r.Context(), w, err)
+		if !safeName(name) || (!strings.HasPrefix(name, "desktop/") && !strings.HasPrefix(name, "mobile/")) {
+			resource.Fail(r.Context(), w, resource.NotFound)
 			return
 		}
-		http.Redirect(w, r, target, http.StatusTemporaryRedirect)
-	}
-	r.Get(latest+"{platform}", latestDownload)
-	r.Head(latest+"{platform}", latestDownload)
-	redirect := func(w http.ResponseWriter, r *http.Request) {
 		mode, root, e := s.source(r.Context())
 		if e != nil {
 			respond(w, r, nil, e)
 			return
 		}
-		name := chi.URLParam(r, "*")
-		if mode != "offline" || root == "" || !safeName(name) || (!strings.HasPrefix(name, "desktop/") && !strings.HasPrefix(name, "mobile/")) {
+		if mode != "offline" || root == "" {
 			resource.Fail(r.Context(), w, resource.NotFound)
 			return
 		}
 		u, _ := url.Parse(root)
 		u.Path += name
-		w.Header().Set("Cache-Control", "no-store")
 		http.Redirect(w, r, u.String(), http.StatusTemporaryRedirect)
 	}
+	r.Get(publicObjects+"*", redirect)
+	r.Head(publicObjects+"*", redirect)
 	r.Get("/client-dl/*", redirect)
 	r.Head("/client-dl/*", redirect)
 }
