@@ -26,12 +26,33 @@ func (q *Queries) Activate(ctx context.Context, arg ActivateParams) (int64, erro
 	return result.RowsAffected(), nil
 }
 
-const downloads = `-- name: Downloads :one
-SELECT (CASE WHEN mode='online' THEN $1::jsonb ELSE coalesce(r.downloads,'{}'::jsonb) END)::jsonb FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE singleton
+const activeDownload = `-- name: ActiveDownload :one
+SELECT coalesce(r.downloads ->> $1::text, '')::text AS url
+FROM client_distribution s JOIN client_releases r ON r.id=s.active WHERE s.singleton AND s.mode='offline'
 `
 
-func (q *Queries) Downloads(ctx context.Context, dollar_1 []byte) ([]byte, error) {
-	row := q.db.QueryRow(ctx, downloads, dollar_1)
+func (q *Queries) ActiveDownload(ctx context.Context, platform string) (string, error) {
+	row := q.db.QueryRow(ctx, activeDownload, platform)
+	var url string
+	err := row.Scan(&url)
+	return url, err
+}
+
+const downloads = `-- name: Downloads :one
+SELECT (CASE WHEN s.mode='online' THEN $1::jsonb ELSE coalesce((
+    SELECT jsonb_object_agg(platform, $2::text || platform)
+    FROM jsonb_object_keys(r.downloads) AS keys(platform)
+), '{}'::jsonb) END)::jsonb
+FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE s.singleton
+`
+
+type DownloadsParams struct {
+	Official []byte
+	Prefix   string
+}
+
+func (q *Queries) Downloads(ctx context.Context, arg DownloadsParams) ([]byte, error) {
+	row := q.db.QueryRow(ctx, downloads, arg.Official, arg.Prefix)
 	var column_1 []byte
 	err := row.Scan(&column_1)
 	return column_1, err

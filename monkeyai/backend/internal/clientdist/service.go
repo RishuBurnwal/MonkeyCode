@@ -4,6 +4,7 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/clientdist/sqlc"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/enginehost"
 	"github.com/chaitin/MonkeyCode/monkeyai/backend/internal/identity"
@@ -325,11 +326,26 @@ func (s *Service) Updates(ctx context.Context) (any, error) {
 	return resource.Object{"mode": mode, "feed_urls": feeds}, nil
 }
 func (s *Service) RegisterPublic(r chi.Router) {
+	const latest = "/client-dl/latest/"
 	r.Get("/downloads.json", func(w http.ResponseWriter, r *http.Request) {
-		raw, e := sqlc.New(s.db).Downloads(r.Context(), official)
+		raw, e := sqlc.New(s.db).Downloads(r.Context(), sqlc.DownloadsParams{Official: official, Prefix: latest})
 		v := json.RawMessage(raw)
 		respond(w, r, v, e)
 	})
+	latestDownload := func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		target, err := sqlc.New(s.db).ActiveDownload(r.Context(), chi.URLParam(r, "platform"))
+		if errors.Is(err, pgx.ErrNoRows) || (err == nil && target == "") {
+			err = resource.NotFound
+		}
+		if err != nil {
+			resource.Fail(r.Context(), w, err)
+			return
+		}
+		http.Redirect(w, r, target, http.StatusTemporaryRedirect)
+	}
+	r.Get(latest+"{platform}", latestDownload)
+	r.Head(latest+"{platform}", latestDownload)
 	redirect := func(w http.ResponseWriter, r *http.Request) {
 		mode, root, e := s.source(r.Context())
 		if e != nil {

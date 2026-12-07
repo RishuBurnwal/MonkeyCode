@@ -24,4 +24,11 @@ UPDATE client_distribution SET previous=active,active=sqlc.arg(release)::uuid,re
 -- name: Source :one
 SELECT mode,coalesce(r.root_url,'')::text AS root FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE singleton;
 -- name: Downloads :one
-SELECT (CASE WHEN mode='online' THEN $1::jsonb ELSE coalesce(r.downloads,'{}'::jsonb) END)::jsonb FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE singleton;
+SELECT (CASE WHEN s.mode='online' THEN sqlc.arg(official)::jsonb ELSE coalesce((
+    SELECT jsonb_object_agg(platform, sqlc.arg(prefix)::text || platform)
+    FROM jsonb_object_keys(r.downloads) AS keys(platform)
+), '{}'::jsonb) END)::jsonb
+FROM client_distribution s LEFT JOIN client_releases r ON r.id=s.active WHERE s.singleton;
+-- name: ActiveDownload :one
+SELECT coalesce(r.downloads ->> sqlc.arg(platform)::text, '')::text AS url
+FROM client_distribution s JOIN client_releases r ON r.id=s.active WHERE s.singleton AND s.mode='offline';

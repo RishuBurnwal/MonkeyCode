@@ -455,7 +455,22 @@ paths:
       summary: 匿名读取当前模式的下载页配置（不缓存）
       security: []
       responses:
-        '200': {description: 平台键到下载链接的映射，离线无发布时为空对象}
+        '200': {description: 在线为官方链接；离线为当前活动版本可用平台的固定入口，无发布时为空对象}
+  /client-dl/latest/{platform}:
+    parameters:
+      - {name: platform, in: path, required: true, schema: {type: string}, description: downloads.json 中的平台键，如 android 或 windows}
+    get:
+      summary: 跳转到当前活动版本的平台下载地址，不缓存
+      security: []
+      responses:
+        '307': {description: Location 为实际下载地址}
+        '404': {description: 未启用离线源、无活动版本或该平台没有下载项}
+    head:
+      summary: 取得与 GET 相同的下载跳转，不返回正文
+      security: []
+      responses:
+        '307': {description: Location 为实际下载地址}
+        '404': {description: 无可用离线下载项}
   /api/admin/v1/client-distribution:
     get:
       summary: 读取模式、发布状态和系统存储类型，不返回 OSS 配置或凭据

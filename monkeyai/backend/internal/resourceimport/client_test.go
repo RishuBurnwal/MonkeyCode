@@ -89,11 +89,21 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	}
 	const base = "/admin/client-distribution"
 	const oss = "/admin/settings/object-storage"
+	const android = "/client-dl/latest/android"
+	redirect := func(method, path, want string) {
+		t.Helper()
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(method, path, nil))
+		if w.Code != 307 || w.Header().Get("Location") != want || w.Header().Get("Cache-Control") != "no-store" {
+			t.Fatalf("%s %s: %d %v", method, path, w.Code, w.Header())
+		}
+	}
 	initial := call("GET", base, nil, 200)
 	if initial["mode"] != "offline" || len(call("GET", "/downloads.json", nil, 200)) != 0 {
 		t.Fatal("未发布的新实例应为离线源且下载列表为空", initial)
 	}
 	updates := call("GET", "/auth/branding", nil, 200)["client_updates"].(map[string]any)
+	call("GET", android, nil, 404)
 	if updates["mode"] != "offline" || len(updates["feed_urls"].(map[string]any)) != 0 {
 		t.Fatal("离线源不应向终端返回厂商更新地址", updates)
 	}
@@ -107,11 +117,19 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 		t.Fatal("离线回退公网")
 	}
 	call("POST", oss+"/test", nil, 200)
-	publish := func(v string) {
+	publish := func(v, apk string) {
 		t.Helper()
 		mobile := []byte(fmt.Sprintf(`{"versions":{"%s":{"ios":{"appStoreUrl":"https://apps.apple.com/test"}}}}`, v))
-		name := "client-dist-objects/mobile/release-ios.json"
-		m := map[string]any{"publisher_id": "p", "release_id": v, "version": 1, "generated_at": "2026-11-30T00:00:00Z", "client_dist": map[string]any{"schema_version": 1, "version": v, "targets": []string{"mobile/ios"}, "files": []any{map[string]any{"path": name, "size": len(mobile), "sha256": designcatalog.Hash(mobile)}}}}
+		objects := map[string][]byte{
+			"client-dist-objects/mobile/release-ios.json":     mobile,
+			"client-dist-objects/mobile/release-android.json": []byte(fmt.Sprintf(`{"versions":{"%s":{"android":{"artifacts":[{"path":"apk/%s"}]}}}}`, v, apk)),
+			"client-dist-objects/mobile/apk/" + apk:           []byte(v),
+		}
+		var files []map[string]any
+		for name, data := range objects {
+			files = append(files, map[string]any{"path": name, "size": len(data), "sha256": designcatalog.Hash(data)})
+		}
+		m := map[string]any{"publisher_id": "p", "release_id": v, "version": 1, "generated_at": "2026-11-30T00:00:00Z", "client_dist": map[string]any{"schema_version": 1, "version": v, "targets": []string{"mobile/ios", "mobile/android"}, "files": files}}
 		raw, _ := json.Marshal(m)
 		m["manifest_sha256"], _ = designcatalog.ManifestDigest(raw)
 		raw, _ = json.Marshal(m)
@@ -119,8 +137,10 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 		z := zip.NewWriter(&buf)
 		f, _ := z.Create("manifest.json")
 		f.Write(raw)
-		f, _ = z.Create(name)
-		f.Write(mobile)
+		for name, data := range objects {
+			f, _ = z.Create(name)
+			f.Write(data)
+		}
 		z.Close()
 		u := call("POST", "/admin/resource-import-uploads", map[string]any{"purpose": "client", "files": []UploadFile{{"client.zip", int64(buf.Len())}}}, 201)
 		id := u["id"].(string)
@@ -135,8 +155,11 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 		in["package_sha256"] = prev["package_sha256"]
 		call("POST", base+"/publish", in, 200)
 	}
-	publish("1.0.0")
+	publish("1.0.0", "first-build.apk")
 	first := call("GET", base, nil, 200)
+	firstAPK := read.URL + "/" + first["active"].(string) + "/mobile/apk/first-build.apk"
+	redirect("GET", android, firstAPK)
+	call("GET", "/client-dl/latest/windows", nil, 404)
 	writer := httptest.NewTLSServer(httputil.NewSingleHostReverseProxy(target))
 	defer writer.Close()
 	cfg := map[string]any{"kind": "oss", "endpoint": writer.URL, "bucket": "monkeyai-client-downloads", "prefix": "releases/external", "region": "us-east-1", "download_root": read.URL + "/external/", "access_key": os.Getenv("MONKEYAI_S3_ACCESS_KEY")}
@@ -160,14 +183,16 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	}
 	call("PATCH", base+"/mode", map[string]any{"mode": "online", "revision": first["revision"]}, 412)
 	call("POST", oss+"/test", nil, 200)
-	publish("1.0.1")
+	publish("1.0.1", "renamed.apk")
 	ext := call("GET", "/auth/branding", nil, 200)["client_updates"].(map[string]any)["feed_urls"].(map[string]any)
 	if !strings.HasPrefix(ext["desktop"].(string), read.URL+"/external/") {
 		t.Fatal(ext)
 	}
 	second := call("GET", base, nil, 200)
+	redirect("HEAD", android, read.URL+"/external/"+second["active"].(string)+"/mobile/apk/renamed.apk")
 	call("POST", base+"/rollback", map[string]any{"revision": first["revision"]}, 412)
 	call("POST", base+"/rollback", map[string]any{"revision": second["revision"]}, 200)
+	redirect("GET", android, firstAPK)
 	if v := call("GET", base, nil, 200); v["active"] != first["active"] {
 		t.Fatal(v)
 	}
@@ -192,9 +217,10 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 			t.Fatal("回滚不应新增导入记录", page)
 		}
 	}
-	if v := call("GET", "/downloads.json", nil, 200); v["ios"] != "https://apps.apple.com/test" || len(v) != 1 {
+	if v := call("GET", "/downloads.json", nil, 200); v["android"] != android || v["ios"] != "/client-dl/latest/ios" || len(v) != 2 {
 		t.Fatal(v)
 	}
+	redirect("HEAD", "/client-dl/latest/ios", "https://apps.apple.com/test")
 	branding := call("GET", "/auth/branding", nil, 200)
 	updates = branding["client_updates"].(map[string]any)
 	feed := updates["feed_urls"].(map[string]any)["mobile"].(string)
