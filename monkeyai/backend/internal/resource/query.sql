@@ -146,18 +146,6 @@ WHERE
 SELECT jsonb_build_object('id', e.id, 'enabled', e.enabled, 'ownership_type', e.ownership_type, 'owner_user_id', e.owner_user_id)
 FROM experts e WHERE e.id = sqlc.arg(expert_id)::uuid AND e.deleted_at IS NULL AND e.ownership_type = 'user';
 
--- name: PutExpertScope :one
-INSERT INTO expert_session_scopes AS s(user_id,session_id,expert_id,revision,scope_id)
-VALUES(sqlc.arg(actor)::uuid, sqlc.arg(session_id)::uuid, NULLIF(sqlc.arg(expert)::text,'')::uuid,
-    sqlc.arg(revision)::bigint, COALESCE(NULLIF(sqlc.arg(proposed)::text,'')::uuid,gen_random_uuid()))
-ON CONFLICT (user_id,session_id) DO UPDATE SET expert_id=EXCLUDED.expert_id, revision=EXCLUDED.revision,
-    scope_id=CASE WHEN s.revision=EXCLUDED.revision THEN s.scope_id ELSE EXCLUDED.scope_id END
-WHERE s.revision<EXCLUDED.revision OR (s.revision=EXCLUDED.revision AND s.expert_id IS NOT DISTINCT FROM EXCLUDED.expert_id AND (sqlc.arg(proposed)::text='' OR s.scope_id=EXCLUDED.scope_id))
-RETURNING scope_id::text;
-
--- name: ValidExpertScope :one
-SELECT EXISTS(SELECT 1 FROM expert_session_scopes WHERE user_id=sqlc.arg(actor)::uuid AND expert_id=sqlc.arg(expert)::uuid AND scope_id=sqlc.arg(scope)::uuid);
-
 -- name: HasAccess :one
 WITH RECURSIVE user_groups (
     group_id

@@ -9,10 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-const ExpertScopeHeader = "X-MAI-Expert-Scope"
-
 type expertScopeKey struct{}
-type verifiedExpert struct{ expert, actor, token string }
+type verifiedExpert struct{ expert, actor string }
 
 func expertOwner(ctx context.Context, q Queryer, user, expert string) (string, error) {
 	if !validUUID(expert) {
@@ -32,48 +30,20 @@ func expertOwner(ctx context.Context, q Queryer, user, expert string) (string, e
 	return item.String("owner_user_id"), nil
 }
 
-func SetExpertScope(ctx context.Context, q Queryer, user, session, expert string, revision int64, proposed string) (string, error) {
-	if proposed != "" && !validUUID(proposed) {
-		return "", Invalid("无效的范围编号")
-	}
-	if !validUUID(session) || revision < 1 {
-		return "", Invalid("会话编号或配置版本无效")
-	}
-	if expert != "" {
-		if _, err := expertOwner(ctx, q, user, expert); err != nil {
-			return "", err
-		}
-	}
-	scope, err := sqlc.New(q).PutExpertScope(ctx, sqlc.PutExpertScopeParams{Actor: user, SessionID: session, Expert: expert, Revision: revision, Proposed: proposed})
-	if errors.Is(err, pgx.ErrNoRows) {
-		return "", &Error{Status: http.StatusConflict, Code: "expert_scope_stale", Message: "专家选择版本已失效"}
-	}
-	return scope, err
-}
-
-// ScopeRequest 只在实际执行入口接纳由控制面登记的会话版本。
+// expert_id 只标识专家入口；授权来自当前用户对该专家的访问权。
 func ScopeRequest(r *http.Request, store *Store, user string) (*http.Request, error) {
-	expert := r.URL.Query().Get("expert_id")
-	token := r.Header.Get(ExpertScopeHeader)
-	if expert == "" && token == "" {
+	ids, scoped := r.URL.Query()["expert_id"]
+	if !scoped {
 		return r, nil
 	}
-	if !validUUID(expert) || !validUUID(token) {
+	if len(ids) != 1 || !validUUID(ids[0]) {
 		return nil, NotFound
 	}
-	q := store.Pool
-	ok, err := sqlc.New(q).ValidExpertScope(r.Context(), sqlc.ValidExpertScopeParams{Actor: user, Expert: expert, Scope: token})
-	if err != nil {
+	expert := ids[0]
+	if _, err := expertOwner(r.Context(), store.Pool, user, expert); err != nil {
 		return nil, err
 	}
-	if !ok {
-		return nil, NotFound
-	}
-	_, err = expertOwner(r.Context(), q, user, expert)
-	if err != nil {
-		return nil, err
-	}
-	return r.WithContext(context.WithValue(r.Context(), expertScopeKey{}, verifiedExpert{expert, user, token})), nil
+	return r.WithContext(context.WithValue(r.Context(), expertScopeKey{}, verifiedExpert{expert, user})), nil
 }
 
 func ScopedExpert(ctx context.Context) string {
@@ -86,10 +56,6 @@ func ScopedDependency(ctx context.Context, q Queryer, kind string, item Object) 
 	s, ok := ctx.Value(expertScopeKey{}).(verifiedExpert)
 	if !ok {
 		return false, nil
-	}
-	valid, err := sqlc.New(q).ValidExpertScope(ctx, sqlc.ValidExpertScopeParams{Actor: s.actor, Expert: s.expert, Scope: s.token})
-	if err != nil || !valid {
-		return false, err
 	}
 	owner, err := expertOwner(ctx, q, s.actor, s.expert)
 	if errors.Is(err, NotFound) || errors.Is(err, pgx.ErrNoRows) {

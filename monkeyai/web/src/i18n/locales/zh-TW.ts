@@ -903,6 +903,13 @@ export const zhTW = {
   },
 
   resources: {
+    scanRiskDetected: "有安全風險",
+    batchScan: {
+      title: "批次安全掃描",
+      selection: "已選 {{count}} 項，請選擇一個模型逐項掃描。",
+      queued: "等待掃描",
+      stopAndClose: "停止並關閉",
+    },
     "credentials": "管理憑證",
     "selectCredential": "選擇憑證",
     "credentialTestPassed": "憑證已儲存，連線測試通過。",
@@ -2293,6 +2300,34 @@ export const zhTW = {
       delete: "刪除",
       deleteDialogTitle: "刪除技能？",
       deleteDialogDescription: "確定刪除「{{skill}}」嗎？此操作無法復原。",
+      securityScan: {
+        action: "安全掃描",
+        title: "安全掃描",
+        description:
+          "檢查該技能是否存在提示詞注入、危險指令或敏感資訊風險。",
+        infoTitle: "技能資訊",
+        model: "掃描模型",
+        modelPlaceholder: "選擇系統大型語言模型",
+        modelsLoading: "正在載入系統模型…",
+        detailError: "無法載入技能詳情或讀取提示詞。",
+        modelsError: "系統模型載入失敗。",
+        retry: "重試",
+        noModels:
+          "暫無可用的系統大型語言模型，請先在「模型管理」中啟用文字模型。",
+        creator: "建立者",
+        fileCount: "檔案數",
+        idleTitle: "尚未掃描",
+        idleDescription:
+          "開始掃描後，這裡會顯示風險等級和掃描結果。",
+        start: "開始掃描",
+        scanning: "正在掃描…",
+        scanningHint: "正在分析技能內容和權限，請稍候。",
+        rescan: "重新掃描",
+        completed: "掃描完成",
+        completedWithRisk: "掃描完成 - 有風險",
+        safeDescription: "未發現安全風險",
+        failed: "掃描失敗",
+      },
     },
     experts: {
       "skillCount": "技能：{{count}}",
@@ -2430,6 +2465,13 @@ export const zhTW = {
       description: "設定客戶端可連線和呼叫的 MCP 服務。",
     },
     rules: {
+      securityScan: {
+        description: "檢查規則是否有提示詞注入、危險指令或敏感資訊風險。",
+        infoTitle: "規則資訊",
+        detailError: "無法載入規則詳情或讀取規則內容。",
+        scanningHint: "正在分析規則內容，請稍候。",
+        safeDescription: "未發現安全風險",
+      },
       forcedEnabled: "強制啟用",
       notForcedEnabled: "未強制啟用",
       title: "規則",
@@ -2875,7 +2917,12 @@ export const zhTW = {
     security: {
       adminTokens: {
         guideTitle: "如何自動化管理",
-        guideDescription: "使用指令碼或 AI 助理呼叫後台 API 前，請先閱讀 <guide>llms.txt</guide>。也可以把這份檔案傳給 AI 助理，告訴它你想完成什麼操作。",
+        guideDescription: "你可以使用 AI Agent 來自動化控制{{productName}}管理後台，參考以下提示詞",
+        agentPrompt: "閱讀 {{origin}}/llms.txt，嚴格參考檔案中的使用規範，幫我完成下面的任務。\n\nAPI Token: {{token}}\n任務：{{task}}",
+        agentPromptTask: "幫我查詢最近七天的使用者活躍情況",
+        copyPrompt: "複製提示詞",
+        promptCopied: "已複製提示詞",
+        promptCopyFailed: "複製失敗，請手動選取提示詞複製。",
         createdBy: "{{name}} 建立",
         expiresRelative: "{{relative}}到期",
         expiresToday: "今天到期",

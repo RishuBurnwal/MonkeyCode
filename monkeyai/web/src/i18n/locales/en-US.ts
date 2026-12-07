@@ -940,6 +940,13 @@ export const enUS = {
   },
 
   resources: {
+    scanRiskDetected: "Security risk found",
+    batchScan: {
+      title: "Batch security scan",
+      selection: "Selected items: {{count}}. Choose a model to scan them one at a time.",
+      queued: "Queued",
+      stopAndClose: "Stop and close",
+    },
     credentials: "Credentials",
     selectCredential: "Select credential",
     credentialTestPassed: "Credential saved. Connection test passed.",
@@ -2409,6 +2416,35 @@ export const enUS = {
       deleteDialogTitle: "Delete skill?",
       deleteDialogDescription:
         'Delete "{{skill}}"? This action cannot be undone.',
+      securityScan: {
+        action: "Security scan",
+        title: "Security scan",
+        description:
+          "Check the skill for prompt injection, dangerous instructions, and sensitive information risks.",
+        infoTitle: "Skill information",
+        model: "Scan model",
+        modelPlaceholder: "Select a system LLM",
+        modelsLoading: "Loading system models…",
+        detailError: "Could not load the skill details or read its prompt.",
+        modelsError: "Failed to load system models.",
+        retry: "Retry",
+        noModels:
+          "No system LLMs available. Enable a text model in Model management first.",
+        creator: "Creator",
+        fileCount: "File count",
+        idleTitle: "Not scanned yet",
+        idleDescription:
+          "Run a scan to see the risk level and results here.",
+        start: "Start scan",
+        scanning: "Scanning…",
+        scanningHint:
+          "Analyzing the skill content and permissions. Please wait.",
+        rescan: "Scan again",
+        completed: "Scan complete",
+        completedWithRisk: "Scan complete - risk detected",
+        safeDescription: "No security risks found.",
+        failed: "Scan failed",
+      },
     },
     experts: {
       avatar: "Avatar",
@@ -2559,6 +2595,13 @@ export const enUS = {
         "Delete “{{tool}}”? Clients will no longer be able to use this MCP.",
     },
     rules: {
+      securityScan: {
+        description: "Check this rule for prompt injection, dangerous instructions, and sensitive information risks.",
+        infoTitle: "Rule information",
+        detailError: "Could not load the rule details or read its content.",
+        scanningHint: "Analyzing the rule content. Please wait.",
+        safeDescription: "No security risks found.",
+      },
       title: "Rules",
       description:
         "Manage organization prompts, behavior policies, and safety constraints.",
@@ -3084,7 +3127,12 @@ export const enUS = {
     security: {
       adminTokens: {
         guideTitle: "How to automate",
-        guideDescription: "Before calling the admin API from a script or an AI assistant, read <guide>llms.txt</guide>. You can also share this file with your AI assistant and describe what you want to do.",
+        guideDescription: "You can use an AI agent to automate the {{productName}} admin console. Use the prompt below.",
+        agentPrompt: "Read {{origin}}/llms.txt and strictly follow the usage instructions in the file to complete the task below.\n\nAPI Token: {{token}}\nTask: {{task}}",
+        agentPromptTask: "Show me user activity over the last seven days",
+        copyPrompt: "Copy prompt",
+        promptCopied: "Prompt copied",
+        promptCopyFailed: "Couldn't copy the prompt. Select it and copy manually.",
         createdBy: "Created by {{name}}",
         expiresRelative: "Expires {{relative}}",
         expiresToday: "Expires today",

@@ -407,7 +407,7 @@ func (r *Resources) manifest(ctx context.Context, q resource.Queryer, c catalog,
 	out := resource.Object{"expert_id": expert, "name": e["name"], "description": e["description"], "name_i18n": e["name_i18n"], "description_i18n": e["description_i18n"], "prompt": e["prompt"], "rules": rules, "skills": skills, "connectors": connectors, "issues": issues, "available": true}
 	out["knowledge_base_ids"] = books
 	if e.String("ownership_type") == "user" {
-		out["expert_scope_version"] = 1
+		out["expert_resource_access"] = true
 	}
 	if key := e.String("avatar_s3_key"); key != "" {
 		out["avatar_path"] = "/api/v1/experts/" + expert + "/avatar?v=" + resource.Hash(key)
@@ -634,28 +634,8 @@ func (r *Resources) RegisterAgent(router chi.Router) {
 	}
 	router.Get("/experts/{id}/manifest", r.getManifest)
 	router.Post("/resources/resolve", r.resolve)
-	router.Put("/resources/expert-scope/{session}", r.setScope)
 	router.Get("/skills/{id}/package", func(w http.ResponseWriter, req *http.Request) { r.download(w, req, false) })
 	router.Get("/experts/{id}/skills/{skillID}/package", func(w http.ResponseWriter, req *http.Request) { r.download(w, req, true) })
-}
-func (r *Resources) setScope(w http.ResponseWriter, req *http.Request) {
-	var in struct {
-		Expert   string `json:"expert_id"`
-		Revision int64  `json:"revision"`
-		Scope    string `json:"scope_id"`
-	}
-	if err := resource.Decode(w, req, &in); err != nil {
-		resource.Fail(req.Context(), w, err)
-		return
-	}
-	u, _ := identity.UserFromContext(req.Context())
-	scope, err := resource.SetExpertScope(req.Context(), r.store.Pool, u.ID, chi.URLParam(req, "session"), in.Expert, in.Revision, in.Scope)
-	if err != nil {
-		resource.Fail(req.Context(), w, err)
-		return
-	}
-	w.Header().Set("Cache-Control", "no-store")
-	resource.JSON(req.Context(), w, http.StatusOK, resource.Object{"scope_id": scope})
 }
 func (r *Resources) getManifest(w http.ResponseWriter, req *http.Request) {
 	u, _ := identity.UserFromContext(req.Context())

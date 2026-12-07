@@ -1412,7 +1412,7 @@ paths:
   /api/admin/v1/settings/model_network:
     get:
       summary: 读取模型网络访问设置
-      description: 仅管理员可用。未配置时返回 404，运行时使用空黑名单；默认允许公网和私网。
+      description: 仅管理员可用。未配置时返回版本为 1 的默认设置，blocked_cidrs 为空数组，不创建数据库记录；默认允许公网和私网。
       responses:
         "200":
           description: 模型网络访问设置
@@ -1420,8 +1420,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ModelNetworkSetting"
-        "404":
-          description: 尚未配置黑名单
     put:
       summary: 保存模型 IP 段黑名单
       description: 完整替换 blocked_cidrs，空数组表示清空黑名单。仅接受 IPv4/IPv6 CIDR，单个地址使用 /32 或 /128。黑名单优先于默认放行及 MONKEYAI_MCP_ALLOWED_CIDRS；保存后对新的模型请求、发现及测试生效，包括直连和代理请求，无需重启。配置读取失败时拒绝访问。
@@ -3935,6 +3933,50 @@ paths:
         '409': {$ref: '#/components/responses/ResourceError409'}
         '412': {$ref: '#/components/responses/ResourceError412'}
         '500': {$ref: '#/components/responses/ResourceError500'}
+  /api/admin/v1/prompt-audits:
+    post:
+      summary: 审计规则或技能的提示词
+      description: 仅管理员。请求体最多 1 MiB。正文须与已保存的规则 content 或技能 manifest.content 完全一致。服务端仅使用指定的已启用系统文本模型。写入有效结论后返回 200；失败不覆盖已有结论。修改资源清空结论，不对扫描期间并发编辑做版本冲突检查。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model_id, prompt]
+              properties:
+                model_id: {type: string, format: uuid, description: 系统文本模型的内部 ID}
+                prompt: {type: string, minLength: 1}
+                rule_id: {type: string, format: uuid}
+                skill_id: {type: string, format: uuid}
+              oneOf:
+                - required: [rule_id]
+                - required: [skill_id]
+      responses:
+        '200':
+          description: 审计完成（包括发现风险）
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    required: [safe, reason]
+                    properties: {safe: {const: true}, reason: {type: 'null'}}
+                  - type: object
+                    required: [safe, reason]
+                    properties: {safe: {const: false}, reason: {type: string, minLength: 1, maxLength: 2000}}
+        '400': {$ref: '#/components/responses/ResourceError400'}
+        '401': {$ref: '#/components/responses/ResourceError401'}
+        '403': {$ref: '#/components/responses/ResourceError403'}
+        '404': {$ref: '#/components/responses/ResourceError404'}
+        '409': {$ref: '#/components/responses/ResourceError409'}
+        '500': {$ref: '#/components/responses/ResourceError500'}
+        '502': {$ref: '#/components/responses/ResourceError502'}
+        '504':
+          description: 审计模型响应超时
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ResourceError'}
   /api/admin/v1/skills:
     get:
       summary: 查询Skill
@@ -9503,8 +9545,12 @@ components:
         value:
           $ref: "#/components/schemas/MCPNetworkValue"
         schema_version: {type: integer}
-        updated_by_user_id: {type: string, format: uuid}
-        updated_at: {type: string, format: date-time}
+        updated_by_user_id:
+          description: 未配置时为空字符串。
+          oneOf:
+            - {type: string, format: uuid, minLength: 1}
+            - {const: ""}
+        updated_at: {type: string, format: date-time, description: 未配置时为零值时间。}
     ProxySetting:
       type: object
       properties:
@@ -10383,6 +10429,8 @@ components:
     RuleResource:
       type: object
       properties:
+        audit_safe: {type: [boolean, 'null'], readOnly: true, description: 最近有效结论；新建或修改后为 null}
+        audit_reason: {type: [string, 'null'], readOnly: true, description: 详情返回；发现风险时为具体原因}
         description:
           type: string
         tags:
@@ -10458,6 +10506,8 @@ components:
     SkillResource:
       type: object
       properties:
+        audit_safe: {type: [boolean, 'null'], readOnly: true, description: 最近有效结论；新建或修改后为 null}
+        audit_reason: {type: [string, 'null'], readOnly: true, description: 详情返回；发现风险时为具体原因}
         shared_users:
           type: array
           readOnly: true

@@ -33,7 +33,7 @@ func (r *Resources) expertSummary(ctx context.Context, q resource.Queryer, c cat
 	if !c.allowed("expert", e, user) {
 		return nil, resource.NotFound
 	}
-	versions := map[string]any{"expert": []any{id, e["revision"], "scope-v1"}}
+	versions := map[string]any{"expert": []any{id, e["revision"], "expert-entry-v1"}}
 	issues := []resource.Object{}
 	books, missing := c.expertKnowledge(id, user)
 	if len(books) > 0 {

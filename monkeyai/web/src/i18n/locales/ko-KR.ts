@@ -905,6 +905,13 @@ export const koKR = {
   },
 
   resources: {
+    scanRiskDetected: "보안 위험이 발견되었습니다",
+    batchScan: {
+      title: "일괄 보안 검사",
+      selection: "선택한 항목 {{count}}개를 차례로 검사할 모델을 선택하세요.",
+      queued: "검사 대기 중",
+      stopAndClose: "중지하고 닫기",
+    },
     "credentials": "인증 정보",
     "selectCredential": "인증 정보 선택",
     "credentialTestPassed": "인증 정보를 저장했습니다. 연결 테스트 성공.",
@@ -2326,6 +2333,35 @@ export const koKR = {
       deleteDialogTitle: "스킬을 삭제할까요?",
       deleteDialogDescription:
         '"{{skill}}"을(를) 삭제할까요? 이 작업은 취소할 수 없습니다.',
+      securityScan: {
+        action: "보안 검사",
+        title: "보안 검사",
+        description:
+          "스킬의 프롬프트 인젝션, 위험한 지시, 민감 정보 위험을 확인합니다.",
+        infoTitle: "스킬 정보",
+        model: "검사 모델",
+        modelPlaceholder: "시스템 LLM 선택",
+        modelsLoading: "시스템 모델을 불러오는 중…",
+        detailError: "스킬 상세 정보 또는 프롬프트를 불러올 수 없습니다.",
+        modelsError: "시스템 모델을 불러오지 못했습니다.",
+        retry: "다시 시도",
+        noModels:
+          "사용 가능한 시스템 LLM이 없습니다. 먼저 모델 관리에서 텍스트 모델을 활성화하세요.",
+        creator: "생성자",
+        fileCount: "파일 수",
+        idleTitle: "아직 검사하지 않음",
+        idleDescription:
+          "검사를 시작하면 위험 수준과 결과가 여기에 표시됩니다.",
+        start: "검사 시작",
+        scanning: "검사 중…",
+        scanningHint:
+          "스킬 내용과 권한을 분석하고 있습니다. 잠시만 기다려 주세요.",
+        rescan: "다시 검사",
+        completed: "검사 완료",
+        completedWithRisk: "검사 완료 - 위험 발견",
+        safeDescription: "보안 위험이 발견되지 않았습니다.",
+        failed: "검사 실패",
+      },
     },
     experts: {
       "skillCount": "스킬: {{count}}개",
@@ -2463,6 +2499,13 @@ export const koKR = {
       description: "클라이언트가 연결하여 사용할 MCP 서버를 설정합니다.",
     },
     rules: {
+      securityScan: {
+        description: "규칙에 프롬프트 인젝션, 위험한 지시 또는 민감한 정보 노출 위험이 있는지 확인합니다.",
+        infoTitle: "규칙 정보",
+        detailError: "규칙의 상세 정보 또는 본문을 불러올 수 없습니다.",
+        scanningHint: "규칙 내용을 분석하고 있습니다. 잠시만 기다려 주세요.",
+        safeDescription: "보안 위험이 발견되지 않았습니다.",
+      },
       forcedEnabled: "필수 적용",
       notForcedEnabled: "선택 적용",
       title: "규칙",
@@ -2919,7 +2962,12 @@ export const koKR = {
     security: {
       adminTokens: {
         guideTitle: "관리 자동화 방법",
-        guideDescription: "스크립트나 AI 도우미로 관리 API를 호출하기 전에 <guide>llms.txt</guide>를 읽어 보세요. 이 파일을 AI 도우미에게 보내고 원하는 작업을 설명해도 됩니다.",
+        guideDescription: "AI 에이전트로 {{productName}} 관리 콘솔을 자동화할 수 있습니다. 아래 프롬프트를 참고하세요.",
+        agentPrompt: "{{origin}}/llms.txt를 읽고 파일의 사용 규정을 엄격히 준수하여 아래 작업을 수행하세요.\n\nAPI Token: {{token}}\n작업: {{task}}",
+        agentPromptTask: "최근 7일간의 사용자 활동 현황을 조회해 주세요",
+        copyPrompt: "프롬프트 복사",
+        promptCopied: "프롬프트를 복사했습니다",
+        promptCopyFailed: "복사하지 못했습니다. 프롬프트를 선택해 직접 복사하세요.",
         createdBy: "{{name}} 님이 생성",
         expiresRelative: "{{relative}} 만료",
         expiresToday: "오늘 만료",

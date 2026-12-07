@@ -709,37 +709,6 @@ func (q *Queries) LockShareGroups(ctx context.Context, groupIds []string) ([]str
 	return items, nil
 }
 
-const putExpertScope = `-- name: PutExpertScope :one
-INSERT INTO expert_session_scopes AS s(user_id,session_id,expert_id,revision,scope_id)
-VALUES($1::uuid, $2::uuid, NULLIF($3::text,'')::uuid,
-    $4::bigint, COALESCE(NULLIF($5::text,'')::uuid,gen_random_uuid()))
-ON CONFLICT (user_id,session_id) DO UPDATE SET expert_id=EXCLUDED.expert_id, revision=EXCLUDED.revision,
-    scope_id=CASE WHEN s.revision=EXCLUDED.revision THEN s.scope_id ELSE EXCLUDED.scope_id END
-WHERE s.revision<EXCLUDED.revision OR (s.revision=EXCLUDED.revision AND s.expert_id IS NOT DISTINCT FROM EXCLUDED.expert_id AND ($5::text='' OR s.scope_id=EXCLUDED.scope_id))
-RETURNING scope_id::text
-`
-
-type PutExpertScopeParams struct {
-	Actor     string
-	SessionID string
-	Expert    string
-	Revision  int64
-	Proposed  string
-}
-
-func (q *Queries) PutExpertScope(ctx context.Context, arg PutExpertScopeParams) (string, error) {
-	row := q.db.QueryRow(ctx, putExpertScope,
-		arg.Actor,
-		arg.SessionID,
-		arg.Expert,
-		arg.Revision,
-		arg.Proposed,
-	)
-	var scope_id string
-	err := row.Scan(&scope_id)
-	return scope_id, err
-}
-
 const removeResourceTags = `-- name: RemoveResourceTags :exec
 DELETE FROM resource_tags WHERE resource_type = $1 AND resource_id = $2
 `
@@ -907,21 +876,4 @@ func (q *Queries) UpdateTag(ctx context.Context, arg UpdateTagParams) ([]byte, e
 	var jsonb_build_object []byte
 	err := row.Scan(&jsonb_build_object)
 	return jsonb_build_object, err
-}
-
-const validExpertScope = `-- name: ValidExpertScope :one
-SELECT EXISTS(SELECT 1 FROM expert_session_scopes WHERE user_id=$1::uuid AND expert_id=$2::uuid AND scope_id=$3::uuid)
-`
-
-type ValidExpertScopeParams struct {
-	Actor  string
-	Expert string
-	Scope  string
-}
-
-func (q *Queries) ValidExpertScope(ctx context.Context, arg ValidExpertScopeParams) (bool, error) {
-	row := q.db.QueryRow(ctx, validExpertScope, arg.Actor, arg.Expert, arg.Scope)
-	var exists bool
-	err := row.Scan(&exists)
-	return exists, err
 }

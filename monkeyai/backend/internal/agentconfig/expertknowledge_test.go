@@ -97,13 +97,7 @@ func TestExpertKnowledgeLifecycle(t *testing.T) {
 			t.Fatal("普通入口意外获得知识库权限")
 		}
 	}
-	sid := resource.ID()
-	token, err := resource.SetExpertScope(ctx, r.store.Pool, member, sid, e.String("id"), 1, "")
-	if err != nil {
-		t.Fatal(err)
-	}
 	call := httptest.NewRequest("POST", "/mcp/kb?expert_id="+e.String("id"), nil)
-	call.Header.Set(resource.ExpertScopeHeader, token)
 	scoped, err := resource.ScopeRequest(call, r.store, member)
 	if err != nil {
 		t.Fatal(err)
