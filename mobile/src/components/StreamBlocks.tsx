@@ -1,6 +1,4 @@
 /**
- * Agent 活动流的消息块渲染 —— 对齐设计稿 screen-chat.jsx。
- * 复用 messages/handler 的 ChatMessage 类型（user / agent / thought / tool / error / system / ask）。
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Keyboard, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -58,16 +56,11 @@ function mdStyles(t: Theme) {
   } as const;
 }
 
-// markdown 里的图片（AI 常用 ![](url) 返回图）。默认 react-native-markdown-display 用 react-native-fit-image
-// 渲染 → 它把含 key 的 props 展开进 JSX（React19 告警），且 indicator 转圈在新架构上不消失。
-// 这里用普通 <Image> + Image.getSize 自适应比例替代：无转圈、无告警；点按可保存到相册。
 function MarkdownImage({ uri, t, onSave }: { uri: string; t: Theme; onSave?: (url: string) => void }) {
   const [ratio, setRatio] = useState(1.6);
   const [failed, setFailed] = useState(false);
-  // uri 变化时重置，避免上一张的失败/比例残留到新图（流式重渲染、列表复用时）。
   useEffect(() => { setFailed(false); setRatio(1.6); }, [uri]);
   if (failed || !uri) return null;
-  // 直接用渲染这张图时的 onLoad 拿尺寸（单次加载），不再额外 Image.getSize 探测一遍。
   return (
     <Pressable onPress={() => onSave?.(uri)} style={{ marginVertical: 6 }}>
       <Image source={{ uri }} resizeMode="contain"
@@ -136,7 +129,6 @@ function stableMermaidKey(node: { content?: string; index?: number; tokenIndex?:
   return `mermaid-${node.tokenIndex ?? node.index ?? 0}-${text.length}-${hash >>> 0}`;
 }
 
-/** 覆盖 markdown 的 image/fence 规则（图片修告警；mermaid fence 渲染为图）。 */
 function markdownRules(t: Theme, onSave?: (url: string) => void, renderMermaid = true) {
   return {
     image: (node: { key: string; attributes?: { src?: string; alt?: string } }) => (
@@ -224,7 +216,7 @@ function ThoughtBlock({ text, t, onCopy }: { text: string; t: Theme; onCopy?: (s
     <Pressable onPress={() => setOpen((o) => !o)} onLongPress={() => onCopy?.(text)} style={{ paddingVertical: 2 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
         <Icons.brain size={14} color={t.tx3} sw={1.6} />
-        <Text style={{ color: t.tx3, fontSize: 12.5, fontWeight: '500' }}>思考过程</Text>
+        <Text style={{ color: t.tx3, fontSize: 12.5, fontWeight: '500' }}>Reasoning</Text>
         <Icons.chevron size={13} color={t.tx3} sw={1.9} style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }} />
       </View>
       {open ? <Text style={{ marginTop: 7, paddingLeft: 21, color: t.tx3, fontSize: 13, lineHeight: 20, fontStyle: 'italic' }}>{text}</Text> : null}
@@ -232,7 +224,6 @@ function ThoughtBlock({ text, t, onCopy }: { text: string; t: Theme; onCopy?: (s
   );
 }
 
-// ── 错误块：默认折叠（最多 6 行），完整错误可能很长（堆栈）→ 点击展开 / 长按复制 ──────
 function ErrorBlock({ text, t, onCopy }: { text: string; t: Theme; onCopy?: (s: string) => void }) {
   const [expanded, setExpanded] = useState(false);
   const long = text.length > 200 || text.split('\n').length > 6;
@@ -242,37 +233,34 @@ function ErrorBlock({ text, t, onCopy }: { text: string; t: Theme; onCopy?: (s: 
       <Icons.alert size={16} color={t.red} sw={1.9} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text numberOfLines={long && !expanded ? 6 : undefined} style={{ color: t.red, fontSize: 13.5, lineHeight: 20 }}>{text}</Text>
-        {long ? <Text style={{ color: t.red, opacity: 0.75, fontSize: 11.5, fontWeight: '700', marginTop: 7 }}>{expanded ? '收起' : '展开完整错误'} · 长按复制</Text> : null}
+        {long ? <Text style={{ color: t.red, opacity: 0.75, fontSize: 11.5, fontWeight: '700', marginTop: 7 }}>{expanded ? 'Collapse' : 'Show the full error'} · Long press to copy</Text> : null}
       </View>
     </Pressable>
   );
 }
 
-// ── 工具调用卡片：两行（动作 + 目标）+ 点击展开详情（对齐 web message-toolcall）──────
 type ToolMsg = Extract<ChatMessage, { kind: 'tool' }>;
 
 const cleanStr = (v: unknown): string => (typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim() : '');
 
-/** 动作名：按 ACP kind；编辑类随状态变化；未知 kind 回退到中文短标题或「工具调用」。 */
 function toolAction(m: ToolMsg): string {
-  const editing = m.status === 'failed' ? '修改文件失败'
-    : (m.status === 'pending' || m.status === 'in_progress') ? '正在修改文件' : '修改文件';
+  const editing = m.status === 'failed' ? 'Failed to modify the file'
+    : (m.status === 'pending' || m.status === 'in_progress') ? 'Modifying the file' : 'Modify file';
   switch (m.toolKind) {
     case 'edit': return editing;
-    case 'read': return '读取文件';
-    case 'execute': return '执行命令';
-    case 'search': return '查找内容';
-    case 'fetch': return '获取网页';
-    case 'delete': return '删除文件';
-    case 'move': return '移动文件';
-    case 'think': return '思考';
+    case 'read': return 'Read file';
+    case 'execute': return 'Run command';
+    case 'search': return 'Find content';
+    case 'fetch': return 'Fetch web page';
+    case 'delete': return 'Delete file';
+    case 'move': return 'Move file';
+    case 'think': return 'Thinking';
     default:
-      if (typeof m.title === 'string' && m.title.length < 24 && /[一-龥]/.test(m.title)) return m.title;
-      return '工具调用';
+      if (typeof m.title === 'string' && m.title.length < 24 && /\p{Script=Han}/u.test(m.title)) return m.title;
+      return 'Tool call';
   }
 }
 
-/** 目标：文件路径 / 命令 / 关键词 / URL。 */
 function toolTarget(m: ToolMsg): string {
   const ri = m.rawInput ?? {};
   const path = cleanStr(ri.file_path ?? ri.filePath ?? ri.path);
@@ -286,7 +274,6 @@ function toolTarget(m: ToolMsg): string {
   return '';
 }
 
-/** 展开详情：编辑 diff / 命令输出 / 文件内容 / 兜底原始入参。 */
 function toolDetail(m: ToolMsg): string {
   const ri = m.rawInput ?? {};
   const ro = m.rawOutput ?? {};
@@ -310,7 +297,7 @@ function toolDetail(m: ToolMsg): string {
     const cmd = typeof ri.command === 'string' ? ri.command
       : Array.isArray(ri.command) ? ri.command[ri.command.length - 1]
       : (ri.parsed_cmd?.[0]?.cmd ?? '');
-    return `$ ${cmd}\n${out || '（命令输出为空）'}`.trim();
+    return `$ ${cmd}\n${out || '(no command output)'}`.trim();
   }
   if (out) return out;
   try { return Object.keys(ri).length ? JSON.stringify(ri, null, 2) : ''; } catch { return ''; }
@@ -403,8 +390,6 @@ function StreamBlockBase({ message, canAnswer, answerSubmitState, isStreaming, o
   }
 }
 
-// 按内容比较：流式更新时消息数组会整体重建，只有真正变化的消息（通常是最后一条）才重渲染，
-// 其余 Markdown 块不再反复解析/测量 —— 避免列表中间空白与高度跳动。
 type MsgCmp = { id?: string; kind?: string; text?: string; title?: string; status?: string; questions?: unknown };
 export const StreamBlock = React.memo(StreamBlockBase, (a, b) => {
   const m = a.message as MsgCmp;
@@ -462,14 +447,14 @@ function AskBlock({ askId, status, questions, canAnswer, answerSubmitState, onAn
   const interactive = canAnswer && submitState === 'idle';
   const answered = status === 'completed';
   const expired = status === 'expired' || status === 'failed';
-  const statusLabel = answered ? '已回答' : expired ? '问题已过期' : null;
+  const statusLabel = answered ? 'Answered' : expired ? 'The question expired' : null;
   const canSubmit = interactive && buildAskAnswers(questions, selected, customAnswers) !== null;
 
   return (
     <View style={{ backgroundColor: t.bg2, borderWidth: 1, borderColor: expired ? t.line : t.acLine, borderRadius: 13, padding: 14, gap: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
         {expired ? <Icons.alert size={15} color={t.tx3} sw={1.8} /> : <Icons.sparkle size={15} color={t.acTx} sw={1.8} />}
-        <Text style={{ color: expired ? t.tx3 : t.acTx, fontSize: 13.5, fontWeight: '700', flex: 1 }}>AI 提问</Text>
+        <Text style={{ color: expired ? t.tx3 : t.acTx, fontSize: 13.5, fontWeight: '700', flex: 1 }}>AI question</Text>
         {statusLabel ? <Text style={{ color: t.tx3, fontSize: 11.5 }}>{statusLabel}</Text> : null}
       </View>
       {questions.map((q, qi) => (
@@ -507,13 +492,13 @@ function AskBlock({ askId, status, questions, canAnswer, answerSubmitState, onAn
                     {q.multiSelect
                       ? <View style={{ width: 18, height: 18, borderRadius: 5, borderWidth: 1.5, borderColor: customSelected ? t.ac : t.line2, backgroundColor: customSelected ? t.ac : 'transparent', alignItems: 'center', justifyContent: 'center' }}>{customSelected ? <Icons.check size={12} color={t.acInk} sw={3} /> : null}</View>
                       : <View style={{ width: 18, height: 18, borderRadius: 99, borderWidth: 1.5, borderColor: customSelected ? t.ac : t.line2, alignItems: 'center', justifyContent: 'center' }}>{customSelected ? <View style={{ width: 9, height: 9, borderRadius: 99, backgroundColor: t.ac }} /> : null}</View>}
-                    <Text style={{ flex: 1, color: customSelected ? t.tx : t.tx2, fontSize: 13.5, fontWeight: customSelected ? '600' : '400' }}>其他</Text>
+                    <Text style={{ flex: 1, color: customSelected ? t.tx : t.tx2, fontSize: 13.5, fontWeight: customSelected ? '600' : '400' }}>Other</Text>
                   </Pressable>
                   {interactive && customSelected ? (
                     <TextInput
                       value={customAnswers[qi] ?? ''}
                       onChangeText={(value) => setCustomAnswers((prev) => ({ ...prev, [qi]: value }))}
-                      placeholder="请输入回答"
+                      placeholder="Enter your answer"
                       placeholderTextColor={t.tx3}
                       autoFocus
                       style={{ minHeight: 42, borderWidth: 1, borderColor: t.line, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 9, color: t.tx, fontSize: 13.5 }}
@@ -529,16 +514,16 @@ function AskBlock({ askId, status, questions, canAnswer, answerSubmitState, onAn
       ))}
       {interactive ? (
         <Pressable disabled={!canSubmit} onPress={submit} style={{ backgroundColor: t.ac, borderRadius: 12, paddingVertical: 11, alignItems: 'center', marginTop: 2, opacity: canSubmit ? 1 : 0.45 }}>
-          <Text style={{ color: t.acInk, fontSize: 14, fontWeight: '700' }}>提交回答</Text>
+          <Text style={{ color: t.acInk, fontSize: 14, fontWeight: '700' }}>Submit answer</Text>
         </Pressable>
       ) : expired ? (
-        <Text style={{ color: t.tx3, fontSize: 11.5, fontStyle: 'italic' }}>问题已过期（可在下方直接输入消息）</Text>
+        <Text style={{ color: t.tx3, fontSize: 11.5, fontStyle: 'italic' }}>The question expired (you can type a message below instead)</Text>
       ) : !answered && submitState === 'queued' ? (
-        <Text style={{ color: t.amber, fontSize: 11.5 }}>网络恢复后将自动发送回答</Text>
+        <Text style={{ color: t.amber, fontSize: 11.5 }}>The answer will be sent automatically once the network is back</Text>
       ) : !answered && submitState === 'sent' ? (
-        <Text style={{ color: t.tx3, fontSize: 11.5 }}>回答已发送，等待处理</Text>
+        <Text style={{ color: t.tx3, fontSize: 11.5 }}>Answer sent, waiting to be processed</Text>
       ) : !answered && status !== 'pending' ? (
-        <Text style={{ color: t.tx3, fontSize: 11.5, fontStyle: 'italic' }}>该提问已失效（可在下方直接输入消息）</Text>
+        <Text style={{ color: t.tx3, fontSize: 11.5, fontStyle: 'italic' }}>This question is no longer valid (you can type a message below instead)</Text>
       ) : null}
     </View>
   );

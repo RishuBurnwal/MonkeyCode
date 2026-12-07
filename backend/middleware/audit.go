@@ -12,7 +12,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// responseWriter 包装 http.ResponseWriter 以捕获响应内容
 type responseWriter struct {
 	http.ResponseWriter
 	body *bytes.Buffer
@@ -23,14 +22,12 @@ func (w *responseWriter) Write(data []byte) (int, error) {
 	return w.ResponseWriter.Write(data)
 }
 
-// AuditMiddleware 审计中间件
 type AuditMiddleware struct {
 	logger      *slog.Logger
 	usecase     domain.AuditUsecase
 	userUsecase domain.UserUsecase
 }
 
-// NewAuditMiddleware 创建审计中间件
 func NewAuditMiddleware(
 	logger *slog.Logger,
 	usecase domain.AuditUsecase,
@@ -43,14 +40,12 @@ func NewAuditMiddleware(
 	}
 }
 
-// Audit 审计中间件
 func (a *AuditMiddleware) Audit(operation string) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
 			ctx := c.Request().Context()
 			teamUser := GetTeamUser(c)
 
-			// 请求体
 			bodyBytes, err := io.ReadAll(c.Request().Body)
 			if err != nil {
 				a.logger.ErrorContext(ctx, "failed to read request body", "error", err)
@@ -59,7 +54,6 @@ func (a *AuditMiddleware) Audit(operation string) echo.MiddlewareFunc {
 			c.Request().Body = io.NopCloser(bytes.NewReader(bodyBytes))
 			requestBody := string(bodyBytes)
 
-			// 响应体
 			respWriter := &responseWriter{ResponseWriter: c.Response().Writer, body: &bytes.Buffer{}}
 			c.Response().Writer = respWriter
 
@@ -68,7 +62,6 @@ func (a *AuditMiddleware) Audit(operation string) echo.MiddlewareFunc {
 				return err
 			}
 
-			// 响应内容
 			responseBody := respWriter.body.String()
 
 			if operation == "team_user_login" {
@@ -94,7 +87,6 @@ func (a *AuditMiddleware) Audit(operation string) echo.MiddlewareFunc {
 				}
 			}
 
-			// 构建审计记录，需要检查 teamUser 和 teamUser.User 是否为 nil
 			audit := &domain.Audit{
 				SourceIP:  c.RealIP(),
 				UserAgent: c.Request().UserAgent(),
@@ -119,15 +111,13 @@ func (a *AuditMiddleware) Audit(operation string) echo.MiddlewareFunc {
 	}
 }
 
-// maskJSON 通用的 JSON 脱敏处理函数
-// maskFunc 是一个函数，接收解析后的对象并对其进行脱敏处理
 func maskJSON[T any](body string, maskFunc func(*T)) (string, error) {
 	if body == "" {
 		return body, nil
 	}
 	var obj T
 	if err := json.Unmarshal([]byte(body), &obj); err != nil {
-		return body, nil // 如果解析失败，返回原始内容（不报错，避免影响审计流程）
+		return body, nil
 	}
 	maskFunc(&obj)
 	bytes, err := json.Marshal(obj)
@@ -137,7 +127,6 @@ func maskJSON[T any](body string, maskFunc func(*T)) (string, error) {
 	return string(bytes), nil
 }
 
-// maskSensitiveData 数据脱敏处理
 func maskSensitiveData(operation, reqBody, respBody string) (string, string, error) {
 	var err error
 

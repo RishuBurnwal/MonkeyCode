@@ -8,69 +8,69 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/consts"
 )
 
-// IDReq 通用 ID 请求
+// IDReq is a generic ID request.
 type IDReq[T any] struct {
 	ID T `json:"id" query:"id" param:"id" validate:"required"`
 }
 
-// PrivilegeChecker 特权用户检查接口（可选，内部项目通过 WithPrivilegeChecker 注入）
+// PrivilegeChecker checks privileged users (optional; injected by internal projects via WithPrivilegeChecker).
 type PrivilegeChecker interface {
 	IsPrivileged(ctx context.Context, uid uuid.UUID) (bool, error)
 }
 
-// ModelHook 模型列表扩展接口（可选，内部项目通过 WithModelListHook 注入）
+// ModelHook extends the model list (optional; injected by internal projects via WithModelListHook).
 type ModelHook interface {
 	ListPublic(ctx context.Context, uid uuid.UUID) ([]*Model, error)
 	ValidateAccess(ctx context.Context, uid uuid.UUID, modelID string) error
 }
 
-// InternalHook 内部 handler 回调接口（可选，内部项目通过 WithInternalHook 注入）
-// 用于扩展 taskflow 回调端点中与 task 系统耦合的逻辑
+// InternalHook is the internal handler callback interface (optional; injected by internal projects via WithInternalHook).
+// It extends taskflow callback endpoints with task-coupled logic.
 type InternalHook interface {
-	// OnAgentAuth agent 认证成功后获取关联的 TaskID
+	// OnAgentAuth returns the TaskID associated with a successful agent auth.
 	OnAgentAuth(ctx context.Context, vmID string) uuid.UUID
-	// OnVmReady VM 就绪回调（如任务状态转换）
+	// OnVmReady is the VM-ready callback (e.g. task state transitions).
 	OnVmReady(ctx context.Context, vmID string) error
-	// OnVmConditionFailed VM 条件失败回调（如任务状态转换）
+	// OnVmConditionFailed is the VM condition-failed callback (e.g. task state transitions).
 	OnVmConditionFailed(ctx context.Context, vmID string) error
 }
 
-// TaskHook 任务模块回调接口（可选，内部项目通过 WithTaskHook 注入）
-// 用于扩展 task 模块中与 gittask/task_system_prompt 耦合的逻辑
+// TaskHook is the task module callback interface (optional; injected by internal projects via WithTaskHook).
+// It extends the task module with gittask/task_system_prompt-coupled logic.
 type TaskHook interface {
-	// GetSystemPrompt 获取任务系统提示词
+	// GetSystemPrompt returns the task system prompt.
 	GetSystemPrompt(ctx context.Context, taskType consts.TaskType, subType consts.TaskSubType) (string, error)
-	// OnTaskCreated 任务创建后回调
+	// OnTaskCreated runs after a task is created.
 	OnTaskCreated(ctx context.Context, task *ProjectTask) error
-	// GitTask 获取 git 任务详情
+	// GitTask returns git task details.
 	GitTask(ctx context.Context, id uuid.UUID) (*GitTask, error)
-	// GetMaxConcurrent 获取最大运行任务
+	// GetMaxConcurrent returns the maximum number of concurrent tasks.
 	GetMaxConcurrent(ctx context.Context, uid uuid.UUID) (int, error)
 }
 
-// ProjectHook 项目模块回调接口（可选，内部项目通过 WithProjectHook 注入）
+// ProjectHook is the project module callback interface (optional; injected by internal projects via WithProjectHook).
 type ProjectHook interface {
-	// GenerateIssueSummary 生成问题摘要
+	// GenerateIssueSummary generates an issue summary.
 	GenerateIssueSummary(ctx context.Context, issueID uuid.UUID) error
-	// GetInternalRepoToken 获取内部仓库 token
+	// GetInternalRepoToken returns the internal repo token.
 	GetInternalRepoToken(ctx context.Context, userID uuid.UUID, projectID uuid.UUID) (string, error)
 }
 
-// TeamHook 团队成员变更回调接口（可选，内部项目通过 WithTeamHook 注入）
+// TeamHook is the team member change callback interface (optional; injected by internal projects via WithTeamHook).
 type TeamHook interface {
-	// OnMemberAdded 团队成员添加后回调（如授予专业版订阅）
+	// OnMemberAdded runs after a team member is added (e.g. grant a Pro subscription).
 	OnMemberAdded(ctx context.Context, teamID, userID uuid.UUID) error
 }
 
-// SiteResolver 站点解析接口（可选，内部项目通过 WithSiteResolver 注入）
+// SiteResolver resolves site config (optional; injected by internal projects via WithSiteResolver).
 type SiteResolver interface {
-	// ResolveByHost 通过域名解析站点配置
+	// ResolveByHost resolves site config by hostname.
 	ResolveByHost(ctx context.Context, host string) (*OAuthSiteConfig, error)
-	// ResolveBySiteID 通过站点 ID 解析站点配置
+	// ResolveBySiteID resolves site config by site ID.
 	ResolveBySiteID(ctx context.Context, siteID uuid.UUID) (*OAuthSiteConfig, error)
 }
 
-// OAuthSiteConfig OAuth 站点配置
+// OAuthSiteConfig is the OAuth site config.
 type OAuthSiteConfig struct {
 	ClientID     string
 	ClientSecret string

@@ -15,9 +15,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/config"
 )
 
-// Session 基于 Redis Hash 的会话管理
-// Hash key = {name}:{uid}，field = cookie UUID，value = JSON 数据
-// 额外维护 lookup key = lookup:{name}:{cookie} → uid，用于 Get 时反查
 type Session struct {
 	cfg *config.Config
 	rdb *redis.Client
@@ -45,7 +42,6 @@ func lookupKey(name, cookie string) string {
 	return fmt.Sprintf("lookup:%s:%s", name, cookie)
 }
 
-// Save 创建 session，内部生成 UUID cookie 并设置到 response
 func (s *Session) Save(c echo.Context, name string, uid uuid.UUID, data any) (string, error) {
 	ctx := c.Request().Context()
 	expire := s.expire()
@@ -76,7 +72,6 @@ func (s *Session) Save(c echo.Context, name string, uid uuid.UUID, data any) (st
 	return cookie, nil
 }
 
-// Get 从 cookie 读取 session 数据
 func Get[T any](s *Session, c echo.Context, name string) (T, error) {
 	var zero T
 	ctx := c.Request().Context()
@@ -86,7 +81,6 @@ func Get[T any](s *Session, c echo.Context, name string) (T, error) {
 		return zero, err
 	}
 
-	// 通过 lookup key 反查 uid
 	uid, err := s.rdb.Get(ctx, lookupKey(name, ck.Value)).Result()
 	if err != nil {
 		return zero, err
@@ -104,7 +98,6 @@ func Get[T any](s *Session, c echo.Context, name string) (T, error) {
 	return t, nil
 }
 
-// Del 删除单个 session（登出）
 func (s *Session) Del(c echo.Context, name string, uid uuid.UUID) error {
 	ctx := c.Request().Context()
 
@@ -131,11 +124,9 @@ func (s *Session) Del(c echo.Context, name string, uid uuid.UUID) error {
 	return nil
 }
 
-// Trunc 删除用户所有 session（踢人）
 func (s *Session) Trunc(ctx context.Context, name string, uid uuid.UUID) error {
 	key := hashKey(name, uid)
 
-	// 拿到所有 cookie fields，批量删 lookup keys
 	fields, err := s.rdb.HGetAll(ctx, key).Result()
 	if err != nil {
 		return err
@@ -156,7 +147,6 @@ func (s *Session) Trunc(ctx context.Context, name string, uid uuid.UUID) error {
 	return s.rdb.Del(ctx, key).Err()
 }
 
-// Flush 刷新用户所有 session 的数据
 func (s *Session) Flush(ctx context.Context, name string, uid uuid.UUID, data any) error {
 	b, err := json.Marshal(data)
 	if err != nil {

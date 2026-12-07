@@ -5,7 +5,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// ConditionStatus 条件状态
 type ConditionStatus int32
 
 const (
@@ -15,7 +14,6 @@ const (
 	ConditionStatus_CONDITION_STATUS_FALSE       ConditionStatus = 3
 )
 
-// ConditionType 条件类型
 type ConditionType string
 
 const (
@@ -30,7 +28,6 @@ const (
 	ConditionTypeHibernated       ConditionType = "Hibernated"
 )
 
-// Condition 细粒度状态条件
 type Condition struct {
 	Type               ConditionType   `json:"type,omitempty"`
 	Status             ConditionStatus `json:"status,omitempty"`
@@ -40,7 +37,6 @@ type Condition struct {
 	Progress           *int32          `json:"progress,omitempty"`
 }
 
-// From 从 taskflow 类型转换
 func (c *Condition) From(src *taskflow.Condition) *Condition {
 	if src == nil {
 		return c
@@ -54,13 +50,11 @@ func (c *Condition) From(src *taskflow.Condition) *Condition {
 	return c
 }
 
-// VirtualMachineCondition 虚拟机条件集合
 type VirtualMachineCondition struct {
 	EnvID      string       `json:"env_id"`
 	Conditions []*Condition `json:"conditions,omitempty"`
 }
 
-// From 从 taskflow 类型转换
 func (v *VirtualMachineCondition) From(src *taskflow.VirtualMachineCondition) *VirtualMachineCondition {
 	if src == nil {
 		return v

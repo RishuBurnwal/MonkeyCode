@@ -1,8 +1,4 @@
 /**
- * 语音输入按钮（composer / 新建任务共用）。三态：
- *  - idle：麦克风图标（底色/图标色可定制以适配不同容器）；
- *  - connecting/stopping：转圈；
- *  - 录音中：红色实心「停止」按钮 + 外圈脉冲，明确表示「正在录音，点击结束」。
  */
 import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, View } from 'react-native';

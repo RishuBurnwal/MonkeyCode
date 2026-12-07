@@ -11,7 +11,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db"
 )
 
-// GitIdentityUsecase Git 身份认证业务逻辑接口
 type GitIdentityUsecase interface {
 	List(ctx context.Context, uid uuid.UUID) ([]*GitIdentity, error)
 	Get(ctx context.Context, uid uuid.UUID, id uuid.UUID, flush bool, page, size int, keyword string) (*GitIdentity, error)
@@ -21,7 +20,6 @@ type GitIdentityUsecase interface {
 	ListBranches(ctx context.Context, uid uuid.UUID, identityID uuid.UUID, repoFullName string, page, perPage int) ([]*Branch, error)
 }
 
-// GitIdentityRepo Git 身份认证数据仓库接口
 type GitIdentityRepo interface {
 	Get(ctx context.Context, id uuid.UUID) (*db.GitIdentity, error)
 	GetByUserID(ctx context.Context, uid uuid.UUID, id uuid.UUID) (*db.GitIdentity, error)
@@ -32,14 +30,12 @@ type GitIdentityRepo interface {
 	CountProjectsByGitIdentityID(ctx context.Context, id uuid.UUID) (int, error)
 }
 
-// AuthRepository 授权仓库信息
 type AuthRepository struct {
 	FullName    string `json:"full_name"`
 	URL         string `json:"url"`
 	Description string `json:"description"`
 }
 
-// GitIdentity Git 身份认证
 type GitIdentity struct {
 	ID                     uuid.UUID          `json:"id"`
 	Platform               consts.GitPlatform `json:"platform"`
@@ -48,14 +44,13 @@ type GitIdentity struct {
 	Username               string             `json:"username"`
 	Email                  string             `json:"email"`
 	Remark                 string             `json:"remark"`
-	OrganizationID         string             `json:"organization_id,omitempty"` // 云效 Codeup 组织 ID
+	OrganizationID         string             `json:"organization_id,omitempty"`
 	IsInstallationApp      bool               `json:"is_installation_app"`
 	AuthorizedRepositories []AuthRepository   `json:"authorized_repositories"`
-	RepoPageInfo           *web.PageInfo      `json:"repo_page_info,omitempty"` // 仅当请求带分页参数时返回
+	RepoPageInfo           *web.PageInfo      `json:"repo_page_info,omitempty"`
 	CreatedAt              time.Time          `json:"created_at"`
 }
 
-// From 从数据库模型转换为领域模型
 func (g *GitIdentity) From(src *db.GitIdentity) *GitIdentity {
 	if src == nil {
 		return g
@@ -73,7 +68,6 @@ func (g *GitIdentity) From(src *db.GitIdentity) *GitIdentity {
 	return g
 }
 
-// AddGitIdentityReq 添加 Git 身份认证请求
 type AddGitIdentityReq struct {
 	Platform       consts.GitPlatform `json:"platform" validate:"required"`
 	BaseURL        string             `json:"base_url" validate:"required"`
@@ -81,10 +75,9 @@ type AddGitIdentityReq struct {
 	Username       string             `json:"username" validate:"required"`
 	Email          string             `json:"email" validate:"required"`
 	Remark         string             `json:"remark,omitempty"`
-	OrganizationID string             `json:"organization_id,omitempty"` // 云效 Codeup 组织 ID，绑定后自动解析填充
+	OrganizationID string             `json:"organization_id,omitempty"`
 }
 
-// UpdateGitIdentityReq 更新 Git 身份认证请求
 type UpdateGitIdentityReq struct {
 	ID                uuid.UUID           `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Platform          *consts.GitPlatform `json:"platform,omitempty"`
@@ -94,25 +87,22 @@ type UpdateGitIdentityReq struct {
 	Email             *string             `json:"email,omitempty"`
 	Remark            *string             `json:"remark,omitempty"`
 	OrganizationID    *string             `json:"organization_id,omitempty"`
-	OAuthRefreshToken *string             `json:"-"` // 内部使用，OAuth 刷新 token
-	OAuthExpiresAt    *time.Time          `json:"-"` // 内部使用，OAuth 过期时间
+	OAuthRefreshToken *string             `json:"-"`
+	OAuthExpiresAt    *time.Time          `json:"-"`
 }
 
-// GetGitIdentityReq 获取 Git 身份认证详情请求
 type GetGitIdentityReq struct {
 	ID      uuid.UUID `param:"id" validate:"required"`
 	Flush   bool      `query:"flush"`
-	Page    int       `query:"page"`    // >0 时启用分页（目前 GitHub/GitLab 支持）
-	Size    int       `query:"size"`    // 每页数量，默认 20，上限 100
-	Keyword string    `query:"keyword"` // 按仓库名关键字过滤
+	Page    int       `query:"page"`
+	Size    int       `query:"size"`
+	Keyword string    `query:"keyword"`
 }
 
-// DeleteGitIdentityReq 删除 Git 身份认证请求
 type DeleteGitIdentityReq struct {
 	ID uuid.UUID `param:"id" validate:"required"`
 }
 
-// ListBranchesReq 获取仓库分支列表请求
 type ListBranchesReq struct {
 	IdentityID          uuid.UUID `param:"identity_id" validate:"required" json:"-" swaggerignore:"true"`
 	EscapedRepoFullName string    `param:"escaped_repo_full_name" validate:"required" json:"-" swaggerignore:"true"`
@@ -120,7 +110,6 @@ type ListBranchesReq struct {
 	PerPage             int       `query:"per_page" json:"-"`
 }
 
-// Branch 分支信息
 type Branch struct {
 	Name string `json:"name"`
 }

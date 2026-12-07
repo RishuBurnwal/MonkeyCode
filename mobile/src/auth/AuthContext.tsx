@@ -37,17 +37,17 @@ const STORAGE_PASSWORD = 'mc.pw';
 const STORAGE_BAIZHI_PHONE = 'mc.baizhiPhone';
 const STORAGE_BASIC_AUTH = 'mc.basicAuth';
 const STORAGE_LOGGED_IN = 'mc.loggedIn';
-const STORAGE_APPLE_LOGIN = 'mc.appleLogin'; // 当前登录态是否来自 Apple 登录（注销账号入口只对 Apple 账号开放）
+const STORAGE_APPLE_LOGIN = 'mc.appleLogin';
 
 interface AuthState {
-  ready: boolean; // 启动恢复完成
+  ready: boolean;
   authenticated: boolean;
-  appleSession: boolean; // 当前登录态是否来自 Apple 登录
+  appleSession: boolean;
   user: UserStatus | null;
   baseUrl: string;
-  basicAuth: string; // 测试环境的 HTTP Basic Auth（"user:pass"），可选
+  basicAuth: string;
   savedEmail: string;
-  savedPassword: string; // 上次登录成功的密码，用于自动填充
+  savedPassword: string;
   savedPhone: string;
   refreshUser: () => Promise<UserStatus>;
   login: (email: string, password: string, targetBaseUrl?: string) => Promise<void>;
@@ -60,7 +60,7 @@ interface AuthState {
   startBaizhiPhoneLogin: (phone: string, code: string) => Promise<void>;
   finishBaizhiOAuthLogin: (targetBaseUrl?: string, phoneToSave?: string) => Promise<void>;
   logout: () => Promise<void>;
-  deleteAccount: () => Promise<void>; // 注销账号：后端删除成功后清空本地登录态与保存的凭据
+  deleteAccount: () => Promise<void>;
   updateBaseUrl: (url: string) => Promise<void>;
   updateBasicAuth: (v: string) => Promise<void>;
 }
@@ -85,8 +85,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [savedPhone, setSavedPhone] = useState('');
 
   const doLogout = useCallback(async () => {
-    // 先清掉本地登录态与用户信息，再让后端失效会话；
-    // 否则残留的会话 Cookie 会被下一次（尤其是百智云）登录沿用，导致用户信息串号。
     setAuthenticated(false);
     setUser(null);
     setAppleSession(false);
@@ -94,7 +92,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await apiLogout();
   }, []);
 
-  // 401 时自动退出登录态
   useEffect(() => {
     setUnauthorizedHandler(() => {
       AsyncStorage.setItem(STORAGE_LOGGED_IN, '0').catch(() => undefined);
@@ -105,7 +102,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, []);
 
-  // 启动恢复：读取 baseUrl / 自动填充信息，并尝试用现有 Cookie 验证会话
   useEffect(() => {
     (async () => {
       try {
@@ -121,7 +117,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const url = storedBase || DEFAULT_BASE_URL;
         setBaseUrl(url);
         setBaseUrlState(url);
-        // 先装好 Basic Auth，后面的 getUserStatus 才能穿过测试环境的代理
         setBasicAuth(storedBasic || '');
         setBasicAuthState(storedBasic || '');
         if (storedEmail) setSavedEmail(storedEmail);
@@ -137,7 +132,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               setAuthenticated(true);
             }
           } catch {
-            // 会话失效，保持未登录
           }
         }
       } finally {
@@ -160,12 +154,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const cleanEmail = email.trim();
       const captchaToken = await obtainCaptchaToken(targetBaseUrl || baseUrl);
       await apiLogin(cleanEmail, password, captchaToken);
-      // 登录成功后拉取用户信息
       let u: UserStatus = {};
       try {
         u = await getUserStatus();
       } catch {
-        /* 忽略，仍视为已登录 */
       }
       await AsyncStorage.multiSet([
         [STORAGE_LOGGED_IN, '1'],
@@ -182,11 +174,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [baseUrl],
   );
 
-  // Sign in with Apple：原生授权拿到 identity_token 后交给后端建会话（写 Cookie），
-  // 之后与密码登录共用同一套会话机制。不保存表单自动填充凭据。
   const loginWithApple = useCallback(
     async (params: { identity_token: string; authorization_code?: string; full_name?: string }) => {
-      // 后端 apple-login 直接返回用户信息，无需再多打一次 status（省一个慢网络往返）
       const resp = await apiAppleLogin(params);
       await AsyncStorage.multiSet([
         [STORAGE_LOGGED_IN, '1'],
@@ -245,7 +234,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       if (!u) {
         if (lastError) throw lastError;
-        throw new Error('登录未完成');
+        throw new Error('Sign-in was not completed');
       }
       const pairs: [string, string][] = [
         [STORAGE_LOGGED_IN, '1'],
@@ -261,12 +250,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  // 注销账号：后端删除成功后，账号已不存在——清掉保存的自动填充凭据，
-  // 其余登录态清理复用 doLogout（保持与退出登录完全一致的清场顺序）。
   const deleteAccount = useCallback(async () => {
     await apiDeleteAccount();
-    // 删除已成功，之后的本地清理失败不能再抛给调用方（否则会误报“注销失败”，
-    // 而账号其实已经删了）；兜底保证内存登录态一定被清掉。
     try {
       setSavedEmail('');
       setSavedPassword('');
@@ -329,6 +314,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth(): AuthState {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth 必须在 AuthProvider 内使用');
+  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
   return ctx;
 }

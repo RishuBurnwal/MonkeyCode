@@ -13,31 +13,26 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-// Opt 配置选项
 type Opt[T any] func(t *Tasker[T])
 
-// WithPrefix 设置 Redis key 前缀
 func WithPrefix[T any](prefix string) Opt[T] {
 	return func(t *Tasker[T]) {
 		t.keyPrefix = prefix
 	}
 }
 
-// WithLogger 设置日志
 func WithLogger[T any](logger *slog.Logger) Opt[T] {
 	return func(t *Tasker[T]) {
 		t.logger = logger
 	}
 }
 
-// WithStreamTrimEnabled 设置是否启用 stream 裁剪
 func WithStreamTrimEnabled[T any](enabled bool) Opt[T] {
 	return func(t *Tasker[T]) {
 		t.streamTrimEnabled = enabled
 	}
 }
 
-// WithStreamTrimInterval 设置 stream 裁剪间隔
 func WithStreamTrimInterval[T any](interval time.Duration) Opt[T] {
 	return func(t *Tasker[T]) {
 		if interval > 0 {
@@ -46,7 +41,6 @@ func WithStreamTrimInterval[T any](interval time.Duration) Opt[T] {
 	}
 }
 
-// WithStreamTrimWindow 设置 stream 裁剪窗口
 func WithStreamTrimWindow[T any](window time.Duration) Opt[T] {
 	return func(t *Tasker[T]) {
 		if window > 0 {
@@ -55,7 +49,6 @@ func WithStreamTrimWindow[T any](window time.Duration) Opt[T] {
 	}
 }
 
-// Phase 任务阶段
 type Phase string
 
 const (
@@ -80,7 +73,6 @@ var allowedTransitions = map[Phase]map[Phase]bool{
 	PhaseFinished: {},
 }
 
-// Task 泛型任务
 type Task[T any] struct {
 	ID        string    `json:"id"`
 	Phase     Phase     `json:"phase"`
@@ -95,13 +87,10 @@ type taskEvent struct {
 	UpdatedAt int64  `json:"updated_at"`
 }
 
-// EventHandler 事件处理器
 type EventHandler[T any] func(ctx context.Context, task Task[T])
 
-// TaskUpdateFunc 任务更新函数
 type TaskUpdateFunc[T any] func(task *Task[T]) error
 
-// Tasker 泛型 Redis 任务状态机
 type Tasker[T any] struct {
 	redis              *redis.Client
 	handlers           map[Phase][]EventHandler[T]
@@ -113,7 +102,6 @@ type Tasker[T any] struct {
 	streamTrimWindow   time.Duration
 }
 
-// NewTasker 创建任务状态机
 func NewTasker[T any](redis *redis.Client, opts ...Opt[T]) *Tasker[T] {
 	t := &Tasker[T]{
 		redis:              redis,
@@ -137,7 +125,6 @@ func NewTasker[T any](redis *redis.Client, opts ...Opt[T]) *Tasker[T] {
 	return t
 }
 
-// On 注册阶段事件处理器
 func (t *Tasker[T]) On(phase Phase, handler EventHandler[T]) {
 	if handler == nil {
 		return
@@ -145,7 +132,6 @@ func (t *Tasker[T]) On(phase Phase, handler EventHandler[T]) {
 	t.handlers[phase] = append(t.handlers[phase], handler)
 }
 
-// CreateTask 创建任务并触发 created 事件
 func (t *Tasker[T]) CreateTask(ctx context.Context, id string, payload T) error {
 	key := t.taskKey(id)
 
@@ -192,7 +178,6 @@ func (t *Tasker[T]) CreateTask(ctx context.Context, id string, payload T) error 
 	return nil
 }
 
-// SetTaskTTL 设置任务过期时间
 func (t *Tasker[T]) SetTaskTTL(ctx context.Context, id string, ttl time.Duration) error {
 	if ttl <= 0 {
 		return nil
@@ -200,7 +185,6 @@ func (t *Tasker[T]) SetTaskTTL(ctx context.Context, id string, ttl time.Duration
 	return t.redis.Expire(ctx, t.taskKey(id), ttl).Err()
 }
 
-// CleanupTask 清理任务
 func (t *Tasker[T]) CleanupTask(ctx context.Context, id string, _ Phase) error {
 	phases := []Phase{PhaseCreated, PhaseStarted, PhaseRunning, PhaseFailed, PhaseFinished}
 	for _, p := range phases {
@@ -211,7 +195,6 @@ func (t *Tasker[T]) CleanupTask(ctx context.Context, id string, _ Phase) error {
 	return t.redis.Del(ctx, t.taskKey(id)).Err()
 }
 
-// GetTask 获取任务
 func (t *Tasker[T]) GetTask(ctx context.Context, id string) (Task[T], error) {
 	key := t.taskKey(id)
 	data, err := t.redis.HGetAll(ctx, key).Result()
@@ -239,12 +222,10 @@ func (t *Tasker[T]) GetTask(ctx context.Context, id string) (Task[T], error) {
 	}, nil
 }
 
-// Transition 阶段转换
 func (t *Tasker[T]) Transition(ctx context.Context, id string, to Phase) error {
 	return t.TransitionWithUpdate(ctx, id, to, nil)
 }
 
-// TransitionWithUpdate 阶段转换并更新任务数据
 func (t *Tasker[T]) TransitionWithUpdate(ctx context.Context, id string, to Phase, update TaskUpdateFunc[T]) error {
 	key := t.taskKey(id)
 
@@ -295,7 +276,6 @@ func (t *Tasker[T]) TransitionWithUpdate(ctx context.Context, id string, to Phas
 	return nil
 }
 
-// EnsureStreamsAndGroup 确保各阶段事件流与消费组存在
 func (t *Tasker[T]) EnsureStreamsAndGroup(ctx context.Context, group string) error {
 	phases := []Phase{PhaseStarted, PhaseRunning, PhaseFailed, PhaseFinished}
 	for _, p := range phases {
@@ -308,7 +288,6 @@ func (t *Tasker[T]) EnsureStreamsAndGroup(ctx context.Context, group string) err
 	return nil
 }
 
-// StartGroupConsumers 启动消费者组阻塞消费
 func (t *Tasker[T]) StartGroupConsumers(ctx context.Context, group, consumer string, block time.Duration, count int64) error {
 	if count <= 0 {
 		count = 10
@@ -362,7 +341,6 @@ func (t *Tasker[T]) StartGroupConsumers(ctx context.Context, group, consumer str
 	}
 }
 
-// ClaimStalePending 认领陈旧的待处理消息
 func (t *Tasker[T]) ClaimStalePending(ctx context.Context, phase Phase, group, consumer string, minIdle time.Duration, count int64) error {
 	if count <= 0 {
 		count = 100
@@ -403,7 +381,6 @@ func (t *Tasker[T]) ClaimStalePending(ctx context.Context, phase Phase, group, c
 	return nil
 }
 
-// ReconcileStartup 启动期对账扫描
 func (t *Tasker[T]) ReconcileStartup(ctx context.Context) error {
 	phases := []Phase{PhaseStarted, PhaseRunning, PhaseFailed, PhaseFinished}
 	for _, p := range phases {

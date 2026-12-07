@@ -51735,6 +51735,9 @@ type UserMutation struct {
 	status                        *consts.UserStatus
 	is_blocked                    *bool
 	default_configs               *map[consts.DefaultConfigType]uuid.UUID
+	system_prompt                 *string
+	agent_fallback_enabled        *bool
+	agent_fallback_model_id       *uuid.UUID
 	created_at                    *time.Time
 	updated_at                    *time.Time
 	clearedFields                 map[string]struct{}
@@ -52297,6 +52300,140 @@ func (m *UserMutation) DefaultConfigsCleared() bool {
 func (m *UserMutation) ResetDefaultConfigs() {
 	m.default_configs = nil
 	delete(m.clearedFields, user.FieldDefaultConfigs)
+}
+
+// SetSystemPrompt sets the "system_prompt" field.
+func (m *UserMutation) SetSystemPrompt(s string) {
+	m.system_prompt = &s
+}
+
+// SystemPrompt returns the value of the "system_prompt" field in the mutation.
+func (m *UserMutation) SystemPrompt() (r string, exists bool) {
+	v := m.system_prompt
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldSystemPrompt returns the old "system_prompt" field's value of the User entity.
+// If the User object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UserMutation) OldSystemPrompt(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldSystemPrompt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldSystemPrompt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldSystemPrompt: %w", err)
+	}
+	return oldValue.SystemPrompt, nil
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (m *UserMutation) ClearSystemPrompt() {
+	m.system_prompt = nil
+	m.clearedFields[user.FieldSystemPrompt] = struct{}{}
+}
+
+// SystemPromptCleared returns if the "system_prompt" field was cleared in this mutation.
+func (m *UserMutation) SystemPromptCleared() bool {
+	_, ok := m.clearedFields[user.FieldSystemPrompt]
+	return ok
+}
+
+// ResetSystemPrompt resets all changes to the "system_prompt" field.
+func (m *UserMutation) ResetSystemPrompt() {
+	m.system_prompt = nil
+	delete(m.clearedFields, user.FieldSystemPrompt)
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (m *UserMutation) SetAgentFallbackEnabled(b bool) {
+	m.agent_fallback_enabled = &b
+}
+
+// AgentFallbackEnabled returns the value of the "agent_fallback_enabled" field in the mutation.
+func (m *UserMutation) AgentFallbackEnabled() (r bool, exists bool) {
+	v := m.agent_fallback_enabled
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAgentFallbackEnabled returns the old "agent_fallback_enabled" field's value of the User entity.
+// If the User object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UserMutation) OldAgentFallbackEnabled(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAgentFallbackEnabled is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAgentFallbackEnabled requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAgentFallbackEnabled: %w", err)
+	}
+	return oldValue.AgentFallbackEnabled, nil
+}
+
+// ResetAgentFallbackEnabled resets all changes to the "agent_fallback_enabled" field.
+func (m *UserMutation) ResetAgentFallbackEnabled() {
+	m.agent_fallback_enabled = nil
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (m *UserMutation) SetAgentFallbackModelID(u uuid.UUID) {
+	m.agent_fallback_model_id = &u
+}
+
+// AgentFallbackModelID returns the value of the "agent_fallback_model_id" field in the mutation.
+func (m *UserMutation) AgentFallbackModelID() (r uuid.UUID, exists bool) {
+	v := m.agent_fallback_model_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAgentFallbackModelID returns the old "agent_fallback_model_id" field's value of the User entity.
+// If the User object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UserMutation) OldAgentFallbackModelID(ctx context.Context) (v uuid.UUID, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAgentFallbackModelID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAgentFallbackModelID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAgentFallbackModelID: %w", err)
+	}
+	return oldValue.AgentFallbackModelID, nil
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (m *UserMutation) ClearAgentFallbackModelID() {
+	m.agent_fallback_model_id = nil
+	m.clearedFields[user.FieldAgentFallbackModelID] = struct{}{}
+}
+
+// AgentFallbackModelIDCleared returns if the "agent_fallback_model_id" field was cleared in this mutation.
+func (m *UserMutation) AgentFallbackModelIDCleared() bool {
+	_, ok := m.clearedFields[user.FieldAgentFallbackModelID]
+	return ok
+}
+
+// ResetAgentFallbackModelID resets all changes to the "agent_fallback_model_id" field.
+func (m *UserMutation) ResetAgentFallbackModelID() {
+	m.agent_fallback_model_id = nil
+	delete(m.clearedFields, user.FieldAgentFallbackModelID)
 }
 
 // SetCreatedAt sets the "created_at" field.
@@ -53539,7 +53676,7 @@ func (m *UserMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *UserMutation) Fields() []string {
-	fields := make([]string, 0, 11)
+	fields := make([]string, 0, 14)
 	if m.deleted_at != nil {
 		fields = append(fields, user.FieldDeletedAt)
 	}
@@ -53566,6 +53703,15 @@ func (m *UserMutation) Fields() []string {
 	}
 	if m.default_configs != nil {
 		fields = append(fields, user.FieldDefaultConfigs)
+	}
+	if m.system_prompt != nil {
+		fields = append(fields, user.FieldSystemPrompt)
+	}
+	if m.agent_fallback_enabled != nil {
+		fields = append(fields, user.FieldAgentFallbackEnabled)
+	}
+	if m.agent_fallback_model_id != nil {
+		fields = append(fields, user.FieldAgentFallbackModelID)
 	}
 	if m.created_at != nil {
 		fields = append(fields, user.FieldCreatedAt)
@@ -53599,6 +53745,12 @@ func (m *UserMutation) Field(name string) (ent.Value, bool) {
 		return m.IsBlocked()
 	case user.FieldDefaultConfigs:
 		return m.DefaultConfigs()
+	case user.FieldSystemPrompt:
+		return m.SystemPrompt()
+	case user.FieldAgentFallbackEnabled:
+		return m.AgentFallbackEnabled()
+	case user.FieldAgentFallbackModelID:
+		return m.AgentFallbackModelID()
 	case user.FieldCreatedAt:
 		return m.CreatedAt()
 	case user.FieldUpdatedAt:
@@ -53630,6 +53782,12 @@ func (m *UserMutation) OldField(ctx context.Context, name string) (ent.Value, er
 		return m.OldIsBlocked(ctx)
 	case user.FieldDefaultConfigs:
 		return m.OldDefaultConfigs(ctx)
+	case user.FieldSystemPrompt:
+		return m.OldSystemPrompt(ctx)
+	case user.FieldAgentFallbackEnabled:
+		return m.OldAgentFallbackEnabled(ctx)
+	case user.FieldAgentFallbackModelID:
+		return m.OldAgentFallbackModelID(ctx)
 	case user.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
 	case user.FieldUpdatedAt:
@@ -53706,6 +53864,27 @@ func (m *UserMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetDefaultConfigs(v)
 		return nil
+	case user.FieldSystemPrompt:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetSystemPrompt(v)
+		return nil
+	case user.FieldAgentFallbackEnabled:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAgentFallbackEnabled(v)
+		return nil
+	case user.FieldAgentFallbackModelID:
+		v, ok := value.(uuid.UUID)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAgentFallbackModelID(v)
+		return nil
 	case user.FieldCreatedAt:
 		v, ok := value.(time.Time)
 		if !ok {
@@ -53765,6 +53944,12 @@ func (m *UserMutation) ClearedFields() []string {
 	if m.FieldCleared(user.FieldDefaultConfigs) {
 		fields = append(fields, user.FieldDefaultConfigs)
 	}
+	if m.FieldCleared(user.FieldSystemPrompt) {
+		fields = append(fields, user.FieldSystemPrompt)
+	}
+	if m.FieldCleared(user.FieldAgentFallbackModelID) {
+		fields = append(fields, user.FieldAgentFallbackModelID)
+	}
 	return fields
 }
 
@@ -53793,6 +53978,12 @@ func (m *UserMutation) ClearField(name string) error {
 		return nil
 	case user.FieldDefaultConfigs:
 		m.ClearDefaultConfigs()
+		return nil
+	case user.FieldSystemPrompt:
+		m.ClearSystemPrompt()
+		return nil
+	case user.FieldAgentFallbackModelID:
+		m.ClearAgentFallbackModelID()
 		return nil
 	}
 	return fmt.Errorf("unknown User nullable field %s", name)
@@ -53828,6 +54019,15 @@ func (m *UserMutation) ResetField(name string) error {
 		return nil
 	case user.FieldDefaultConfigs:
 		m.ResetDefaultConfigs()
+		return nil
+	case user.FieldSystemPrompt:
+		m.ResetSystemPrompt()
+		return nil
+	case user.FieldAgentFallbackEnabled:
+		m.ResetAgentFallbackEnabled()
+		return nil
+	case user.FieldAgentFallbackModelID:
+		m.ResetAgentFallbackModelID()
 		return nil
 	case user.FieldCreatedAt:
 		m.ResetCreatedAt()

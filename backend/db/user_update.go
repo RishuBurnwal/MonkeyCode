@@ -199,6 +199,60 @@ func (_u *UserUpdate) ClearDefaultConfigs() *UserUpdate {
 	return _u
 }
 
+// SetSystemPrompt sets the "system_prompt" field.
+func (_u *UserUpdate) SetSystemPrompt(v string) *UserUpdate {
+	_u.mutation.SetSystemPrompt(v)
+	return _u
+}
+
+// SetNillableSystemPrompt sets the "system_prompt" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableSystemPrompt(v *string) *UserUpdate {
+	if v != nil {
+		_u.SetSystemPrompt(*v)
+	}
+	return _u
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (_u *UserUpdate) ClearSystemPrompt() *UserUpdate {
+	_u.mutation.ClearSystemPrompt()
+	return _u
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (_u *UserUpdate) SetAgentFallbackEnabled(v bool) *UserUpdate {
+	_u.mutation.SetAgentFallbackEnabled(v)
+	return _u
+}
+
+// SetNillableAgentFallbackEnabled sets the "agent_fallback_enabled" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableAgentFallbackEnabled(v *bool) *UserUpdate {
+	if v != nil {
+		_u.SetAgentFallbackEnabled(*v)
+	}
+	return _u
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (_u *UserUpdate) SetAgentFallbackModelID(v uuid.UUID) *UserUpdate {
+	_u.mutation.SetAgentFallbackModelID(v)
+	return _u
+}
+
+// SetNillableAgentFallbackModelID sets the "agent_fallback_model_id" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableAgentFallbackModelID(v *uuid.UUID) *UserUpdate {
+	if v != nil {
+		_u.SetAgentFallbackModelID(*v)
+	}
+	return _u
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (_u *UserUpdate) ClearAgentFallbackModelID() *UserUpdate {
+	_u.mutation.ClearAgentFallbackModelID()
+	return _u
+}
+
 // SetCreatedAt sets the "created_at" field.
 func (_u *UserUpdate) SetCreatedAt(v time.Time) *UserUpdate {
 	_u.mutation.SetCreatedAt(v)
@@ -1091,6 +1145,21 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _u.mutation.DefaultConfigsCleared() {
 		_spec.ClearField(user.FieldDefaultConfigs, field.TypeJSON)
+	}
+	if value, ok := _u.mutation.SystemPrompt(); ok {
+		_spec.SetField(user.FieldSystemPrompt, field.TypeString, value)
+	}
+	if _u.mutation.SystemPromptCleared() {
+		_spec.ClearField(user.FieldSystemPrompt, field.TypeString)
+	}
+	if value, ok := _u.mutation.AgentFallbackEnabled(); ok {
+		_spec.SetField(user.FieldAgentFallbackEnabled, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.AgentFallbackModelID(); ok {
+		_spec.SetField(user.FieldAgentFallbackModelID, field.TypeUUID, value)
+	}
+	if _u.mutation.AgentFallbackModelIDCleared() {
+		_spec.ClearField(user.FieldAgentFallbackModelID, field.TypeUUID)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
 		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
@@ -2258,6 +2327,60 @@ func (_u *UserUpdateOne) ClearDefaultConfigs() *UserUpdateOne {
 	return _u
 }
 
+// SetSystemPrompt sets the "system_prompt" field.
+func (_u *UserUpdateOne) SetSystemPrompt(v string) *UserUpdateOne {
+	_u.mutation.SetSystemPrompt(v)
+	return _u
+}
+
+// SetNillableSystemPrompt sets the "system_prompt" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableSystemPrompt(v *string) *UserUpdateOne {
+	if v != nil {
+		_u.SetSystemPrompt(*v)
+	}
+	return _u
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (_u *UserUpdateOne) ClearSystemPrompt() *UserUpdateOne {
+	_u.mutation.ClearSystemPrompt()
+	return _u
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (_u *UserUpdateOne) SetAgentFallbackEnabled(v bool) *UserUpdateOne {
+	_u.mutation.SetAgentFallbackEnabled(v)
+	return _u
+}
+
+// SetNillableAgentFallbackEnabled sets the "agent_fallback_enabled" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableAgentFallbackEnabled(v *bool) *UserUpdateOne {
+	if v != nil {
+		_u.SetAgentFallbackEnabled(*v)
+	}
+	return _u
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (_u *UserUpdateOne) SetAgentFallbackModelID(v uuid.UUID) *UserUpdateOne {
+	_u.mutation.SetAgentFallbackModelID(v)
+	return _u
+}
+
+// SetNillableAgentFallbackModelID sets the "agent_fallback_model_id" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableAgentFallbackModelID(v *uuid.UUID) *UserUpdateOne {
+	if v != nil {
+		_u.SetAgentFallbackModelID(*v)
+	}
+	return _u
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (_u *UserUpdateOne) ClearAgentFallbackModelID() *UserUpdateOne {
+	_u.mutation.ClearAgentFallbackModelID()
+	return _u
+}
+
 // SetCreatedAt sets the "created_at" field.
 func (_u *UserUpdateOne) SetCreatedAt(v time.Time) *UserUpdateOne {
 	_u.mutation.SetCreatedAt(v)
@@ -3180,6 +3303,21 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if _u.mutation.DefaultConfigsCleared() {
 		_spec.ClearField(user.FieldDefaultConfigs, field.TypeJSON)
+	}
+	if value, ok := _u.mutation.SystemPrompt(); ok {
+		_spec.SetField(user.FieldSystemPrompt, field.TypeString, value)
+	}
+	if _u.mutation.SystemPromptCleared() {
+		_spec.ClearField(user.FieldSystemPrompt, field.TypeString)
+	}
+	if value, ok := _u.mutation.AgentFallbackEnabled(); ok {
+		_spec.SetField(user.FieldAgentFallbackEnabled, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.AgentFallbackModelID(); ok {
+		_spec.SetField(user.FieldAgentFallbackModelID, field.TypeUUID, value)
+	}
+	if _u.mutation.AgentFallbackModelIDCleared() {
+		_spec.ClearField(user.FieldAgentFallbackModelID, field.TypeUUID)
 	}
 	if value, ok := _u.mutation.CreatedAt(); ok {
 		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)

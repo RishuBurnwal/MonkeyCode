@@ -49,10 +49,10 @@ func TestTeamDashboardOverviewAggregatesMetrics(t *testing.T) {
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 
-	createDashboardTeamUser(t, client, teamID, userA, "林航", "前端组")
-	createDashboardTeamUser(t, client, teamID, userB, "周宁", "平台组")
-	createDashboardTask(t, client, taskA, userA, "改造控制台", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-70*time.Minute), now.Add(-1*time.Hour))
-	createDashboardTask(t, client, taskB, userB, "排查移动端登录", consts.TaskStatusProcessing, now.Add(-3*time.Hour), now.Add(-20*time.Minute), time.Time{})
+	createDashboardTeamUser(t, client, teamID, userA, "Lin Hang", "Frontend group")
+	createDashboardTeamUser(t, client, teamID, userB, "Zhou Ning", "platform group")
+	createDashboardTask(t, client, taskA, userA, "Retrofit console", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-70*time.Minute), now.Add(-1*time.Hour))
+	createDashboardTask(t, client, taskB, userB, "Troubleshoot mobile login", consts.TaskStatusProcessing, now.Add(-3*time.Hour), now.Add(-20*time.Minute), time.Time{})
 	createDashboardUsage(t, client, taskA, userA, "gpt-4o", 1000, now.Add(-90*time.Minute))
 	createDashboardUsage(t, client, taskB, userB, "qwen", 2000, now.Add(-30*time.Minute))
 
@@ -90,7 +90,7 @@ func TestTeamDashboardOverviewAggregatesMetrics(t *testing.T) {
 	if len(resp.Insights.LongRunningTasks) != 1 {
 		t.Fatalf("long running tasks = %#v", resp.Insights.LongRunningTasks)
 	}
-	if resp.Insights.LongRunningTasks[0].Title != "排查移动端登录" {
+	if resp.Insights.LongRunningTasks[0].Title != "Troubleshoot mobile login" {
 		t.Fatalf("long running task title = %q", resp.Insights.LongRunningTasks[0].Title)
 	}
 }
@@ -115,10 +115,10 @@ func TestTeamDashboardOverviewExcludesAdminsFromMemberMetrics(t *testing.T) {
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 
-	createDashboardTeamUser(t, client, teamID, memberID, "林航", "前端组")
-	createDashboardTeamMember(t, client, teamID, adminID, "管理员", "管理组", consts.TeamMemberRoleAdmin)
-	createDashboardTask(t, client, uuid.New(), memberID, "成员任务", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
-	createDashboardTask(t, client, uuid.New(), adminID, "管理员任务", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
+	createDashboardTeamUser(t, client, teamID, memberID, "Lin Hang", "Frontend group")
+	createDashboardTeamMember(t, client, teamID, adminID, "administrator", "Management group", consts.TeamMemberRoleAdmin)
+	createDashboardTask(t, client, uuid.New(), memberID, "Member tasks", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
+	createDashboardTask(t, client, uuid.New(), adminID, "Administrator tasks", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
 
 	resp, err := repo.Overview(ctx, teamID, domain.TeamDashboardQuery{
 		Start: now.Add(-24 * time.Hour),
@@ -160,8 +160,8 @@ func TestTeamDashboardOverviewAggregatesUsageByTask(t *testing.T) {
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 
-	createDashboardTeamUser(t, client, teamID, userID, "林航", "前端组")
-	createDashboardTask(t, client, taskID, userID, "统计 token", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
+	createDashboardTeamUser(t, client, teamID, userID, "Lin Hang", "Frontend group")
+	createDashboardTask(t, client, taskID, userID, "Statistics token", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
 	createDashboardUsage(t, client, taskID, uuid.New(), "gpt-4o", 1200, now.Add(-48*time.Hour))
 
 	resp, err := repo.Overview(ctx, teamID, domain.TeamDashboardQuery{
@@ -204,8 +204,8 @@ func TestTeamDashboardOverviewUsesClickHouseUsageSummary(t *testing.T) {
 	taskID := uuid.New()
 	ch.topUsers[0].UserID = userID.String()
 
-	createDashboardTeamUser(t, client, teamID, userID, "林航", "前端组")
-	createDashboardTask(t, client, taskID, userID, "统计 token", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
+	createDashboardTeamUser(t, client, teamID, userID, "Lin Hang", "Frontend group")
+	createDashboardTask(t, client, taskID, userID, "Statistics token", consts.TaskStatusFinished, now.Add(-2*time.Hour), now.Add(-90*time.Minute), now.Add(-30*time.Minute))
 	createDashboardUsage(t, client, taskID, userID, "postgres-old", 9999, now.Add(-30*time.Minute))
 
 	resp, err := repo.Overview(ctx, teamID, domain.TeamDashboardQuery{
@@ -250,9 +250,9 @@ func TestTeamDashboardOverviewIncludesProjectTaskConversationMetrics(t *testing.
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 
-	createDashboardTeamUser(t, client, teamID, userID, "林航", "前端组")
-	createDashboardProject(t, client, projectID, userID, "控制台", now.AddDate(0, 0, -2), now.Add(-2*time.Hour))
-	createDashboardTask(t, client, taskID, userID, "继续处理", consts.TaskStatusProcessing, now.Add(-3*time.Hour), now.Add(-30*time.Minute), time.Time{})
+	createDashboardTeamUser(t, client, teamID, userID, "Lin Hang", "Frontend group")
+	createDashboardProject(t, client, projectID, userID, "console", now.AddDate(0, 0, -2), now.Add(-2*time.Hour))
+	createDashboardTask(t, client, taskID, userID, "Continue processing", consts.TaskStatusProcessing, now.Add(-3*time.Hour), now.Add(-30*time.Minute), time.Time{})
 	createDashboardProjectTask(t, client, taskID, projectID, now.Add(-3*time.Hour))
 
 	resp, err := repo.Overview(ctx, teamID, domain.TeamDashboardQuery{
@@ -288,16 +288,16 @@ func TestTeamDashboardListsOnlyCurrentTeamData(t *testing.T) {
 		logger:      slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 
-	createDashboardTeamUser(t, client, teamID, userID, "林航", "前端组")
-	createDashboardTeamUser(t, client, otherTeamID, otherUserID, "周宁", "平台组")
-	createDashboardProject(t, client, uuid.New(), userID, "团队项目", now, now)
-	createDashboardProject(t, client, uuid.New(), otherUserID, "其他项目", now, now)
+	createDashboardTeamUser(t, client, teamID, userID, "Lin Hang", "Frontend group")
+	createDashboardTeamUser(t, client, otherTeamID, otherUserID, "Zhou Ning", "platform group")
+	createDashboardProject(t, client, uuid.New(), userID, "Team project", now, now)
+	createDashboardProject(t, client, uuid.New(), otherUserID, "Other items", now, now)
 
 	projects, err := repo.ListProjects(ctx, teamID, domain.TeamDashboardListReq{Limit: 20})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(projects.Projects) != 1 || projects.Projects[0].Name != "团队项目" {
+	if len(projects.Projects) != 1 || projects.Projects[0].Name != "Team project" {
 		t.Fatalf("projects = %#v", projects.Projects)
 	}
 }
@@ -362,7 +362,7 @@ func createDashboardTeamMember(t *testing.T, client *db.Client, teamID, userID u
 		t.Fatal(err)
 	}
 	if !exists {
-		if _, err := client.Team.Create().SetID(teamID).SetName("研发团队").SetMemberLimit(100).Save(ctx); err != nil {
+		if _, err := client.Team.Create().SetID(teamID).SetName("R&D team").SetMemberLimit(100).Save(ctx); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -421,7 +421,7 @@ func createDashboardProjectTask(t *testing.T, client *db.Client, taskID, project
 	imageID := uuid.New()
 	if _, err := client.User.Create().
 		SetID(userID).
-		SetName("资源用户").
+		SetName("resource user").
 		SetEmail(userID.String() + "@example.com").
 		SetRole(consts.UserRoleEnterprise).
 		SetStatus(consts.UserStatusActive).

@@ -20,8 +20,8 @@ test("manager projects page uses managerProjects i18n keys", () => {
 });
 
 test("manager projects page provides Chinese and English resources", () => {
-  assert.equal(cn.managerProjects.title, "项目");
+  assert.equal(cn.managerProjects.title, en.managerProjects.title);
   assert.equal(en.managerProjects.title, "Projects");
-  assert.equal(cn.managerProjects.columns.project, "项目");
+  assert.equal(cn.managerProjects.columns.project, en.managerProjects.columns.project);
   assert.equal(en.managerProjects.columns.project, "Project");
 });

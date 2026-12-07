@@ -16,19 +16,16 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// GitBotRepo GitBot 仓储
 type GitBotRepo struct {
 	db *db.Client
 }
 
-// NewGitBotRepo 创建 GitBot 仓储
 func NewGitBotRepo(i *do.Injector) (domain.GitBotRepo, error) {
 	return &GitBotRepo{
 		db: do.MustInvoke[*db.Client](i),
 	}, nil
 }
 
-// GetByID 通过 ID 获取 GitBot
 func (r *GitBotRepo) GetByID(ctx context.Context, id uuid.UUID) (*db.GitBot, error) {
 	return r.db.GitBot.Query().
 		WithHost().
@@ -40,7 +37,6 @@ func (r *GitBotRepo) GetByID(ctx context.Context, id uuid.UUID) (*db.GitBot, err
 		First(ctx)
 }
 
-// GetInstallationID 通过 bot → project_git_bots → project → git_identity 链路获取 installation_id
 func (r *GitBotRepo) GetInstallationID(ctx context.Context, botID uuid.UUID) (int64, error) {
 	pgb, err := r.db.ProjectGitBot.Query().
 		Where(projectgitbot.GitBotID(botID)).
@@ -61,7 +57,6 @@ func (r *GitBotRepo) GetInstallationID(ctx context.Context, botID uuid.UUID) (in
 	return p.Edges.GitIdentity.InstallationID, nil
 }
 
-// GetGitIdentityID 通过 bot → project_git_bots → project 链路获取 git_identity_id
 func (r *GitBotRepo) GetGitIdentityID(ctx context.Context, botID uuid.UUID) (uuid.UUID, error) {
 	pgb, err := r.db.ProjectGitBot.Query().
 		Where(projectgitbot.GitBotID(botID)).
@@ -80,7 +75,6 @@ func (r *GitBotRepo) GetGitIdentityID(ctx context.Context, botID uuid.UUID) (uui
 	return p.GitIdentityID, nil
 }
 
-// List 获取用户的 GitBot 列表
 func (r *GitBotRepo) List(ctx context.Context, uid uuid.UUID) ([]*db.GitBot, error) {
 	return r.db.GitBot.Query().
 		WithHost().
@@ -89,7 +83,6 @@ func (r *GitBotRepo) List(ctx context.Context, uid uuid.UUID) ([]*db.GitBot, err
 		All(ctx)
 }
 
-// Create 创建 GitBot
 func (r *GitBotRepo) Create(ctx context.Context, uid uuid.UUID, req domain.CreateGitBotReq) (*db.GitBot, error) {
 	secret, err := generateSecretToken()
 	if err != nil {
@@ -105,7 +98,6 @@ func (r *GitBotRepo) Create(ctx context.Context, uid uuid.UUID, req domain.Creat
 		Save(ctx)
 }
 
-// Update 更新 GitBot
 func (r *GitBotRepo) Update(ctx context.Context, uid uuid.UUID, req domain.UpdateGitBotReq) (*db.GitBot, error) {
 	old, err := r.db.GitBot.Query().
 		Where(gitbot.UserID(uid), gitbot.ID(req.ID)).
@@ -131,7 +123,6 @@ func (r *GitBotRepo) Update(ctx context.Context, uid uuid.UUID, req domain.Updat
 	return upt.Save(ctx)
 }
 
-// Delete 删除 GitBot
 func (r *GitBotRepo) Delete(ctx context.Context, uid uuid.UUID, id uuid.UUID) error {
 	_, err := r.db.GitBot.Delete().
 		Where(gitbot.UserID(uid), gitbot.ID(id)).
@@ -139,7 +130,6 @@ func (r *GitBotRepo) Delete(ctx context.Context, uid uuid.UUID, id uuid.UUID) er
 	return err
 }
 
-// ListTask 获取 GitBot 任务列表
 func (r *GitBotRepo) ListTask(ctx context.Context, uid uuid.UUID, req domain.ListGitBotTaskReq) ([]*db.GitBotTask, *db.PageInfo, error) {
 	q := r.db.GitBotTask.Query().
 		WithGitBot().
@@ -176,7 +166,6 @@ func (r *GitBotRepo) ListTask(ctx context.Context, uid uuid.UUID, req domain.Lis
 	return all, pageInfo, nil
 }
 
-// ShareBot 共享 GitBot
 func (r *GitBotRepo) ShareBot(ctx context.Context, uid uuid.UUID, req domain.ShareGitBotReq) error {
 	old, err := r.db.GitBot.Query().
 		Where(gitbot.UserID(uid), gitbot.ID(req.ID)).
@@ -185,14 +174,12 @@ func (r *GitBotRepo) ShareBot(ctx context.Context, uid uuid.UUID, req domain.Sha
 		return err
 	}
 
-	// 删除旧的共享关系
 	if _, err := r.db.GitBotUser.Delete().
 		Where(gitbotuser.GitBotID(old.ID)).
 		Exec(ctx); err != nil {
 		return err
 	}
 
-	// 创建新的共享关系
 	creates := make([]*db.GitBotUserCreate, 0, len(req.UserIDs))
 	for _, u := range req.UserIDs {
 		creates = append(creates, r.db.GitBotUser.Create().
@@ -207,7 +194,6 @@ func (r *GitBotRepo) ShareBot(ctx context.Context, uid uuid.UUID, req domain.Sha
 	return r.db.GitBotUser.CreateBulk(creates...).Exec(ctx)
 }
 
-// generateSecretToken 生成随机 secret token
 func generateSecretToken() (string, error) {
 	const size = 32
 	b := make([]byte, size)

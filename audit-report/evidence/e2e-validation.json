@@ -1,0 +1,16 @@
+{
+  "wrong_password": {
+    "url": "http://localhost:11180/login",
+    "toasts": [
+      "Sign-in failed, please try again"
+    ],
+    "body": "MonkeyCode AI Platform\nUser\nAdmin\nEmail and Password\nBack\nAccount\nPassword\nForgot password\nSign in\nI have read and agree to User Agreement\nSign-in failed, please try again"
+  },
+  "mcp_empty": [
+    "Please enter an MCP server name"
+  ],
+  "terminal_dialog": "ERR Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\").last\n",
+  "create_folder_dialog": "Create folder Target directory New folder name Cancel Create Close",
+  "manager_input_count": 0,
+  "manager_inputs": []
+}

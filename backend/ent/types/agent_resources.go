@@ -6,8 +6,6 @@ type SkillParsedMeta struct {
 	Description string   `json:"description,omitempty"`
 	Categories  []string `json:"categories,omitempty"`
 	Tags        []string `json:"tags,omitempty"`
-	// SourceType / SourceLabel 记录团队管理员创作来源(纯展示用):
-	// SourceType ∈ {"zip","markdown","text"};SourceLabel 是文件名或 "粘贴文本"。
 	SourceType  string `json:"source_type,omitempty"`
 	SourceLabel string `json:"source_label,omitempty"`
 }

@@ -81,7 +81,7 @@
 	},
 	{
 		"locale": "ja",
-		"label": "日本語"
+		"label": "Japanese"
 	},
 	{
 		"locale": "kn",
@@ -189,10 +189,10 @@
 	},
 	{
 		"locale": "zh-cn",
-		"label": "简体中文"
+		"label": "Chinese (Simplified)"
 	},
 	{
 		"locale": "zh-tw",
-		"label": "繁體中文 (台灣)"
+		"label": "Chinese (Traditional, Taiwan)"
 	}
 ]

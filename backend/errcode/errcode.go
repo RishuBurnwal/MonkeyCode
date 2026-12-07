@@ -1,4 +1,4 @@
-// Package errcode 提供统一的错误码定义和国际化支持
+// Package errcode provides unified error code definitions and i18n support.
 package errcode
 
 import (
@@ -8,21 +8,21 @@ import (
 	"github.com/GoYoko/web"
 )
 
-// LocalFS 嵌入本地化文件系统
+// LocalFS embeds the localization files.
 //
 //go:embed locale.*.toml
 var LocalFS embed.FS
 
-// 框架层面的错误
+// Framework-level errors.
 var (
 	ErrUnauthorized = web.NewErr(http.StatusUnauthorized, http.StatusUnauthorized, "err-unauthorized")
 	ErrForbidden    = web.NewErr(http.StatusForbidden, http.StatusForbidden, "err-forbidden")
 	ErrBadRequest   = web.NewErr(http.StatusBadRequest, http.StatusBadRequest, "err-bad-request")
 )
 
-// 业务层面的错误
+// Business-level errors.
 var (
-	// 通用的错误
+	// Common errors.
 	ErrInternalServer    = web.NewErr(http.StatusOK, 10000, "err-internal-server")
 	ErrPermision         = web.NewErr(http.StatusOK, 10001, "err-permision-denied")
 	ErrNotFound          = web.NewErr(http.StatusOK, 10002, "err-not-found")
@@ -33,14 +33,14 @@ var (
 	ErrHasInvalidEntry   = web.NewErr(http.StatusOK, 10007, "err-has-invalid-entry")
 	ErrStreamDisconnect  = web.NewErr(http.StatusOK, 10008, "err-stream-disconnect")
 
-	// 业务模块特有的 错误码
+	// Module-specific error codes.
 
-	// 文件管理
+	// File management.
 	ErrFilePermisionDenied = web.NewErr(http.StatusOK, 10100, "err-file-permision-denied")
 	ErrFileOp              = web.NewErr(http.StatusOK, 10101, "err-file-op")
 	ErrFileTooLarge        = web.NewErr(http.StatusOK, 10102, "err-file-too-large")
 
-	// 主机管理
+	// Host management.
 	ErrVMIDRequired          = web.NewErr(http.StatusOK, 10200, "err-vm-id-required")
 	ErrVMNotBelongToUser     = web.NewErr(http.StatusOK, 10201, "err-vm-not-belong-to-user")
 	ErrPermisionDenied       = web.NewErr(http.StatusOK, 10202, "err-permision-denied")
@@ -55,13 +55,13 @@ var (
 	ErrVmRemoved             = web.NewErr(http.StatusOK, 10231, "err-vm-removed")
 	ErrVmBeyondExpireTime    = web.NewErr(http.StatusOK, 10232, "err-vm-beyond-expire-time")
 
-	// 模型配置管理
+	// Model configuration management.
 	ErrInvalidAPIKey    = web.NewErr(http.StatusOK, 10300, "err-model-id-required")
 	ErrInvalidParameter = web.NewErr(http.StatusOK, 10301, "err-invalid-parameter")
 	ErrModelNotFound    = web.NewErr(http.StatusOK, 10302, "err-model-not-found")
 	ErrImageNotFound    = web.NewErr(http.StatusOK, 10303, "err-image-not-found")
 
-	// 项目管理
+	// Project management.
 	ErrInvalidPlatform            = web.NewErr(http.StatusOK, 10400, "err-invalid-platform")
 	ErrInvalidToken               = web.NewErr(http.StatusOK, 10401, "err-invalid-token")
 	ErrInvalidCollaborarator      = web.NewErr(http.StatusOK, 10402, "err-invalid-collaborarator")
@@ -73,7 +73,7 @@ var (
 	ErrForbiddenBaseURL           = web.NewErr(http.StatusOK, 10408, "err-forbidden-base-url")
 	ErrCodeupOAuthNotSupported    = web.NewErr(http.StatusOK, 10409, "err-codeup-oauth-not-supported")
 
-	// 团队管理
+	// Team management.
 	ErrTeamMemberLimitExceeded = web.NewErr(http.StatusOK, 10500, "err-team-member-limit-exceeded")
 	ErrInvalidPassword         = web.NewErr(http.StatusOK, 10501, "err-invalid-password")
 	ErrSMSFailed               = web.NewErr(http.StatusOK, 10502, "err-sms-failed")
@@ -84,7 +84,7 @@ var (
 	ErrTeamAdminLimitExceeded  = web.NewErr(http.StatusOK, 10507, "err-team-admin-limit-exceeded")
 	ErrTeamUserDeleted         = web.NewErr(http.StatusOK, 10508, "err-team-user-deleted")
 
-	// 用户管理
+	// User management.
 	ErrIdentityAlreadyBound          = web.NewErr(http.StatusOK, 10601, "err-identity-already-bound")
 	ErrInvalidState                  = web.NewErr(http.StatusOK, 10602, "err-invalid-state")
 	ErrNotLoggedIn                   = web.NewErr(http.StatusOK, 10603, "err-not-logged-in")
@@ -117,20 +117,20 @@ var (
 	ErrOAuthLoginFailed              = web.NewErr(http.StatusOK, 10631, "err-oauth-login-failed")
 	ErrOAuthLoginRedirectInvalid     = web.NewErr(http.StatusOK, 10632, "err-oauth-login-redirect-invalid")
 
-	// captcha 模块
+	// Captcha module.
 	ErrCreateCaptchaFailed = web.NewErr(http.StatusOK, 10700, "err-create-captcha-failed")
 	ErrRedeemCaptchaFailed = web.NewErr(http.StatusOK, 10701, "err-redeem-captcha-failed")
 	ErrCaptchaVerifyFailed = web.NewErr(http.StatusOK, 10702, "err-captcha-verify-failed")
 
 	ErrDepositFailed = web.NewErr(http.StatusOK, 10801, "err-deposit-failed")
 
-	// 任务管理
+	// Task management.
 	ErrTaskCannotDelete               = web.NewErr(http.StatusOK, 10810, "err-task-cannot-delete")
 	ErrTaskConcurrencyLimit           = web.NewErr(http.StatusOK, 10811, "err-task-concurrency-limit")
 	ErrModelAccessDenied              = web.NewErr(http.StatusOK, 10812, "err-model-access-denied")
 	ErrTaskRoundsDirectionUnsupported = web.NewErr(http.StatusOK, 10813, "err-task-rounds-direction-unsupported")
 
-	// 知识库索引管理
+	// Knowledge base index management.
 	ErrKBNilTree       = web.NewErr(http.StatusOK, 10900, "err-kb-nil-tree")
 	ErrKBEmptyPath     = web.NewErr(http.StatusOK, 10901, "err-kb-empty-path")
 	ErrKBPathNotFound  = web.NewErr(http.StatusOK, 10902, "err-kb-path-not-found")
@@ -139,10 +139,10 @@ var (
 	ErrKBDirNotEmpty   = web.NewErr(http.StatusOK, 10905, "err-kb-dir-not-empty")
 	ErrKBAlreadyExists = web.NewErr(http.StatusOK, 10906, "err-kb-already-exists")
 
-	// 微信公众号
+	// WeChat official account.
 	ErrWechatMPNotBound = web.NewErr(http.StatusOK, 11200, "err-wechat-mp-not-bound")
 
-	// License 管理
+	// License management.
 	ErrLicenseInvalid         = web.NewErr(http.StatusOK, 11300, "err-license-invalid")
 	ErrLicenseMissing         = web.NewErr(http.StatusOK, 11301, "err-license-missing")
 	ErrLicenseExpired         = web.NewErr(http.StatusOK, 11302, "err-license-expired")

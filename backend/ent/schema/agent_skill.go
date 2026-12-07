@@ -39,12 +39,7 @@ func (AgentSkill) Fields() []ent.Field {
 		field.Bool("is_force_delivery").Default(false),
 		field.Bool("is_orphan").Default(false),
 		field.Bool("is_deleted").Default(false),
-		// enabled 由平台管理员(mcai-admin-new 直写 DB)控制。
-		// 默认 true;false 时 listing 仍展示 + dispatch 跳过。
 		field.Bool("enabled").Default(true),
-		// admin_description / admin_tags:系统管理员在 mcai-admin-new 手动设置
-		// 的覆写值。非 nil 时 /api/v1/skills 优先返回这些而非 parsed_meta 里
-		// 从 frontmatter 解析出来的值。sync worker 不碰这两个字段。
 		field.String("extension_package_id").Optional().Nillable(),
 		field.Text("admin_description").Optional().Nillable(),
 		field.JSON("admin_tags", []string{}).Optional(),
@@ -58,9 +53,6 @@ func (AgentSkill) Edges() []ent.Edge {
 	return []ent.Edge{
 		edge.From("repo", AgentSkillRepo.Type).Ref("skills").Field("repo_id").Unique().Required(),
 		edge.To("versions", AgentSkillVersion.Type),
-		// team scope 下分组共享的关联走 agent_skill_group_bindings 表,
-		// repo 层显式 join 查,不在 ent edge 上暴露 Through(避免 M2M
-		// 复杂约束;参考 team_group_models 同款做法)。
 	}
 }
 

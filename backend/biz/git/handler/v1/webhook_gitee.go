@@ -21,7 +21,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GiteeWebhookHandler Gitee Webhook 处理器
 type GiteeWebhookHandler struct {
 	cfg            *config.Config
 	logger         *slog.Logger
@@ -30,7 +29,6 @@ type GiteeWebhookHandler struct {
 	gitTaskUsecase domain.GitTaskUsecase
 }
 
-// NewGiteeWebhookHandler 创建 Gitee Webhook 处理器
 func NewGiteeWebhookHandler(i *do.Injector) (*GiteeWebhookHandler, error) {
 	h := &GiteeWebhookHandler{
 		cfg:            do.MustInvoke[*config.Config](i),
@@ -46,7 +44,6 @@ func NewGiteeWebhookHandler(i *do.Injector) (*GiteeWebhookHandler, error) {
 	return h, nil
 }
 
-// Webhook 处理 Gitee Webhook 请求
 func (h *GiteeWebhookHandler) Webhook(c *web.Context) error {
 	ctx := c.Request().Context()
 	id, err := uuid.Parse(c.Param("id"))
@@ -59,7 +56,6 @@ func (h *GiteeWebhookHandler) Webhook(c *web.Context) error {
 		return c.String(http.StatusNotFound, "bot not found")
 	}
 
-	// Gitee 使用 X-Gitee-Token 验证
 	token := c.Request().Header.Get("X-Gitee-Token")
 	if bot.SecretToken != "" && token != bot.SecretToken {
 		return c.String(http.StatusUnauthorized, "invalid token")

@@ -1,0 +1,2779 @@
+{
+  "console": [
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/playground-posts?content=",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/gitbot",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/gitbot",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/terminal",
+      "type": "warning",
+      "text": "Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.",
+      "location": {
+        "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2TIS44MA.js?v=cf1eb7b1",
+        "line": 2167,
+        "column": 35,
+        "lineNumber": 2167,
+        "columnNumber": 35
+      }
+    },
+    {
+      "where": "auth:/console/terminal",
+      "type": "warning",
+      "text": "Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.",
+      "location": {
+        "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2TIS44MA.js?v=cf1eb7b1",
+        "line": 2167,
+        "column": 35,
+        "lineNumber": 2167,
+        "columnNumber": 35
+      }
+    },
+    {
+      "where": "auth:/console/ide",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/ide",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/tasks/user-inputs?id=00000000-0000-0000-0000-000000000000&limit=10",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/projects/00000000-0000-0000-0000-000000000000",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/overview",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/overview",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/dashboard?range=7d",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/overview",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/overview",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/dashboard?range=7d",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/projects",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/projects",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/projects?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/projects",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/projects?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/projects",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/tasks?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/tasks?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/conversations?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/conversations?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users?role=admin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/groups",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users?role=user",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users?role=admin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users?role=user",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/members",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/groups",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/skills",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/skills",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/skills",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/skills",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/skills",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/skills",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/mcp/upstreams",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/groups",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/mcp/upstreams",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/groups",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/hosts",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/task-vm-idle-policy",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/images",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/models",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/oidc",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/hosts",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/images",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/task-vm-idle-policy",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/models",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/settings",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/oidc",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/logs",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/logs",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/audits?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/logs",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/users/status",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "auth:/manager/logs",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/teams/audits?limit=20",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/login",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/self-hosting",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "anon:/playground",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "login-flow",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "settings-dialog",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "where": "settings-dialog",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "page_errors": [],
+  "failed_requests": [
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/playground-posts?content="
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "login-flow",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/login",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "login-flow",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/console/tasks",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/console/tasks",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/gitbot",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/gitbot",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/console/ide",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/console/ide",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/user-inputs?id=00000000-0000-0000-0000-000000000000&limit=10"
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/task/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/projects/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "auth:/console/project/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/manager/overview",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/overview",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/dashboard?range=7d"
+    },
+    {
+      "where": "auth:/manager/overview",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/overview",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/dashboard?range=7d"
+    },
+    {
+      "where": "auth:/manager/projects",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/projects",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/projects?limit=20"
+    },
+    {
+      "where": "auth:/manager/projects",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/projects?limit=20"
+    },
+    {
+      "where": "auth:/manager/projects",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/tasks?limit=20"
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/tasks",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/tasks?limit=20"
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/conversations?limit=20"
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/conversations",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/conversations?limit=20"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users?role=admin"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/groups"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users?role=user"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users?role=admin"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users?role=user"
+    },
+    {
+      "where": "auth:/manager/members",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/groups"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "auth:/manager/skills",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/skills",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/skills"
+    },
+    {
+      "where": "auth:/manager/skills",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/skills",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/skills"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/mcp/upstreams"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/groups"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/mcp/upstreams"
+    },
+    {
+      "where": "auth:/manager/mcp",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/groups"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/hosts"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/task-vm-idle-policy"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/images"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/models"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/oidc"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/hosts"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/images"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/task-vm-idle-policy"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/models"
+    },
+    {
+      "where": "auth:/manager/settings",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/oidc"
+    },
+    {
+      "where": "auth:/manager/logs",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/logs",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/audits?limit=20"
+    },
+    {
+      "where": "auth:/manager/logs",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/users/status"
+    },
+    {
+      "where": "auth:/manager/logs",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/teams/audits?limit=20"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "anon:/",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/login",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/self-hosting",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "anon:/playground",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "login-flow",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "settings-dialog",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "settings-dialog",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "auth": "anon",
+      "title": "MonkeyCode AI Platform"
+    },
+    {
+      "path": "/login",
+      "auth": "anon",
+      "title": "MonkeyCode AI Platform"
+    },
+    {
+      "path": "/self-hosting",
+      "auth": "anon",
+      "title": "MonkeyCode AI Platform"
+    },
+    {
+      "path": "/playground",
+      "auth": "anon",
+      "title": "MonkeyCode AI Platform"
+    },
+    {
+      "path": "/console/tasks",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sideba"
+    },
+    {
+      "path": "/console/files",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "Unknown Parent directory / Reload New Name Size User Permissions Modified No data"
+    },
+    {
+      "path": "/console/gitbot",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sideba"
+    },
+    {
+      "path": "/console/terminal",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "Unknown Connection not established Reconnect Preview File manager Remote assistance MonkeyCode Select terminal connectio"
+    },
+    {
+      "path": "/console/ide",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sideba"
+    },
+    {
+      "path": "/console/task/00000000-0000-0000-0000-000000000000",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sideba"
+    },
+    {
+      "path": "/console/project/00000000-0000-0000-0000-000000000000",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sideba"
+    },
+    {
+      "path": "/manager/overview",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/projects",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/tasks",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/conversations",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/members",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/skills",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/mcp",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/settings",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    },
+    {
+      "path": "/manager/logs",
+      "auth": "user",
+      "title": "MonkeyCode AI Platform",
+      "head": "You are signed out Your session has ended. To sign in again, open the console and go to Settings → Account. Open console"
+    }
+  ],
+  "summary": {
+    "total_console_errors": 154,
+    "total_console_warnings": 2,
+    "page_errors": 0,
+    "failed_requests": 154,
+    "buckets": {
+      "http-401": 80,
+      "http-404": 70,
+      "http-other": 4
+    },
+    "trace_ids_seen": []
+  }
+}

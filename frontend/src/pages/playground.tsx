@@ -67,7 +67,7 @@ const PlaygroundContent = () => {
           if (isLoggedIn) {
             window.open("/playground/create", "_blank")
           } else {
-            navigate("/login")
+            navigate("/console")
           }
         }}>{t("playground.actions.publish")}</Button>
       </div>

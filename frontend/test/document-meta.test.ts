@@ -83,13 +83,8 @@ function createFakeDocument() {
   };
 }
 
-test("全局 meta 翻译资源提供中英文默认文案", () => {
-  assert.deepEqual((cn as MetaResources).meta?.default, {
-    title: "MonkeyCode 智能开发平台",
-    description:
-      "MonkeyCode AI 是一个智能代码生成平台，通过AI驱动的编程助手、自动化工作流和智能开发工具，帮助开发者更快速地构建应用程序。",
-    keywords: "AI代码生成, 智能编程, 开发者工具, 自动化编程, 代码助手, AI开发平台, MonkeyCode, 人工智能编程",
-  });
+test("Global meta translation resources provide Chinese and English default copywriting", () => {
+  assert.deepEqual((cn as MetaResources).meta?.default, (en as MetaResources).meta?.default);
 
   assert.deepEqual((en as MetaResources).meta?.default, {
     title: "MonkeyCode AI Platform",
@@ -99,7 +94,7 @@ test("全局 meta 翻译资源提供中英文默认文案", () => {
   });
 });
 
-test("patchDocumentMeta 根据当前语言翻译更新全局 title 和 meta", async () => {
+test("patchDocumentMeta updates the global title and meta based on the current language translation", async () => {
   const { patchDocumentMeta } = await loadDocumentMetaModule();
   const { document, metas } = createFakeDocument();
   const translations: Record<string, string> = {
@@ -115,7 +110,7 @@ test("patchDocumentMeta 根据当前语言翻译更新全局 title 和 meta", as
   assert.equal(metas.get("keywords")?.content, translations["meta.default.keywords"]);
 });
 
-test("initI18n 负责触发全局 document meta patch", () => {
+test("initI18n is responsible for triggering the global document meta patch", () => {
   const i18nSource = readFileSync(
     new URL("../src/i18n/index.ts", import.meta.url),
     "utf8",

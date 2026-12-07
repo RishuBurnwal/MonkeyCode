@@ -21,7 +21,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GiteaWebhookHandler Gitea Webhook 处理器
 type GiteaWebhookHandler struct {
 	cfg            *config.Config
 	logger         *slog.Logger
@@ -30,7 +29,6 @@ type GiteaWebhookHandler struct {
 	gitTaskUsecase domain.GitTaskUsecase
 }
 
-// NewGiteaWebhookHandler 创建 Gitea Webhook 处理器
 func NewGiteaWebhookHandler(i *do.Injector) (*GiteaWebhookHandler, error) {
 	h := &GiteaWebhookHandler{
 		cfg:            do.MustInvoke[*config.Config](i),
@@ -46,7 +44,6 @@ func NewGiteaWebhookHandler(i *do.Injector) (*GiteaWebhookHandler, error) {
 	return h, nil
 }
 
-// Webhook 处理 Gitea Webhook 请求
 func (h *GiteaWebhookHandler) Webhook(c *web.Context) error {
 	ctx := c.Request().Context()
 	id, err := uuid.Parse(c.Param("id"))
@@ -64,7 +61,6 @@ func (h *GiteaWebhookHandler) Webhook(c *web.Context) error {
 		return err
 	}
 
-	// Gitea 使用 HMAC-SHA256 签名验证（类似 GitHub）
 	sig := c.Request().Header.Get("X-Gitea-Signature")
 	if err := validateHMACSHA256(bot.SecretToken, "sha256="+sig, body); err != nil {
 		return c.String(http.StatusUnauthorized, "invalid signature")

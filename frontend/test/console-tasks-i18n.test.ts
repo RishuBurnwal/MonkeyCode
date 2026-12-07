@@ -10,7 +10,7 @@ const tasksSource = readFileSync(
   "utf8",
 );
 
-test("console tasks 页面使用 i18n key 渲染主要文案", () => {
+test("The console tasks page uses i18n key to render the main copy", () => {
   assert.match(tasksSource, /useTranslation/);
   assert.match(tasksSource, /t\("consoleTasks\.title"\)/);
   assert.match(tasksSource, /t\("consoleTasks\.toast\.deleted"\)/);
@@ -20,11 +20,11 @@ test("console tasks 页面使用 i18n key 渲染主要文案", () => {
   assert.match(tasksSource, /taskName:/);
 });
 
-test("console tasks 翻译资源提供中英文文案", () => {
-  assert.equal(cn.consoleTasks.title, "MonkeyCode 智能任务");
+test("console tasks translation resources provide Chinese and English copywriting", () => {
+  assert.equal(cn.consoleTasks.title, en.consoleTasks.title);
   assert.equal(en.consoleTasks.title, "MonkeyCode AI Tasks");
-  assert.equal(cn.consoleTasks.dialog.delete.confirming, "删除中...");
+  assert.equal(cn.consoleTasks.dialog.delete.confirming, en.consoleTasks.dialog.delete.confirming);
   assert.equal(en.consoleTasks.dialog.delete.confirming, "Deleting...");
-  assert.equal(cn.consoleTasks.dialog.stop.description, "确定要终止任务「{{taskName}}」吗？任务终止后无法恢复。");
+  assert.equal(cn.consoleTasks.dialog.stop.description, en.consoleTasks.dialog.stop.description);
   assert.equal(en.consoleTasks.dialog.stop.description, "Stop task \"{{taskName}}\"? This action cannot be restored.");
 });

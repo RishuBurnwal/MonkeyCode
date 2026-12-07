@@ -33,6 +33,12 @@ const (
 	FieldIsBlocked = "is_blocked"
 	// FieldDefaultConfigs holds the string denoting the default_configs field in the database.
 	FieldDefaultConfigs = "default_configs"
+	// FieldSystemPrompt holds the string denoting the system_prompt field in the database.
+	FieldSystemPrompt = "system_prompt"
+	// FieldAgentFallbackEnabled holds the string denoting the agent_fallback_enabled field in the database.
+	FieldAgentFallbackEnabled = "agent_fallback_enabled"
+	// FieldAgentFallbackModelID holds the string denoting the agent_fallback_model_id field in the database.
+	FieldAgentFallbackModelID = "agent_fallback_model_id"
 	// FieldCreatedAt holds the string denoting the created_at field in the database.
 	FieldCreatedAt = "created_at"
 	// FieldUpdatedAt holds the string denoting the updated_at field in the database.
@@ -236,6 +242,9 @@ var Columns = []string{
 	FieldStatus,
 	FieldIsBlocked,
 	FieldDefaultConfigs,
+	FieldSystemPrompt,
+	FieldAgentFallbackEnabled,
+	FieldAgentFallbackModelID,
 	FieldCreatedAt,
 	FieldUpdatedAt,
 }
@@ -274,6 +283,8 @@ var (
 	NameValidator func(string) error
 	// DefaultIsBlocked holds the default value on creation for the "is_blocked" field.
 	DefaultIsBlocked bool
+	// DefaultAgentFallbackEnabled holds the default value on creation for the "agent_fallback_enabled" field.
+	DefaultAgentFallbackEnabled bool
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
 	DefaultCreatedAt func() time.Time
 	// DefaultUpdatedAt holds the default value on creation for the "updated_at" field.
@@ -328,6 +339,21 @@ func ByStatus(opts ...sql.OrderTermOption) OrderOption {
 // ByIsBlocked orders the results by the is_blocked field.
 func ByIsBlocked(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldIsBlocked, opts...).ToFunc()
+}
+
+// BySystemPrompt orders the results by the system_prompt field.
+func BySystemPrompt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSystemPrompt, opts...).ToFunc()
+}
+
+// ByAgentFallbackEnabled orders the results by the agent_fallback_enabled field.
+func ByAgentFallbackEnabled(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAgentFallbackEnabled, opts...).ToFunc()
+}
+
+// ByAgentFallbackModelID orders the results by the agent_fallback_model_id field.
+func ByAgentFallbackModelID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAgentFallbackModelID, opts...).ToFunc()
 }
 
 // ByCreatedAt orders the results by the created_at field.

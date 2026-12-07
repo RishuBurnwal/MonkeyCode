@@ -103,7 +103,7 @@ func TestTeamOIDCUsecaseDefaultPublicConfigReturnsLoginURL(t *testing.T) {
 		repo: &defaultOIDCRepoStub{cfg: &db.TeamOIDCConfig{
 			TeamID:      teamID,
 			Enabled:     true,
-			DisplayName: "公司账号登录",
+			DisplayName: "Company account login",
 		}},
 		cfg: cfg,
 	}
@@ -118,7 +118,7 @@ func TestTeamOIDCUsecaseDefaultPublicConfigReturnsLoginURL(t *testing.T) {
 	if resp.TeamID != teamID {
 		t.Fatalf("team id = %s, want %s", resp.TeamID, teamID)
 	}
-	if resp.DisplayName != "公司账号登录" {
+	if resp.DisplayName != "Company account login" {
 		t.Fatalf("display name = %q", resp.DisplayName)
 	}
 	wantURL := "http://monkeycode.example.com/api/v1/users/oidc/login?team_id=" + teamID.String()
@@ -194,13 +194,13 @@ func TestTeamOIDCUsecaseResolveUserAutoCreateUsesMemberManager(t *testing.T) {
 		Subject:       "sub-1",
 		Email:         "new@example.com",
 		EmailVerified: true,
-		Name:          "新成员",
+		Name:          "new member",
 	}
 	manager := &oidcMemberManagerStub{
 		user: &domain.User{
 			ID:     createdUserID,
 			Email:  "new@example.com",
-			Name:   "新成员",
+			Name:   "new member",
 			Status: consts.UserStatusActive,
 		},
 	}
@@ -236,7 +236,7 @@ func TestTeamOIDCUsecaseResolveUserExistingMemberSkipsAutoCreate(t *testing.T) {
 		Subject:       "sub-1",
 		Email:         "member@example.com",
 		EmailVerified: true,
-		Name:          "已有成员",
+		Name:          "Already a member",
 	}
 	manager := &oidcMemberManagerStub{}
 	u := &TeamOIDCUsecase{
@@ -247,7 +247,7 @@ func TestTeamOIDCUsecaseResolveUserExistingMemberSkipsAutoCreate(t *testing.T) {
 					User: &db.User{
 						ID:     userID,
 						Email:  "member@example.com",
-						Name:   "已有成员",
+						Name:   "Already a member",
 						Status: consts.UserStatusActive,
 					},
 				},

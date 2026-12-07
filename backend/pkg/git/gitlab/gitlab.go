@@ -1,4 +1,3 @@
-// Package gitlab 提供 GitLab 客户端功能，支持多个 GitLab 实例
 package gitlab
 
 import (
@@ -14,7 +13,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// Gitlab 客户端
 type Gitlab struct {
 	*gitlab.Client
 
@@ -23,7 +21,6 @@ type Gitlab struct {
 	token   string
 }
 
-// NewGitlab 根据 baseURL 和 token 创建 GitLab 客户端
 func NewGitlab(baseURL, token string, logger *slog.Logger) *Gitlab {
 	baseURL = strings.TrimSuffix(baseURL, "/")
 	if baseURL == "" {
@@ -50,22 +47,18 @@ func NewGitlab(baseURL, token string, logger *slog.Logger) *Gitlab {
 	}
 }
 
-// NewGitlabForBaseURL 根据任意 base_url 创建 GitLab 客户端（无默认 token）
 func NewGitlabForBaseURL(baseURL string, logger *slog.Logger) *Gitlab {
 	return NewGitlab(baseURL, "", logger)
 }
 
-// BaseURL 返回 GitLab base URL
 func (g *Gitlab) BaseURL() string {
 	return g.baseURL
 }
 
-// Token 返回 GitLab token
 func (g *Gitlab) Token() string {
 	return g.token
 }
 
-// newClientWithToken 使用指定 token 和当前实例 baseURL 创建 GitLab 客户端
 func (g *Gitlab) newClientWithToken(token string, isOAuth bool) (*gitlab.Client, error) {
 	c := &http.Client{
 		Transport: &http.Transport{
@@ -81,7 +74,6 @@ func (g *Gitlab) newClientWithToken(token string, isOAuth bool) (*gitlab.Client,
 	return gitlab.NewClient(token, gitlab.WithBaseURL(g.baseURL), gitlab.WithHTTPClient(c))
 }
 
-// GetRepoInfoByPAT 根据 PAT 获取仓库信息
 func (g *Gitlab) GetRepoInfoByPAT(ctx context.Context, token string, repoURL string) (*gitlab.Project, error) {
 	projectPath, err := ParseProjectPath(repoURL)
 	if err != nil {
@@ -98,7 +90,6 @@ func (g *Gitlab) GetRepoInfoByPAT(ctx context.Context, token string, repoURL str
 	return project, nil
 }
 
-// CheckPAT 校验 PAT
 func (g *Gitlab) CheckPAT(ctx context.Context, token string, repoURL string) (bool, *domain.BindRepository, error) {
 	repository, err := g.GetRepoInfoByPAT(ctx, token, repoURL)
 	if err != nil {
@@ -132,7 +123,6 @@ func (g *Gitlab) CheckPAT(ctx context.Context, token string, repoURL string) (bo
 	return false, nil, fmt.Errorf("token has no access to this repository")
 }
 
-// GetUserInfoByPAT 根据 PAT 获取用户信息
 func (g *Gitlab) GetUserInfoByPAT(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	client, err := gitlab.NewClient(token, gitlab.WithBaseURL(g.baseURL))
 	if err != nil {

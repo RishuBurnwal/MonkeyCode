@@ -22,7 +22,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("项目需求组件使用 consoleProject i18n key", () => {
+test("Project requirements component uses consoleProject i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -38,13 +38,13 @@ test("项目需求组件使用 consoleProject i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("项目需求组件提供中英文资源", () => {
-  assert.equal(cn.consoleProject.issue.create.title, "创建需求");
+test("The project requirements component provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleProject.issue.create.title, en.consoleProject.issue.create.title);
   assert.equal(en.consoleProject.issue.create.title, "Create issue");
-  assert.equal(cn.consoleProject.issue.detail.requirement, "原始需求");
+  assert.equal(cn.consoleProject.issue.detail.requirement, en.consoleProject.issue.detail.requirement);
   assert.equal(en.consoleProject.issue.detail.requirement, "Requirement");
-  assert.equal(cn.consoleProject.issueTask.design.title, "设计任务 (AI)");
+  assert.equal(cn.consoleProject.issueTask.design.title, en.consoleProject.issueTask.design.title);
   assert.equal(en.consoleProject.issueTask.design.title, "Design task (AI)");
-  assert.equal(cn.consoleProject.issueTask.develop.start, "开始开发");
+  assert.equal(cn.consoleProject.issueTask.develop.start, en.consoleProject.issueTask.develop.start);
   assert.equal(en.consoleProject.issueTask.develop.start, "Start development");
 });

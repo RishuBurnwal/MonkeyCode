@@ -7,7 +7,7 @@ const pageSource = readFileSync(
   "utf8",
 );
 
-test("Agent 重启确认弹窗支持左右方向键切换操作按钮", () => {
+test("Agent restart confirmation pop-up window supports left and right arrow keys to switch operation buttons", () => {
   assert.match(pageSource, /const restartAgentCancelRef = React\.useRef<HTMLButtonElement>\(null\)/);
   assert.match(pageSource, /const restartAgentConfirmRef = React\.useRef<HTMLButtonElement>\(null\)/);
 

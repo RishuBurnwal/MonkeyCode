@@ -10,7 +10,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// fakeClient 实现 domain.GitClienter，仅记录 Repositories 调用次数与入参，其余方法返回零值。
 type fakeClient struct {
 	calls int
 	last  *domain.RepositoryOptions
@@ -62,12 +61,10 @@ func TestCachedRepositories_FullList(t *testing.T) {
 	if inner.calls != 1 {
 		t.Fatalf("first call: inner.calls = %d, want 1", inner.calls)
 	}
-	// 全量列表使用 cacheKey 本身。
 	if _, ok := cache.Get("u:i"); !ok {
 		t.Errorf("expected full-list cached under key %q", "u:i")
 	}
 
-	// 第二次命中缓存，不回源。
 	if _, err := c.Repositories(ctx, &domain.RepositoryOptions{}); err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +72,6 @@ func TestCachedRepositories_FullList(t *testing.T) {
 		t.Errorf("cached call should not hit inner: inner.calls = %d, want 1", inner.calls)
 	}
 
-	// Flush 绕过缓存，回源。
 	if _, err := c.Repositories(ctx, &domain.RepositoryOptions{Flush: true}); err != nil {
 		t.Fatal(err)
 	}
@@ -92,7 +88,6 @@ func TestCachedRepositories_PerPageKeys(t *testing.T) {
 
 	page1 := &domain.RepositoryOptions{Page: 1, Size: 20, Keyword: "foo"}
 
-	// 首次回源，并按 keyword/page/size 缓存。
 	if _, err := c.Repositories(ctx, page1); err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +98,6 @@ func TestCachedRepositories_PerPageKeys(t *testing.T) {
 		t.Errorf("expected per-page cache under key %q", "u:i:page:foo:1:20")
 	}
 
-	// 同参数命中缓存。
 	if _, err := c.Repositories(ctx, page1); err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +105,6 @@ func TestCachedRepositories_PerPageKeys(t *testing.T) {
 		t.Errorf("same page should hit cache: inner.calls = %d, want 1", inner.calls)
 	}
 
-	// 不同 page / keyword / size 各自独立回源。
 	variants := []*domain.RepositoryOptions{
 		{Page: 2, Size: 20, Keyword: "foo"},
 		{Page: 1, Size: 20, Keyword: "bar"},
@@ -127,7 +120,6 @@ func TestCachedRepositories_PerPageKeys(t *testing.T) {
 		}
 	}
 
-	// 分页路径与全量路径 key 不冲突。
 	if _, ok := cache.Get("u:i"); ok {
 		t.Errorf("full-list key should not be populated by paginated calls")
 	}
@@ -143,7 +135,6 @@ func TestCachedRepositories_PageFlush(t *testing.T) {
 	if _, err := c.Repositories(ctx, opts); err != nil {
 		t.Fatal(err)
 	}
-	// flush 仅对当前请求生效，重新回源。
 	flushed := &domain.RepositoryOptions{Page: 1, Size: 20, Keyword: "foo", Flush: true}
 	if _, err := c.Repositories(ctx, flushed); err != nil {
 		t.Fatal(err)

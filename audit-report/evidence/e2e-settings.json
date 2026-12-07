@@ -1,0 +1,23 @@
+{
+  "theme_menu": [
+    "Light mode",
+    "Dark mode",
+    "Follow system"
+  ],
+  "theme": {
+    "after_dark": "dark",
+    "storage": "dark",
+    "after_reload": "dark"
+  },
+  "task_start_disabled_empty": true,
+  "project_create_disabled": true,
+  "project_dialog": "Create project Project name Repository No Git account is bound yet. Bind one first. Settings Cancel Create Close",
+  "receiver_add_disabled_empty": true,
+  "receiver_empty_result": "click blocked: Locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\").last.get_by_role(\"button\", name=",
+  "mcp_add_disabled_empty": false,
+  "mcp_empty_result": "identities MCP and tools AI models System images Hosts Development environments Notifications Account MCP and tools Manage MCP servers and the tools they provide. Add monkeycode-ai http://localhost:8888/mcp Built-in MCP service No tools Add MCP server Name MCP server URL HTTP Header Cancel Add Close",
+  "model_save_disabled_empty": true,
+  "model_empty_result": "click blocked: Locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\").last.get_by_role(\"button\", name=",
+  "manager_settings": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Settings Refresh Toggle theme Task policy Configure Task concurrency 3 tasks Auto sleep Sleep after 0.17 hours Auto recycle Recycle after 168 hours Development environment hosts Used to create development environments on hosts Bind host System images Use Docker images to build development environments. Bind AI models Configure AI models for code generation and project analysis. Bind Enterprise sign-in Configure Status Disabled Sign-in button label Enterprise login Issuer Not configured Email domain restriction Unrestricted Auto-create members Not allowed Password sign-in Allowed Failed to load hosts: Internal server error [trace_id: ced43bf5a2a6d1b2ce78a3558c87dbd1] Failed to load hosts: Internal server error [trace_id: da4fcc95be6af43d8146af76a132a194]",
+  "manager_logs": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Audit logs Refresh Toggle theme Time User Operation Source IP Actions 12-03-2026, 01:44:02 admin@monkeycode.local team_user_login ::1 View request View response 12-03-2026, 01:41:16 admin@monkeycode.local team_user_login ::1 View request View response 12-03-2026, 01:30:11 admin@monkeycode.local team_user_login ::1 View request View response 12-03-2026, 01:11:18 admin@monkeycode.local team_user_login ::1 View request View response Rows per page: 20 Page 1"
+}

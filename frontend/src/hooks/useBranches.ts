@@ -11,10 +11,6 @@ interface UseBranchesOptions {
 }
 
 /**
- * useBranches 按 page/per_page 分页拉取某个 Git 身份下指定仓库的分支列表。
- * - loadMore() 在 hasMore 时追加下一页；
- * - enabled / gitIdentityId / repoFullName 变化时重置回第 1 页；
- * - 默认分支选择逻辑由调用方负责。
  */
 export function useBranches(
   gitIdentityId: string | undefined,

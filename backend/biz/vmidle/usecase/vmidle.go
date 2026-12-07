@@ -33,19 +33,14 @@ const (
 	vmNotFoundTTL     = 30 * time.Second
 )
 
-// notifySchedule 描述一档"距回收还有 lead 时"要触发的提醒，及它应当落到哪些渠道。
 //
-// 历史上微信公众号有独立的 2h/15m 两段提醒（产品需求：更早地提醒用户），其它渠道只在 T-1h
-// 提醒一次。原实现给每档拆了独立 Redis 队列 + 独立 consumer，本结构把这种"按 channel kind
-// 差异化提醒节奏"统一收敛为一份配置 + 单队列 + 单 consumer。
 //
-// 每档以 name 做 ZSet member key 后缀（"<vmID>:<name>"），保证各档互不覆盖。
 type notifySchedule struct {
-	name         string                     // 队列 member key 后缀，需稳定唯一
-	lead         time.Duration              // 距回收多少时间触发
-	includeKinds []consts.NotifyChannelKind // 仅这些渠道生效；空=不过滤
-	excludeKinds []consts.NotifyChannelKind // 这些渠道跳过；空=不排除
-	leadSeconds  int                        // 写入 event.Payload.LeadSeconds 让 sender 切文案
+	name         string
+	lead         time.Duration
+	includeKinds []consts.NotifyChannelKind
+	excludeKinds []consts.NotifyChannelKind
+	leadSeconds  int
 }
 
 var (
@@ -53,13 +48,7 @@ var (
 	defaultRecycleWarnDefaultLeadSeconds = 3600
 )
 
-// buildNotifySchedules 按配置生成提醒档位。微信公众号档由 cfg.RecycleWarnWechatLeadSeconds 直接展开成 N 档，
-// 默认档（其它渠道）取 cfg.RecycleWarnDefaultLeadSeconds，<=0 视为禁用该档。配置缺省时回退到
-// 历史硬编码值（wechat=[7200,900]、default=3600），保持升级兼容。
 //
-// tier name 统一格式 "wechat<N>s" / "default"，作为 Redis ZSet member key 后缀与
-// event.RefID 的 dedup 分量。lookupSchedule 用 strings.HasSuffix(jobID, ":"+name) 反查，
-// 因此 name 必须稳定唯一。
 func buildNotifySchedules(cfg config.VMIdle) []notifySchedule {
 	defaultLead := cfg.RecycleWarnDefaultLeadSeconds
 	if defaultLead == 0 {
@@ -322,7 +311,6 @@ func (r *vmIdleRefresher) applyActivityPlan(ctx context.Context, vmID string, pa
 		}
 	}
 	for _, job := range plan.NotifyJobs {
-		// member key 带 tier name 后缀，让同一 VM 的不同档作业互不覆盖。
 		member := fmt.Sprintf("%s:%s", vmID, job.MemberSuffix)
 		if _, err := r.notifyQueue.Enqueue(ctx, vmrecycle.NotifyQueueKey, payload, job.RunAt, member); err != nil {
 			r.logger.ErrorContext(ctx, "failed to enqueue notify", "error", err, "vm_id", vmID, "tier", job.MemberSuffix)
@@ -384,7 +372,6 @@ func (r *vmIdleRefresher) notifyConsumer() {
 	for {
 		err := r.notifyQueue.StartConsumer(context.Background(), vmrecycle.NotifyQueueKey,
 			func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
-				// job.ID 形如 "<vmID>:<tier.name>"，从中解出 tier 名再 lookup schedule。
 				s, ok := r.lookupSchedule(job.ID)
 				if !ok {
 					logger.WarnContext(ctx, "vm idle notify: unknown tier in job id, skipping", "job_id", job.ID, "vm_id", job.Payload.VmID)
@@ -445,8 +432,6 @@ func (r *vmIdleRefresher) notifyConsumer() {
 	}
 }
 
-// lookupSchedule 从 "<vmID>:<tier.name>" 形式的 job.ID 反查档位配置。
-// 用后缀匹配而非 strings.Split，避免 vmID 本身含 ":" 的边缘情况。
 func (r *vmIdleRefresher) lookupSchedule(jobID string) (notifySchedule, bool) {
 	for _, s := range r.schedules {
 		if strings.HasSuffix(jobID, ":"+s.name) {
@@ -503,14 +488,11 @@ func (r *vmIdleRefresher) markRecycledForReconnectCompensation(ctx context.Conte
 }
 
 func (r *vmIdleRefresher) buildRecycleNotifyEvent(ctx context.Context, vm *db.VirtualMachine, expiresAt time.Time) (*domain.NotifyEvent, error) {
-	// 直接按 virtualmachine_id 查 task_virtualmachines 拿 task_id，
-	// 不再依赖 vm.Edges.Tasks 的 eager load 链。
 	taskIDStr, err := r.hostRepo.GetTaskIDByVMID(ctx, vm.ID)
 	if err != nil {
 		return nil, fmt.Errorf("get task id by vm %s: %w", vm.ID, err)
 	}
 	if taskIDStr == "" {
-		// VM 没绑任务（用户单跑环境等场景），不推送
 		return nil, nil
 	}
 	taskID, err := uuid.Parse(taskIDStr)

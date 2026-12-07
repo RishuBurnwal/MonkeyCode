@@ -26,7 +26,6 @@ func deriveKey(secret string) []byte {
 	return sum[:16] // AES-128
 }
 
-// MapUUID 正向映射 UUID
 func MapUUID(uuid string, secret string) (string, error) {
 	data, err := uuidToBytes(uuid)
 	if err != nil {
@@ -46,7 +45,6 @@ func MapUUID(uuid string, secret string) (string, error) {
 	return bytesToUUID(out), nil
 }
 
-// UnmapUUID 反向映射 UUID
 func UnmapUUID(uuid string, secret string) (string, error) {
 	data, err := uuidToBytes(uuid)
 	if err != nil {

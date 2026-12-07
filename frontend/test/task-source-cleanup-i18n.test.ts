@@ -22,7 +22,7 @@ const files = [
 ];
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("任务目录已接入 i18n 的源码不再残留中文", () => {
+test("The task directory has been connected to i18n. The source code no longer has Chinese characters left.", () => {
   for (const file of files) {
     const source = readFileSync(new URL(file, import.meta.url), "utf8");
     assert.doesNotMatch(source, cjkPattern, file);

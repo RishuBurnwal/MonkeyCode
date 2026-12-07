@@ -9,10 +9,10 @@ const navTeamsSource = readFileSync(
   "utf8",
 );
 
-test("管理后台 sidebar 不渲染企业管理分组标题", () => {
+test("The management backend sidebar does not render the enterprise management group title", () => {
   assert.equal(
-    navTeamsSource.includes("<SidebarGroupLabel>企业管理</SidebarGroupLabel>"),
+    navTeamsSource.includes("<SidebarGroupLabel>Enterprise Management</SidebarGroupLabel>"),
     false,
-    `${repoRoot}/src/components/manager/nav-teams.tsx should not render 企业管理 group label`,
+    `${repoRoot}/src/components/manager/nav-teams.tsx should not render enterprise management group label`,
   );
 });

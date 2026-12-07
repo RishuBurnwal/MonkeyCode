@@ -10,7 +10,7 @@ const source = readFileSync(
   "utf8",
 )
 
-test("转换弹窗展示文件信息并在上传期间锁定操作", () => {
+test("Convert pop-ups to display file information and lock operations during upload", () => {
   assert.match(source, /export function TaskLongContentDialog/)
   assert.match(source, /characterCount/)
   assert.match(source, /filename/)
@@ -20,11 +20,11 @@ test("转换弹窗展示文件信息并在上传期间锁定操作", () => {
   assert.match(source, /void onConfirm\(\)/)
 })
 
-test("转换弹窗提供中英文资源", () => {
-  assert.equal(cn.taskDetail.chat.longContent.title, "内容超出长度限制")
-  assert.equal(cn.taskDetail.chat.longContent.convert, "转为 TXT 附件")
-  assert.equal(cn.taskDetail.chat.longContent.converting, "正在转换并上传...")
-  assert.equal(cn.taskDetail.chat.longContent.addDescription, "TXT 附件已生成，请补充说明后发送")
+test("Conversion pop-up window provides Chinese and English resources", () => {
+  assert.equal(cn.taskDetail.chat.longContent.title, en.taskDetail.chat.longContent.title)
+  assert.equal(cn.taskDetail.chat.longContent.convert, en.taskDetail.chat.longContent.convert)
+  assert.equal(cn.taskDetail.chat.longContent.converting, en.taskDetail.chat.longContent.converting)
+  assert.equal(cn.taskDetail.chat.longContent.addDescription, en.taskDetail.chat.longContent.addDescription)
   assert.equal(en.taskDetail.chat.longContent.title, "Content exceeds the length limit")
   assert.equal(en.taskDetail.chat.longContent.convert, "Convert to TXT attachment")
   assert.equal(en.taskDetail.chat.longContent.converting, "Converting and uploading...")

@@ -76,8 +76,6 @@ func (p *LokiProvider) QueryLatestTurn(ctx context.Context, taskID uuid.UUID, ta
 	return resp, nil
 }
 
-// QueryUserInputs 从 Loki 中查询任务的 user-input，倒序返回（最新在前），cursor 向更早翻页。
-// 当前实现：查询任务全窗口后内存过滤；对于实际 task 量级（user-input 通常 <100 条）可接受。
 func (p *LokiProvider) QueryUserInputs(ctx context.Context, taskID uuid.UUID, taskCreatedAt time.Time, cursor string, limit int) (*QueryUserInputsResp, error) {
 	if p.client == nil {
 		return nil, ErrProviderUnavailable
@@ -95,7 +93,6 @@ func (p *LokiProvider) QueryUserInputs(ctx context.Context, taskID uuid.UUID, ta
 		if err != nil {
 			return nil, err
 		}
-		// 终点向前挪 1ns，避开上次最后一条
 		end = time.Unix(0, ns-1).UTC()
 	}
 	if end.Before(taskCreatedAt) {
@@ -107,7 +104,6 @@ func (p *LokiProvider) QueryUserInputs(ctx context.Context, taskID uuid.UUID, ta
 		return nil, err
 	}
 
-	// rawEntries 为正序，收集全部 user-input 后取最新的 limit 条，再反转为倒序
 	matched := make([]*UserInputEntry, 0)
 	for _, entry := range rawEntries {
 		var chunk taskflow.TaskChunk
@@ -140,8 +136,6 @@ func (p *LokiProvider) QueryUserInputs(ctx context.Context, taskID uuid.UUID, ta
 }
 
 func (p *LokiProvider) QueryTurns(ctx context.Context, taskID uuid.UUID, taskCreatedAt time.Time, opts QueryTurnsOpts) (*QueryTurnsResp, error) {
-	// Loki 日志没有轮次号，只能从时间游标倒序扫描，不支持向后翻页和包含定位。
-	// 无 cursor 时 inclusive 本身无意义（CH 下也是 no-op），不拒绝。
 	if (opts.Direction != "" && opts.Direction != DirectionBackward) || (opts.Inclusive && opts.Cursor != "") {
 		return nil, fmt.Errorf("%w: loki only supports backward paging", ErrDirectionUnsupported)
 	}

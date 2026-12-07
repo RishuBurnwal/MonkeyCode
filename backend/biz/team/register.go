@@ -8,7 +8,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/biz/team/usecase"
 )
 
-// ProvideTeam 注册 team 模块的服务工厂
 func ProvideTeam(i *do.Injector) {
 	do.Provide(i, repo.NewTeamGroupUserRepo)
 	do.Provide(i, repo.NewAuditRepo)
@@ -46,7 +45,6 @@ func ProvideTeam(i *do.Injector) {
 	do.Provide(i, v1.NewTeamGroupUserHandler)
 }
 
-// InvokeTeam 触发 team 模块的 handler 初始化
 func InvokeTeam(i *do.Injector) {
 	_, err := do.Invoke[*v1.TeamGroupUserHandler](i)
 	if err != nil {

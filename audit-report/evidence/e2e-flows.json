@@ -1,0 +1,300 @@
+{
+  "user": {
+    "landing": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sidebar MonkeyCode AI New task Daily quota 0 Feedback Refresh Toggle theme MonkeyCode AI Tasks Code Skills Run v1UsersWalletList request failed: Not Found Failed to load hosts: Internal server error [trace_id: 302dbc65e72401a6da4474777a710ac5] v1UsersWalletList request failed: Not Found Failed to load hosts: Internal server error [trace_id: ef9a6e63e8577710758e9175e7d8730b]",
+    "settings": {
+      "Git identities": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Git platform identities Credentials used to commit and pull code in Git repositories Bind GitHub Unbound Bind a GitHub identity for syncing and committing code Bind Gitee Unbound Bind a Gitee identity for syncing and committing code Bind Gitea Unbound ",
+      "MCP and tools": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account MCP and tools Manage MCP servers and the tools they provide. Add monkeycode-ai http://localhost:8888/mcp Built-in MCP service No tools",
+      "AI models": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account AI models Configure AI models for code generation and project analysis Bind No configuration yet. Bind a model first.",
+      "System images": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account System images Use Docker images to build development environments Bind No configuration yet. Bind an image first.",
+      "Hosts": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Development environment hosts Used to create development environments on hosts. This is currently available only for team spaces. Bind No configuration yet. Bind a host first.",
+      "Development environments": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Development environments Used to create development environments on hosts. This is currently available only for team spaces. No development environments No development environments have been created yet Refresh Create environment",
+      "Notifications": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Notifications Configure receivers for task, system, and other messages. DingTalk, Lark, WeCom robots, and Webhook are supported. Add receiver WeChat Official Account Unbound Subscribe to task notifications to avoid losing work files after tasks are aut",
+      "Account": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Account Sign in to MonkeyCode. The sign-in page is only reachable from here. Open sign-in page"
+    },
+    "task_form": {
+      "body": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sidebar MonkeyCode AI New task Daily quota 0 Feedback Refresh Toggle theme MonkeyCode AI Tasks Code Skills Run Create task Code Skills Advanced options Cancel Start task Close",
+      "inputs": 5,
+      "buttons": [
+        "Code",
+        "Skills",
+        "Advanced options",
+        "Cancel",
+        "Start task",
+        "Close"
+      ]
+    },
+    "task_empty_submit": "ERROR: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Run\")\n",
+    "add_project": "ERROR: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Add project\")\n",
+    "/console/task/00000000-0000-0000-0000-000000000000": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sidebar MonkeyCode AI Tasks Unknown task name Daily quota 0 Feedback Refresh Toggle theme Unknown model Skills Terminal Files Preview Task ended v1UsersWalletList request failed: Not Fou",
+    "/console/project/00000000-0000-0000-0000-000000000000": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sidebar MonkeyCode AI User console Daily quota 0 Feedback Refresh Toggle theme - No description Auto review disabled Start AI Info Issues Tasks README No documentation v1UsersWalletList ",
+    "theme": {
+      "before": "light",
+      "after": "light"
+    }
+  },
+  "manager": {
+    "landing_url": "http://localhost:11180/manager/overview",
+    "overview": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Dashboard Refresh Toggle theme Team dashboard Today Last 7 days Last 30 days Total tasks 0 Last 7 days activity 0 Today activity 0 Total projects 0 Last 7 days activity 0 Today activity 0 Total conversations 0 Last 7 days 0 Today 0 Active members 0 / 0 Active rate 0% Total members 0 Task creation trend New tasks by date No data for this period Project creation trend New projects by date No data for t",
+    "/manager/projects": {
+      "url": "http://localhost:11180/manager/projects",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Projects Refresh Toggle theme Projects View team projects, repository sources, creators, and task volume. · 0 items Project Creator Tasks Issues Updated "
+    },
+    "/manager/tasks": {
+      "url": "http://localhost:11180/manager/tasks",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Tasks Refresh Toggle theme Tasks View team task status, project ownership, creators, and last activity time. · 0 items Task Status Type Creator Last acti"
+    },
+    "/manager/conversations": {
+      "url": "http://localhost:11180/manager/conversations",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Conversations Refresh Toggle theme Conversations View team conversation input, related tasks, creators, and attachment counts. · 0 items User input Creat"
+    },
+    "/manager/members": {
+      "url": "http://localhost:11180/manager/members",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Members and permissions Refresh Toggle theme Admins Admins 1 admins Add admin Local Admin - admin@monkeycode.local Joined 17 hours ago Members Members Me"
+    },
+    "/manager/skills": {
+      "url": "http://localhost:11180/manager/skills",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Skills Refresh Toggle theme Skills Manage team Skills, tags, descriptions, and allowed groups. Import extension package Add Skill No Skills Added Skills "
+    },
+    "/manager/mcp": {
+      "url": "http://localhost:11180/manager/mcp",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI MCP Refresh Toggle theme MCP Manage team MCP servers and allowed groups. After sync, team members can use tools according to group authorization. Add MCP"
+    },
+    "/manager/settings": {
+      "url": "http://localhost:11180/manager/settings",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Settings Refresh Toggle theme Task policy Configure Task concurrency 3 tasks Auto sleep Sleep after 0.17 hours Auto recycle Recycle after 168 hours Devel"
+    },
+    "/manager/logs": {
+      "url": "http://localhost:11180/manager/logs",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Audit logs Refresh Toggle theme Time User Operation Source IP Actions 12-03-2026, 01:30:11 admin@monkeycode.local team_user_login ::1 View request View r"
+    },
+    "/manager/license": {
+      "url": "http://localhost:11180/manager/overview",
+      "head": "MonkeyCode AI Platform Dashboard Projects Tasks Conversations Members and permissions Skills MCP Settings Audit logs L Local Admin - Local Admin admin@monkeycode.local Toggle Sidebar MonkeyCode AI Dashboard Refresh Toggle theme Team dashboard Today Last 7 days Last 30 days Total tasks 0 Last 7 days activity 0 Today activity 0 Total projects 0 Last "
+    }
+  },
+  "http_errors": [
+    {
+      "where": "user",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "user",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/user-inputs?id=00000000-0000-0000-0000-000000000000&limit=10"
+    },
+    {
+      "where": "user",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "user",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/projects/00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "where": "user",
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "where": "manager",
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    }
+  ],
+  "page_errors": [],
+  "http_error_summary": [
+    {
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status",
+      "count": 22
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet",
+      "count": 6
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin",
+      "count": 6
+    },
+    {
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/00000000-0000-0000-0000-000000000000",
+      "count": 2
+    },
+    {
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/tasks/user-inputs?id=00000000-0000-0000-0000-000000000000&limit=10",
+      "count": 1
+    },
+    {
+      "status": 400,
+      "url": "http://localhost:11180/api/v1/users/projects/00000000-0000-0000-0000-000000000000",
+      "count": 1
+    }
+  ]
+}

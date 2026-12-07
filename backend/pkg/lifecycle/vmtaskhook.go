@@ -10,7 +10,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/consts"
 )
 
-// VMTaskHook 将 VM 生命周期状态同步到任务生命周期。
 type VMTaskHook struct {
 	taskLifecycle *Manager[uuid.UUID, consts.TaskStatus, TaskMetadata]
 	logger        *slog.Logger

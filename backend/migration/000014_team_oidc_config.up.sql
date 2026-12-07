@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS team_oidc_configs (
     id uuid PRIMARY KEY DEFAULT uuid_generate_v1() NOT NULL,
     team_id uuid NOT NULL,
     enabled boolean DEFAULT false NOT NULL,
-    display_name text DEFAULT '企业登录' NOT NULL,
+    display_name text DEFAULT 'Enterprise login' NOT NULL,
     issuer text NOT NULL,
     client_id text NOT NULL,
     client_secret_ciphertext text DEFAULT '',

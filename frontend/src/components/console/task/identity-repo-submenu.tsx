@@ -32,8 +32,6 @@ interface IdentityRepoSubmenuProps {
 }
 
 /**
- * IdentityRepoSubmenu 渲染单个 Git 身份的仓库二级菜单，内部用 useIdentityRepos 做服务端
- * 分页：搜索框走后端 keyword 过滤，"加载更多" 按需翻页。仅在子菜单展开时才发起请求（懒加载）。
  */
 export function IdentityRepoSubmenu({ identity, onSelectRepo }: IdentityRepoSubmenuProps) {
   const { t } = useTranslation()

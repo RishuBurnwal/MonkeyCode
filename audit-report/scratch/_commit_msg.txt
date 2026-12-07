@@ -1,0 +1,17 @@
+chore: full local snapshot — agent fallback + editable system prompt
+
+Backend:
+- Per-user agent settings (system prompt + automatic model fallback):
+  domain, repo, usecase, handler; wired in biz/setting/register.go.
+- llmproxy transparent single-retry fallback (5xx/401/403/429) with
+  model rewrite and interface-type guard; path.Join cross-platform fix.
+- Users schema + migration 000024 (system_prompt, agent_fallback_enabled,
+  agent_fallback_model_id); regenerated ent/db code.
+- Custom system prompt injected at task creation ahead of the task hook.
+
+Frontend:
+- Settings -> Agent section (fallback toggle, model pick, prompt editor).
+- API types/endpoints and en i18n strings.
+
+Plus the rest of the local working-tree state (docs, mobile, desktop, tests,
+audit-report evidence/harness).

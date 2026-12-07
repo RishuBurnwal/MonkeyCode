@@ -67,7 +67,7 @@ test('pickZipFile converts the native concurrent-picker error', async () => {
     new Error("Calling the 'getDocumentAsync' function has failed: Different document picking in progress"),
   );
 
-  await expect(pickZipFile()).rejects.toThrow('文件选择器状态异常，请重新打开 App 后重试');
+  await expect(pickZipFile()).rejects.toThrow('The file picker is in an unexpected state. Reopen the app and try again');
 });
 
 test('pickZipFile rejects a zip whose size cannot be read', async () => {
@@ -77,7 +77,7 @@ test('pickZipFile rejects a zip whose size cannot be read', async () => {
   });
   mockGetInfoAsync.mockResolvedValueOnce({ exists: true });
 
-  await expect(pickZipFile()).rejects.toThrow('无法读取 zip 文件大小，请重新选择');
+  await expect(pickZipFile()).rejects.toThrow('Cannot read the zip file size, please select it again');
 });
 
 test('pickWorkspaceFile accepts any document up to 10MB', async () => {
@@ -116,7 +116,7 @@ test('pickWorkspaceFile rejects a document larger than 10MB', async () => {
     assets: [{ uri: 'file:///cache/large.bin', name: 'large.bin', size: 10 * 1024 * 1024 + 1 }],
   });
 
-  await expect(pickWorkspaceFile()).rejects.toThrow('单个文件不能超过 10MB');
+  await expect(pickWorkspaceFile()).rejects.toThrow('A single file cannot exceed 10MB');
 });
 
 test('uploadWorkspaceFile sends the picked file as multipart form data', async () => {
@@ -183,7 +183,7 @@ test('uploadFileWithPresignedUrl reports the OSS error details', async () => {
   await expect(uploadFileWithPresignedUrl({
     uri: 'file:///cache/project.zip',
     name: 'project.zip',
-  })).rejects.toThrow('上传失败（403 SignatureDoesNotMatch：bad signature）');
+  })).rejects.toThrow('Upload failed (403 SignatureDoesNotMatch: bad signature)');
 });
 
 test('uploadFileWithPresignedUrl uses headerless native binary upload on Android', async () => {

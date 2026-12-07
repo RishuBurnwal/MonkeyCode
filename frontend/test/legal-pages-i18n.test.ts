@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("法律页面使用 legalPages i18n key", () => {
+test("Legal pages use the legalPages i18n key", () => {
   assert.match(sourceFiles.privacyPolicy, /useTranslation/);
   assert.match(sourceFiles.privacyPolicy, /useAppRuntime/);
   assert.match(sourceFiles.privacyPolicy, /const \{ serverConfig \} = useAppRuntime\(\)/);
@@ -39,19 +39,19 @@ test("法律页面使用 legalPages i18n key", () => {
   assert.doesNotMatch(sourceFiles.legalPageI18n, cjkPattern);
 });
 
-test("法律页面提供中英文资源", () => {
-  assert.equal(cn.legalPages.privacy.title, "隐私政策");
+test("The legal page provides resources in Chinese and English", () => {
+  assert.equal(cn.legalPages.privacy.title, en.legalPages.privacy.title);
   assert.equal(en.legalPages.privacy.title, "Privacy Policy");
-  assert.equal(cn.legalPages.privacy.sections[0].title, "我们可能收集的信息");
+  assert.equal(cn.legalPages.privacy.sections[0].title, en.legalPages.privacy.sections[0].title);
   assert.equal(en.legalPages.privacy.sections[0].title, "Information We May Collect");
 
-  assert.equal(cn.legalPages.userAgreement.title, "用户协议");
+  assert.equal(cn.legalPages.userAgreement.title, en.legalPages.userAgreement.title);
   assert.equal(en.legalPages.userAgreement.title, "User Agreement");
-  assert.equal(cn.legalPages.userAgreement.sections[0].title, "协议适用范围");
+  assert.equal(cn.legalPages.userAgreement.sections[0].title, en.legalPages.userAgreement.sections[0].title);
   assert.equal(en.legalPages.userAgreement.sections[0].title, "Scope of Agreement");
 });
 
-test("法律页面官方渠道按国内和国际版切换品牌和链接", () => {
+test("Legal page official channels switch brands and links according to domestic and international versions", () => {
   assert.match(sourceFiles.legalPageI18n, /isGlobalRegion \?/);
   assert.match(sourceFiles.legalPageI18n, /primaryHref: "https:\/\/www\.chaitin\.cn\/"/);
   assert.match(sourceFiles.legalPageI18n, /secondaryHref: "https:\/\/www\.baizhi\.cloud\/"/);
@@ -64,17 +64,17 @@ test("法律页面官方渠道按国内和国际版切换品牌和链接", () =>
     cn: cn.legalPages,
     en: en.legalPages,
   });
-  assert.match(legalPageCopy, /长亭科技官网/);
-  assert.match(legalPageCopy, /长亭百智云官网/);
+  assert.match(legalPageCopy, /Chaitin Tech website/);
+  assert.match(legalPageCopy, /Chaitin Baizhi Cloud website/);
   assert.match(legalPageCopy, /Cyberserval|CyberServal/);
   assert.match(legalPageCopy, /SafeLine WAF/);
-  assert.equal(cn.legalPages.privacy.contact.chaitin, "长亭科技官网");
-  assert.equal(cn.legalPages.privacy.contact.baizhi, "长亭百智云官网");
-  assert.equal(cn.legalPages.privacy.contact.cyberserval, "CyberServal 官网");
+  assert.equal(cn.legalPages.privacy.contact.chaitin, en.legalPages.privacy.contact.chaitin);
+  assert.equal(cn.legalPages.privacy.contact.baizhi, en.legalPages.privacy.contact.baizhi);
+  assert.equal(cn.legalPages.privacy.contact.cyberserval, en.legalPages.privacy.contact.cyberserval);
   assert.equal(cn.legalPages.privacy.contact.safelineWaf, "SafeLine WAF");
-  assert.equal(cn.legalPages.userAgreement.contact.chaitin, "长亭科技官网");
-  assert.equal(cn.legalPages.userAgreement.contact.baizhi, "长亭百智云官网");
-  assert.equal(cn.legalPages.userAgreement.contact.cyberserval, "CyberServal 官网");
+  assert.equal(cn.legalPages.userAgreement.contact.chaitin, en.legalPages.userAgreement.contact.chaitin);
+  assert.equal(cn.legalPages.userAgreement.contact.baizhi, en.legalPages.userAgreement.contact.baizhi);
+  assert.equal(cn.legalPages.userAgreement.contact.cyberserval, en.legalPages.userAgreement.contact.cyberserval);
   assert.equal(cn.legalPages.userAgreement.contact.safelineWaf, "SafeLine WAF");
   assert.equal(en.legalPages.privacy.contact.chaitin, "Chaitin Tech website");
   assert.equal(en.legalPages.privacy.contact.baizhi, "Chaitin Baizhi Cloud website");

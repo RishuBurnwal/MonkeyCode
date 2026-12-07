@@ -12,8 +12,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// fillAgentResourceBaseline 把落库的基线填进 domain.Task.Extra（cvt 不映射嵌套字段）。
-// tk.Extra 为 nil 时初始化；只赋 SkillIDs/PluginIDs 两个字段，不覆盖 Extra 其他字段。
 func fillAgentResourceBaseline(tk *domain.Task, skillIDs, pluginIDs []string) {
 	if tk.Extra == nil {
 		tk.Extra = &domain.TaskExtraConfig{}
@@ -22,8 +20,6 @@ func fillAgentResourceBaseline(tk *domain.Task, skillIDs, pluginIDs []string) {
 	tk.Extra.PluginIDs = pluginIDs
 }
 
-// normalizeAgentResources 确保 AgentResources 非 nil；nil 入参转为空结构体（表达"清空"语义）。
-// 该函数为纯函数，便于单独测试。
 func normalizeAgentResources(ar *taskflow.AgentResources) *taskflow.AgentResources {
 	if ar == nil {
 		return &taskflow.AgentResources{}
@@ -31,7 +27,6 @@ func normalizeAgentResources(ar *taskflow.AgentResources) *taskflow.AgentResourc
 	return ar
 }
 
-// SwitchAgentResources 切换运行中任务的 skill/plugin 列表
 func (a *TaskUsecase) SwitchAgentResources(ctx context.Context, user *domain.User, taskID uuid.UUID, req domain.SwitchAgentResourcesReq) (*domain.SwitchAgentResourcesResp, error) {
 	t, owner, err := a.Info(ctx, user, taskID)
 	if err != nil {
@@ -49,7 +44,6 @@ func (a *TaskUsecase) SwitchAgentResources(ctx context.Context, user *domain.Use
 
 	taskOwnerID := t.UserID
 
-	// 取任务当前生效模型（无需重新校验访问权限，创建/上次切换时已校验过）
 	if t.Model == nil || t.Model.ID == uuid.Nil {
 		return nil, fmt.Errorf("task has no active model")
 	}
@@ -58,7 +52,6 @@ func (a *TaskUsecase) SwitchAgentResources(ctx context.Context, user *domain.Use
 		return nil, err
 	}
 
-	// 创建 runtime API key 并覆盖 BaseURL，删除 redis 缓存（与 SwitchModel 相同套路）
 	runtimeKey, err := a.modelRepo.CreateRuntimeAPIKey(ctx, taskOwnerID, t.Model.ID, t.VirtualMachine.ID)
 	if err != nil {
 		return nil, err

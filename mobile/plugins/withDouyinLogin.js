@@ -285,12 +285,12 @@ class DouyinAuthModule(private val reactContext: ReactApplicationContext) : Reac
   fun authorize(clientKey: String, promise: Promise) {
     val cleanClientKey = clientKey.trim()
     if (cleanClientKey.isEmpty()) {
-      promise.reject("E_DOUYIN_CLIENT_KEY", "缺少抖音 ClientKey")
+      promise.reject("E_DOUYIN_CLIENT_KEY", "Missing Douyin ClientKey")
       return
     }
     val activity = reactApplicationContext.currentActivity
     if (activity == null) {
-      promise.reject("E_NO_ACTIVITY", "当前没有可用的 Activity")
+      promise.reject("E_NO_ACTIVITY", "There are currently no activities available")
       return
     }
 
@@ -301,7 +301,7 @@ class DouyinAuthModule(private val reactContext: ReactApplicationContext) : Reac
             DouYinOpenApiFactory.init(DouYinOpenConfig(cleanClientKey))
             initializedClientKey = cleanClientKey
           }
-          pendingPromise?.reject("E_DOUYIN_CANCELLED", "新的抖音授权已开始")
+          pendingPromise?.reject("E_DOUYIN_CANCELLED", "New Douyin authorization has started")
           pendingPromise = promise
         }
         val request = Authorization.Request()
@@ -310,16 +310,16 @@ class DouyinAuthModule(private val reactContext: ReactApplicationContext) : Reac
         request.state = UUID.randomUUID().toString()
         val api = DouYinOpenApiFactory.create(activity)
         if (api == null) {
-          clearPending()?.reject("E_DOUYIN_INIT", "抖音 SDK 初始化失败")
+          clearPending()?.reject("E_DOUYIN_INIT", "Douyin SDK initialization failed")
           return@runOnUiThread
         }
         val opened = api.authorize(request)
         if (!opened) {
-          clearPending()?.reject("E_DOUYIN_OPEN_FAILED", "无法打开抖音授权页")
+          clearPending()?.reject("E_DOUYIN_OPEN_FAILED", "Unable to open Douyin authorization page")
         }
       } catch (e: Exception) {
         clearPending()
-        promise.reject("E_DOUYIN_AUTH", e.message ?: "抖音授权失败", e)
+        promise.reject("E_DOUYIN_AUTH", e.message ?: "Douyin authorization failed", e)
       }
     }
   }
@@ -395,7 +395,7 @@ class DouYinEntryActivity : Activity(), IApiEventHandler {
     super.onCreate(savedInstanceState)
     douYinOpenApi = DouYinOpenApiFactory.create(this)
     if (douYinOpenApi?.handleIntent(intent, this) != true) {
-      DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "抖音授权回调异常")
+      DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "Douyin authorization callback exception")
       finish()
     }
   }
@@ -404,7 +404,7 @@ class DouYinEntryActivity : Activity(), IApiEventHandler {
     super.onNewIntent(intent)
     setIntent(intent)
     if (douYinOpenApi?.handleIntent(intent, this) != true) {
-      DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "抖音授权回调异常")
+      DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "Douyin authorization callback exception")
       finish()
     }
   }
@@ -416,16 +416,16 @@ class DouYinEntryActivity : Activity(), IApiEventHandler {
       if (resp.isSuccess && !resp.authCode.isNullOrBlank()) {
         DouyinAuthModule.resolveAuth(resp.authCode, resp.grantedPermissions, resp.state)
       } else {
-        DouyinAuthModule.rejectAuth("E_DOUYIN_AUTH", resp.errorMsg ?: "抖音授权失败")
+        DouyinAuthModule.rejectAuth("E_DOUYIN_AUTH", resp.errorMsg ?: "Douyin authorization failed")
       }
     } else {
-      DouyinAuthModule.rejectAuth("E_DOUYIN_RESPONSE", "抖音授权回调类型异常")
+      DouyinAuthModule.rejectAuth("E_DOUYIN_RESPONSE", "Douyin authorization callback type exception")
     }
     finish()
   }
 
   override fun onErrorIntent(intent: Intent?) {
-    DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "抖音授权回调异常")
+    DouyinAuthModule.rejectAuth("E_DOUYIN_INTENT", "Douyin authorization callback exception")
     finish()
   }
 }
@@ -453,11 +453,11 @@ class DouyinAuth: NSObject {
   func authorize(clientKey: String, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
     let cleanClientKey = clientKey.trimmingCharacters(in: .whitespacesAndNewlines)
     if cleanClientKey.isEmpty {
-      reject("E_DOUYIN_CLIENT_KEY", "缺少抖音 ClientKey", nil)
+      reject("E_DOUYIN_CLIENT_KEY", "Missing Douyin ClientKey", nil)
       return
     }
 #if targetEnvironment(simulator)
-    reject("E_DOUYIN_UNAVAILABLE", "iOS 模拟器不支持抖音授权，请使用真机测试", nil)
+    reject("E_DOUYIN_UNAVAILABLE", "The iOS simulator does not support Douyin authorization, please use a real device for testing.", nil)
     return
 #else
     DispatchQueue.main.async {
@@ -465,7 +465,7 @@ class DouyinAuth: NSObject {
         .compactMap({ $0 as? UIWindowScene })
         .flatMap({ $0.windows })
         .first(where: { $0.isKeyWindow })?.rootViewController else {
-        reject("E_NO_VIEW_CONTROLLER", "当前没有可用的 ViewController", nil)
+        reject("E_NO_VIEW_CONTROLLER", "There are currently no available ViewControllers", nil)
         return
       }
 
@@ -475,7 +475,7 @@ class DouyinAuth: NSObject {
       request.permissions = NSOrderedSet(object: "user_info")
       let opened = request.send(root) { resp in
         guard let resp = resp else {
-          reject("E_DOUYIN_AUTH", "抖音授权失败", nil)
+          reject("E_DOUYIN_AUTH", "Douyin authorization failed", nil)
           return
         }
         if (resp.errCode.rawValue == 0 || resp.errCode.rawValue == 20000), let code = resp.code, !code.isEmpty {
@@ -484,11 +484,11 @@ class DouyinAuth: NSObject {
             "grantedPermissions": resp.grantedPermissions.map { String(describing: $0) } ?? "",
           ])
         } else {
-          reject("E_DOUYIN_AUTH", resp.errString ?? "抖音授权失败", nil)
+          reject("E_DOUYIN_AUTH", resp.errString ?? "Douyin authorization failed", nil)
         }
       }
       if !opened {
-        reject("E_DOUYIN_OPEN_FAILED", "无法打开抖音授权页", nil)
+        reject("E_DOUYIN_OPEN_FAILED", "Unable to open Douyin authorization page", nil)
       }
     }
 #endif

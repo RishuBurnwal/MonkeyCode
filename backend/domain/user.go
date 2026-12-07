@@ -78,7 +78,6 @@ type OAuthCallbackReq struct {
 	State    string `query:"state" validate:"required"`
 }
 
-// UserActiveRepo 用户活跃记录仓储接口
 type UserActiveRepo interface {
 	RecordActiveIP(ctx context.Context, key string, ip string) error
 	RecordActiveRecord(ctx context.Context, key consts.RedisKey, field string, score time.Time) error
@@ -153,13 +152,11 @@ func (i *UserIdentity) From(src *db.UserIdentity) *UserIdentity {
 	return i
 }
 
-// TeamUserInfo 用户团队信息
 type TeamUserInfo struct {
 	User  *User         `json:"user"`
 	Teams []*TeamMember `json:"teams"`
 }
 
-// From 从数据库模型转换为领域模型
 func (t *TeamUserInfo) From(src *db.User) *TeamUserInfo {
 	if src == nil {
 		return t
@@ -171,30 +168,25 @@ func (t *TeamUserInfo) From(src *db.User) *TeamUserInfo {
 	return t
 }
 
-// TeamUserLoginResp 团队用户登录响应
 type TeamUserLoginResp struct {
 	TeamUserInfo
 }
 
-// UpdateUserReq 更新用户信息请求
 type UpdateUserReq struct {
 	Name      string `json:"name,omitempty" form:"name"`
 	AvatarURL string `json:"avatar_url,omitempty" form:"avatar_url"`
 }
 
-// UpdateUserResp 更新用户信息响应
 type UpdateUserResp struct {
 	User    *User  `json:"user"`
 	Message string `json:"message"`
 	Success bool   `json:"success"`
 }
 
-// GetAccountInfoReq 通过 token 查询账户信息请求
 type GetAccountInfoReq struct {
 	Token string `param:"token" validate:"required"`
 }
 
-// ResetUserPasswordReq 修改密码请求
 type ResetUserPasswordReq struct {
 	NewPassword string `json:"new_password" validate:"required"`
 	Token       string `json:"token" validate:"required"`
@@ -207,7 +199,6 @@ func (r *ResetUserPasswordReq) Validate() error {
 	return nil
 }
 
-// ResetUserPasswordEmailReq 发送重置密码邮件请求
 type ResetUserPasswordEmailReq struct {
 	Emails       []string `json:"emails" validate:"required"`
 	CaptchaToken string   `json:"captcha_token"`
@@ -225,30 +216,24 @@ func (r *ResetUserPasswordEmailReq) Validate() error {
 	return nil
 }
 
-// TeamMembersResp 团队成员列表响应
 type TeamMembersResp []*User
 
-// UserMemberListReq 用户侧团队成员列表请求
 type UserMemberListReq struct{}
 
-// ActivateReq 激活请求
 type ActivateReq struct {
 	InviteCode string `json:"invite_code" validate:"required"`
 	InviterID  string `json:"inviter_id,omitempty"`
 }
 
-// CursorReq 游标分页请求
 type CursorReq struct {
 	Cursor string `query:"cursor"`
 	Limit  int    `query:"limit"`
 }
 
-// SendBindEmailVerificationReq 发送邮箱绑定验证邮件请求
 type SendBindEmailVerificationReq struct {
-	Email string `json:"email" validate:"required,email"` // 要绑定的邮箱地址
+	Email string `json:"email" validate:"required,email"`
 }
 
-// VerifyBindEmailReq 验证邮箱请求
 type VerifyBindEmailReq struct {
-	Token string `query:"token" validate:"required"` // 验证 token
+	Token string `query:"token" validate:"required"`
 }

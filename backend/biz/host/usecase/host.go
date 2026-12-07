@@ -44,7 +44,7 @@ type HostUsecase struct {
 	userRepo         domain.UserRepo
 	girepo           domain.GitIdentityRepo
 	vmexpireQueue    *delayqueue.VMExpireQueue
-	privilegeChecker domain.PrivilegeChecker // 可选，由内部项目通过 WithPrivilegeChecker 注入
+	privilegeChecker domain.PrivilegeChecker
 	tokenProvider    *gituc.TokenProvider
 }
 
@@ -62,7 +62,6 @@ func NewHostUsecase(i *do.Injector) (domain.HostUsecase, error) {
 		tokenProvider: do.MustInvoke[*gituc.TokenProvider](i),
 	}
 
-	// 可选注入 PrivilegeChecker
 	if pc, err := do.Invoke[domain.PrivilegeChecker](i); err == nil {
 		h.privilegeChecker = pc
 	}
@@ -354,7 +353,6 @@ func (h *HostUsecase) CloseTerminal(ctx context.Context, id string, terminalID s
 	})
 }
 
-// ConnectVMTerminal 连接到虚拟机终端
 func (h *HostUsecase) ConnectVMTerminal(ctx context.Context, uid uuid.UUID, req domain.TerminalReq) (taskflow.Sheller, error) {
 	return h.taskflow.VirtualMachiner().Terminal(ctx, &taskflow.TerminalReq{
 		ID:         req.ID,
@@ -367,7 +365,6 @@ func (h *HostUsecase) ConnectVMTerminal(ctx context.Context, uid uuid.UUID, req 
 	})
 }
 
-// isPrivileged 检查用户是否为特权用户（仅在注入 PrivilegeChecker 时生效）
 func (h *HostUsecase) isPrivileged(ctx context.Context, uid uuid.UUID) bool {
 	if h.privilegeChecker == nil {
 		return false
@@ -399,7 +396,6 @@ func (h *HostUsecase) WithVMPermission(ctx context.Context, uid uuid.UUID, id st
 	return fn(cvt.From(vm, &domain.VirtualMachine{}))
 }
 
-// CreateVM 创建虚拟机
 func (h *HostUsecase) CreateVM(ctx context.Context, user *domain.User, req *domain.CreateVMReq) (*domain.VirtualMachine, error) {
 	resp, err := h.taskflow.Host().IsOnline(ctx, &taskflow.IsOnlineReq[string]{
 		IDs: []string{req.HostID},
@@ -511,8 +507,6 @@ func (h *HostUsecase) CreateVM(ctx context.Context, user *domain.User, req *doma
 		return nil, err
 	}
 
-	// 手动创建的 VM 使用 expired_at 过期逻辑，任务创建的 VM 使用空闲检测逻辑
-	// 通过 Life 参数区分：Life > 0 为手动创建的 VM，使用过期时间逻辑
 	if req.Life > 0 {
 		expiredAt := req.Now.Add(time.Duration(req.Life) * time.Second)
 		if _, err := h.vmexpireQueue.Enqueue(ctx, VM_EXPIRE_QUEUE_KEY, &domain.VmExpireInfo{
@@ -531,7 +525,6 @@ func (h *HostUsecase) CreateVM(ctx context.Context, user *domain.User, req *doma
 	return vm, nil
 }
 
-// DeleteVM 删除虚拟机
 func (h *HostUsecase) DeleteVM(ctx context.Context, uid uuid.UUID, hostID, vmID string) error {
 	h.logger.InfoContext(ctx, "delete vm", "vmID", vmID, "user_id", uid, "host_id", hostID)
 	return h.repo.DeleteVirtualMachine(ctx, uid, hostID, vmID, func(vm *db.VirtualMachine) error {
@@ -543,7 +536,6 @@ func (h *HostUsecase) DeleteVM(ctx context.Context, uid uuid.UUID, hostID, vmID 
 			h.logger.ErrorContext(ctx, "failed to delete vm", "error", err)
 		}
 
-		// 清理 expired_at 过期队列中的残留任务
 		_ = h.vmexpireQueue.Remove(ctx, VM_EXPIRE_QUEUE_KEY, vm.ID)
 
 		return nil
@@ -751,7 +743,6 @@ func (h *HostUsecase) UpdateVM(ctx context.Context, req domain.UpdateVMReq) (*do
 	vm, _, err := h.repo.UpdateVM(ctx, req, func(vm *db.VirtualMachine) error {
 		newExpiresAt := vm.ExpiredAt
 
-		// 更新回收队列（仅针对有过期时间的 VM）
 		if newExpiresAt != nil {
 			if _, err := h.vmexpireQueue.Enqueue(ctx, VM_EXPIRE_QUEUE_KEY, &domain.VmExpireInfo{
 				UID:    vm.UserID,
@@ -830,7 +821,6 @@ func (h *HostUsecase) RecyclePort(ctx context.Context, uid uuid.UUID, req *domai
 	})
 }
 
-// GetPorts 获取虚拟机端口列表
 func (h *HostUsecase) ListPorts(ctx context.Context, uid uuid.UUID, vid string) ([]*domain.VMPort, error) {
 	if _, err := h.repo.GetVirtualMachineWithUser(ctx, uid, vid); err != nil {
 		return nil, err

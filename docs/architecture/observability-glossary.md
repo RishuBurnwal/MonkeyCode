@@ -1,61 +1,61 @@
-# MonkeyCode 可观测性术语表
+# MonkeyCode Observability Glossary
 
-## 领域标识
+## Domain ID
 
-| 术语 | 遥测字段 | 定义 |
+| Terminology | Telemetry Fields | Definition |
 | --- | --- | --- |
-| 任务 | `monkeycode.task.id` | MonkeyCode 中的长生命周期业务聚合。一个任务可关联多条 Trace |
-| Agent 执行会话 | `monkeycode.agent.session.id` | 一次 Agent 执行上下文，不等同于终端会话 |
-| 业务请求 | `monkeycode.request.id` | 一次命令、交互或请求响应配对标识，不等同于 Trace ID |
-| 项目 | `monkeycode.project.id` | MonkeyCode 项目标识 |
-| 虚拟机 | `taskflow.vm.id` | Taskflow 管理的执行环境标识 |
-| 终端会话 | `taskflow.terminal.session.id` | 一次终端连接会话，不等同于 Agent 执行会话 |
+| Task | `monkeycode.task.id` | Long-lifecycle business aggregation in MonkeyCode. A task can be associated with multiple Traces |
+| Agent execution session | `monkeycode.agent.session.id` | An Agent execution context, not equivalent to a terminal session |
+| Business request | `monkeycode.request.id` | A command, interaction or request response pairing ID, not equivalent to Trace ID |
+| Project | `monkeycode.project.id` | MonkeyCode Project Identity |
+| Virtual machine | `taskflow.vm.id` | Execution environment identifier managed by Taskflow |
+| Terminal session | `taskflow.terminal.session.id` | A terminal connection session, not equivalent to an Agent execution session |
 
-现有协议和数据库中的 `task_id`、`session_id`、`request_id` 不重命名。写入 Trace 时必须映射到语义明确的规范字段。
+`task_id`, `session_id`, `request_id` in existing protocols and databases are not renamed. Writing to Trace must map to semantically explicit canonical fields.
 
-## 追踪术语
+## Tracking terms
 
-| 术语 | 定义 |
+| Terminology | Definition |
 | --- | --- |
-| Trace | 一次有边界的技术调用链。一个 MonkeyCode 任务通常包含多条 Trace |
-| Span | Trace 中的一个操作，例如处理 HTTP 请求或调用 Taskflow |
-| Trace Context | 由 `traceparent` 和 `tracestate` 表示的跨进程因果上下文 |
-| Span Link | 将异步 Trace 与先前 Trace 建立关系，不形成长期父子 Span |
-| Baggage | 可随 Trace Context 传播的业务数据容器。本设计不使用它传播业务 ID |
-| 根 Trace | 没有上游父 Span 的 Trace。MonkeyCode 公网入口会创建新的根 Trace |
-| 连接 Span | 描述 WebSocket 或 gRPC 长连接建立、断开与重连的 Span，不覆盖全部流消息生命周期 |
-| 边界 Span | Taskflow 对 Agent 发送、等待或接收行为的观测。Agent 内部仍是黑盒 |
-| 尾部采样 | Collector 收到完整候选 Trace 后，根据错误、耗时和属性决定是否保留 |
+| Trace | A bounded technical call chain. A MonkeyCode task usually contains multiple Trace |
+| Span | An operation in Trace, such as handling an HTTP request or calling Taskflow |
+| Trace Context | Cross-process causal context represented by `traceparent` and `tracestate` |
+| Span Link | Establish a relationship between asynchronous Trace and previous Trace without forming a long-term parent-child Span |
+| Baggage | A business data container that can be propagated with Trace Context. This design does not use it to propagate business ID |
+| Root Trace | A Trace that has no upstream parent Span. The MonkeyCode public network entrance will create a new root Trace |
+| Connection Span | Span that describes the establishment, disconnection and reconnection of WebSocket or gRPC long connections, and does not cover the entire stream message life cycle |
+| Boundary Span | Taskflow observations of Agent sending, waiting, or receiving behavior. Agent is still a black box inside |
+| Tail sampling | After Collector receives the complete candidate Trace, it decides whether to retain it based on the error, time consumption and attributes |
 
-## 存储与查询
+## Storage and query
 
-| 组件 | 职责 |
+| Components | Responsibilities |
 | --- | --- |
-| OpenTelemetry SDK | 在 MonkeyCode、Taskflow 进程内创建并批量导出 Span |
-| OpenTelemetry Collector | 接收 OTLP、执行尾部采样并转发 Trace |
-| Tempo | 存储 Trace 数据 |
-| VictoriaLogs | 存储 MonkeyCode、Taskflow 的结构化运行日志 |
-| Grafana | 查询 Trace 和日志，提供二者之间的跳转入口 |
-| Loki 任务日志 | Taskflow 当前用于任务输出流的业务存储，不等同于服务运行日志 |
+| OpenTelemetry SDK | Create and batch export Span in MonkeyCode and Taskflow processes |
+| OpenTelemetry Collector | Receives OTLP, performs tail sampling and forwards Trace |
+| Tempo | Store Trace data |
+| VictoriaLogs | Stores structured running logs of MonkeyCode and Taskflow |
+| Grafana | Query Trace and logs, providing a jump entry between the two |
+| Loki task log | Taskflow is currently used for the business storage of task output flow, which is not equivalent to the service running log |
 
-## 结果语义
+## Result semantics
 
-| 结果 | `task.outcome` | Span 状态 |
+| Result | `task.outcome` | Span Status |
 | --- | --- | --- |
-| 成功 | `succeeded` | Unset |
-| 系统或执行失败 | `failed` | Error |
-| 用户主动取消 | `cancelled` | Unset |
-| 参数、权限、配额或并发限制拒绝 | `rejected` | Unset |
+| Success | `succeeded` | Unset |
+| System or execution failure | `failed` | Error |
+| User actively cancels | `cancelled` | Unset |
+| Parameter, permission, quota, or concurrency limit denied | `rejected` | Unset |
 
-## 信任边界
+## Trust Boundary
 
-- 公网客户端传入的 Trace Context 默认不可信，MonkeyCode 创建新的根 Trace。
-- 经过认证的 MonkeyCode 到 Taskflow 请求可以传播 Trace Context。
-- 经过认证的 Taskflow 回调可以向 MonkeyCode 传播 Trace Context。
-- Agent 不传播 Trace Context，本次不改动 Agent。
+- The Trace Context passed in by the public network client is not trusted by default, and MonkeyCode creates a new root Trace.
+- Authenticated MonkeyCode to Taskflow requests can propagate Trace Context.
+- Authenticated Taskflow callbacks can propagate Trace Context to MonkeyCode.
+- Agent does not propagate Trace Context, and Agent will not be changed this time.
 
-## 数据分类
+## Data classification
 
-允许进入 Trace 的数据包括服务资源信息、路由模板、状态码、规范化业务 ID、耗时、重试次数和错误分类。
+The data allowed to enter Trace includes service resource information, routing templates, status codes, normalized business IDs, time consumption, number of retries, and error classification.
 
-Prompt、模型回复、代码、文件内容、完整路径、请求响应正文、查询参数、仓库地址、认证信息、个人信息、SQL 参数、Redis Key/Value 和原始第三方错误正文属于禁止采集数据。
+Prompt, model reply, code, file content, full path, request response body, query parameters, warehouse address, authentication information, personal information, SQL parameters, Redis Key/Value and original third-party error body are prohibited data collection.

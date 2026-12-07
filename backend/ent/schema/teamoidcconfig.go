@@ -28,7 +28,7 @@ func (TeamOIDCConfig) Fields() []ent.Field {
 		field.UUID("id", uuid.UUID{}).Unique(),
 		field.UUID("team_id", uuid.UUID{}),
 		field.Bool("enabled").Default(false),
-		field.String("display_name").Default("企业登录"),
+		field.String("display_name").Default("Enterprise login"),
 		field.String("issuer").NotEmpty(),
 		field.String("client_id").NotEmpty(),
 		field.String("client_secret_ciphertext").Optional(),

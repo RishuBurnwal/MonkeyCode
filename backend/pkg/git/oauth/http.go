@@ -10,14 +10,11 @@ import (
 	"time"
 )
 
-// fetchWithProxy 使用代理重试机制发送 HTTP 请求
 func fetchWithProxy[T any](method, addr string, headers map[string]string, proxies ...string) (*T, error) {
 	return fetchWithProxyAndBody[T](method, addr, headers, nil, proxies...)
 }
 
-// fetchWithProxyAndBody 使用代理重试机制发送 HTTP 请求（支持请求体）
 func fetchWithProxyAndBody[T any](method, addr string, headers map[string]string, body io.Reader, proxies ...string) (*T, error) {
-	// 把 body 内容缓存起来，避免被多次读取后为空
 	var bodyBytes []byte
 	if body != nil {
 		bodyBytes, _ = io.ReadAll(body)
@@ -51,7 +48,6 @@ func fetchWithProxyAndBody[T any](method, addr string, headers map[string]string
 	return nil, err
 }
 
-// doRequest 执行 HTTP 请求
 func doRequest[T any](method, addr string, headers map[string]string, body io.Reader, proxyAddr string) (*T, error) {
 	req, err := http.NewRequest(method, addr, body)
 	if err != nil {

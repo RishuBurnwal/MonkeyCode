@@ -21,7 +21,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// CodeupWebhookHandler 云效 Codeup Webhook 处理器
 type CodeupWebhookHandler struct {
 	cfg            *config.Config
 	logger         *slog.Logger
@@ -31,7 +30,6 @@ type CodeupWebhookHandler struct {
 	gitTaskUsecase domain.GitTaskUsecase
 }
 
-// NewCodeupWebhookHandler 创建 Codeup Webhook 处理器
 func NewCodeupWebhookHandler(i *do.Injector) (*CodeupWebhookHandler, error) {
 	h := &CodeupWebhookHandler{
 		cfg:            do.MustInvoke[*config.Config](i),
@@ -48,10 +46,7 @@ func NewCodeupWebhookHandler(i *do.Injector) (*CodeupWebhookHandler, error) {
 	return h, nil
 }
 
-// Webhook 处理 Codeup Webhook 请求
 //
-// Codeup 在 Header `X-Codeup-Token` 或 `X-Yunxiao-Token` 中携带 secretToken 校验；
-// 事件类型在 `X-Event-Type` / `X-Codeup-Event` 中。
 func (h *CodeupWebhookHandler) Webhook(c *web.Context) error {
 	ctx := c.Request().Context()
 	id, err := uuid.Parse(c.Param("id"))
@@ -87,7 +82,6 @@ func (h *CodeupWebhookHandler) Webhook(c *web.Context) error {
 }
 
 func (h *CodeupWebhookHandler) handlePullRequest(ctx context.Context, bot *domain.GitBot, payload []byte) {
-	// Codeup MR 事件大致遵循 GitLab 风格 payload
 	var ev struct {
 		ObjectKind       string `json:"object_kind"`
 		EventType        string `json:"event_type"`

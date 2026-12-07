@@ -180,7 +180,7 @@ func TestForceRecyclerContinuesAfterOpaqueRemoteDeleteFailure(t *testing.T) {
 		}}},
 	}
 	r, hostRepo, taskRepo, vmClient := newStubRecycler(t, vm)
-	vmClient.err = errors.New(`HTTP 500: {"code":500,"message":"服务器错误 [trace_id: test]"}`)
+	vmClient.err = errors.New(`HTTP 500: {"code":500,"message":"Server error [trace_id: test]"}`)
 	forceRecycler, ok := any(r).(interface {
 		ForceRecycle(context.Context, string) (Result, error)
 	})

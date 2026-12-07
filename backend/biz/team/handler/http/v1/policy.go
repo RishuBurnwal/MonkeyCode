@@ -42,15 +42,10 @@ func NewTeamPolicyHandler(i *do.Injector) (*TeamPolicyHandler, error) {
 	return h, nil
 }
 
-// Get 获取任务开发环境空闲策略
 //
-//	@Summary		获取任务开发环境空闲策略
-//	@Description	获取当前团队任务创建开发环境的空闲休眠和回收策略
-//	@Tags			【Team 管理员】开发环境管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Success		200	{object}	web.Resp{data=domain.TeamTaskVMIdlePolicy}	"成功"
 //	@Router			/api/v1/teams/task-vm-idle-policy [get]
 func (h *TeamPolicyHandler) Get(c *web.Context) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -61,16 +56,10 @@ func (h *TeamPolicyHandler) Get(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// Update 更新任务开发环境空闲策略
 //
-//	@Summary		更新任务开发环境空闲策略
-//	@Description	更新当前团队任务创建开发环境的空闲休眠和回收策略
-//	@Tags			【Team 管理员】开发环境管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			req	body		domain.UpdateTeamTaskVMIdlePolicyReq		true	"请求参数"
-//	@Success		200	{object}	web.Resp{data=domain.TeamTaskVMIdlePolicy}	"成功"
 //	@Router			/api/v1/teams/task-vm-idle-policy [put]
 func (h *TeamPolicyHandler) Update(c *web.Context, req domain.UpdateTeamTaskVMIdlePolicyReq) error {
 	teamUser := middleware.GetTeamUser(c)

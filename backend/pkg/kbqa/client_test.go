@@ -17,16 +17,16 @@ func TestAsk_Success_StripsCitation(t *testing.T) {
 			t.Errorf("unexpected auth header: %s", got)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"choices":[{"message":{"role":"assistant","content":"MonkeyCode 是开源 AI 开发平台[[1](https://x.com/a)]。"}}]}`))
+		_, _ = w.Write([]byte(`{"choices":[{"message":{"role":"assistant","content":"MonkeyCode is an open source AI development platform [[1](https://x.com/a)]."}}]}`))
 	}))
 	defer srv.Close()
 
 	c := NewClient(srv.URL, "test-key", "deepseek-v3.2")
-	got, err := c.Ask(context.Background(), "什么是 MonkeyCode")
+	got, err := c.Ask(context.Background(), "What is MonkeyCode")
 	if err != nil {
 		t.Fatalf("Ask: %v", err)
 	}
-	want := "MonkeyCode 是开源 AI 开发平台。"
+	want := "MonkeyCode is an open source AI development platform ."
 	if got != want {
 		t.Errorf("got %q, want %q (citation should be stripped)", got, want)
 	}
@@ -76,15 +76,15 @@ func TestCleanForWeChat(t *testing.T) {
 		in   string
 		want string
 	}{
-		{"citation stripped", "答案[[1](https://x/n/abc)]。", "答案。"},
-		{"image to bare url", "见下图：![架构图](https://img.cdn/a.png)", "见下图：\nhttps://img.cdn/a.png"},
-		{"link to text-colon-url", "详见[文档](https://docs/x)", "详见文档：https://docs/x"},
-		{"bold removed", "这是**重点**内容", "这是重点内容"},
-		{"italic removed", "这是*斜体*内容", "这是斜体内容"},
-		{"heading removed", "## 功能列表\n内容", "功能列表\n内容"},
-		{"inline code unwrapped", "执行 `go build` 命令", "执行 go build 命令"},
-		{"code fence stripped", "示例：\n```go\nfmt.Println(1)\n```\n完毕", "示例：\nfmt.Println(1)\n完毕"},
-		{"plain unchanged", "普通文本 https://a.com 直接可点", "普通文本 https://a.com 直接可点"},
+		{"citation stripped", "The answer [[1](https://x/n/abc)].", "The answer ."},
+		{"image to bare url", "See the picture below: ![Architecture diagram](https://img.cdn/a.png)", "See the picture below: \nhttps://img.cdn/a.png"},
+		{"link to text-colon-url", "For details, see [Document](https://docs/x)", "For details, see Document: https://docs/x"},
+		{"bold removed", "This is the **key** content", "This is the key content"},
+		{"italic removed", "This is *italicized* content", "This is italicized content"},
+		{"heading removed", "## Function list\nContents", "Function list\nContents"},
+		{"inline code unwrapped", "Execute `go build` command", "Execute go build command"},
+		{"code fence stripped", "Example:\n```go\nfmt.Println(1)\n```\nFinished", "Example:\nfmt.Println(1)\nFinished"},
+		{"plain unchanged", "Ordinary text https://a.com can be clicked directly", "Ordinary text https://a.com can be clicked directly"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

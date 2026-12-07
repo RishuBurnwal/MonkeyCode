@@ -317,10 +317,9 @@ func (h *HostRepo) CreateVirtualMachine(ctx context.Context, u *domain.User, req
 		}
 
 		if len(dbHost.Edges.Groups) > 0 && (req.Life <= 0 || req.Life > 7*24*60*60) {
-			return errcode.ErrVmBeyondExpireTime.Wrap(fmt.Errorf("团队宿主机不支持创建永久虚拟机"))
+			return errcode.ErrVmBeyondExpireTime.Wrap(fmt.Errorf("team hosts do not support creating permanent virtual machines"))
 		}
 
-		// 公共主机数量限制（仅在配置了 CountLimit 时生效）
 		if req.UsePublicHost && h.cfg.PublicHost.CountLimit > 0 {
 			cnt, err := tx.VirtualMachine.Query().
 				Where(virtualmachine.UserID(u.ID)).
@@ -464,7 +463,7 @@ func (h *HostRepo) PrepareCreateVirtualMachine(ctx context.Context, u *domain.Us
 		}
 
 		if len(dbHost.Edges.Groups) > 0 && (req.Life <= 0 || req.Life > 7*24*60*60) {
-			return errcode.ErrVmBeyondExpireTime.Wrap(fmt.Errorf("团队宿主机不支持创建永久虚拟机"))
+			return errcode.ErrVmBeyondExpireTime.Wrap(fmt.Errorf("team hosts do not support creating permanent virtual machines"))
 		}
 
 		if req.UsePublicHost && h.cfg.PublicHost.CountLimit > 0 {
@@ -699,7 +698,6 @@ func (h *HostRepo) UpdateHost(ctx context.Context, uid uuid.UUID, req *domain.Up
 			return err
 		}
 
-		// 默认主机配置
 		if req.IsDefault {
 			u, err := tx.User.Get(ctx, uid)
 			if err != nil {
@@ -755,7 +753,6 @@ func (h *HostRepo) UpdateVM(ctx context.Context, req domain.UpdateVMReq, fn func
 			return errcode.ErrDatabaseOperation.Wrap(err)
 		}
 
-		// 公共主机过期时间续期上限（仅在配置了 TTLLimit 时生效）
 		if req.Life > 0 && h.cfg.PublicHost.TTLLimit > 0 {
 			if vm.Edges.Host != nil && vm.Edges.Host.Edges.User != nil &&
 				vm.Edges.Host.Edges.User.Role == consts.UserRoleAdmin {
@@ -800,8 +797,6 @@ func (h *HostRepo) GetVirtualMachineByEnvID(ctx context.Context, envID string) (
 }
 
 // GetTaskIDByVMID implements domain.HostRepo.
-// 直接查 task_virtualmachines 关联表，避免 GetVirtualMachine + WithTasks 的整行 JOIN。
-// VM 未绑定任务时返回空字符串（不视为错误），调用方据此跳过推送。
 func (h *HostRepo) GetTaskIDByVMID(ctx context.Context, vmID string) (string, error) {
 	tm, err := h.db.TaskVirtualMachine.Query().
 		Where(taskvirtualmachine.VirtualmachineID(vmID)).
@@ -815,7 +810,6 @@ func (h *HostRepo) GetTaskIDByVMID(ctx context.Context, vmID string) (string, er
 	return tm.TaskID.String(), nil
 }
 
-// BatchGetVmIDsByEnvironmentIDs 批量查询 environmentID -> vmID 映射
 func (h *HostRepo) BatchGetVmIDsByEnvironmentIDs(ctx context.Context, envIDs []string) (map[string]string, error) {
 	vms, err := h.db.VirtualMachine.Query().
 		Where(virtualmachine.EnvironmentIDIn(envIDs...)).
@@ -831,7 +825,6 @@ func (h *HostRepo) BatchGetVmIDsByEnvironmentIDs(ctx context.Context, envIDs []s
 	return result, nil
 }
 
-// GetGitCredentialByTask 通过 task_id 查询 git 凭证信息
 func (h *HostRepo) GetGitCredentialByTask(ctx context.Context, taskID string) (*domain.GitCredentialInfo, error) {
 	tid, err := uuid.Parse(taskID)
 	if err != nil {

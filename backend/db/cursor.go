@@ -31,8 +31,8 @@ import (
 )
 
 type Cursor struct {
-	Cursor      string `json:"cursor,omitempty"` // 游标
-	HasNextPage bool   `json:"has_next_page"`    // 是否有下一页
+	Cursor      string `json:"cursor,omitempty"` // Cursor
+	HasNextPage bool   `json:"has_next_page"`    // Whether there is a next page
 }
 
 type createdAtCursor struct {

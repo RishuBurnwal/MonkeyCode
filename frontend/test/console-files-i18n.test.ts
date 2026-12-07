@@ -21,7 +21,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("文件管理页面和弹窗使用 consoleFiles i18n key", () => {
+test("File management pages and pop-up windows use consoleFiles i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleFiles\./);
@@ -33,11 +33,11 @@ test("文件管理页面和弹窗使用 consoleFiles i18n key", () => {
   assert.match(sourceFiles.filePicker, /t\("consoleFiles\.picker\.title"\)/);
 });
 
-test("文件管理提供中英文资源", () => {
-  assert.equal(cn.consoleFiles.actions.createFolder, "创建文件夹");
+test("Document management provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleFiles.actions.createFolder, en.consoleFiles.actions.createFolder);
   assert.equal(en.consoleFiles.actions.createFolder, "Create folder");
-  assert.equal(cn.consoleFiles.table.modifiedAt, "修改时间");
+  assert.equal(cn.consoleFiles.table.modifiedAt, en.consoleFiles.table.modifiedAt);
   assert.equal(en.consoleFiles.table.modifiedAt, "Modified");
-  assert.equal(cn.consoleFiles.picker.title, "选择产出物");
+  assert.equal(cn.consoleFiles.picker.title, en.consoleFiles.picker.title);
   assert.equal(en.consoleFiles.picker.title, "Select artifacts");
 });

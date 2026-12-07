@@ -8,12 +8,10 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// TeamHostHandler 团队宿主机处理器
 type TeamHostHandler struct {
 	usecase domain.TeamHostUsecase
 }
 
-// NewTeamHostHandler 创建团队宿主机处理器
 func NewTeamHostHandler(i *do.Injector) (*TeamHostHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	auth := do.MustInvoke[*middleware.AuthMiddleware](i)
@@ -33,18 +31,10 @@ func NewTeamHostHandler(i *do.Injector) (*TeamHostHandler, error) {
 	return h, nil
 }
 
-// List 获取团队宿主机列表
 //
-//	@Summary		获取团队宿主机列表
-//	@Description	获取团队宿主机列表
-//	@Tags			【Team 管理员】宿主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			page	query		web.Pagination							false	"分页参数"
-//	@Success		200		{object}	web.Resp{data=domain.ListTeamHostsResp}	"成功"
-//	@Failure		401		{object}	web.Resp								"未授权"
-//	@Failure		500		{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/teams/hosts [get]
 func (h *TeamHostHandler) List(c *web.Context) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -55,17 +45,10 @@ func (h *TeamHostHandler) List(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// GetInstallCommand 获取宿主机安装命令
 //
-//	@Summary		获取宿主机安装命令
-//	@Description	获取宿主机安装命令
-//	@Tags			【Team 管理员】宿主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Success		200	{object}	web.Resp{data=domain.InstallCommand}	"成功"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		500	{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/teams/hosts/install-command [get]
 func (h *TeamHostHandler) GetInstallCommand(c *web.Context) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -76,19 +59,10 @@ func (h *TeamHostHandler) GetInstallCommand(c *web.Context) error {
 	return c.Success(domain.InstallCommand{Command: cmd})
 }
 
-// Update 更新团队宿主机
 //
-//	@Summary		更新团队宿主机
-//	@Description	更新团队宿主机
-//	@Tags			【Team 管理员】宿主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			host_id	path		string						true	"宿主机ID"
-//	@Param			param	body		domain.UpdateTeamHostReq	true	"参数"
-//	@Success		200		{object}	web.Resp					"成功"
-//	@Failure		401		{object}	web.Resp					"未授权"
-//	@Failure		500		{object}	web.Resp					"服务器内部错误"
 //	@Router			/api/v1/teams/hosts/{host_id} [put]
 func (h *TeamHostHandler) Update(c *web.Context, req domain.UpdateTeamHostReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -99,18 +73,10 @@ func (h *TeamHostHandler) Update(c *web.Context, req domain.UpdateTeamHostReq) e
 	return c.Success(resp)
 }
 
-// Delete 删除团队宿主机
 //
-//	@Summary		删除团队宿主机
-//	@Description	删除团队宿主机
-//	@Tags			【Team 管理员】宿主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			host_id	path		string		true	"宿主机ID"
-//	@Success		200		{object}	web.Resp	"成功"
-//	@Failure		401		{object}	web.Resp	"未授权"
-//	@Failure		500		{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/teams/hosts/{host_id} [delete]
 func (h *TeamHostHandler) Delete(c *web.Context, req domain.DeleteTeamHostReq) error {
 	teamUser := middleware.GetTeamUser(c)

@@ -30,7 +30,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/ws"
 )
 
-// InternalHostHandler 处理 taskflow 回调的 host/VM 相关接口
 type InternalHostHandler struct {
 	logger         *slog.Logger
 	repo           domain.HostRepo
@@ -114,7 +113,6 @@ type VMActivityReq struct {
 	LastActiveAt int64  `json:"last_active_at"`
 }
 
-// ReportHostInfo 上报宿主机信息
 func (h *InternalHostHandler) ReportHostInfo(c *web.Context, host taskflow.Host) error {
 	ctx := c.Request().Context()
 	if err := h.repo.UpsertHost(ctx, &host); err != nil {
@@ -124,7 +122,6 @@ func (h *InternalHostHandler) ReportHostInfo(c *web.Context, host taskflow.Host)
 	return c.Success(nil)
 }
 
-// ReportVirtualMachine 上报虚拟机信息
 func (h *InternalHostHandler) ReportVirtualMachine(c *web.Context, vm taskflow.VirtualMachine) error {
 	ctx := telemetry.WithVMID(c.Request().Context(), vm.ID)
 	if err := h.repo.UpsertVirtualMachine(ctx, &vm); err != nil {
@@ -163,7 +160,6 @@ func (h *InternalHostHandler) VMActivity(c *web.Context, req VMActivityReq) erro
 	return c.Success(nil)
 }
 
-// ListLLM 列出虚拟机关联的 LLM
 func (h *InternalHostHandler) ListLLM(c *web.Context, req taskflow.ListLLMReq) error {
 	ctx := telemetry.WithVMID(c.Request().Context(), req.VmID)
 	vm, err := h.repo.GetVirtualMachine(ctx, req.VmID)
@@ -190,12 +186,10 @@ func (h *InternalHostHandler) ListLLM(c *web.Context, req taskflow.ListLLMReq) e
 	return c.Success([]*taskflow.LLMInfo{})
 }
 
-// GetCodingConfig 获取编码配置
 func (h *InternalHostHandler) GetCodingConfig(c *web.Context, req taskflow.GetCodingConfigReq) error {
 	return c.Success(taskflow.CodingConfig{})
 }
 
-// VMList 根据 ID 获取虚拟机信息
 func (h *InternalHostHandler) VMList(c *web.Context) error {
 	id := c.Request().URL.Query().Get("id")
 	envID := c.Request().URL.Query().Get("env_id")
@@ -235,7 +229,6 @@ func (h *InternalHostHandler) VMList(c *web.Context) error {
 	return c.Success(result)
 }
 
-// BatchGetVmIDsByEnvIDs 批量查询 environmentID -> vmID 映射
 func (h *InternalHostHandler) BatchGetVmIDsByEnvIDs(c *web.Context, req taskflow.BatchGetVmIDsByEnvIDsReq) error {
 	result, err := h.repo.BatchGetVmIDsByEnvironmentIDs(c.Request().Context(), req.EnvIDs)
 	if err != nil {
@@ -245,7 +238,6 @@ func (h *InternalHostHandler) BatchGetVmIDsByEnvIDs(c *web.Context, req taskflow
 	return c.Success(result)
 }
 
-// CheckToken 认证 token
 func (h *InternalHostHandler) CheckToken(c *web.Context, req taskflow.CheckTokenReq) error {
 	logger := h.logger.With("fn", "CheckToken")
 	var tk *taskflow.Token
@@ -285,7 +277,6 @@ func (h *InternalHostHandler) GetTaskLogStore(c *web.Context, req taskflow.GetTa
 }
 
 func (h *InternalHostHandler) agentAuth(ctx context.Context, token, mid string) (*taskflow.Token, error) {
-	// 1) 优先从 Redis 读取一次性 agent token，并清除
 	key := fmt.Sprintf("agent:token:%s", token)
 	res, err := h.getAgentToken(ctx, key)
 	h.logger.With("mid", mid, "redis_hit", err == nil).DebugContext(ctx, "agent auth")
@@ -310,8 +301,6 @@ func (h *InternalHostHandler) agentAuth(ctx context.Context, token, mid string) 
 		h.logger.With("error", err).ErrorContext(ctx, "failed to get redis token via lua, fallback to db")
 	}
 
-	// 2) Redis miss 时按 access_token 查询数据库
-	// 注意：migration 已将旧 VM 的 access_token 回填为 id，因此旧 VM 也能通过此查询找到
 	if h.isAgentVMNotFoundCached(ctx, token) {
 		return nil, errAgentVMNotFoundCached
 	}
@@ -328,7 +317,6 @@ func (h *InternalHostHandler) agentAuth(ctx context.Context, token, mid string) 
 		return nil, errAgentVMRecycled
 	}
 
-	// 机器码绑定校验
 	if mid != "" && vm.MachineID != "" && vm.MachineID != mid {
 		return nil, fmt.Errorf("mismatch machine id")
 	}
@@ -337,7 +325,6 @@ func (h *InternalHostHandler) agentAuth(ctx context.Context, token, mid string) 
 		return nil, fmt.Errorf("no host found for vm")
 	}
 
-	// 通过 hook 获取关联的 TaskID（内部项目注入时生效）
 	taskID := uuid.Nil
 	if len(vm.Edges.Tasks) > 0 {
 		taskID = vm.Edges.Tasks[0].ID
@@ -356,7 +343,6 @@ func (h *InternalHostHandler) agentAuth(ctx context.Context, token, mid string) 
 }
 
 func (h *InternalHostHandler) hostAuth(ctx context.Context, token, mid string) (*taskflow.Token, error) {
-	// 1) 优先从 Redis 读取一次性 host token，并清除（原子）
 	key := fmt.Sprintf("host:token:%s", token)
 	luaGetDel := `
 local v = redis.call('GET', KEYS[1])
@@ -394,7 +380,6 @@ return nil
 				User:  typeUser,
 			}
 
-			// 持久化宿主机与用户的映射
 			if u.Team == nil {
 				if err := h.repo.UpsertHost(context.Background(), &taskflow.Host{
 					ID:     token,
@@ -418,7 +403,6 @@ return nil
 		h.logger.With("error", err).ErrorContext(ctx, "failed to get redis host token via lua, fallback to db")
 	}
 
-	// 2) Redis 无值则回退到数据库校验
 	host, err := h.repo.GetByID(ctx, token)
 	if err != nil {
 		return nil, err
@@ -436,7 +420,6 @@ return nil
 	}, nil
 }
 
-// VmReady VM 就绪回调
 func (h *InternalHostHandler) VmReady(c *web.Context, req taskflow.VirtualMachine) error {
 	ctx := telemetry.WithVMID(c.Request().Context(), req.ID)
 	h.logger.With("req", req).DebugContext(ctx, "recv vm ready req")
@@ -464,7 +447,6 @@ func (h *InternalHostHandler) VmReady(c *web.Context, req taskflow.VirtualMachin
 	return c.Success(nil)
 }
 
-// VmConditions VM 条件更新回调
 func (h *InternalHostHandler) VmConditions(c *web.Context, req taskflow.VirtualMachineCondition) error {
 	if len(req.Conditions) == 0 {
 		return nil
@@ -513,13 +495,11 @@ func (h *InternalHostHandler) VmConditions(c *web.Context, req taskflow.VirtualM
 	return c.Success(nil)
 }
 
-// GitCredential 获取 git 凭证
 func (h *InternalHostHandler) GitCredential(c *web.Context, req taskflow.GitCredentialRequest) error {
 	ctx := telemetry.WithTaskID(c.Request().Context(), req.TaskID)
 	ctx = telemetry.WithVMID(ctx, req.VMID)
 	logger := h.logger.With("fn", "GitCredential", "task_id", req.TaskID, "vm_id", req.VMID)
 
-	// 1. 有 task_id 时按任务链路取 token
 	if req.TaskID != "" && req.TaskID != uuid.Nil.String() {
 		info, err := h.repo.GetGitCredentialByTask(ctx, req.TaskID)
 		if err != nil {
@@ -539,7 +519,6 @@ func (h *InternalHostHandler) GitCredential(c *web.Context, req taskflow.GitCred
 		})
 	}
 
-	// 2. 无 task_id 时按 vm_id 取 VM 关联的 git_identity
 	if req.VMID == "" || req.VMID == uuid.Nil.String() {
 		errMsg := "task_id or vm_id is required"
 		return c.Success(taskflow.GitCredentialResponse{Error: &errMsg})
@@ -571,7 +550,6 @@ func (h *InternalHostHandler) GitCredential(c *web.Context, req taskflow.GitCred
 	})
 }
 
-// GetTaskStreamIPs 获取任务 WebSocket 连接的客户端 IP
 func (h *InternalHostHandler) GetTaskStreamIPs(c *web.Context, req taskflow.GetTaskStreamIPsReq) error {
 	ctx := telemetry.WithTaskID(c.Request().Context(), req.TaskID)
 	c.SetRequest(c.Request().WithContext(ctx))

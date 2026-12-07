@@ -1,6 +1,5 @@
 package consts
 
-// TaskStatus 任务状态
 type TaskStatus string
 
 const (
@@ -10,7 +9,6 @@ const (
 	TaskStatusFinished   TaskStatus = "finished"
 )
 
-// TaskStreamType 任务流消息类型
 type TaskStreamType string
 
 const (
@@ -31,7 +29,6 @@ const (
 	TaskStreamTypeCursor             TaskStreamType = "cursor"
 )
 
-// CliName 命令行工具名称
 type CliName string
 
 const (
@@ -40,7 +37,6 @@ const (
 	CliNameOpencode CliName = "opencode"
 )
 
-// TaskType 任务类型
 type TaskType string
 
 const (
@@ -49,7 +45,6 @@ const (
 	TaskTypeReview  TaskType = "review"
 )
 
-// TaskSubType 任务子类型
 type TaskSubType string
 
 const (
@@ -61,5 +56,4 @@ const (
 	TaskSubTypePrReview            TaskSubType = "pr_review"
 )
 
-// TaskSummaryQueueKey 任务摘要队列 Redis key
 const TaskSummaryQueueKey = "tasksummary:queue"

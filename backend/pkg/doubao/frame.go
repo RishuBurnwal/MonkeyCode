@@ -8,8 +8,6 @@ import (
 	"io"
 )
 
-// gzipCompress / gzipDecompress 与豆包 demo 完全等价。
-// 豆包要求 payload 在 wire 上是 gzip 压缩后的字节,长度字段是压缩后的长度。
 func gzipCompress(in []byte) []byte {
 	var buf bytes.Buffer
 	w := gzip.NewWriter(&buf)
@@ -31,7 +29,6 @@ func gzipDecompress(in []byte) ([]byte, error) {
 	return out, nil
 }
 
-// buildHeader 拼装 4 字节固定头。
 //   byte0: ProtocolVersion(4b) | HeaderSize(4b)
 //   byte1: MessageType(4b) | MessageTypeSpecificFlags(4b)
 //   byte2: Serialization(4b) | Compression(4b)
@@ -45,9 +42,6 @@ func buildHeader(msgType, flags byte) []byte {
 	}
 }
 
-// encodeFullClientRequest 拼第一帧: header + payload_size(4B BE) + gzip(JSON payload)。
-// 注意: demo 在 header 后还塞了一个 4B int32 "1" 作为 sequence — 实际抓包看那是
-// flagPosSeq 模式下首帧 sequence=1 的语义,本实现保持一致。
 func encodeFullClientRequest(payloadJSON []byte) []byte {
 	compressed := gzipCompress(payloadJSON)
 
@@ -59,8 +53,6 @@ func encodeFullClientRequest(payloadJSON []byte) []byte {
 	return buf.Bytes()
 }
 
-// encodeAudioRequest 拼音频帧: header + sequence(4B int32 BE) + payload_size(4B BE) + gzip(audio)。
-// seq>0 普通帧,seq<0 表示最后一包(并把 flag 置为 NegWithSeq)。
 func encodeAudioRequest(seq int32, audio []byte) []byte {
 	flags := flagPosSeq
 	if seq < 0 {
@@ -76,15 +68,9 @@ func encodeAudioRequest(seq int32, audio []byte) []byte {
 	return buf.Bytes()
 }
 
-// parseFrame 解析服务端下发的 frame。
 //
-// 通用 frame 结构:
 //   header(4) + [sequence(4)?] + payload_size_or_error_code(4) + [error_size(4)?] + payload
 //
-// flag 位决定后续字段:
-//   bit0 set → 有 sequence (4B int32 BE)
-//   bit1 set → 是最后一包
-// messageType=msgTypeServerError 时 payload 之前先有 error_code(4) + error_size(4)。
 func parseFrame(msg []byte) (*parsedFrame, error) {
 	if len(msg) < 4 {
 		return nil, fmt.Errorf("frame too short: %d", len(msg))
@@ -101,7 +87,7 @@ func parseFrame(msg []byte) (*parsedFrame, error) {
 	f := &parsedFrame{messageType: messageType}
 	rest := msg[headerSize:]
 
-	if flags&0x01 != 0 { // 有 sequence
+	if flags&0x01 != 0 {
 		if len(rest) < 4 {
 			return nil, fmt.Errorf("missing sequence")
 		}
@@ -137,7 +123,6 @@ func parseFrame(msg []byte) (*parsedFrame, error) {
 		rest = rest[:size]
 
 	default:
-		// 其它 message type 暂未见,把剩余原样塞 payload 让上层日志记录
 	}
 
 	if len(rest) == 0 {
@@ -150,7 +135,6 @@ func parseFrame(msg []byte) (*parsedFrame, error) {
 		}
 		rest = decoded
 	}
-	// 此处只解 gzip,JSON 反序列化交给上层(因为 server full response 和 error 用不同结构)
 	if serialization != serJSON && serialization != serNoSer {
 		return nil, fmt.Errorf("unsupported serialization: %d", serialization)
 	}

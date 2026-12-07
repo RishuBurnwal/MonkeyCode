@@ -1,6 +1,5 @@
 package consts
 
-// GitPlatform Git 平台类型
 type GitPlatform string
 
 const (

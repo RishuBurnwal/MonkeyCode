@@ -28,7 +28,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/netguard"
 )
 
-// GitIdentityUsecase Git 身份认证用例
 type GitIdentityUsecase struct {
 	cfg           *config.Config
 	repo          domain.GitIdentityRepo
@@ -38,7 +37,6 @@ type GitIdentityUsecase struct {
 	guard         *netguard.Guard
 }
 
-// NewGitIdentityUsecase 创建 Git 身份认证用例
 func NewGitIdentityUsecase(i *do.Injector) (domain.GitIdentityUsecase, error) {
 	cfg := do.MustInvoke[*config.Config](i)
 	return &GitIdentityUsecase{
@@ -51,7 +49,6 @@ func NewGitIdentityUsecase(i *do.Injector) (domain.GitIdentityUsecase, error) {
 	}, nil
 }
 
-// List 获取用户的 Git 身份认证列表
 func (u *GitIdentityUsecase) List(ctx context.Context, uid uuid.UUID) ([]*domain.GitIdentity, error) {
 	identities, err := u.repo.List(ctx, uid)
 	if err != nil {
@@ -86,7 +83,6 @@ func (u *GitIdentityUsecase) gitClienter(identity *db.GitIdentity) domain.GitCli
 	return gitpkg.NewCachedGitClient(inner, u.repoCache, identity.UserID.String()+":"+identity.ID.String())
 }
 
-// prefetchRepositories 异步预拉取仓库列表以预热缓存
 func (u *GitIdentityUsecase) prefetchRepositories(identity *db.GitIdentity) {
 	go func() {
 		defer func() {
@@ -102,8 +98,6 @@ func (u *GitIdentityUsecase) prefetchRepositories(identity *db.GitIdentity) {
 	}()
 }
 
-// fetchRepositories 拉取 identity 关联的仓库列表。
-// page>0 时按平台能力做服务端分页（GitHub/GitLab），其它平台忽略分页参数返回全量。
 func (u *GitIdentityUsecase) fetchRepositories(ctx context.Context, identity *db.GitIdentity, flush bool, page, size int, keyword string) (*domain.RepositoryPage, error) {
 	if err := u.validateIdentityBaseURL(ctx, identity.Platform, identity.BaseURL); err != nil {
 		return nil, err
@@ -132,7 +126,6 @@ const (
 	maxRepoPageSize     = 100
 )
 
-// normalizeRepoPageSize 归一化分页大小：缺省 20，上限 100。
 func normalizeRepoPageSize(size int) int {
 	if size <= 0 {
 		return defaultRepoPageSize
@@ -143,8 +136,6 @@ func normalizeRepoPageSize(size int) int {
 	return size
 }
 
-// Get 获取单个 Git 身份认证（仅限当前用户）。
-// page>0 时返回分页后的仓库列表与 RepoPageInfo；page==0 时返回全部仓库（RepoPageInfo 为 nil）。
 func (u *GitIdentityUsecase) Get(ctx context.Context, uid uuid.UUID, id uuid.UUID, flush bool, page, size int, keyword string) (*domain.GitIdentity, error) {
 	identity, err := u.repo.GetByUserID(ctx, uid, id)
 	if err != nil {
@@ -170,7 +161,6 @@ func (u *GitIdentityUsecase) Get(ctx context.Context, uid uuid.UUID, id uuid.UUI
 	return gi, nil
 }
 
-// Add 添加 Git 身份认证
 func (u *GitIdentityUsecase) Add(ctx context.Context, uid uuid.UUID, req *domain.AddGitIdentityReq) (*domain.GitIdentity, error) {
 	if err := u.validateIdentityBaseURL(ctx, req.Platform, req.BaseURL); err != nil {
 		return nil, err
@@ -180,7 +170,6 @@ func (u *GitIdentityUsecase) Add(ctx context.Context, uid uuid.UUID, req *domain
 		u.logger.ErrorContext(ctx, "failed to create git identity", "error", err, "user_id", uid)
 		return nil, err
 	}
-	// Codeup 绑定时若未提供 organization_id，尝试通过 token 自动解析并回写
 	if identity.Platform == consts.GitPlatformCodeup && identity.OrganizationID == "" && identity.AccessToken != "" {
 		if orgID, rerr := u.resolveCodeupOrgID(ctx, identity); rerr == nil && orgID != "" {
 			if uerr := u.repo.Update(ctx, uid, identity.ID, &domain.UpdateGitIdentityReq{
@@ -201,13 +190,11 @@ func (u *GitIdentityUsecase) Add(ctx context.Context, uid uuid.UUID, req *domain
 	return cvt.From(identity, &domain.GitIdentity{}), nil
 }
 
-// resolveCodeupOrgID 用 token 拉取云效组织信息，返回首个可用 orgID
 func (u *GitIdentityUsecase) resolveCodeupOrgID(ctx context.Context, identity *db.GitIdentity) (string, error) {
 	c := codeup.NewCodeup(identity.BaseURL, "", u.logger)
 	return c.ResolveOrgID(ctx, identity.AccessToken)
 }
 
-// Update 更新 Git 身份认证
 func (u *GitIdentityUsecase) Update(ctx context.Context, uid uuid.UUID, req *domain.UpdateGitIdentityReq) error {
 	if req.BaseURL != nil {
 		if err := u.validateBaseURL(ctx, *req.BaseURL); err != nil {
@@ -226,7 +213,6 @@ func (u *GitIdentityUsecase) Update(ctx context.Context, uid uuid.UUID, req *dom
 	return nil
 }
 
-// Delete 删除 Git 身份认证（若有关联项目则不允许删除）
 func (u *GitIdentityUsecase) Delete(ctx context.Context, uid uuid.UUID, id uuid.UUID) error {
 	identity, err := u.repo.Get(ctx, id)
 	if err != nil {
@@ -257,7 +243,6 @@ func (u *GitIdentityUsecase) Delete(ctx context.Context, uid uuid.UUID, id uuid.
 	return nil
 }
 
-// ListBranches 获取指定 git identity 关联仓库的分支列表
 func (u *GitIdentityUsecase) ListBranches(ctx context.Context, uid uuid.UUID, identityID uuid.UUID, repoFullName string, page, perPage int) ([]*domain.Branch, error) {
 	identity, err := u.repo.Get(ctx, identityID)
 	if err != nil {

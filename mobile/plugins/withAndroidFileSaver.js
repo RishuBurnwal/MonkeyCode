@@ -46,15 +46,15 @@ class FileSaverModule(private val reactContext: ReactApplicationContext) : React
       Thread {
         try {
           val input = when (sourceUri?.scheme) {
-            "file" -> FileInputStream(File(sourceUri.path ?: throw IllegalArgumentException("源文件路径无效")))
+            "file" -> FileInputStream(File(sourceUri.path ?: throw IllegalArgumentException("Source file path is invalid")))
             else -> sourceUri?.let { reactContext.contentResolver.openInputStream(it) }
-          } ?: throw IllegalStateException("无法读取下载文件")
+          } ?: throw IllegalStateException("Unable to read downloaded file")
           val output = reactContext.contentResolver.openOutputStream(destinationUri, "w")
-            ?: throw IllegalStateException("无法写入所选位置")
+            ?: throw IllegalStateException("Unable to write to selected location")
           input.use { source -> output.use { target -> source.copyTo(target) } }
           promise.resolve(destinationUri.toString())
         } catch (error: Exception) {
-          promise.reject("E_SAVE_FILE", error.message ?: "保存文件失败", error)
+          promise.reject("E_SAVE_FILE", error.message ?: "Failed to save file", error)
         }
       }.start()
     }
@@ -70,11 +70,11 @@ class FileSaverModule(private val reactContext: ReactApplicationContext) : React
   fun saveFile(sourceUri: String, suggestedName: String, mimeType: String, promise: Promise) {
     val activity = reactApplicationContext.currentActivity
     if (activity == null) {
-      promise.reject("E_NO_ACTIVITY", "当前没有可用的 Activity")
+      promise.reject("E_NO_ACTIVITY", "There are currently no activities available")
       return
     }
     if (pendingPromise != null) {
-      promise.reject("E_SAVE_IN_PROGRESS", "已有文件正在保存")
+      promise.reject("E_SAVE_IN_PROGRESS", "Existing files are being saved")
       return
     }
 
@@ -98,14 +98,14 @@ class FileSaverModule(private val reactContext: ReactApplicationContext) : React
       } catch (error: Exception) {
         pendingPromise = null
         pendingSourceUri = null
-        promise.reject("E_OPEN_FILE_PICKER", error.message ?: "无法打开系统文件选择器", error)
+        promise.reject("E_OPEN_FILE_PICKER", error.message ?: "Unable to open system file picker", error)
       }
     }
   }
 
   override fun invalidate() {
     reactContext.removeActivityEventListener(activityEventListener)
-    pendingPromise?.reject("E_MODULE_DESTROYED", "保存操作已取消")
+    pendingPromise?.reject("E_MODULE_DESTROYED", "Save operation canceled")
     pendingPromise = null
     pendingSourceUri = null
     super.invalidate()

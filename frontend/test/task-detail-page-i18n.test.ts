@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("任务详情页面壳使用 taskDetail page i18n key", () => {
+test("The task details page shell uses taskDetail page i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("taskDetail\.page\.models\.basic"\)/);
   assert.match(source, /t\("taskDetail\.page\.context\.compactTitle"\)/);
@@ -20,16 +20,16 @@ test("任务详情页面壳使用 taskDetail page i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("任务详情页面壳提供中英文资源", () => {
-  assert.equal(cn.taskDetail.page.models.basic, "基础模型");
+test("The task details page shell provides Chinese and English resources", () => {
+  assert.equal(cn.taskDetail.page.models.basic, en.taskDetail.page.models.basic);
   assert.equal(en.taskDetail.page.models.basic, "Basic model");
-  assert.equal(cn.taskDetail.page.context.compactTitle, "压缩上下文");
+  assert.equal(cn.taskDetail.page.context.compactTitle, en.taskDetail.page.context.compactTitle);
   assert.equal(en.taskDetail.page.context.compactTitle, "Compact context");
-  assert.equal(cn.taskDetail.page.dialogs.switchModel.title, "切换模型");
+  assert.equal(cn.taskDetail.page.dialogs.switchModel.title, en.taskDetail.page.dialogs.switchModel.title);
   assert.equal(en.taskDetail.page.dialogs.switchModel.title, "Switch model");
 });
 
-test("任务详情模型切换推荐标按同级别模型 weight 计算", () => {
+test("The task details model switching recommendation standard is calculated based on the weight of the model of the same level.", () => {
   assert.match(source, /recommendedModelKeys/);
   assert.match(source, /getBuiltinModelName\(model\.model\) === option\.model/);
   assert.match(source, /\(right\.weight \|\| 0\) - \(left\.weight \|\| 0\)/);

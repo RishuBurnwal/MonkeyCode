@@ -99,7 +99,7 @@ test('request aborts an in-progress XHR upload', async () => {
 
   controller.abort();
 
-  await expect(pending).rejects.toThrow('请求已取消');
+  await expect(pending).rejects.toThrow('Request cancelled');
   expect(xhr.abort).toHaveBeenCalledTimes(1);
 });
 
@@ -110,12 +110,12 @@ test('request preserves a business error returned after an XHR upload', async ()
     onUploadProgress: jest.fn(),
   });
   const xhr = xhrs[0];
-  xhr.responseText = '{"code":10102,"message":"单个文件不能超过 10MB"}';
+  xhr.responseText = '{"code":10102,"message":"A single file cannot exceed 10MB"}';
 
   xhr.onload?.();
 
   await expect(pending).rejects.toMatchObject({
-    message: '单个文件不能超过 10MB',
+    message: 'A single file cannot exceed 10MB',
     code: 10102,
     status: 200,
   });

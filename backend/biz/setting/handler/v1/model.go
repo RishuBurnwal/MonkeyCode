@@ -12,13 +12,11 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// ModelHandler 模型配置处理器
 type ModelHandler struct {
 	usecase domain.ModelUsecase
 	logger  *slog.Logger
 }
 
-// NewModelHandler 创建模型配置处理器
 func NewModelHandler(i *do.Injector) (*ModelHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	logger := do.MustInvoke[*slog.Logger](i)
@@ -46,18 +44,10 @@ func NewModelHandler(i *do.Injector) (*ModelHandler, error) {
 	return h, nil
 }
 
-// List 获取当前用户的模型配置列表
 //
-//	@Summary		获取当前用户的模型配置列表
-//	@Description	获取当前登录用户的所有模型配置
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
-//	@Param			page	query	domain.CursorReq	true	"创建模型配置请求"
 //	@Security		MonkeyCodeAIAuth
-//	@Success		200	{object}	web.Resp{data=domain.ListModelResp}	"成功"
-//	@Failure		401	{object}	web.Resp							"未授权"
-//	@Failure		500	{object}	web.Resp							"服务器内部错误"
 //	@Router			/api/v1/users/models [get]
 func (h *ModelHandler) List(c *web.Context, req domain.CursorReq) error {
 	if req.Limit <= 0 {
@@ -72,19 +62,10 @@ func (h *ModelHandler) List(c *web.Context, req domain.CursorReq) error {
 	return c.Success(resp)
 }
 
-// Create 创建模型配置
 //
-//	@Summary		创建模型配置
-//	@Description	为当前用户创建新的模型配置
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.CreateModelReq		true	"创建模型配置请求"
-//	@Success		200	{object}	web.Resp{data=domain.Model}	"成功"
-//	@Failure		400	{object}	web.Resp					"请求参数错误"
-//	@Failure		401	{object}	web.Resp					"未授权"
-//	@Failure		500	{object}	web.Resp					"服务器内部错误"
 //	@Router			/api/v1/users/models [post]
 func (h *ModelHandler) Create(c *web.Context, req domain.CreateModelReq) error {
 	user := middleware.GetUser(c)
@@ -96,20 +77,10 @@ func (h *ModelHandler) Create(c *web.Context, req domain.CreateModelReq) error {
 	return c.Success(model)
 }
 
-// Delete 删除模型配置
 //
-//	@Summary		删除模型配置
-//	@Description	删除指定的模型配置
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string		true	"模型配置ID"
-//	@Success		200	{object}	web.Resp{}	"成功"
-//	@Failure		400	{object}	web.Resp	"请求参数错误"
-//	@Failure		401	{object}	web.Resp	"未授权"
-//	@Failure		404	{object}	web.Resp	"资源不存在"
-//	@Failure		500	{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/users/models/{id} [delete]
 func (h *ModelHandler) Delete(c *web.Context, req domain.DeleteModelConfigReq) error {
 	user := middleware.GetUser(c)
@@ -120,21 +91,10 @@ func (h *ModelHandler) Delete(c *web.Context, req domain.DeleteModelConfigReq) e
 	return c.Success(nil)
 }
 
-// Update 更新模型配置
 //
-//	@Summary		更新模型配置
-//	@Description	更新指定的模型配置信息
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		path		string					true	"模型配置ID"
-//	@Param			request	body		domain.UpdateModelReq	true	"更新模型配置请求"
-//	@Success		200		{object}	web.Resp{}				"成功"
-//	@Failure		400		{object}	web.Resp				"请求参数错误"
-//	@Failure		401		{object}	web.Resp				"未授权"
-//	@Failure		404		{object}	web.Resp				"资源不存在"
-//	@Failure		500		{object}	web.Resp				"服务器内部错误"
 //	@Router			/api/v1/users/models/{id} [put]
 func (h *ModelHandler) Update(c *web.Context, req domain.UpdateModelReq) error {
 	user := middleware.GetUser(c)
@@ -145,15 +105,10 @@ func (h *ModelHandler) Update(c *web.Context, req domain.UpdateModelReq) error {
 	return c.Success(nil)
 }
 
-// GetProviderModelList 获取供应商支持的模型列表
 //
-//	@Tags			【用户】模型管理
-//	@Summary		获取供应商支持的模型列表
-//	@Description	获取供应商支持的模型列表
 //	@ID				get-provider-model-list
 //	@Accept			json
 //	@Produce		json
-//	@Param			param	query		domain.GetProviderModelListReq	true	"模型类型"
 //	@Success		200		{object}	web.Resp{data=domain.GetProviderModelListResp}
 //	@Router			/api/v1/users/models/providers [get]
 func (h *ModelHandler) GetProviderModelList(c *web.Context, req domain.GetProviderModelListReq) error {
@@ -168,20 +123,10 @@ func (h *ModelHandler) GetProviderModelList(c *web.Context, req domain.GetProvid
 	return c.Success(resp)
 }
 
-// CheckByID 检查模型健康状态（通过ID）
 //
-//	@Summary		检查模型健康状态（通过ID）
-//	@Description	对指定模型进行健康检查，并更新检查结果到数据库
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string									true	"模型配置ID"
-//	@Success		200	{object}	web.Resp{data=domain.CheckModelResp}	"成功"
-//	@Failure		400	{object}	web.Resp								"请求参数错误"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		404	{object}	web.Resp								"资源不存在"
-//	@Failure		500	{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/users/models/{id}/health-check [get]
 func (h *ModelHandler) CheckByID(c *web.Context, req domain.CheckModelReq) error {
 	user := middleware.GetUser(c)
@@ -193,19 +138,10 @@ func (h *ModelHandler) CheckByID(c *web.Context, req domain.CheckModelReq) error
 	return c.Success(resp)
 }
 
-// CheckByConfig 检查模型健康状态（通过配置）
 //
-//	@Summary		检查模型健康状态（通过配置）
-//	@Description	使用提供的配置进行健康检查，不更新数据库
-//	@Tags			【用户】模型管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.CheckByConfigReq					true	"检查模型配置请求"
-//	@Success		200	{object}	web.Resp{data=domain.CheckModelResp}	"成功"
-//	@Failure		400	{object}	web.Resp								"请求参数错误"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		500	{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/users/models/health-check [post]
 func (h *ModelHandler) CheckByConfig(c *web.Context, req domain.CheckByConfigReq) error {
 	resp, err := h.usecase.CheckByConfig(c.Request().Context(), &req)

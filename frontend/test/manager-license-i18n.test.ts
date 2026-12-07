@@ -20,8 +20,8 @@ test("manager license page uses managerLicense i18n keys", () => {
 });
 
 test("manager license page provides Chinese and English resources", () => {
-  assert.equal(cn.managerLicense.description, "查看当前私有化授权状态，复制机器码并导入 license.lic。");
+  assert.equal(cn.managerLicense.description, en.managerLicense.description);
   assert.equal(en.managerLicense.description, "View the current private deployment license status, copy the machine code, and import license.lic.");
-  assert.equal(cn.managerLicense.machineCode.title, "机器码");
+  assert.equal(cn.managerLicense.machineCode.title, en.managerLicense.machineCode.title);
   assert.equal(en.managerLicense.machineCode.title, "Machine code");
 });

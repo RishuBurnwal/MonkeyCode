@@ -9,6 +9,8 @@ import {
   HardDrive,
   MonitorCloud,
   Settings,
+  Sparkles,
+  UserRound,
 } from "lucide-react"
 import { IconPasswordFingerprint } from "@tabler/icons-react"
 
@@ -44,24 +46,47 @@ import {
 
 import Images from "./images"
 import Models from "./models"
+import AgentSettings from "./agent-settings"
 import Hosts from "./hosts"
 import Identities from "./identities"
 import VmsPage from "./vms"
 import Notifications from "./notifications"
 import ToolsAndMcp from "./tools-mcp"
 import { useTranslation } from "react-i18next"
+import { Link } from "react-router-dom"
+import { Button } from "@/components/ui/button"
 
 const SETTINGS_NAV = [
   { id: "identities", icon: IconPasswordFingerprint },
   { id: "tools-mcp", icon: Blocks },
   { id: "models", icon: Bot },
+  { id: "agent", icon: Sparkles },
   { id: "images", icon: Box },
   { id: "hosts", icon: HardDrive },
   { id: "vms", icon: MonitorCloud },
   { id: "notifications", icon: Bell },
+  { id: "account", icon: UserRound },
 ] as const
 
 type SettingsSectionId = (typeof SETTINGS_NAV)[number]["id"]
+
+function AccountSection() {
+  const { t } = useTranslation()
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-sm font-semibold">{t("consoleSettings.account.title")}</h3>
+        <p className="text-sm text-muted-foreground">
+          {t("consoleSettings.account.description")}
+        </p>
+      </div>
+      <Button asChild className="w-fit">
+        <Link to="/login">{t("consoleSettings.account.signIn")}</Link>
+      </Button>
+    </div>
+  )
+}
 
 function SettingsContent({ section }: { section: SettingsSectionId }) {
   switch (section) {
@@ -71,6 +96,8 @@ function SettingsContent({ section }: { section: SettingsSectionId }) {
       return <ToolsAndMcp />
     case "models":
       return <Models />
+    case "agent":
+      return <AgentSettings />
     case "images":
       return <Images />
     case "hosts":
@@ -79,6 +106,8 @@ function SettingsContent({ section }: { section: SettingsSectionId }) {
       return <VmsPage />
     case "notifications":
       return <Notifications />
+    case "account":
+      return <AccountSection />
     default:
       return <Identities />
   }

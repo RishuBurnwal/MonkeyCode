@@ -337,8 +337,6 @@ func (r *repoImpl) ListSkillsForListing(ctx context.Context) ([]*ResourceListIte
 
 // ---- ScopeFilter variants ----
 
-// pickSkillByName 实现 user > team > global 的名字覆盖规则。同名行只保留
-// 优先级最高的 scope 那一条。
 func pickSkillByName(items []*db.AgentSkill) []*db.AgentSkill {
 	priority := map[string]int{"global": 0, "team": 1, "user": 2}
 	best := map[string]*db.AgentSkill{}

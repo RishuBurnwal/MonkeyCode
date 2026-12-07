@@ -1818,7 +1818,7 @@ var (
 	TeamOidcConfigsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUUID, Unique: true},
 		{Name: "enabled", Type: field.TypeBool, Default: false},
-		{Name: "display_name", Type: field.TypeString, Default: "企业登录"},
+		{Name: "display_name", Type: field.TypeString, Default: "Enterprise login"},
 		{Name: "issuer", Type: field.TypeString},
 		{Name: "client_id", Type: field.TypeString},
 		{Name: "client_secret_ciphertext", Type: field.TypeString, Nullable: true},
@@ -1863,6 +1863,9 @@ var (
 		{Name: "status", Type: field.TypeString},
 		{Name: "is_blocked", Type: field.TypeBool, Default: false},
 		{Name: "default_configs", Type: field.TypeJSON, Nullable: true},
+		{Name: "system_prompt", Type: field.TypeString, Nullable: true, Size: 2147483647},
+		{Name: "agent_fallback_enabled", Type: field.TypeBool, Default: false},
+		{Name: "agent_fallback_model_id", Type: field.TypeUUID, Nullable: true},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 	}

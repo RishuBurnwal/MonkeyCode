@@ -10,19 +10,16 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/cvt"
 )
 
-// AuditUsecase 审计日志业务逻辑接口
 type AuditUsecase interface {
 	CreateAudit(ctx context.Context, audit *Audit) error
 	ListAudits(ctx context.Context, teamUser *TeamUser, req *ListAuditsRequest) (*ListAuditsResponse, error)
 }
 
-// AuditRepo 审计日志仓库接口
 type AuditRepo interface {
 	CreateAudit(ctx context.Context, audit *Audit) error
 	ListAudits(ctx context.Context, teamUser *TeamUser, req *ListAuditsRequest) ([]*db.Audit, *db.Cursor, error)
 }
 
-// ListAuditsRequest 查询审计日志请求
 type ListAuditsRequest struct {
 	UserID         uuid.UUID `query:"user_id" json:"user_id,omitempty"`
 	Operation      string    `query:"operation" json:"operation,omitempty"`
@@ -35,13 +32,11 @@ type ListAuditsRequest struct {
 	CursorReq
 }
 
-// ListAuditsResponse 查询审计日志响应
 type ListAuditsResponse struct {
 	Audits []*Audit   `json:"audits"`
 	Page   *db.Cursor `json:"page"`
 }
 
-// CreateAuditRequest 创建审计日志请求
 type CreateAuditRequest struct {
 	UserID    uuid.UUID `json:"user_id" binding:"required"`
 	Operation string    `json:"operation" binding:"required"`
@@ -51,7 +46,6 @@ type CreateAuditRequest struct {
 	Response  string    `json:"response"`
 }
 
-// Audit 审计日志
 type Audit struct {
 	ID        uuid.UUID `json:"id"`
 	Operation string    `json:"operation"`
@@ -63,7 +57,6 @@ type Audit struct {
 	User      *User     `json:"user"`
 }
 
-// From 从 dbAudit 转换为 domain.Audit
 func (a *Audit) From(src *db.Audit) *Audit {
 	if src == nil {
 		return nil

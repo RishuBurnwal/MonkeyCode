@@ -151,12 +151,10 @@ func (f *fileManageClient) Upload(ctx context.Context, req FileReq, data <-chan 
 		}
 	}
 
-	// 发送 EOF 信号
 	if err := conn.Write(ctx, websocket.MessageText, []byte("EOF")); err != nil {
 		return err
 	}
 
-	// 等待服务端确认
 	msgType, msg, err := conn.Read(ctx)
 	if err != nil {
 		return fmt.Errorf("failed to read upload confirmation: %w", err)

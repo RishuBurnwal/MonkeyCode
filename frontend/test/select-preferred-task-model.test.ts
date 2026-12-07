@@ -5,13 +5,13 @@ import test from "node:test";
 const commonSource = readFileSync(
   new URL("../src/utils/common.tsx", import.meta.url),
   "utf8",
-);
+).replace(/\r\n/g, "\n");
 
 const functionSourceMatch = commonSource.match(
   /export function selectPreferredTaskModel[\s\S]*?\n}\n\n\nexport function selectHost/,
 );
 
-test("默认任务模型在套餐和 public 模型都不可用时使用模型列表里的第一个可用模型", () => {
+test("The default task model uses the first available model in the model list when neither the package nor the public model is available.", () => {
   assert.ok(functionSourceMatch, "selectPreferredTaskModel source should be present");
 
   const functionSource = functionSourceMatch[0];

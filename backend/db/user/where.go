@@ -99,6 +99,21 @@ func IsBlocked(v bool) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldIsBlocked, v))
 }
 
+// SystemPrompt applies equality check predicate on the "system_prompt" field. It's identical to SystemPromptEQ.
+func SystemPrompt(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldSystemPrompt, v))
+}
+
+// AgentFallbackEnabled applies equality check predicate on the "agent_fallback_enabled" field. It's identical to AgentFallbackEnabledEQ.
+func AgentFallbackEnabled(v bool) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAgentFallbackEnabled, v))
+}
+
+// AgentFallbackModelID applies equality check predicate on the "agent_fallback_model_id" field. It's identical to AgentFallbackModelIDEQ.
+func AgentFallbackModelID(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAgentFallbackModelID, v))
+}
+
 // CreatedAt applies equality check predicate on the "created_at" field. It's identical to CreatedAtEQ.
 func CreatedAt(v time.Time) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldCreatedAt, v))
@@ -635,6 +650,141 @@ func DefaultConfigsIsNil() predicate.User {
 // DefaultConfigsNotNil applies the NotNil predicate on the "default_configs" field.
 func DefaultConfigsNotNil() predicate.User {
 	return predicate.User(sql.FieldNotNull(FieldDefaultConfigs))
+}
+
+// SystemPromptEQ applies the EQ predicate on the "system_prompt" field.
+func SystemPromptEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldSystemPrompt, v))
+}
+
+// SystemPromptNEQ applies the NEQ predicate on the "system_prompt" field.
+func SystemPromptNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldSystemPrompt, v))
+}
+
+// SystemPromptIn applies the In predicate on the "system_prompt" field.
+func SystemPromptIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldSystemPrompt, vs...))
+}
+
+// SystemPromptNotIn applies the NotIn predicate on the "system_prompt" field.
+func SystemPromptNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldSystemPrompt, vs...))
+}
+
+// SystemPromptGT applies the GT predicate on the "system_prompt" field.
+func SystemPromptGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldSystemPrompt, v))
+}
+
+// SystemPromptGTE applies the GTE predicate on the "system_prompt" field.
+func SystemPromptGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldSystemPrompt, v))
+}
+
+// SystemPromptLT applies the LT predicate on the "system_prompt" field.
+func SystemPromptLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldSystemPrompt, v))
+}
+
+// SystemPromptLTE applies the LTE predicate on the "system_prompt" field.
+func SystemPromptLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldSystemPrompt, v))
+}
+
+// SystemPromptContains applies the Contains predicate on the "system_prompt" field.
+func SystemPromptContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldSystemPrompt, v))
+}
+
+// SystemPromptHasPrefix applies the HasPrefix predicate on the "system_prompt" field.
+func SystemPromptHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldSystemPrompt, v))
+}
+
+// SystemPromptHasSuffix applies the HasSuffix predicate on the "system_prompt" field.
+func SystemPromptHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldSystemPrompt, v))
+}
+
+// SystemPromptIsNil applies the IsNil predicate on the "system_prompt" field.
+func SystemPromptIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldSystemPrompt))
+}
+
+// SystemPromptNotNil applies the NotNil predicate on the "system_prompt" field.
+func SystemPromptNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldSystemPrompt))
+}
+
+// SystemPromptEqualFold applies the EqualFold predicate on the "system_prompt" field.
+func SystemPromptEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldSystemPrompt, v))
+}
+
+// SystemPromptContainsFold applies the ContainsFold predicate on the "system_prompt" field.
+func SystemPromptContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldSystemPrompt, v))
+}
+
+// AgentFallbackEnabledEQ applies the EQ predicate on the "agent_fallback_enabled" field.
+func AgentFallbackEnabledEQ(v bool) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAgentFallbackEnabled, v))
+}
+
+// AgentFallbackEnabledNEQ applies the NEQ predicate on the "agent_fallback_enabled" field.
+func AgentFallbackEnabledNEQ(v bool) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldAgentFallbackEnabled, v))
+}
+
+// AgentFallbackModelIDEQ applies the EQ predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDEQ(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDNEQ applies the NEQ predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDNEQ(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDIn applies the In predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDIn(vs ...uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldIn(FieldAgentFallbackModelID, vs...))
+}
+
+// AgentFallbackModelIDNotIn applies the NotIn predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDNotIn(vs ...uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldAgentFallbackModelID, vs...))
+}
+
+// AgentFallbackModelIDGT applies the GT predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDGT(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldGT(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDGTE applies the GTE predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDGTE(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDLT applies the LT predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDLT(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldLT(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDLTE applies the LTE predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDLTE(v uuid.UUID) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldAgentFallbackModelID, v))
+}
+
+// AgentFallbackModelIDIsNil applies the IsNil predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldAgentFallbackModelID))
+}
+
+// AgentFallbackModelIDNotNil applies the NotNil predicate on the "agent_fallback_model_id" field.
+func AgentFallbackModelIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldAgentFallbackModelID))
 }
 
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.

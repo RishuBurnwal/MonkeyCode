@@ -8,12 +8,10 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// TeamImageHandler 团队镜像处理器
 type TeamImageHandler struct {
 	usecase domain.TeamImageUsecase
 }
 
-// NewTeamImageHandler 创建团队镜像处理器
 func NewTeamImageHandler(i *do.Injector) (*TeamImageHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	auth := do.MustInvoke[*middleware.AuthMiddleware](i)
@@ -33,17 +31,10 @@ func NewTeamImageHandler(i *do.Injector) (*TeamImageHandler, error) {
 	return h, nil
 }
 
-// List 获取团队镜像列表
 //
-//	@Summary		获取团队镜像列表
-//	@Description	获取团队镜像列表
-//	@Tags			【Team 管理员】镜像管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Success		200	{object}	web.Resp{data=domain.ListTeamImagesResp}	"成功"
-//	@Failure		401	{object}	web.Resp									"未授权"
-//	@Failure		500	{object}	web.Resp									"服务器内部错误"
 //	@Router			/api/v1/teams/images [get]
 func (h *TeamImageHandler) List(c *web.Context) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -54,18 +45,10 @@ func (h *TeamImageHandler) List(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// Add 添加团队镜像
 //
-//	@Summary		添加团队镜像
-//	@Description	添加团队镜像
-//	@Tags			【Team 管理员】镜像管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			req	body		domain.AddTeamImageReq			true	"请求参数"
-//	@Success		200	{object}	web.Resp{data=domain.TeamImage}	"成功"
-//	@Failure		401	{object}	web.Resp						"未授权"
-//	@Failure		500	{object}	web.Resp						"服务器内部错误"
 //	@Router			/api/v1/teams/images [post]
 func (h *TeamImageHandler) Add(c *web.Context, req domain.AddTeamImageReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -76,19 +59,10 @@ func (h *TeamImageHandler) Add(c *web.Context, req domain.AddTeamImageReq) error
 	return c.Success(resp)
 }
 
-// Update 更新团队镜像
 //
-//	@Summary		更新团队镜像
-//	@Description	更新团队镜像
-//	@Tags			【Team 管理员】镜像管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			image_id	path		string							true	"镜像ID"
-//	@Param			req			body		domain.UpdateTeamImageReq		true	"请求参数"
-//	@Success		200			{object}	web.Resp{data=domain.TeamImage}	"成功"
-//	@Failure		401			{object}	web.Resp						"未授权"
-//	@Failure		500			{object}	web.Resp						"服务器内部错误"
 //	@Router			/api/v1/teams/images/{image_id} [put]
 func (h *TeamImageHandler) Update(c *web.Context, req domain.UpdateTeamImageReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -99,18 +73,10 @@ func (h *TeamImageHandler) Update(c *web.Context, req domain.UpdateTeamImageReq)
 	return c.Success(resp)
 }
 
-// Delete 删除团队镜像
 //
-//	@Summary		删除团队镜像
-//	@Description	删除团队镜像
-//	@Tags			【Team 管理员】镜像管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			image_id	path		string		true	"镜像ID"
-//	@Success		200			{object}	web.Resp{}	"成功"
-//	@Failure		401			{object}	web.Resp	"未授权"
-//	@Failure		500			{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/teams/images/{image_id} [delete]
 func (h *TeamImageHandler) Delete(c *web.Context, req domain.DeleteTeamImageReq) error {
 	teamUser := middleware.GetTeamUser(c)

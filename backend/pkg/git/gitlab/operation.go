@@ -17,7 +17,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// ParseProjectPath 从仓库 URL 解析出项目路径（path_with_namespace）
 func ParseProjectPath(repoURL string) (string, error) {
 	u, err := url.Parse(repoURL)
 	if err != nil {
@@ -34,7 +33,6 @@ func ParseProjectPath(repoURL string) (string, error) {
 
 func ptr[T any](v T) *T { return &v }
 
-// GetRepoDescription 获取仓库描述
 func (g *Gitlab) GetRepoDescription(ctx context.Context, token, repoURL string, isOAuth bool) (string, error) {
 	projectPath, err := ParseProjectPath(repoURL)
 	if err != nil {
@@ -51,7 +49,6 @@ func (g *Gitlab) GetRepoDescription(ctx context.Context, token, repoURL string, 
 	return project.Description, nil
 }
 
-// GetAuthorizedRepositories 获取 token 可访问的仓库列表
 func (g *Gitlab) GetAuthorizedRepositories(ctx context.Context, token string) ([]domain.AuthRepository, error) {
 	client, err := g.newClientWithToken(token, false)
 	if err != nil {
@@ -82,7 +79,6 @@ func (g *Gitlab) listProjects(ctx context.Context, client *gitlab.Client) ([]dom
 	return projectsToAuthRepos(all), nil
 }
 
-// listProjectsPage 服务端分页拉取单页项目，支持关键字搜索。
 func (g *Gitlab) listProjectsPage(ctx context.Context, client *gitlab.Client, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	opt := &gitlab.ListProjectsOptions{
 		ListOptions: gitlab.ListOptions{Page: int64(opts.Page), PerPage: int64(opts.Size)},
@@ -106,7 +102,6 @@ func (g *Gitlab) listProjectsPage(ctx context.Context, client *gitlab.Client, op
 	}, nil
 }
 
-// projectsToAuthRepos 把 GitLab 项目映射为统一的授权仓库结构。
 func projectsToAuthRepos(projects []*gitlab.Project) []domain.AuthRepository {
 	out := make([]domain.AuthRepository, 0, len(projects))
 	for _, p := range projects {
@@ -123,7 +118,6 @@ func projectsToAuthRepos(projects []*gitlab.Project) []domain.AuthRepository {
 	return out
 }
 
-// ListBranches 获取仓库分支列表
 func (g *Gitlab) ListBranches(ctx context.Context, token, projectPath string, isOAuth bool, page, perPage int) ([]*BranchInfo, error) {
 	client, err := g.newClientWithToken(token, isOAuth)
 	if err != nil {
@@ -143,7 +137,6 @@ func (g *Gitlab) ListBranches(ctx context.Context, token, projectPath string, is
 	return result, nil
 }
 
-// GetRepoTree 获取仓库文件树
 func (g *Gitlab) GetRepoTree(ctx context.Context, token, projectPath, ref, path string, recursive bool, isOAuth bool) (*GetRepoTreeResp, error) {
 	if ref == "" {
 		ref = "HEAD"
@@ -213,7 +206,6 @@ func gitlabModeToInt(entryType, mode string) int {
 	return 1
 }
 
-// GetBlob 获取单文件内容
 func (g *Gitlab) GetBlob(ctx context.Context, token, projectPath, ref, path string, isOAuth bool) (*GetBlobResp, error) {
 	client, err := g.newClientWithToken(token, isOAuth)
 	if err != nil {
@@ -244,7 +236,6 @@ func (g *Gitlab) GetBlob(ctx context.Context, token, projectPath, ref, path stri
 	}, nil
 }
 
-// GetGitLogs 获取提交历史
 func (g *Gitlab) GetGitLogs(ctx context.Context, token, projectPath, ref, path string, limit, offset int, isOAuth bool) (*GetGitLogsResp, error) {
 	client, err := g.newClientWithToken(token, isOAuth)
 	if err != nil {
@@ -299,7 +290,6 @@ func (g *Gitlab) GetGitLogs(ctx context.Context, token, projectPath, ref, path s
 	}, nil
 }
 
-// GetRepoArchive 获取仓库压缩包
 func (g *Gitlab) GetRepoArchive(ctx context.Context, token, projectPath, ref string, isOAuth bool) (*GetRepoArchiveResp, error) {
 	client, err := g.newClientWithToken(token, isOAuth)
 	if err != nil {
@@ -326,7 +316,6 @@ func (g *Gitlab) GetRepoArchive(ctx context.Context, token, projectPath, ref str
 	}, nil
 }
 
-// DeleteWebhookByURL 根据 webhook URL 精确匹配删除 GitLab 项目上的 webhook
 func (g *Gitlab) DeleteWebhookByURL(ctx context.Context, token, repoURL, webhookURL string, isOAuth bool) error {
 	projectPath, err := ParseProjectPath(repoURL)
 	if err != nil {
@@ -361,7 +350,6 @@ func (g *Gitlab) DeleteWebhookByURL(ctx context.Context, token, repoURL, webhook
 	return nil
 }
 
-// CreateProjectWebhook 在 GitLab 项目上注册 webhook
 func (g *Gitlab) CreateProjectWebhook(ctx context.Context, token, repoURL, webhookURL, secretToken string, isOAuth bool) error {
 	projectPath, err := ParseProjectPath(repoURL)
 	if err != nil {
@@ -395,12 +383,10 @@ func isBinaryContent(content []byte) bool {
 	return bytes.Contains(check, []byte{0})
 }
 
-// UserInfo 实现 GitPlatformClient 接口
 func (g *Gitlab) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	return g.GetUserInfoByPAT(ctx, token)
 }
 
-// Repositories 实现 GitPlatformClient 接口
 func (g *Gitlab) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	client, err := g.newClientWithToken(opts.Token, opts.IsOAuth)
 	if err != nil {
@@ -416,7 +402,6 @@ func (g *Gitlab) Repositories(ctx context.Context, opts *domain.RepositoryOption
 	return &domain.RepositoryPage{Repositories: all}, nil
 }
 
-// Tree 实现 GitPlatformClient 接口
 func (g *Gitlab) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	resp, err := g.GetRepoTree(ctx, opts.Token, opts.Owner, opts.Ref, opts.Path, opts.Recursive, opts.IsOAuth)
 	if err != nil {
@@ -435,7 +420,6 @@ func (g *Gitlab) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.Ge
 	return &domain.GetRepoTreeResp{Entries: entries, SHA: resp.SHA}, nil
 }
 
-// Blob 实现 GitPlatformClient 接口
 func (g *Gitlab) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	resp, err := g.GetBlob(ctx, opts.Token, opts.Owner, opts.Ref, opts.Path, opts.IsOAuth)
 	if err != nil {
@@ -444,7 +428,6 @@ func (g *Gitlab) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.Ge
 	return &domain.GetBlobResp{Content: resp.Content, IsBinary: resp.IsBinary, Sha: resp.Sha, Size: resp.Size}, nil
 }
 
-// Logs 实现 GitPlatformClient 接口
 func (g *Gitlab) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
 	resp, err := g.GetGitLogs(ctx, opts.Token, opts.Owner, opts.Ref, opts.Path, opts.Limit, opts.Offset, opts.IsOAuth)
 	if err != nil {
@@ -466,7 +449,6 @@ func (g *Gitlab) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.Ge
 	return &domain.GetGitLogsResp{Count: resp.Count, Entries: entries}, nil
 }
 
-// Archive 实现 GitPlatformClient 接口
 func (g *Gitlab) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	resp, err := g.GetRepoArchive(ctx, opts.Token, opts.Owner, opts.Ref, opts.IsOAuth)
 	if err != nil {
@@ -475,7 +457,6 @@ func (g *Gitlab) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*dom
 	return &domain.GetRepoArchiveResp{ContentLength: resp.ContentLength, ContentType: resp.ContentType, Reader: resp.Reader}, nil
 }
 
-// Branches 实现 GitPlatformClient 接口
 func (g *Gitlab) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
 	projectPath := opts.Owner
 	if opts.Repo != "" {
@@ -492,12 +473,10 @@ func (g *Gitlab) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]
 	return result, nil
 }
 
-// DeleteWebhook 实现 GitPlatformClient 接口
 func (g *Gitlab) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	return g.DeleteWebhookByURL(ctx, opts.Token, opts.RepoURL, opts.WebhookURL, opts.IsOAuth)
 }
 
-// CreateWebhook 实现 GitPlatformClient 接口
 func (g *Gitlab) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	return g.CreateProjectWebhook(ctx, opts.Token, opts.RepoURL, opts.WebhookURL, opts.SecretToken, opts.IsOAuth)
 }

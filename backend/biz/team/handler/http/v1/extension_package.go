@@ -40,18 +40,18 @@ type importTeamExtensionPackageFormReq struct {
 	File *multipart.FileHeader `form:"file" validate:"required"`
 }
 
-// Import 上传团队扩展包
+// Import uploads a team extension package.
 //
-//	@Summary		上传团队扩展包
-//	@Description	上传团队扩展包并导入 Skills 和团队镜像记录
-//	@Tags			【Team 管理员】扩展包管理
+//	@Summary		Upload a team extension package
+//	@Description	Upload a team extension package and import Skills and team image records
+//	@Tags			[Team Admin] Extension package management
 //	@Accept			multipart/form-data
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			file	formData	file													true	"扩展包 zip"
-//	@Success		200		{object}	web.Resp{data=domain.ImportTeamExtensionPackageResp}	"成功"
-//	@Failure		401		{object}	web.Resp												"未授权"
-//	@Failure		500		{object}	web.Resp												"服务器内部错误"
+//	@Param			file	formData	file													true	"extension package zip"
+//	@Success		200		{object}	web.Resp{data=domain.ImportTeamExtensionPackageResp}	"Success"
+//	@Failure		401		{object}	web.Resp												"Unauthorized"
+//	@Failure		500		{object}	web.Resp												"Internal server error"
 //	@Router			/api/v1/teams/extension-packages [post]
 func (h *TeamExtensionPackageHandler) Import(c *web.Context, req importTeamExtensionPackageFormReq) error {
 	teamUser := middleware.GetTeamUser(c)

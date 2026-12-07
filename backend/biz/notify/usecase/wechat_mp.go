@@ -25,23 +25,20 @@ import (
 )
 
 const (
-	// wechatMPScenePrefix 是二维码 scene 的前缀，用于网关按前缀路由到对应后端
 	wechatMPScenePrefix     = "mcai:"
 	wechatMPBindScenePrefix = "wechat_mp_bind:"
 	wechatMPBindSceneTTL    = 5 * time.Minute
 )
 
-// WechatMPUsecaseImpl 微信公众号绑定业务实现
 type WechatMPUsecaseImpl struct {
 	db           *db.Client
 	wechatClient *msgpush.WechatClient
 	redis        *redis.Client
 	config       *config.Config
 	logger       *slog.Logger
-	kb           *kbqa.Client // 文本消息自动问答客户端，未配置 QA 时为 nil
+	kb           *kbqa.Client
 }
 
-// NewWechatMPUsecase 创建微信公众号绑定 usecase
 func NewWechatMPUsecase(i *do.Injector) (domain.WechatMPUsecase, error) {
 	cfg := do.MustInvoke[*config.Config](i)
 	logger := do.MustInvoke[*slog.Logger](i).With("module", "wechat_mp.usecase")
@@ -51,7 +48,6 @@ func NewWechatMPUsecase(i *do.Injector) (domain.WechatMPUsecase, error) {
 		kb = kbqa.NewClient(qa.BaseURL, qa.APIKey, qa.Model)
 		logger.Info("wechat mp qa: enabled", "base_url", qa.BaseURL, "model", qa.Model)
 	} else {
-		// 文本消息只会回固定文案。打清楚原因，避免"只回收到您的消息"无从排查。
 		logger.Warn("wechat mp qa: disabled, text messages reply with fixed text",
 			"enabled", cfg.Wechat.MP.QA.Enabled,
 			"base_url_set", cfg.Wechat.MP.QA.BaseURL != "",
@@ -68,7 +64,6 @@ func NewWechatMPUsecase(i *do.Injector) (domain.WechatMPUsecase, error) {
 	}, nil
 }
 
-// CreateBindQRCode 创建绑定二维码
 func (u *WechatMPUsecaseImpl) CreateBindQRCode(ctx context.Context, userID uuid.UUID) (*domain.BindQRCodeResp, error) {
 	sceneID := uuid.NewString()
 	scene := wechatMPScenePrefix + sceneID
@@ -92,7 +87,6 @@ func (u *WechatMPUsecaseImpl) CreateBindQRCode(ctx context.Context, userID uuid.
 	}, nil
 }
 
-// Unbind 解除绑定
 func (u *WechatMPUsecaseImpl) Unbind(ctx context.Context, userID uuid.UUID) error {
 	n, err := u.db.NotifyChannel.Update().
 		Where(
@@ -111,8 +105,6 @@ func (u *WechatMPUsecaseImpl) Unbind(ctx context.Context, userID uuid.UUID) erro
 	return nil
 }
 
-// HandleBindEvent 处理绑定事件（subscribe 带 scene 或 SCAN 事件）
-// scene 格式为 "mcai:{uuid}"，由 ExtractScene 从 EventKey 中提取
 func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpenID string) (string, error) {
 	if scene == "" {
 		return "", nil
@@ -127,7 +119,7 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 	userIDStr, err := u.redis.Get(ctx, redisKey).Result()
 	if err == redis.Nil {
 		u.logger.InfoContext(ctx, "wechat mp bind: scene expired or not found", "scene", scene, "openid", mpOpenID)
-		return "二维码已过期，请重新获取。", nil
+		return "The QR code has expired, please request a new one.", nil
 	}
 	if err != nil {
 		return "", fmt.Errorf("failed to get bind scene from redis: %w", err)
@@ -138,7 +130,6 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 		return "", fmt.Errorf("invalid user_id in bind scene: %w", err)
 	}
 
-	// 拿到 user_id 后 derive sub-logger，后续 bind 流程所有日志都带 user_id + openid
 	logger := u.logger.With("user_id", userID, "openid", mpOpenID)
 
 	var unionID string
@@ -179,7 +170,7 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 		_, err := u.db.NotifyChannel.Create().
 			SetOwnerID(userID).
 			SetOwnerType(consts.NotifyOwnerUser).
-			SetName("微信公众号").
+			SetName("WeChat official account").
 			SetKind(consts.NotifyChannelWechatMP).
 			SetWebhookURL("").
 			SetTargetID(mpOpenID).
@@ -187,9 +178,6 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 			SetEnabled(true).
 			Save(ctx)
 		if err != nil {
-			// 并发扫码：T1/T2 同时 Query 都看到无 → 都走 Create 路径。
-			// partial unique idx_notify_channels_wechat_mp_owner 会让后到的事务报 ConstraintError，
-			// 这里退化为重查后 Update，保证后到的回调也能完成绑定（target_id 覆盖为最新 openid）。
 			if !db.IsConstraintError(err) {
 				return "", fmt.Errorf("failed to create notify channel: %w", err)
 			}
@@ -217,7 +205,6 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 
 	logger.InfoContext(ctx, "wechat mp bind: success", "union_id", unionID)
 
-	// 拉用户名拼到回复里；查不到就用兜底文案，不阻断绑定流程。
 	userName := ""
 	if usr, err := u.db.User.Query().Where(user.IDEQ(userID)).Only(ctx); err != nil {
 		logger.WarnContext(ctx, "wechat mp bind: query user name failed", "error", err)
@@ -225,14 +212,12 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 		userName = usr.Name
 	}
 
-	// Nginx mirror 模式下 inline reply 会被丢弃，需要主动调微信 API 推一条模板消息兜底。
-	// 单后端部署关闭此开关，否则用户会收到两次"绑定成功"。
 	if u.config.Wechat.MP.MirrorMode {
 		bindMsg := &msgpush.TemplateMessage{
 			ToUser: mpOpenID,
 			Data: map[string]msgpush.TemplateMessageData{
-				"thing2": {Value: "绑定成功"},
-				"thing5": {Value: "您已成功绑定 MonkeyCode 通知，后续将收到任务进度提醒。"},
+				"thing2": {Value: "Binding successful"},
+				"thing5": {Value: "You have successfully bound MonkeyCode notifications and will receive task progress updates."},
 				"time3":  {Value: time.Now().Format("2006-01-02 15:04:05")},
 			},
 		}
@@ -241,10 +226,9 @@ func (u *WechatMPUsecaseImpl) HandleBindEvent(ctx context.Context, scene, mpOpen
 		}
 	}
 
-	return fmt.Sprintf("已绑定 MonkeyCode 账号 “%s”，你将在这里收到任务执行通知", userName), nil
+	return fmt.Sprintf("Bound MonkeyCode account \"%s\". You will receive task notifications here", userName), nil
 }
 
-// HandleUnsubscribe 处理取消关注事件
 func (u *WechatMPUsecaseImpl) HandleUnsubscribe(ctx context.Context, mpOpenID string) error {
 	now := time.Now()
 
@@ -278,38 +262,30 @@ func (u *WechatMPUsecaseImpl) HandleUnsubscribe(ctx context.Context, mpOpenID st
 	return nil
 }
 
-// 文本自动问答相关常量
 const (
-	// wechatMPQAMsgDedupTTL 同一条用户消息（MsgId）只处理一次的去重 TTL
 	wechatMPQAMsgDedupTTL = 3 * time.Minute
-	// wechatMPQASyncWait 同步等待答案的最长时间，给微信 5s 被动回复超时留余量
 	wechatMPQASyncWait = 3800 * time.Millisecond
-	// wechatMPAnswerMaxRunes 答案最大字符数（微信文本上限约 2048 字节，按中文 3 字节留余量）
 	wechatMPAnswerMaxRunes = 600
-	// wechatMPQARatePerMin 单个用户每分钟最多触发的问答次数，防刷量/控成本
 	wechatMPQARatePerMin = 10
 )
 
-// HandleTextMessage 处理用户文本消息。详见 domain.WechatMPUsecase 接口注释。
 func (u *WechatMPUsecaseImpl) HandleTextMessage(ctx context.Context, msgID int64, mpOpenID, content string) (string, error) {
 	if !u.config.Wechat.MP.QA.Enabled || u.kb == nil {
-		return "收到您的消息", nil
+		return "Message received", nil
 	}
 	content = strings.TrimSpace(content)
 	if content == "" {
-		return "收到您的消息", nil
+		return "Message received", nil
 	}
 
-	// 按 MsgId 去重：微信重试或用户连点时只让首次请求真正处理
 	dedupKey := fmt.Sprintf("wechat:mp:qa:msg:%d", msgID)
 	first, err := u.redis.SetNX(ctx, dedupKey, "1", wechatMPQAMsgDedupTTL).Result()
 	if err != nil {
 		u.logger.WarnContext(ctx, "wechat mp qa: dedup setnx failed, proceeding", "error", err)
 	} else if !first {
-		return "", nil // 重复，交给上层回 success
+		return "", nil
 	}
 
-	// 限流：单用户每分钟最多 wechatMPQARatePerMin 次，防刷量/控成本
 	rlKey := fmt.Sprintf("wechat:mp:qa:rl:%s", mpOpenID)
 	cnt, err := u.redis.Incr(ctx, rlKey).Result()
 	if err != nil {
@@ -320,13 +296,12 @@ func (u *WechatMPUsecaseImpl) HandleTextMessage(ctx context.Context, msgID int64
 		}
 		if cnt > wechatMPQARatePerMin {
 			u.logger.InfoContext(ctx, "wechat mp qa: rate limited", "openid", mpOpenID, "count", cnt)
-			return "消息太频繁啦，请稍等一会儿再问我～", nil
+			return "You are sending messages too frequently. Please wait a moment and ask again.", nil
 		}
 	}
 
 	logger := u.logger.With("openid", mpOpenID, "msg_id", msgID)
 
-	// 后台查询：用独立 ctx（请求 ctx 在被动回复返回后会被取消），结果写入带缓冲 channel
 	resultCh := make(chan string, 1)
 	go func() {
 		bg, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -334,31 +309,27 @@ func (u *WechatMPUsecaseImpl) HandleTextMessage(ctx context.Context, msgID int64
 		ans, err := u.kb.Ask(bg, content)
 		if err != nil {
 			logger.ErrorContext(bg, "wechat mp qa: ask failed", "error", err)
-			ans = "抱歉，我暂时没查到答案，请稍后再问我一次～"
+			ans = "Sorry, I could not find an answer. Please ask me again later."
 		}
 		resultCh <- truncateRunes(ans, wechatMPAnswerMaxRunes)
 	}()
 
-	// 同步窗口内拿到答案就直接被动回复（单气泡秒回）；超时则转客服消息补发
 	select {
 	case ans := <-resultCh:
 		return ans, nil
 	case <-time.After(wechatMPQASyncWait):
 		go func() {
-			ans := <-resultCh // 带缓冲，必到
+			ans := <-resultCh
 			bg, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 			defer cancel()
 			if err := u.wechatClient.SendCustomTextMessage(bg, mpOpenID, ans); err != nil {
 				logger.ErrorContext(bg, "wechat mp qa: push answer via custom message failed", "error", err)
 			}
 		}()
-		return "正在为你查询 MonkeyCode 知识库，请稍候，马上回复你 🐒", nil
+		return "Looking this up in the MonkeyCode knowledge base. I will reply shortly.", nil
 	}
 }
 
-// truncateRunes 按字符截断，超长末尾加省略号。
-// 为避免把 URL/单词截成两半（半截 URL 点不了），若截断点正处在词中间，
-// 回退到最近的空白处（最多回退 200 字，找不到则按原位截断）。
 func truncateRunes(s string, max int) string {
 	r := []rune(s)
 	if len(r) <= max {
@@ -376,9 +347,6 @@ func truncateRunes(s string, max int) string {
 	return strings.TrimRight(string(r[:cut]), " \t\n") + "…"
 }
 
-// ExtractScene 从 EventKey 中提取 scene 值
-// subscribe 事件的 EventKey 格式: qrscene_mcai:{uuid}
-// SCAN 事件的 EventKey 格式: mcai:{uuid}
 func ExtractScene(eventKey string, isSubscribe bool) string {
 	if isSubscribe {
 		return strings.TrimPrefix(eventKey, "qrscene_")

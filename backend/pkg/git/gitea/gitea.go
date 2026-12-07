@@ -1,4 +1,3 @@
-// Package gitea 提供 Gitea 客户端功能
 package gitea
 
 import (
@@ -13,13 +12,11 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// Gitea 客户端
 type Gitea struct {
 	logger  *slog.Logger
 	baseURL string
 }
 
-// NewGitea 创建 Gitea 客户端
 func NewGitea(logger *slog.Logger, baseURL string) *Gitea {
 	if baseURL == "" {
 		baseURL = "https://gitea.com"
@@ -31,7 +28,6 @@ func NewGitea(logger *slog.Logger, baseURL string) *Gitea {
 	}
 }
 
-// ParseRepoPath 从仓库 URL 解析出 owner/repo
 func ParseRepoPath(repoURL string) (owner, repo string, err error) {
 	return parseGiteaRepoPath(repoURL)
 }
@@ -59,7 +55,6 @@ type giteaUserResponse struct {
 	HTMLURL   string `json:"html_url"`
 }
 
-// GetRepoInfoByPAT 根据 PAT 获取仓库信息
 func (g *Gitea) GetRepoInfoByPAT(ctx context.Context, baseURL, token string, repoURL string) (*GiteaRepository, error) {
 	owner, repo, err := parseGiteaRepoPath(repoURL)
 	if err != nil {
@@ -77,7 +72,6 @@ func (g *Gitea) GetRepoInfoByPAT(ctx context.Context, baseURL, token string, rep
 	return &repository, nil
 }
 
-// CheckPATWithBaseURL 校验 PAT 是否能访问对应仓库（带 baseURL 参数）
 func (g *Gitea) CheckPATWithBaseURL(ctx context.Context, baseURL, token string, repoURL string) (bool, *domain.BindRepository, error) {
 	repo, err := g.GetRepoInfoByPAT(ctx, baseURL, token, repoURL)
 	if err != nil {
@@ -104,7 +98,6 @@ func (g *Gitea) CheckPATWithBaseURL(ctx context.Context, baseURL, token string, 
 	return false, nil, fmt.Errorf("token has no access to this repository")
 }
 
-// GetUserInfoByPAT 根据 PAT 获取用户信息
 func (g *Gitea) GetUserInfoByPAT(ctx context.Context, baseURL, token string) (*domain.PlatformUserInfo, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/api/v1/user", nil)
 	if err != nil {
@@ -128,7 +121,6 @@ func (g *Gitea) GetUserInfoByPAT(ctx context.Context, baseURL, token string) (*d
 	}, nil
 }
 
-// GiteaRepository Gitea 仓库信息
 type GiteaRepository struct {
 	ID          int64             `json:"id"`
 	Name        string            `json:"name"`
@@ -140,7 +132,6 @@ type GiteaRepository struct {
 	Permissions *GiteaPermissions `json:"permissions"`
 }
 
-// GiteaPermissions Gitea 仓库权限
 type GiteaPermissions struct {
 	Admin bool `json:"admin"`
 	Push  bool `json:"push"`

@@ -1,0 +1,26 @@
+{
+  "session_cookie": {
+    "name": "monkeycode_ai_session",
+    "domain": "localhost",
+    "path": "/",
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax",
+    "expires": 1798835064.89615
+  },
+  "login_no_captcha": {
+    "status": 403,
+    "body": "{\"code\":403,\"message\":\"message \\\"err-forbidden\\\" not found in language \\\"zh\\\" [trace_id: 00e50c6a1f97758c59a6a773199fd176]\"}\n"
+  },
+  "cors": {
+    "status": 204,
+    "headers": {
+      "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE"
+    },
+    "body": ""
+  },
+  "host_install_unauth": {
+    "status": 200,
+    "body": "{\"code\":10203,\"message\":\"message \\\"err-invalid-token\\\" not found in language \\\"zh\\\" [trace_id: 4e33cdeb8a492c6345a31c963047ec13]\"}\n"
+  }
+}

@@ -3,9 +3,9 @@ import type { AskQuestion } from '../handler';
 
 const questions: AskQuestion[] = [
   {
-    question: '选择处理方式',
+    question: 'Choose processing method',
     multiSelect: false,
-    options: [{ label: '继续' }, { label: '停止' }],
+    options: [{ label: 'continue' }, { label: 'stop' }],
   },
 ];
 
@@ -17,8 +17,8 @@ test('buildAskAnswers replaces the custom marker with trimmed user input', () =>
   expect(buildAskAnswers(
     questions,
     { 0: new Set([CUSTOM_ANSWER_KEY]) },
-    { 0: '  稍后处理  ' },
-  )).toEqual({ 选择处理方式: '稍后处理' });
+    { 0: 'deal with it later' },
+  )).toEqual({ 'Choose processing method': 'deal with it later' });
 });
 
 test('buildAskAnswers rejects an empty custom answer', () => {

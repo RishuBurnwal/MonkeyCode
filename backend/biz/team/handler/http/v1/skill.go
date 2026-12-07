@@ -1,6 +1,3 @@
-// Package v1 — 团队管理员 skill 管理 HTTP 入口。契约对齐 main 上的
-// /api/v1/teams/skills/* 5 端点(对前端透明),底层换成 agent_skill bare repo
-// 模型(scope_type=team, source_type=bare)。
 package v1
 
 import (
@@ -60,16 +57,10 @@ type addTeamSkillPackageFormReq struct {
 	File            *multipart.FileHeader `form:"file" validate:"required"`
 }
 
-// List 团队 Skill 列表
 //
-//	@Summary	获取团队 Skill 列表
-//	@Tags		【Team 管理员】Skill 管理
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
-//	@Success	200	{object}	web.Resp{data=domain.ListTeamSkillsResp}	"成功"
-//	@Failure	401	{object}	web.Resp									"未授权"
-//	@Failure	500	{object}	web.Resp									"服务器内部错误"
 //	@Router		/api/v1/teams/skills [get]
 func (h *TeamSkillHandler) List(c *web.Context) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -80,17 +71,10 @@ func (h *TeamSkillHandler) List(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// Add 通过 JSON 添加(content 字段为 SKILL.md 全文)
 //
-//	@Summary	添加团队 Skill (JSON)
-//	@Tags		【Team 管理员】Skill 管理
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
-//	@Param		req	body		domain.AddTeamSkillReq			true	"请求参数"
-//	@Success	200	{object}	web.Resp{data=domain.TeamSkill}	"成功"
-//	@Failure	401	{object}	web.Resp						"未授权"
-//	@Failure	500	{object}	web.Resp						"服务器内部错误"
 //	@Router		/api/v1/teams/skills [post]
 func (h *TeamSkillHandler) Add(c *web.Context, req domain.AddTeamSkillReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -101,23 +85,10 @@ func (h *TeamSkillHandler) Add(c *web.Context, req domain.AddTeamSkillReq) error
 	return c.Success(resp)
 }
 
-// AddPackage multipart 上传 zip
 //
-//	@Summary	添加团队 Skill (multipart zip)
-//	@Tags		【Team 管理员】Skill 管理
 //	@Security	MonkeyCodeAITeamAuth
 //	@Accept		multipart/form-data
 //	@Produce	json
-//	@Param		name			formData	string							true	"Skill 名称"
-//	@Param		description		formData	string							true	"Skill 描述"
-//	@Param		tags			formData	string							false	"JSON 字符串数组"
-//	@Param		content			formData	string							false	"SKILL.md 原文(可选)"
-//	@Param		group_ids		formData	string							false	"JSON 字符串数组"
-//	@Param		skill_md_path	formData	string							false	"zip 内 SKILL.md 路径"
-//	@Param		file			formData	file							true	"Skill zip 包"
-//	@Success	200				{object}	web.Resp{data=domain.TeamSkill}	"成功"
-//	@Failure	401				{object}	web.Resp						"未授权"
-//	@Failure	500				{object}	web.Resp						"服务器内部错误"
 //	@Router		/api/v1/teams/skills/package [post]
 func (h *TeamSkillHandler) AddPackage(c *web.Context, req addTeamSkillPackageFormReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -154,19 +125,11 @@ func (h *TeamSkillHandler) AddPackage(c *web.Context, req addTeamSkillPackageFor
 	return c.Success(resp)
 }
 
-// Update 更新团队 Skill
 //
-//	@Summary		更新团队 Skill
-//	@Description	请求参数的 content 非空时，后端将 SKILL.md 重新打包上传 OSS 并创建新的 agent_skill_versions 并切到 active version 到新版本，否则仅更新当前版本的 description / tags / is_force_delivery / group_ids
-//	@Tags			【Team 管理员】Skill 管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
 //	@Param			skill_id	path		string							true	"Skill ID"
-//	@Param			req			body		domain.UpdateTeamSkillReq		true	"请求参数"
-//	@Success		200			{object}	web.Resp{data=domain.TeamSkill}	"成功"
-//	@Failure		401			{object}	web.Resp						"未授权"
-//	@Failure		500			{object}	web.Resp						"服务器内部错误"
 //	@Router			/api/v1/teams/skills/{skill_id} [put]
 func (h *TeamSkillHandler) Update(c *web.Context, req domain.UpdateTeamSkillReq) error {
 	teamUser := middleware.GetTeamUser(c)
@@ -177,18 +140,11 @@ func (h *TeamSkillHandler) Update(c *web.Context, req domain.UpdateTeamSkillReq)
 	return c.Success(resp)
 }
 
-// Delete 删除团队 Skill (软删 agent_skill 行,bare repo 本体不动)
 //
-//	@Summary		删除团队 Skill
-//	@Description	从本团队 skill repo 中软删所选 agent skill
-//	@Tags			【Team 管理员】Skill 管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
 //	@Param			skill_id	path		string		true	"Skill ID"
-//	@Success		200			{object}	web.Resp	"成功"
-//	@Failure		401			{object}	web.Resp	"未授权"
-//	@Failure		500			{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/teams/skills/{skill_id} [delete]
 func (h *TeamSkillHandler) Delete(c *web.Context, req domain.DeleteTeamSkillReq) error {
 	teamUser := middleware.GetTeamUser(c)

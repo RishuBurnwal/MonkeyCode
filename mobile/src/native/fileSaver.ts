@@ -10,12 +10,11 @@ export function isNativeFileSaverAvailable(): boolean {
   return Platform.OS === 'android' && typeof NativeFileSaver?.saveFile === 'function';
 }
 
-/** 打开 Android 系统“创建文档”界面，并把应用缓存文件复制到用户选择的位置。取消时返回 null。 */
 export async function saveFileToDevice(
   sourceUri: string,
   suggestedName: string,
   mimeType: string,
 ): Promise<string | null> {
-  if (!isNativeFileSaverAvailable()) throw new Error('系统保存功能不可用');
+  if (!isNativeFileSaverAvailable()) throw new Error('The system save feature is unavailable');
   return NativeFileSaver!.saveFile(sourceUri, suggestedName, mimeType);
 }

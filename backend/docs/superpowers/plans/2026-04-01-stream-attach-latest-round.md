@@ -1,127 +1,85 @@
-# Stream Attach 最新论次 Implementation Plan
+# Stream Attach Latest Comments Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 让 `mode=attach` 严格只返回最新一个论次，并在该论次结束后自动关闭 WebSocket。
+**Goal:** Let `mode=attach` strictly only return the latest discussion, and automatically close the WebSocket after the discussion ends.
 
-**Architecture:** 在 Loki 侧补齐“历史窗口查询”能力，并把最新论次起点固定为最近一个 `user-input`。`TaskHandler.attachStream` 基于明确的历史窗口做回放，再按需拼接 `TaskLive` 实时流，避免复用 `loki.Tail()` 的混合历史/实时语义。
+**Architecture:** Complete the "History Window Query" capability on the Loki side, and fix the latest discussion starting point to the latest `user-input`. `TaskHandler.attachStream` performs playback based on a clear historical window, and then splices the `TaskLive` real-time stream on demand to avoid reusing the mixed history/real-time semantics of `loki.Tail()`.
 
 **Tech Stack:** Go, Loki HTTP query_range, coder/websocket, TaskLive WebSocket
 
----
-
-### Task 1: 固化 attach 起点规则
+---### Task 1: Solidify the attach starting point rules
 
 **Files:**
 - Modify: `pkg/loki/client.go`
 - Test: `pkg/loki/client_test.go`
 
-- [ ] **Step 1: 写失败测试，覆盖最近 user-input 起点的两种判定**
-
-```go
+- [ ] **Step 1: Write a failure test to cover the two determinations of the latest user-input starting point**```go
 func TestFindLatestRoundStart(t *testing.T) {
-    // case 1: 返回最近一个 user-input
-    // case 2: 没有 user-input 时返回任务创建时间
+    // case 1: Return the latest user-input
+    // case 2: When there is no user-input, return the task creation time
 }
-```
-
-- [ ] **Step 2: 运行测试确认失败**
+```- [ ] **Step 2: Run test to confirm failure**
 
 Run: `go test ./pkg/loki -run TestFindLatestRoundStart`
-Expected: FAIL，提示缺少对应实现
-
-- [ ] **Step 3: 在 Loki 客户端实现 attach 起点辅助函数**
-
-```go
+Expected: FAIL, prompting that the corresponding implementation is missing- [ ] **Step 3: Implement the attach starting point auxiliary function on the Loki client**```go
 func (c *Client) FindLatestRoundStart(ctx context.Context, taskID string, taskCreatedAt, end time.Time) (time.Time, error)
-```
-
-- [ ] **Step 4: 运行测试确认通过**
-
-Run: `go test ./pkg/loki -run TestFindLatestRoundStart`
-Expected: PASS
-
-### Task 2: 固化 attach 历史窗口只回放最新一论
+```- [ ] **Step 4: Run the test to confirm it passed**Run: `go test ./pkg/loki -run TestFindLatestRoundStart`
+Expected: PASS### Task 2: Solidify the attach history window to play back only the latest comment
 
 **Files:**
 - Modify: `pkg/loki/client.go`
 - Test: `pkg/loki/client_test.go`
 
-- [ ] **Step 1: 写失败测试，覆盖历史窗口查询只返回区间内日志**
-
-```go
+- [ ] **Step 1: Write a failed test, covering the history window query and only returning logs within the interval**```go
 func TestQueryWindowByTaskID(t *testing.T) {
-    // 构造多论日志，查询最新论次窗口，只返回窗口内正序日志
+    // Construct multi-discussion logs, query the latest discussion window, and only return positive sequence logs in the window
 }
-```
-
-- [ ] **Step 2: 运行测试确认失败**
+```- [ ] **Step 2: Run test to confirm failure**
 
 Run: `go test ./pkg/loki -run TestQueryWindowByTaskID`
-Expected: FAIL，提示缺少窗口查询实现
-
-- [ ] **Step 3: 实现只读历史窗口的查询接口**
-
-```go
+Expected: FAIL, prompting that window query implementation is missing- [ ] **Step 3: Implement the query interface of the read-only history window**```go
 func (c *Client) QueryWindowByTaskID(ctx context.Context, taskID string, start, end time.Time) ([]LogEntry, error)
-```
-
-- [ ] **Step 4: 运行测试确认通过**
-
-Run: `go test ./pkg/loki -run TestQueryWindowByTaskID`
-Expected: PASS
-
-### Task 3: 修正 attachStream 的历史与实时拼接
+```- [ ] **Step 4: Run the test to confirm it passed**Run: `go test ./pkg/loki -run TestQueryWindowByTaskID`
+Expected: PASS### Task 3: Correct the history and real-time splicing of attachStream
 
 **Files:**
 - Modify: `biz/task/handler/v1/task.go`
 - Test: `biz/task/handler/v1/task_attach_test.go`
 
-- [ ] **Step 1: 写失败测试，覆盖 attach 已结束与运行中两种语义**
-
-```go
+- [ ] **Step 1: Write a failure test, covering the two semantics of attach ended and running**```go
 func TestReplayLatestRoundHistoryStopsWhenEnded(t *testing.T) {}
 func TestReplayLatestRoundHistoryKeepsStreamingWhenNotEnded(t *testing.T) {}
-```
+```- [ ] **Step 2: Run test to confirm failure**Run: `go test ./biz/task/handler/v1 -run 'TestReplayLatestRoundHistory|TestConsumeLiveStream'`
+Expected: FAIL, the old implementation cannot satisfy the latest sub-window semantics
 
-- [ ] **Step 2: 运行测试确认失败**
-
-Run: `go test ./biz/task/handler/v1 -run 'TestReplayLatestRoundHistory|TestConsumeLiveStream'`
-Expected: FAIL，旧实现无法满足最新论次窗口语义
-
-- [ ] **Step 3: 最小改造 attachStream**
-
-```go
+- [ ] **Step 3: Minimal modification attachStream**```go
 attachNow := time.Now()
 roundStart, err := h.loki.FindLatestRoundStart(...)
 ended := h.replayLatestRoundHistory(..., roundStart, attachNow)
 if !ended {
     h.consumeLiveStream(...)
 }
-```
-
-- [ ] **Step 4: 运行目标测试确认通过**
+```- [ ] **Step 4: Run the target test to confirm passing**
 
 Run: `go test ./biz/task/handler/v1 -run 'TestReplayLatestRoundHistory|TestConsumeLiveStream'`
 Expected: PASS
 
-### Task 4: 回归验证
+### Task 4: Regression verification
 
 **Files:**
 - Modify: `docs/superpowers/plans/2026-04-01-stream-attach-latest-round.md`
 
-- [ ] **Step 1: 运行相关测试**
+- [ ] **Step 1: Run relevant tests**
 
 Run: `go test ./pkg/loki ./biz/task/handler/v1`
 Expected: PASS
 
-- [ ] **Step 2: 更新计划状态与实施结果**
+- [ ] **Step 2: Update plan status and implementation results**Add a "Completed" mark and a brief implementation result to this document to indicate that the latest argument determination and attach history/real-time splicing have been fixed.
 
-在本文档中补充“已完成”标记和简短实施结果，说明最新论次判定与 attach 历史/实时拼接已修复。
+## Implementation results
 
-## 实施结果
-
-- 已将最新论次起点语义固定为最近一个 `user-input`；如果不存在，则退回任务创建时间。
-- 已将 `attach` 的历史阶段改为固定时间窗口查询，不再复用 `loki.Tail()` 的历史+实时混合语义。
-- 已在实时消费阶段跳过历史窗口截止时间之前的 chunk，避免历史回放与实时拼接重复发送。
-- 已补充 Loki 与 handler 的回归测试，并通过 `go test ./pkg/loki ./biz/task/handler/v1` 验证。
+- The latest start point semantics have been fixed to the latest `user-input`; if it does not exist, the task creation time will be returned.
+- The historical phase of `attach` has been changed to a fixed time window query, and the historical + real-time mixed semantics of `loki.Tail()` will no longer be reused.
+- Chunks before the historical window deadline have been skipped in the real-time consumption stage to avoid repeated transmission of historical playback and real-time splicing.
+- Regression testing of Loki and handler has been added and verified by `go test ./pkg/loki ./biz/task/handler/v1`.

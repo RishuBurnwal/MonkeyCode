@@ -1,8 +1,4 @@
-// Package cnb 提供腾讯 CNB (Cloud Native Build, cnb.cool) 客户端。
 //
-// 鉴权: HTTP Header `Authorization: Bearer <token>`, PAT 和 OAuth access_token 共用此格式。
-// 所有 OpenAPI 调用走 https://api.cnb.cool, 仓库以完整路径 slug (如 "cnb/test") 作为
-// {repo} 路径参数, 无需组织 ID。
 package cnb
 
 import (
@@ -21,16 +17,13 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// Cnb 客户端
 type Cnb struct {
 	client *request.Client
 	logger *slog.Logger
-	host   string // OpenAPI host, 如 api.cnb.cool
+	host   string
 	scheme string
 }
 
-// NewCnb 创建 CNB 客户端。
-//   - baseURL: OpenAPI 域名 (含 scheme), 空则使用默认 https://api.cnb.cool
 func NewCnb(baseURL string, logger *slog.Logger) *Cnb {
 	scheme, host := normalizeBase(baseURL, DefaultAPIHost)
 	return &Cnb{
@@ -41,7 +34,6 @@ func NewCnb(baseURL string, logger *slog.Logger) *Cnb {
 	}
 }
 
-// BaseURL 返回 OpenAPI base URL
 func (c *Cnb) BaseURL() string {
 	return c.scheme + "://" + c.host
 }
@@ -70,15 +62,12 @@ func normalizeBase(input, fallback string) (scheme, host string) {
 	return
 }
 
-// ParseRepoPath 从仓库 URL 解析出仓库 slug (owner/repo)。
 //
-// 支持以下形式:
 //
 //	https://cnb.cool/{owner}/{repo}.git
 //	https://cnb.cool/{owner}/{repo}
 //	git@cnb.cool:{owner}/{repo}.git
 //
-// owner 可以是多级 group (如 a/b/c), repo 是最后一段。
 func ParseRepoPath(repoURL string) (string, error) {
 	raw := strings.TrimSpace(repoURL)
 	raw = strings.TrimSuffix(raw, ".git")
@@ -86,7 +75,6 @@ func ParseRepoPath(repoURL string) (string, error) {
 		return "", fmt.Errorf("empty repo url")
 	}
 
-	// SSH 形式: git@host:owner/repo
 	if strings.HasPrefix(raw, "git@") {
 		at := strings.Index(raw, "@")
 		col := strings.Index(raw, ":")
@@ -111,7 +99,6 @@ func ParseRepoPath(repoURL string) (string, error) {
 	return path, nil
 }
 
-// repoSlug 由 owner/repo 组装仓库 slug。Tree/Blob/Logs/Branches 调用方传入 Owner + Repo。
 func repoSlug(owner, repo string) string {
 	owner = strings.Trim(strings.TrimSpace(owner), "/")
 	repo = strings.Trim(strings.TrimSpace(repo), "/")
@@ -127,9 +114,7 @@ func repoSlug(owner, repo string) string {
 	}
 }
 
-// CheckPAT 校验 token (PAT 或 OAuth access_token) 对指定仓库的可访问性。
 //
-// 通过 GET /{repo} 验证: 200 → 有权限, 4xx → 无权限或 token 失效。
 func (c *Cnb) CheckPAT(ctx context.Context, token, repoURL string) (bool, *domain.BindRepository, error) {
 	slug, err := ParseRepoPath(repoURL)
 	if err != nil {
@@ -157,7 +142,6 @@ func (c *Cnb) CheckPAT(ctx context.Context, token, repoURL string) (bool, *domai
 	}, nil
 }
 
-// getRepo GET /{repo} 获取仓库详情
 func (c *Cnb) getRepo(ctx context.Context, token, slug string) (*Repository, error) {
 	if slug == "" {
 		return nil, fmt.Errorf("cnb: empty repo slug")
@@ -171,9 +155,7 @@ func (c *Cnb) getRepo(ctx context.Context, token, slug string) (*Repository, err
 	return repo, nil
 }
 
-// UserInfo 实现 GitClienter 接口。
 //
-// GET /user 返回当前用户详情。
 func (c *Cnb) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	user, err := request.Get[User](c.client, ctx, "/user",
 		request.WithHeader(c.authHeader(token)))
@@ -188,9 +170,7 @@ func (c *Cnb) UserInfo(ctx context.Context, token string) (*domain.PlatformUserI
 	}, nil
 }
 
-// Repositories 列出当前 token 可访问的仓库 (按更新时间倒序)。
 //
-// GET /user/repos 翻页拉取, 上限 50 页 = 5000 个仓库。
 func (c *Cnb) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	result := make([]domain.AuthRepository, 0, 64)
 	page, perPage := 1, 100
@@ -236,7 +216,6 @@ func (c *Cnb) Repositories(ctx context.Context, opts *domain.RepositoryOptions) 
 	return &domain.RepositoryPage{Repositories: result}, nil
 }
 
-// rawRequest 透传 HTTP 调用, 用于 OpenAPI 的二进制响应 (Archive)。
 func (c *Cnb) rawRequest(ctx context.Context, method, fullURL, token string) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, method, fullURL, nil)
 	if err != nil {

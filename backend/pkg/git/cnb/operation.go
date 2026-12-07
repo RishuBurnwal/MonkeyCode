@@ -12,11 +12,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// Tree 实现 GitClienter 接口。
 //
-// GET /{repo}/-/git/contents/{file_path}?ref=... 当 file_path 为空时走 /{repo}/-/git/contents。
-// 返回 Content{type=tree, entries=[...]}; CNB OpenAPI 不支持 recursive 参数,
-// 调用方传 Recursive=true 时仅返回顶层(语义降级)。
 func (c *Cnb) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	slug := repoSlug(opts.Owner, opts.Repo)
 	if slug == "" {
@@ -61,10 +57,7 @@ func (c *Cnb) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRe
 	}, nil
 }
 
-// Blob 实现 GitClienter 接口。
 //
-// GET /{repo}/-/git/contents/{file_path}?ref=... 返回 Content{type=blob, content=base64}。
-// LFS 对象 (type=lfs) 暂不解引用, 直接返回空内容并标记 IsBinary。
 func (c *Cnb) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	slug := repoSlug(opts.Owner, opts.Repo)
 	if slug == "" {
@@ -105,14 +98,12 @@ func (c *Cnb) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBl
 			body = []byte(content.Content)
 		}
 	case "lfs":
-		// LFS 对象暂不下载, 返回空; 大小取 lfs_size
 		return &domain.GetBlobResp{
 			Sha:      content.SHA,
 			Size:     int(content.LFSSize),
 			IsBinary: true,
 		}, nil
 	default:
-		// tree / empty: 给个空响应
 		return &domain.GetBlobResp{
 			Sha:  content.SHA,
 			Size: int(content.Size),
@@ -127,7 +118,6 @@ func (c *Cnb) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBl
 	}, nil
 }
 
-// Logs 实现 GitClienter 接口。
 //
 // GET /{repo}/-/git/commits?sha=&page=&page_size=
 func (c *Cnb) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
@@ -230,9 +220,7 @@ func (c *Cnb) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGi
 	}, nil
 }
 
-// Archive 实现 GitClienter 接口。
 //
-// GET /{repo}/-/git/archive/{ref_with_path} 直接流式返回归档。
 func (c *Cnb) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	slug := repoSlug(opts.Owner, opts.Repo)
 	if slug == "" {
@@ -254,7 +242,6 @@ func (c *Cnb) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain
 	}, nil
 }
 
-// Branches 实现 GitClienter 接口。
 //
 // GET /{repo}/-/git/branches?page=&page_size=
 func (c *Cnb) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
@@ -300,17 +287,12 @@ func (c *Cnb) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*do
 	return result, nil
 }
 
-// CreateWebhook 实现 GitClienter 接口。
 //
-// CNB OpenAPI 暂未提供 webhook 管理接口, 「自动 review」对 CNB 不可用。
-// 调用方应在 buildAutoWebhookOpt 阶段直接拒绝 cnb 平台, 这里仅作为接口契约的兜底。
 func (c *Cnb) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	return fmt.Errorf("cnb webhook: not supported")
 }
 
-// DeleteWebhook 实现 GitClienter 接口。
 //
-// 同 CreateWebhook, no-op 返回 nil 让"解绑"动作不至于失败。
 func (c *Cnb) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	return nil
 }

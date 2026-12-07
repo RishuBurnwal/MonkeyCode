@@ -31,10 +31,10 @@ export function getAlipayScheme(): string {
 
 function ensureSupported() {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
-    throw new Error('当前平台不支持支付宝登录');
+    throw new Error('Alipay sign-in is not supported on this platform');
   }
   if (!NativeAlipayAuth?.authorize) {
-    throw new Error('当前安装包不支持支付宝登录，请安装最新版本');
+    throw new Error('This build does not support Alipay sign-in. Please install the latest version');
   }
 }
 
@@ -69,15 +69,15 @@ export async function authorizeAlipay(authInfo: string, requestId: string, expir
   ensureSupported();
   const cleanAuthInfo = authInfo.trim();
   const cleanRequestId = requestId.trim();
-  if (!cleanAuthInfo) throw new Error('未获取到支付宝授权参数');
-  if (!cleanRequestId) throw new Error('未获取到支付宝授权请求 ID');
+  if (!cleanAuthInfo) throw new Error('No Alipay authorization parameters received');
+  if (!cleanRequestId) throw new Error('No Alipay authorization request ID received');
 
   await savePendingRequest(cleanRequestId, expiresAt);
   try {
     const result = Platform.OS === 'ios'
       ? await NativeAlipayAuth!.authorize(cleanAuthInfo, getAlipayScheme())
       : await NativeAlipayAuth!.authorize(cleanAuthInfo);
-    if (!result?.code) throw new Error('未获取到支付宝授权码');
+    if (!result?.code) throw new Error('No Alipay authorization code received');
     return result;
   } catch (error) {
     await clearPendingAlipayAuthorization();
@@ -90,7 +90,6 @@ export async function consumePendingAlipayAuthorization(): Promise<(AlipayAuthRe
   const pending = await readPendingRequest();
   if (!pending) return null;
   try {
-    // 冷启动时 AppDelegate 可能比 React 页面稍早或稍晚收到支付宝回跳，短暂轮询消除竞态。
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const result = await NativeAlipayAuth.consumePendingResult();
       if (result?.code) return { ...result, requestId: pending.requestId };

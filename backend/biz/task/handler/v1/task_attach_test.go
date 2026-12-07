@@ -53,13 +53,13 @@ func TestBuildTaskStreamsFromLogEntriesKeepsStreamingWhenNotEnded(t *testing.T) 
 }
 
 func TestNormalizeUserInputDataWrapsLegacyText(t *testing.T) {
-	got := normalizeUserInputData([]byte("旧输入"))
-	assertUserInputPayload(t, got, "旧输入", []domain.TaskAttachment{})
+	got := normalizeUserInputData([]byte("old input"))
+	assertUserInputPayload(t, got, "old input", []domain.TaskAttachment{})
 }
 
 func TestNormalizeUserInputDataKeepsPayloadShape(t *testing.T) {
 	got := normalizeUserInputData([]byte(`{"content":"5paw6L6T5YWl","attachments":[{"url":"https://oss.example.com/temp/a.txt","filename":"a.txt"}]}`))
-	assertUserInputPayload(t, got, "新输入", []domain.TaskAttachment{{URL: "https://oss.example.com/temp/a.txt", Filename: "a.txt"}})
+	assertUserInputPayload(t, got, "new input", []domain.TaskAttachment{{URL: "https://oss.example.com/temp/a.txt", Filename: "a.txt"}})
 }
 
 func TestNormalizeUserInputDataKeepsLegacyPayloadAttachmentsWhenContentEmpty(t *testing.T) {
@@ -68,8 +68,8 @@ func TestNormalizeUserInputDataKeepsLegacyPayloadAttachmentsWhenContentEmpty(t *
 }
 
 func TestNormalizeUserInputDataConvertsPlaintextStoragePayloadToFrontendPayload(t *testing.T) {
-	got := normalizeUserInputData([]byte(`{"encoding":"plaintext","content":"继续处理","attachments":[{"url":"https://oss.example.com/temp/a.txt","filename":"a.txt"}]}`))
-	assertUserInputPayload(t, got, "继续处理", []domain.TaskAttachment{{URL: "https://oss.example.com/temp/a.txt", Filename: "a.txt"}})
+	got := normalizeUserInputData([]byte(`{"encoding":"plaintext","content":"Continue processing","attachments":[{"url":"https://oss.example.com/temp/a.txt","filename":"a.txt"}]}`))
+	assertUserInputPayload(t, got, "Continue processing", []domain.TaskAttachment{{URL: "https://oss.example.com/temp/a.txt", Filename: "a.txt"}})
 }
 
 func TestNormalizeUserInputDataKeepsPlaintextBase64LookingContent(t *testing.T) {
@@ -89,7 +89,7 @@ func TestWithInitialUserInputFallbackPrependsTaskContent(t *testing.T) {
 	handler := &TaskHandler{logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
 	entries := handler.withInitialUserInputFallback(&domain.Task{
 		ID:        taskID,
-		Content:   "创建任务",
+		Content:   "Create tasks",
 		CreatedAt: base.Unix(),
 	}, &tasklog.QueryLatestTurnResp{
 		Entries: []tasklog.Entry{{TaskID: taskID, TS: base.Add(time.Second), Event: "task-started"}},
@@ -101,7 +101,7 @@ func TestWithInitialUserInputFallbackPrependsTaskContent(t *testing.T) {
 	if entries[0].Event != string(consts.TaskStreamTypeUserInput) {
 		t.Fatalf("first event = %q, want user-input", entries[0].Event)
 	}
-	assertUserInputPayload(t, []byte(entries[0].Data), "创建任务", []domain.TaskAttachment{})
+	assertUserInputPayload(t, []byte(entries[0].Data), "Create tasks", []domain.TaskAttachment{})
 }
 
 func TestWithInitialUserInputFallbackSkipsEmptyTaskContent(t *testing.T) {
@@ -128,7 +128,7 @@ func TestWithInitialUserInputFallbackDoesNotDuplicateExistingUserInput(t *testin
 		TaskID: taskID,
 		TS:     base,
 		Event:  string(consts.TaskStreamTypeUserInput),
-		Data:   string(normalizeUserInputData([]byte("日志输入"))),
+		Data:   string(normalizeUserInputData([]byte("Log input"))),
 	}}
 
 	entries := handler.withInitialUserInputFallback(&domain.Task{
@@ -140,7 +140,7 @@ func TestWithInitialUserInputFallbackDoesNotDuplicateExistingUserInput(t *testin
 	if len(entries) != 1 {
 		t.Fatalf("len(entries) = %d, want 1", len(entries))
 	}
-	assertUserInputPayload(t, []byte(entries[0].Data), "日志输入", []domain.TaskAttachment{})
+	assertUserInputPayload(t, []byte(entries[0].Data), "Log input", []domain.TaskAttachment{})
 }
 
 func TestWithInitialUserInputFallbackSkipsNonFirstTurn(t *testing.T) {

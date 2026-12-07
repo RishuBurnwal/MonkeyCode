@@ -7,16 +7,11 @@ const DEFAULT_PAGE_SIZE = 20
 const SEARCH_DEBOUNCE_MS = 300
 
 interface UseIdentityReposOptions {
-  /** 仅当为 true 时才发起请求（如弹窗打开且已选中身份） */
   enabled?: boolean
   pageSize?: number
 }
 
 /**
- * useIdentityRepos 负责按 page/size/keyword 分页拉取某个 Git 身份下的仓库列表。
- * - keyword 走后端服务端过滤（防抖），改变 keyword 会重置回第 1 页；
- * - loadMore() 在 hasNext 时追加下一页；
- * - 仓库列表的展示/映射由调用方负责（这里只吐原始 DomainAuthRepository）。
  */
 export function useIdentityRepos(
   identityId: string | undefined,
@@ -31,10 +26,8 @@ export function useIdentityRepos(
   const [debouncedKeyword, setDebouncedKeyword] = useState("")
 
   const pageRef = useRef(1)
-  // 单调递增的请求序号，丢弃过期（乱序返回）的响应，避免快速输入/翻页时结果错乱
   const reqIdRef = useRef(0)
 
-  // keyword 防抖
   useEffect(() => {
     const id = setTimeout(() => setDebouncedKeyword(keyword.trim()), SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(id)
@@ -52,7 +45,7 @@ export function useIdentityRepos(
         { page, size: pageSize, keyword: kw || undefined, ...(flush ? { flush: true } : {}) },
         [identityId],
         (resp) => {
-          if (reqId !== reqIdRef.current) return // 过期响应，丢弃
+          if (reqId !== reqIdRef.current) return
           if (resp.code !== 0) {
             setLoading(false)
             setLoadingMore(false)
@@ -79,10 +72,9 @@ export function useIdentityRepos(
     [identityId, pageSize]
   )
 
-  // 身份 / 关键字 / enabled 变化时，重置并拉第 1 页
   useEffect(() => {
     if (!enabled || !identityId) {
-      reqIdRef.current++ // 使在途请求作废
+      reqIdRef.current++
       setRepos([])
       setHasNext(false)
       setTotal(0)
@@ -97,7 +89,6 @@ export function useIdentityRepos(
     fetchPage(pageRef.current + 1, debouncedKeyword, true)
   }, [loading, loadingMore, hasNext, debouncedKeyword, fetchPage])
 
-  // reload 重新从第 1 页拉取（flush=true 时强制刷新后端缓存）
   const reload = useCallback(
     (flush = false) => {
       fetchPage(1, debouncedKeyword, false, flush)

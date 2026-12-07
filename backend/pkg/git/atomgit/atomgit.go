@@ -1,8 +1,4 @@
-// Package atomgit 提供 atomgit (https://atomgit.com) 客户端。
 //
-// 鉴权: HTTP Header `Authorization: Bearer <token>`, PAT 和 OAuth access_token 共用此格式。
-// 所有 OpenAPI 调用走 https://api.atomgit.com + `/api/v5/` 前缀 (后端复用 GitCode/Gitee
-// 那套, 跟 docs.atomgit.com 上写的裸路径文档对不上)。仓库以 {owner}/{repo} 两段路径定位。
 package atomgit
 
 import (
@@ -21,16 +17,13 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// Atomgit 客户端
 type Atomgit struct {
 	client *request.Client
 	logger *slog.Logger
-	host   string // OpenAPI host, 如 api.atomgit.com
+	host   string
 	scheme string
 }
 
-// NewAtomgit 创建 atomgit 客户端。
-//   - baseURL: OpenAPI 域名 (含 scheme), 空则使用默认 https://api.atomgit.com
 func NewAtomgit(baseURL string, logger *slog.Logger) *Atomgit {
 	scheme, host := normalizeBase(baseURL, DefaultAPIHost)
 	return &Atomgit{
@@ -41,7 +34,6 @@ func NewAtomgit(baseURL string, logger *slog.Logger) *Atomgit {
 	}
 }
 
-// BaseURL 返回 OpenAPI base URL
 func (a *Atomgit) BaseURL() string {
 	return a.scheme + "://" + a.host
 }
@@ -70,9 +62,7 @@ func normalizeBase(input, fallback string) (scheme, host string) {
 	return
 }
 
-// ParseRepoPath 从仓库 URL 解析出 owner / repo。
 //
-// 支持以下形式:
 //
 //	https://atomgit.com/{owner}/{repo}.git
 //	https://atomgit.com/{owner}/{repo}
@@ -108,9 +98,7 @@ func splitOwnerRepo(path, raw string) (string, string, error) {
 	return parts[0], parts[1], nil
 }
 
-// CheckPAT 校验 token (PAT 或 OAuth access_token) 对指定仓库的可访问性。
 //
-// 通过 GET /api/v5/repos/{owner}/{repo} 验证。
 func (a *Atomgit) CheckPAT(ctx context.Context, token, repoURL string) (bool, *domain.BindRepository, error) {
 	owner, repo, err := ParseRepoPath(repoURL)
 	if err != nil {
@@ -156,9 +144,7 @@ func (a *Atomgit) getRepo(ctx context.Context, token, owner, repo string) (*Repo
 	return r, nil
 }
 
-// UserInfo 实现 GitClienter 接口。
 //
-// GET /api/v5/user 返回当前用户详情。
 func (a *Atomgit) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	user, err := a.fetchCurrentUser(ctx, token)
 	if err != nil {
@@ -172,7 +158,6 @@ func (a *Atomgit) UserInfo(ctx context.Context, token string) (*domain.PlatformU
 	}, nil
 }
 
-// fetchCurrentUser GET /api/v5/user, 内部复用
 func (a *Atomgit) fetchCurrentUser(ctx context.Context, token string) (*User, error) {
 	user, err := request.Get[User](a.client, ctx, APIPrefix+"/user",
 		request.WithHeader(a.authHeader(token)))
@@ -182,10 +167,7 @@ func (a *Atomgit) fetchCurrentUser(ctx context.Context, token string) (*User, er
 	return user, nil
 }
 
-// Repositories 列出当前 token 所属用户可访问的仓库。
 //
-// 走 GET /api/v5/user/repos (Gitee 风格, 拿当前 token 用户的全部仓库,
-// 包括所属组织的仓库)。上限 50 页 = 5000 个仓库。
 func (a *Atomgit) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	result := make([]domain.AuthRepository, 0, 64)
 	page, perPage := 1, 100
@@ -234,7 +216,6 @@ func (a *Atomgit) Repositories(ctx context.Context, opts *domain.RepositoryOptio
 	return &domain.RepositoryPage{Repositories: result}, nil
 }
 
-// rawRequest 透传 HTTP 调用, 用于二进制响应 (如归档下载)。
 func (a *Atomgit) rawRequest(ctx context.Context, method, fullURL, token string) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, method, fullURL, nil)
 	if err != nil {

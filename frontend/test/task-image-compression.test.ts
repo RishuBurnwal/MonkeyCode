@@ -11,7 +11,7 @@ const uploadSource = readFileSync(
   "utf8",
 );
 
-test("任务图片附件在实际上传阶段按规则压缩", () => {
+test("Task image attachments are compressed according to rules during the actual upload stage.", () => {
   assert.match(uploadSource, /const IMAGE_COMPRESS_MIN_SIZE_BYTES = 200 \* 1024/);
   assert.match(uploadSource, /const IMAGE_COMPRESS_QUALITY = 0\.6/);
   assert.match(uploadSource, /const IMAGE_COMPRESS_OUTPUT_TYPE = "image\/webp"/);

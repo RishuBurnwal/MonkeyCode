@@ -18,120 +18,79 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/ws"
 )
 
-// Control 任务控制流 WebSocket 端点
 //
-//	@Summary		任务控制流 WebSocket
-//	@Description	数据格式约定：当前仅支持文本帧透传。服务端将 Agent 的原始文本数据包装为如下结构返回给前端（对应 domain.TaskStream）：
 //	@Description	```json
 //	@Description	{ "type": "string", "data": "string", "kind": "string", "timestamp": 0 }
 //	@Description	```
-//	@Description	独立于 stream 的长生命周期 WebSocket 连接，用于处理 call/call-response（文件浏览、diff 查看等同步请求）。
-//	@Description	task 结束后连接不断开，仍可用于文件操作。
-//	@Description	支持同一 taskID 多 tab 并发连接。
 //	@Description
-//	@Description	## 上行消息
 //	@Description
-//	@Description	### Type=call, Kind=repo_file_diff — 获取文件 diff
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","unified":true,"context_lines":3}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","diff":"string","success":true,"error":"string?"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=repo_file_list — 列出目录文件
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","glob_pattern":"string?","include_hidden":false}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","files":[{"name":"string","path":"string","entry_mode":0,"size":0,"modified_at":0}],"success":true,"error":"string?"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=repo_read_file — 读取文件内容
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","offset":0,"length":0}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","path":"string","content":"bytes","total_size":0,"offset":0,"length":0,"is_truncated":false,"success":true,"error":"string?"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=repo_file_changes — 查询变更文件列表
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string"}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","changes":[{"path":"string","status":"string","additions":0,"deletions":0,"old_path":"string?"}],"branch":"string?","commit_hash":"string?","success":true,"error":"string?"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=port_forward_list — 获取端口转发列表
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string"}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","ports":[{"port":0,"status":"string","process":"string","forward_id":"string?","access_url":"string?","label":"string?","error_message":"string?","whitelist_ips":["string"]}]}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=restart — 重启任务
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","load_session":true}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"id":"uuid","request_id":"string?","success":true,"message":"string","session_id":"string"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=switch_model — 切换运行中任务模型
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","model_id":"uuid","load_session":true}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"id":"uuid","request_id":"string?","success":true,"message":"string","session_id":"string","model":{}}
 //	@Description	```
 //	@Description
-//	@Description	### Type=call, Kind=switch_agent_resources — 运行中更新任务 skill/plugin 列表
-//	@Description	请求 Data (全量声明当前所选，非增量)：
 //	@Description	```json
 //	@Description	{"request_id":"string","skill_ids":["uuid"],"plugin_ids":["uuid"]}
 //	@Description	```
-//	@Description	响应 Data:
 //	@Description	```json
 //	@Description	{"request_id":"string","success":true,"message":"string","session_id":"string"}
 //	@Description	```
 //	@Description
-//	@Description	### Type=sync-my-ip — 同步 Web 客户端真实 IP
-//	@Description	请求 Data:
 //	@Description	```json
 //	@Description	{"client_ip":"string"}
 //	@Description	```
 //	@Description
-//	@Description	## 下行消息
 //	@Description
-//	@Description	- Type=call-response: 同步请求响应（Kind 与请求一致）。失败时 Data 为:
 //	@Description	```json
 //	@Description	{"request_id":"string","success":false,"error":"string"}
 //	@Description	```
-//	@Description	- Type=task-event: 任务事件（从 TaskLive 订阅转发）
-//	@Description	- Type=ping: 心跳（无 Data）
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	query		string		true	"任务 ID"
-//	@Success		200	{object}	web.Resp{}	"成功"
-//	@Failure		500	{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/users/tasks/control [get]
 func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
 	user := middleware.GetUser(c)
@@ -150,13 +109,11 @@ func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
 
 	logger := h.logger.With("task_id", task.ID, "fn", "task.control")
 	taskID := task.ID.String()
-	// 连接建立：刷新空闲计时器
 	if vm := task.VirtualMachine; vm != nil {
 		if err := h.idleRefresher.KeepAwake(c.Request().Context(), vm.ID); err != nil {
 			logger.WarnContext(c.Request().Context(), "failed to refresh idle timers on connect", "error", err)
 		}
 
-		// VM 处于休眠状态时自动恢复
 		if vm.Status == taskflow.VirtualMachineStatusHibernated {
 			go func() {
 				if err := h.taskflow.VirtualMachiner().Resume(c.Request().Context(), &taskflow.ResumeVirtualMachineReq{
@@ -174,7 +131,6 @@ func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
 	h.controlConns.Add(taskID, wsConn)
 	defer func() {
 		h.controlConns.Remove(taskID, wsConn)
-		// 最后一个连接断开：刷新计时器（开始空闲倒计时）
 		if vm := task.VirtualMachine; vm != nil && !h.controlConns.Has(taskID) {
 			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 			defer cancel()
@@ -198,7 +154,6 @@ func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
 		return h.controlSubscribeTaskEvents(ctx, wsConn, logger, taskID)
 	})
 
-	// 定期刷新空闲计时器，保持 VM 活跃
 	if vm := task.VirtualMachine; vm != nil {
 		g.Go(func() error {
 			return h.controlKeepAlive(ctx, vm.ID)
@@ -211,7 +166,6 @@ func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
 	return nil
 }
 
-// controlPing 定期发送心跳保活
 func (h *TaskHandler) controlPing(ctx context.Context, wsConn *ws.WebsocketManager, taskID string) error {
 	ticker := time.NewTicker(10 * time.Second)
 	defer ticker.Stop()
@@ -229,7 +183,6 @@ func (h *TaskHandler) controlPing(ctx context.Context, wsConn *ws.WebsocketManag
 	}
 }
 
-// controlKeepAlive 定期刷新空闲计时器，防止 VM 被误判空闲
 func (h *TaskHandler) controlKeepAlive(ctx context.Context, vmID string) error {
 	if err := h.idleRefresher.KeepAwake(ctx, vmID); err != nil {
 		h.logger.WarnContext(ctx, "keepalive refresh failed", "vmID", vmID, "error", err)
@@ -249,7 +202,6 @@ func (h *TaskHandler) controlKeepAlive(ctx context.Context, vmID string) error {
 	}
 }
 
-// controlReadMessages 读取客户端消息并分发处理
 func (h *TaskHandler) controlReadMessages(ctx context.Context, wsConn *ws.WebsocketManager, logger *slog.Logger, user *domain.User, task *domain.Task) error {
 	for {
 		select {
@@ -279,7 +231,6 @@ func (h *TaskHandler) controlReadMessages(ctx context.Context, wsConn *ws.Websoc
 	}
 }
 
-// handleControlCall 处理 call 消息，调用 taskflow HTTP 接口并写回响应
 func (h *TaskHandler) handleControlCall(ctx context.Context, wsConn *ws.WebsocketManager, logger *slog.Logger, user *domain.User, task *domain.Task, m domain.TaskStream) {
 	taskID := task.ID.String()
 
@@ -404,8 +355,6 @@ func (h *TaskHandler) handleControlCall(ctx context.Context, wsConn *ws.Websocke
 	}
 }
 
-// controlSubscribeTaskEvents 订阅 TaskLive，转发 task-event 事件到 control 连接。
-// TaskLive 断开后自动重连，直到 ctx 取消。
 func (h *TaskHandler) controlSubscribeTaskEvents(ctx context.Context, wsConn *ws.WebsocketManager, logger *slog.Logger, taskID string) error {
 	for {
 		select {

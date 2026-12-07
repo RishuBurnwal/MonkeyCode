@@ -19,7 +19,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("Git 审查机器人页面和组件使用 consoleGitBot i18n key", () => {
+test("Git review bot pages and components use the consoleGitBot i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleGitBot\./);
@@ -34,11 +34,11 @@ test("Git 审查机器人页面和组件使用 consoleGitBot i18n key", () => {
   assert.match(sourceFiles.permissionDialog, /t\("consoleGitBot\.permission\.title"\)/);
 });
 
-test("Git 审查机器人提供中英文资源", () => {
-  assert.equal(cn.consoleGitBot.tabs.tasks, "审查任务");
+test("Git review robot provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleGitBot.tabs.tasks, en.consoleGitBot.tabs.tasks);
   assert.equal(en.consoleGitBot.tabs.tasks, "Review tasks");
-  assert.equal(cn.consoleGitBot.actions.create, "创建审查机器人");
+  assert.equal(cn.consoleGitBot.actions.create, en.consoleGitBot.actions.create);
   assert.equal(en.consoleGitBot.actions.create, "Create review bot");
-  assert.equal(cn.consoleGitBot.permission.title, "修改查看权限");
+  assert.equal(cn.consoleGitBot.permission.title, en.consoleGitBot.permission.title);
   assert.equal(en.consoleGitBot.permission.title, "Edit visibility permissions");
 });

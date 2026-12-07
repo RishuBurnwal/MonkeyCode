@@ -10,7 +10,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/cvt"
 )
 
-// TeamModelUsecase 团队模型配置业务逻辑接口
 type TeamModelUsecase interface {
 	Add(ctx context.Context, teamUser *TeamUser, req *AddTeamModelReq) (*TeamModel, error)
 	List(ctx context.Context, teamUser *TeamUser) (*ListTeamModelsResp, error)
@@ -20,7 +19,6 @@ type TeamModelUsecase interface {
 	CheckByConfig(ctx context.Context, req *CheckByConfigReq) (*CheckModelResp, error)
 }
 
-// TeamModelRepo 团队模型配置数据访问接口
 type TeamModelRepo interface {
 	List(ctx context.Context, teamID uuid.UUID) ([]*db.Model, error)
 	Get(ctx context.Context, teamID, modelID uuid.UUID) (*db.Model, error)
@@ -30,7 +28,6 @@ type TeamModelRepo interface {
 	UpdateCheckResult(ctx context.Context, id uuid.UUID, success bool, errMsg string) error
 }
 
-// TeamModel 团队模型配置信息
 type TeamModel struct {
 	ID               uuid.UUID            `json:"id"`
 	Provider         string               `json:"provider"`
@@ -50,7 +47,6 @@ type TeamModel struct {
 	IsHidden         bool                 `json:"is_hidden"`
 }
 
-// From 从数据库模型转换为领域模型
 func (t *TeamModel) From(src *db.Model) *TeamModel {
 	if src == nil {
 		return t
@@ -76,7 +72,6 @@ func (t *TeamModel) From(src *db.Model) *TeamModel {
 	return t
 }
 
-// AddTeamModelReq 添加团队模型配置请求
 type AddTeamModelReq struct {
 	Provider      string               `json:"provider" validate:"required"`
 	APIKey        string               `json:"api_key" validate:"required"`
@@ -89,12 +84,10 @@ type AddTeamModelReq struct {
 	SupportImage  *bool                `json:"support_image"`
 }
 
-// ListTeamModelsResp 获取团队模型配置列表响应
 type ListTeamModelsResp struct {
 	Models []*TeamModel `json:"models"`
 }
 
-// UpdateTeamModelReq 更新团队模型配置请求
 type UpdateTeamModelReq struct {
 	ModelID       uuid.UUID            `param:"model_id" validate:"required" json:"-" swaggerignore:"true"`
 	Provider      string               `json:"provider" validate:"omitempty"`
@@ -108,31 +101,26 @@ type UpdateTeamModelReq struct {
 	SupportImage  *bool                `json:"support_image,omitempty"`
 }
 
-// DeleteTeamModelReq 删除团队模型配置请求
 type DeleteTeamModelReq struct {
 	ModelID uuid.UUID `param:"model_id" validate:"required" json:"-" swaggerignore:"true"`
 }
 
-// GroupModelListReq 获取团队分组模型配置列表请求
 type GroupModelListReq struct {
 	GroupID uuid.UUID `param:"group_id" validate:"required" json:"-" swaggerignore:"true"`
 	CursorReq
 }
 
-// GroupModelListResp 获取团队分组模型配置列表响应
 type GroupModelListResp struct {
 	Models []*Model   `json:"models"`
 	Page   *db.Cursor `json:"page"`
 }
 
-// TeamGroupModel 团队分组模型配置信息
 type TeamGroupModel struct {
 	GroupID   uuid.UUID `json:"group_id"`
 	CreatedAt int64     `json:"created_at"`
 	Model     *Model    `json:"model,omitempty"`
 }
 
-// From 从数据库模型转换为领域模型
 func (t *TeamGroupModel) From(src *db.TeamGroupModel) *TeamGroupModel {
 	if src == nil {
 		return t
@@ -146,13 +134,11 @@ func (t *TeamGroupModel) From(src *db.TeamGroupModel) *TeamGroupModel {
 	return t
 }
 
-// AddGroupModelReq 添加团队分组模型配置请求
 type AddGroupModelReq struct {
 	GroupID uuid.UUID `param:"group_id" validate:"required" json:"-" swaggerignore:"true"`
 	ModelID uuid.UUID `param:"model_id" validate:"required" json:"-" swaggerignore:"true"`
 }
 
-// DeleteGroupModelReq 删除团队分组模型配置请求
 type DeleteGroupModelReq struct {
 	GroupID uuid.UUID `param:"group_id" validate:"required" json:"-" swaggerignore:"true"`
 	ModelID uuid.UUID `param:"model_id" validate:"required" json:"-" swaggerignore:"true"`

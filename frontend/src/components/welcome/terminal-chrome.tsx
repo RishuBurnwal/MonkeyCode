@@ -90,14 +90,11 @@ function FooterLinkItem({ title, href }: { title: string; href: string }) {
 }
 
 export function TerminalHeader({ homeAnchors = true }: { homeAnchors?: boolean }) {
-  const { auth, serverConfig } = useAppRuntime();
+  const { auth } = useAppRuntime();
   const isLoggedIn = auth.status === "authenticated";
-  const isGlobalRegion = serverConfig?.region === "global";
   const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const inviterId = typeof window !== "undefined" ? localStorage.getItem("ic") || "" : "";
-  const signUpLink = `/api/v1/users/login?redirect=&inviter_id=${inviterId}`;
   const navPrefix = homeAnchors ? "" : "/";
 
   const pageNav = [
@@ -159,12 +156,9 @@ export function TerminalHeader({ homeAnchors = true }: { homeAnchors?: boolean }
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
-          {!isGlobalRegion && !isLoggedIn ? (
-            <HeaderAction href={signUpLink}>{t("welcomeShell.actions.signUp")}</HeaderAction>
-          ) : null}
           {!isLoggedIn ? (
-            <HeaderAction to="/login" primary>
-              {t("welcomeShell.actions.login")}
+            <HeaderAction to="/console" primary>
+              {t("welcomeShell.actions.start")}
             </HeaderAction>
           ) : (
             <HeaderAction to="/console" primary>
@@ -205,12 +199,9 @@ export function TerminalHeader({ homeAnchors = true }: { homeAnchors?: boolean }
               )}
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
-              {!isGlobalRegion && !isLoggedIn ? (
-                <HeaderAction href={signUpLink}>{t("welcomeShell.actions.signUp")}</HeaderAction>
-              ) : null}
               {!isLoggedIn ? (
-                <HeaderAction to="/login" primary>
-                  {t("welcomeShell.actions.login")}
+                <HeaderAction to="/console" primary>
+                  {t("welcomeShell.actions.start")}
                 </HeaderAction>
               ) : (
                 <HeaderAction to="/console" primary>

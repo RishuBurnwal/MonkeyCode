@@ -1,1660 +1,1420 @@
-# MonkeyCode AI 前端使用文档
+# MonkeyCode AI front-end usage documentation
 
-本文档基于当前 `frontend` 源码整理，描述的是现在前端已经实现的页面、入口和交互。
+This document is based on the current `frontend` source code and describes the pages, entrances and interactions that have been implemented on the front end.
 
-如果文档与页面行为不一致，优先以以下源码为准：
+If the document and page behavior are inconsistent, the following source code shall prevail:
 
-- 路由入口：`frontend/src/App.tsx`
-- 页面组件：`frontend/src/pages/**`
-- 关键交互组件：`frontend/src/components/**`
+- Routing entrance: `frontend/src/App.tsx`
+- Page component: `frontend/src/pages/**`
+- Key interactive components: `frontend/src/components/**`
 
 ---
 
-## 一、产品与页面入口
+## 1. Product and page entrance
 
-### 1. 当前前端覆盖的能力
+### 1. Current front-end coverage capabilities
 
-当前前端已经覆盖以下能力：
+The current front-end has covered the following capabilities:- Official website homepage and public introduction page
+- Ordinary user login and console
+- Intelligent task creation, execution, questioning, context management, file viewing and online preview
+- Project collaboration, requirements management and automatic review
+- Git review bot
+- Independent development environment, terminal, file management, port management and remote assistance
+- Developer Plaza content browsing and publishing
+-Enterprise management backend
 
-- 官网首页与公开介绍页
-- 普通用户登录与控制台
-- 智能任务创建、执行、追问、上下文管理、文件查看和在线预览
-- 项目协作、需求管理和自动 Review
-- Git 审查机器人
-- 独立开发环境、终端、文件管理、端口管理和远程协助
-- 开发者广场内容浏览与发布
-- 企业管理后台
+### 2. Main routing- Home page: `/`
+- Login page: `/login`
+- Retrieve password: `/findpassword`
+-Reset password: `/resetpassword?token=...`
+- Developer Plaza: `/playground`
+- Publish square content: `/playground/create`
+- Privacy Policy: `/privacy-policy`
+- User Agreement: `/user-agreement`
+- Product introduction PPT: `/ppt/` or `/ppt/index.html`
+- Public task jump entrance: `/tasks/public?id=...`
+- Ordinary user console: `/console`
+- New mission page: `/console/tasks`
+- Mission details page: `/console/task/:taskId`
+- Project page: `/console/project/:projectId`
+- Git robot: `/console/gitbot`
+- IDE auxiliary tool: `/console/ide`
+- Independent terminal page: `/console/terminal?envid=...`
+- Independent file management page: `/console/files?envid=...&path=...`
+- Remote assistance page: `/sharedterminal?id=...`
+- Enterprise management background: `/manager`
 
-### 2. 主要路由
+### 3. Home navigationThe top navigation of the home page currently contains:
 
-- 首页：`/`
-- 登录页：`/login`
-- 找回密码：`/findpassword`
-- 重置密码：`/resetpassword?token=...`
-- 开发者广场：`/playground`
-- 发布广场内容：`/playground/create`
-- 隐私政策：`/privacy-policy`
-- 用户协议：`/user-agreement`
-- 产品介绍 PPT：`/ppt/` 或 `/ppt/index.html`
-- 公开任务跳转入口：`/tasks/public?id=...`
-- 普通用户控制台：`/console`
-- 新任务页：`/console/tasks`
-- 任务详情页：`/console/task/:taskId`
-- 项目页：`/console/project/:projectId`
-- Git 机器人：`/console/gitbot`
-- IDE 辅助工具：`/console/ide`
-- 独立终端页：`/console/terminal?envid=...`
-- 独立文件管理页：`/console/files?envid=...&path=...`
-- 远程协助页：`/sharedterminal?id=...`
-- 企业管理后台：`/manager`
+-`Introduction`
+-`Plaza`
+- `Documentation` / `Use Documentation`
+- `Open Source`/GitHub entrance
+- Display `Console` / `Enter Console` when logged in
+- Display `Register`, `Start Now` when not logged in
 
-### 3. 首页导航
+Description:
 
-首页顶部导航当前包含：
-
-- `介绍`
-- `广场`
-- `文档` / `使用文档`
-- `开源` / GitHub 入口
-- 已登录时显示 `控制台` / `进入控制台`
-- 未登录时显示 `注册`、`立即开始`
-
-说明：
-
-- `文档` / `使用文档` 当前跳转到外部文档站：`https://monkeycode.docs.baizhi.cloud/`
-- `开源` / GitHub 当前跳转：`https://github.com/chaitin/MonkeyCode`
-- 访问首页时如果 URL 带 `?ic=...`，前端会把邀请码写入 `localStorage`，注册登录入口会携带该邀请 ID
-- 移动端导航收纳在抽屉菜单中
-
-### 4. 首页内容
-
-首页当前使用 `TerminalNativePage`，主要区块包括：
-
-- Hero：`MonkeyCode` 在线 AI 开发平台介绍
-- 功能与特色：免费即用、云端开发环境、主流模型、移动端支持、开源、私有化离线部署
-- 使用场景：小游戏、需求开发、安全审查、毕业论文、数据分析、技术调研等
-- 和其他 Coding 工具的能力对比
-- 用户真实评价
-- 套餐与费用
-- 免费赚积分与充值积分
-- 开源版与团队版入口
+- `Document` / `Use Document` currently jumps to the external document station: `https://monkeycode.docs.baizhi.cloud/`
+- `Open Source` / GitHub Current jump: `https://github.com/chaitin/MonkeyCode`
+- If the URL contains `?ic=...` when accessing the homepage, the front-end will write the invitation code into `localStorage`, and the registration login portal will carry the invitation ID.
+- Mobile navigation is stored in the drawer menu### 4. Home page contentThe homepage currently uses `TerminalNativePage`, and the main blocks include:- Hero: Introduction to `MonkeyCode` online AI development platform
+- Functions and features: Free to use, cloud development environment, mainstream models, mobile support, open source, privatized offline deployment
+- Usage scenarios: mini games, demand development, security review, graduation thesis, data analysis, technical research, etc.
+-Comparison of capabilities with other coding tools
+- Real user reviews
+- Packages and fees
+- Earn and recharge points for free
+- Open source version and team version entrance
 - FAQ
-- 底部开始使用和 GitHub 入口
+- Get started at the bottom and GitHub portal
 
-### 5. 套餐与积分入口
+### 5. Package and points entrance
 
-首页展示的套餐包括：
+The packages displayed on the homepage include:- `Basic Edition`: Free, 1 concurrent task, cloud development environment 1C / 4GB, registration will give you 5000 points
+- `Professional Edition`: 10,000 points/month, 3 concurrent tasks, cloud development environment 2C/8GB, 2,000 points awarded daily
+- `Ultimate Edition`: 100,000 points/month, 3 concurrent tasks, cloud development environment 2C/8GB, 30,000 points awarded daily
 
-- `基础版`：免费，1 个并发任务，云开发环境 1C / 4GB，注册赠送 5000 积分
-- `专业版`：10,000 积分 / 月，3 个并发任务，云开发环境 2C / 8GB，每日赠送 2,000 积分
-- `旗舰版`：100,000 积分 / 月，3 个并发任务，云开发环境 2C / 8GB，每日赠送 30,000 积分
+The homepage also displays:
 
-首页还展示：
+- Sign up and get 5,000 points
+- 5000 points will be awarded for every new user invited
+- Continuously earn points by checking in every day
+- Share usage stories to earn event points
+- Recharge levels: ¥50 / 10,000 points, ¥200 / 50,000 points, ¥1,000 / 300,000 points
 
-- 注册即送 5000 积分
-- 每邀请 1 位新用户奖励 5000 积分
-- 每日签到可持续获得积分
-- 分享使用故事可获得活动积分
-- 充值档位：¥50 / 1 万积分、¥200 / 5 万积分、¥1000 / 30 万积分
+### 6. Client download
 
-### 6. 客户端下载
-
-代码中仍保留了 `downloads` 组件，支持展示：
+The `downloads` component is still retained in the code and supports display:
 
 - Windows
 - macOS
 - Android
-- iOS
+-iOSDownload unified jump:-`https://github.com/chaitin/MonkeyCode/releases` However, the current homepage actually renders the new version of `TerminalNativePage`, and the download block of the old version of the client is no longer directly displayed.
 
-下载统一跳转：
+### 7. Footer and Legal Page
 
-- `https://github.com/chaitin/MonkeyCode/releases`
+The public page footer contains:
 
-但当前首页实际渲染的是新版 `TerminalNativePage`，不再直接展示旧版客户端下载区块。
+- Product documentation
+-Technical Forum
+- Open source warehouse
+- Model Square
+- Changting Technology
+- Changting Baizhiyun
+- Privacy Policy
+-User Agreement
+-ICP filing link
+- WeChat group, Feishu group, DingTalk group QR code
 
-### 7. 页脚与法律页面
+Legal pages include:
 
-公开页面页脚包含：
+- `/privacy-policy`: Privacy Policy, last updated on `2026-03-24`
+- `/user-agreement`: User Agreement, last updated on `2026-03-24`
 
-- 产品文档
-- 技术论坛
-- 开源仓库
-- 模型广场
-- 长亭科技
-- 长亭百智云
-- 隐私政策
-- 用户协议
-- ICP 备案链接
-- 微信群、飞书群、钉钉群二维码
+The top navigation of the legal page will switch to two entrances: `Privacy Policy` and `User Agreement`.### 8. Product introduction PPT`frontend/public/ppt/index.html` is a static product introduction PPT based on Reveal.js.After deployment, it can be accessed through the following path:
 
-法律页面包括：
+-`/ppt/`
+-`/ppt/index.html`
 
-- `/privacy-policy`：隐私政策，最后更新时间为 `2026-03-24`
-- `/user-agreement`：用户协议，最后更新时间为 `2026-03-24`
+Content topics include:
 
-法律页面顶部导航会切换为 `隐私政策` 和 `用户协议` 两个入口。
+- MonkeyCode AI product positioning
+- Closed loop of requirements, design, coding and review
+- Smart tasks, project collaboration and automatic reviews
+- Multiple models, custom images, own hosts and message notifications
+- Enterprise management backend, developer square and open source community
 
-### 8. 产品介绍 PPT
+Description:
 
-`frontend/public/ppt/index.html` 是一个基于 Reveal.js 的静态产品介绍 PPT。
-
-部署后可通过以下路径访问：
-
-- `/ppt/`
-- `/ppt/index.html`
-
-内容主题包括：
-
-- MonkeyCode AI 产品定位
-- 需求、设计、编码、审查闭环
-- 智能任务、项目协作和自动 Review
-- 多模型、自定义镜像、自有宿主机和消息通知
-- 企业管理后台、开发者广场和开源社区
-
-说明：
-
-- 该 PPT 使用 CDN 加载 Reveal.js、主题样式和字体
-- 这是静态介绍页，不经过 React 路由
-- 当前文件不是 `.pptx`，而是 HTML 演示文稿
+- This PPT uses CDN to load Reveal.js, theme styles and fonts
+- This is a static introduction page, not routed through React
+- The current file is not `.pptx`, but an HTML presentation
 
 ---
 
-## 二、登录与账号
+## 2. Login and account
 
-### 1. 登录页
+### 1. Login page
 
-登录页路径：
+Login page path:
 
-- `/login`
+-`/login`
 
-页面包含两个标签：
+The page contains two tabs:
 
-- `普通用户`
-- `团队管理员`
+-`Normal user`
+-`Team Admin`The bottom of the login page requires you to check and agree:-`User Agreement`If the protocol is not checked, ordinary user OAuth login, quick registration, account and password login, and team administrator login will all be blocked.
 
-登录页底部要求勾选并同意：
+### 2. Ordinary user login
 
-- `用户协议`
+By default, the Ordinary User tab displays the login method selection first:
 
-如果未勾选协议，普通用户 OAuth 登录、快速注册、账号密码登录和团队管理员登录都会被阻止。
+-`Baizhiyun Login - Recommended`
+-`Account and password login`
+-`Quick registration`
 
-### 2. 普通用户登录
+Description:
 
-普通用户标签默认先展示登录方式选择：
+- `Baizhiyun Login - Recommended` and `Quick Registration` both jump to the backend login entrance `/api/v1/users/login?redirect=&inviter_id=...`
+- If the invitation code has been saved on the homepage or registration portal, the login portal will carry `inviter_id`
+- `Account and password login` will switch to the email/password form
 
-- `百智云登录 - 推荐`
-- `账号密码登录`
-- `快速注册`
+Account and password login support:
 
-说明：
+- Enter email and password
+- Password plain text/hidden switch
+- Verification code before logging in
+- Locally remember the last entered email and password
+-`Retrieve password`After successful login as an ordinary user, enter:
 
-- `百智云登录 - 推荐` 和 `快速注册` 都跳转到后端登录入口 `/api/v1/users/login?redirect=&inviter_id=...`
-- 如果首页或注册入口保存过邀请码，登录入口会携带 `inviter_id`
-- `账号密码登录` 会切换到邮箱 / 密码表单
+-`/console/`### 3. Team administrator loginTeam admin login form supports:
 
-账号密码登录支持：
+- Enter email and password
+- Password plain text/hidden switch
+- Verification code before logging in
+- Locally remember the last entered email and password
 
-- 输入邮箱和密码
-- 密码明文 / 隐藏切换
-- 登录前验证码校验
-- 本地记住上次输入的邮箱和密码
-- `找回密码`
+After the team administrator successfully logs in, enter:
 
-普通用户登录成功后进入：
+-`/manager/`
 
-- `/console/`
+There is currently no separate entry for `retrieve password` under the Team Admin tab.
 
-### 3. 团队管理员登录
+### 4. Retrieve password
 
-团队管理员登录表单支持：
+Password retrieval page path:
 
-- 输入邮箱和密码
-- 密码明文 / 隐藏切换
-- 登录前验证码校验
-- 本地记住上次输入的邮箱和密码
+-`/findpassword`
 
-团队管理员登录成功后进入：
+Operation process:
 
-- `/manager/`
+1. Enter email address
+2. Complete verification code verification
+3. Send password reset email after submission
 
-团队管理员标签下当前没有单独的 `找回密码` 入口。
+### 5. Reset password
 
-### 4. 找回密码
+Reset password page path:
 
-找回密码页路径：
+-`/resetpassword?token=...`
 
-- `/findpassword`
+The page will first read the account information according to `token`, and then ask for input:
 
-操作流程：
-
-1. 输入邮箱
-2. 完成验证码校验
-3. 提交后发送重置密码邮件
-
-### 5. 重置密码
-
-重置密码页路径：
-
-- `/resetpassword?token=...`
-
-页面会先根据 `token` 读取账号信息，再要求输入：
-
-- 新密码
-- 确认密码
-
-前端校验：
-
-- 两次密码必须一致
-- 密码长度至少 6 位
-
-重置成功后会提示用户，并返回首页。
+- new password
+-Confirm passwordFront-end verification:- The two passwords must be consistent
+- Password length must be at least 6 charactersAfter the reset is successful, the user will be prompted and returned to the home page.
 
 ---
 
-## 三、普通用户控制台
+## 3. Ordinary user console
 
-### 1. 默认入口
+### 1. Default entrance
 
-登录后访问 `/console` 会自动跳转到：
+After logging in, accessing `/console` will automatically jump to:
 
-- `/console/tasks`
+-`/console/tasks`
 
-控制台布局当前为：
+The console layout is currently:- left sidebar
+- Top breadcrumbs and operation area
+- Main content area
 
-- 左侧侧边栏
-- 顶部面包屑与操作区
-- 主内容区
+The top area contains:
 
-顶部区域包含：
+- Breadcrumbs
+- Free model usage tips
+-`Get points`
+-`Refresh`
 
-- 面包屑
-- 免费模型用量提示
-- `获取积分`
-- `刷新`
+### 2. Free model usage tips
 
-### 2. 免费模型用量提示
+The free model prompt at the top will display the daily usage of the platform’s shared free model pool.Current implementation:- 50 billion tokens will be given away for free at 10 a.m. every day
+- Shared by all users
+- Select models marked with `free` to use free credits
+- After the free quota of the day is exhausted, points will be deducted according to the normal model price for model calls.
+- The front end requests `/api/v1/users/free-model-pool/usage` every 30 seconds
 
-顶部免费模型提示会展示平台共享免费模型池的当日用量。
+### 3. Get points
 
-当前实现：
+The top `Get Points` will open a pop-up window, currently listed:
 
-- 每天早上 10 点送出 500 亿 token 免费额度
-- 所有用户共享使用
-- 选择带有 `免费` 标记的模型即可使用免费额度
-- 当日免费额度耗尽后，模型调用按正常模型价格扣除积分
-- 前端每 30 秒请求一次 `/api/v1/users/free-model-pool/usage`
+- Invitation to register: `+5,000 points/person`
+- Call for submissions: `10,000 - 100,000 points`
+- Recharge points: credit immediately
+- Daily check-in: `+100 points/day`
+- Community activities: irregular rewards
 
-### 3. 获取积分
+Among them:
 
-顶部 `获取积分` 会打开弹窗，当前列出：
+- `Go to invite friends` and `Go to recharge` will open the wallet of `My Points`
+- `Join the community exchange group` will open the technical exchange group pop-up window
+- Paper submissions will jump to the external activity rules document
 
-- 邀请注册：`+5,000 积分 / 人`
-- 征文投稿：`1 万 - 10 万积分`
-- 充值积分：立即到账
-- 每日签到：`+100 积分 / 天`
-- 社区活动：不定期奖励
+### 4. Left sidebarThe sidebar contains:- Top MonkeyCode logo
+- List of unattributed tasks and projects
+-`Sign in to receive points`
+-`Technical Exchange Group`
+-`Configuration`
+- Current user and points entry
 
-其中：
+Task and project area support:- View unattributed tasks
+- Click `Start task` to open the quick task creation pop-up window
+- Expand/Collapse `Historical Missions`
+- Click `See more` to enter `/console/tasks`
+- View project list
+- Click on the project to enter the project page
+- Click `+` on the project to directly start the project task
+- Click `Add Project` to create a project
+- Refresh projects, unowned tasks and historical tasks every 30 seconds
 
-- `去邀请好友` 和 `去充值` 会打开钱包的 `我的积分`
-- `加入社区交流群` 会打开技术交流群弹窗
-- 征文投稿会跳转到外部活动规则文档
+Task entries support:
 
-### 4. 左侧侧边栏
+-Enter task details
+-Modify task name
+- Execute `terminate task` on waiting/running tasks
+-Delete tasks
 
-侧边栏包含：
+When collapsing the sidebar:
 
-- 顶部 MonkeyCode 标识
-- 未归属任务和项目列表
-- `签到领积分`
-- `技术交流群`
-- `配置`
-- 当前用户与积分入口
+- Display `empty project`
+- Display `Project List` or `Create Project`
 
-任务与项目区域支持：
+### 5. Create projectCreating a project currently does not allow you to freely enter the warehouse address, but instead:1. Enter the project name
+2. Select an identity from the bound Git identities
+3. Select a repository from the list of authorized repositories accessible by this identity
 
-- 查看未归属任务
-- 点击 `启动任务` 打开快速任务创建弹窗
-- 展开 / 折叠 `历史任务`
-- 点击 `查看更多` 进入 `/console/tasks`
-- 查看项目列表
-- 点击项目进入项目页
-- 对项目点击 `+` 直接启动项目任务
-- 点击 `添加项目` 创建项目
-- 每 30 秒刷新项目、未归属任务和历史任务
+If the Git identity has not been bound yet, a pop-up window will prompt you to complete the binding in `configuration` first.
 
-任务条目支持：
+### 6. Technical exchange group
 
-- 进入任务详情
-- 修改任务名称
-- 对等待中 / 运行中的任务执行 `终止任务`
-- 删除任务
+Both the sidebar `Technical Exchange Group` and the top `Get Points` pop-up window can open the community entrance.
 
-折叠侧边栏时：
+Currently showing:
 
-- 显示 `空项目`
-- 显示 `项目列表` 或 `创建项目`
+- WeChat group QR code
+- Feishuqun QR code
+- DingTalk group QR code
 
-### 5. 创建项目
+### 7. Sign in
 
-创建项目当前不是自由输入仓库地址，而是：
+If you have not checked in for the day, the sidebar will display `Sign in to receive points`.
 
-1. 输入项目名称
-2. 从已绑定 Git 身份中选择身份
-3. 从该身份可访问的授权仓库列表里选择仓库
+Current implementation:- Verify the verification code first after clicking
+- Successfully sign in to get 100 points
+- Refresh balance wallet and check-in status after success
+- If you have already signed in on the day, the sign-in entry in the sidebar will not be displayed.
 
-如果尚未绑定 Git 身份，弹窗会提示先去 `配置` 里完成绑定。
+---## 4. Wallets, packages and points
 
-### 6. 技术交流群
+### 1. Wallet entrance
 
-侧边栏 `技术交流群` 和顶部 `获取积分` 弹窗都可以打开社群入口。
+The user portal at the bottom of the sidebar is also displayed:
 
-当前展示：
+-User avatar and nickname
+- Current package abbreviation
+- Total number of points currently available
 
-- 微信群二维码
-- 飞书群二维码
-- 钉钉群二维码
+Currently available points = `long term points` + `today points`.
 
-### 7. 签到
+After clicking it, the wallet pop-up window contains 5 partitions:
 
-如果当天尚未签到，侧边栏会显示 `签到领积分`。
+-`My Account`
+-`My Package`
+-`My Points`
+-`Points record`
+-`Model Pricing`
 
-当前实现：
+### 2. My Account
 
-- 点击后先进行验证码校验
-- 签到成功获得 100 积分
-- 成功后刷新钱包余额和签到状态
-- 如果当天已签到，侧边栏签到入口不显示
+`My Account` main display:
+
+- User avatar, nickname, email
+- Current package
+-available points
+-Belong to the team or personal space
+
+Account operations include:- Modify avatar
+-Modify nickname
+-Bind email
+-Change password/set password
+- Log outAdditional instructions:- The avatar must be a picture file
+- When changing the password for an account that already has a password, you need to enter the current password.
+- When setting/modifying user passwords, the front-end requires the new password to be at least 8 characters long
+- Binding email will send binding email
+
+### 3. My package
+
+The package page currently displays:
+
+-`Basic Edition`
+-`Professional Edition`
+-`Ultimate Edition`
+
+Basic version:
+
+- free
+- Concurrent task limit: 1 task
+- Daily points: None
+
+Professional version:
+
+- Price: 10,000 points/month
+- Concurrent task limit: 3 tasks
+- 2,000 bonus points every day
+- Daily points are only valid on that day and are not accumulated.
+
+Ultimate version:- Price: 100,000 points/month
+- Concurrent task limit: 3 tasks
+- 30,000 points awarded daily
+- Daily points are only valid on that day and are not accumulated.
+
+Package operation:- When a non-team user has subscribed to a premium package, the expiration time and automatic renewal switch are displayed at the top
+- You can directly activate the professional version or ultimate version
+- A confirmation box will pop up before activation
+- Refresh wallet, package status and transaction records after successful activation
+- If the current version is the flagship version, the button to activate the professional version will no longer be displayed.
+
+### 4. My points
+
+`My Points` currently contains:
+
+-Current points available
+-Invite registration
+- Community activities
+- Daily check-in
+- Redeem points
+
+The currently available points are split into:
+
+-`Long term points`
+-`Today’s points (automatically cleared in the early morning)`Recharge:- Click `Recharge` to open the recharge pop-up window
+- Select the recharge level and click `Confirm recharge`
+- The front end requests the payment link from the back end
+- After the request is successful, the payment page will be opened in a new tab.
+
+Fixed recharge level:
+
+- `10,000 points`, price `¥50`
+- `50,000 points`, price `¥200`, original price `¥250`, page marked `20% off`
+- `300,000 points`, price `¥1000`, original price `¥1500`, page marked `6.7 discount`
+
+Invite registration:- The system generates a personal invitation link: `https://monkeycode-ai.com/?ic=currentuserID`
+- Clicking `Copy invitation link` will copy the full link
+- After the friend registers through this link, the inviter will receive `5000 points`
+- Support expanding to view the list of recently invited users
+- The first 20 invitation records requested for the first timeDaily check-in:- You can check in once per day
+- Earn 100 points each time
+- Sign-in can also be initiated in the wallet
+
+Redeem points:
+
+- Enter the redemption code and click `Redemption`
+- Pressing Enter will also trigger redemption
+- Refresh balance wallet after successful exchange
+
+### 5. Points record
+
+`Points record` is used to view the points flow.
+
+Current implementation:
+
+- 20 records in a single request
+- Support scrolling to load more
+- The forward record is displayed as `+points`
+- The consumption record is displayed as `-points`
+
+Common record types include:-`New user registration bonus`
+-`Receive via redemption code`
+-`Invitation registration bonus`
+-`Daily sign-in rewards`
+-`Package upgrade refund`
+-`Wallet issuance on the same day`
+-`Recharge Points`
+-`Development environment consumption`
+-`Large model consumption`
+-`MCP tool consumption`
+-`Redeem Professional Edition`
+-`Professional version automatically renews`
+-`Redeem Ultimate Edition`
+-`Ultimate version automatically renews`
+
+### 6. Model Pricing
+
+The `Model Pricing` page is used to show the relationship between different models and point consumption.
+
+Current display fields:- model name
+- Points consumed per million tokens
+- Code ability points
+- Tags
+
+Support sorting:
+
+- Ranking by cost performance
+- Sorting of coding abilities
+- Sort by name
+
+The current built-in model price list is from `frontend/src/utils/common.tsx` to `modelPricingList`:- `minimax-m2.7`: 200 points, tag `free`
+- `qwen3.5-plus`: 120 points, tag `free`
+- `gpt-5.5`: 1000 points, tag `latest`, `very strong`
+- `gpt-5.4`: 600 points, tag `strong ability`
+- `gpt-5.2`: 400 points
+- `gpt-5.3-codex`: 400 points, tag `strong capability`, `cost-effective`
+- `glm-5.1`: 600 points
+- `glm-5`: 400 points
+- `glm-4.7`: 200 points, label `price/performance`
+- `kimi-k2.6`: 700 points, tags `new`, `strong ability`
+- `qwen3-max`: 400 points
+- `qwen3.6-plus`: 200 points, tag `price/performance`
+- `kimi-k2.5`: 400 pointsDescription:- Models marked as `free` will be given priority to use the platform shared free model pool
+- When the free shared quota is exhausted, points will be deducted according to the normal price of the model.
 
 ---
 
-## 四、钱包、套餐与积分
+## 5. Intelligent tasks
 
-### 1. 钱包入口
+### 1. New task page
 
-侧边栏底部用户入口同时展示：
+New task page path:
 
-- 用户头像和昵称
-- 当前套餐简称
-- 当前可用积分总数
+-`/console/tasks`
 
-当前可用积分 = `长期积分` + `今日积分`。
+The page consists of two parts:
 
-点开后，钱包弹窗包含 5 个分区：
+-Task input area above
+- List of task cards below
 
-- `我的账户`
-- `我的套餐`
-- `我的积分`
-- `积分记录`
-- `模型定价`
+Page title:
 
-### 2. 我的账户
+-`MonkeyCode Smart Task`
 
-`我的账户` 主要展示：
+### 2. Create tasks#### Task input
 
-- 用户头像、昵称、邮箱
-- 当前套餐
-- 可用积分
-- 所属团队或个人空间
+The main input box supports:
 
-账号操作包括：
+-Enter natural language requirements
+-Voice input
 
-- 修改头像
-- 修改昵称
-- 绑定邮箱
-- 修改密码 / 设置密码
-- 登出
+The current input box does not handle `Enter` submission separately in the code. The task is mainly created by clicking `Execute`.
 
-补充说明：
+#### Task type
 
-- 头像必须是图片文件
-- 已有密码的账号修改密码时需要输入当前密码
-- 设置 / 修改用户密码时，前端要求新密码至少 8 位
-- 绑定邮箱会发送绑定邮件
+There are currently three types:
 
-### 3. 我的套餐
+-`Develop`
+-`Design`
+-`review`
 
-套餐页当前展示：
+Description:- `Development`: Perform development and coding tasks according to needs
+- `Design`: Carry out architectural design and output technical solutions and design documents
+- `review`: Review code, identify risks, and make suggestions for improvements
 
-- `基础版`
-- `专业版`
-- `旗舰版`
+#### Code source
 
-基础版：
+`code` menu currently supports three sources:
 
-- 免费
-- 并发任务限制：1 个任务
-- 每日积分：无
+-`ZIP file`
+-`My Warehouse`
+-`Other repositories`
 
-专业版：
+`ZIP file`:
 
-- 价格：10,000 积分 / 月
-- 并发任务限制：3 个任务
-- 每日赠送 2,000 积分
-- 每日积分仅当日有效，不累计
+- Only accept `.zip`
+-Maximum file size 10MB
+- Upload to object storage first, and then use it as the source of code for this task
 
-旗舰版：
+`My repository`:-Group display by bound Git identity
+- Supports GitHub App, Gitee, Gitea, GitLab OAuth identities
+- Supports searching warehouses under each identity
+- Support refreshing the authorized warehouse list under a single identity
+- Automatically associate the corresponding Git credentials after selecting the warehouse
+- If there is no optional Git identity, you will be prompted to set up binding
 
-- 价格：100,000 积分 / 月
-- 并发任务限制：3 个任务
-- 每日赠送 30,000 积分
-- 每日积分仅当日有效，不累计
+`Other warehouse`:- Manually enter the complete warehouse address
+- Press Enter to confirm
+- The following shows the historical warehouse addresses summarized from the task list
+- If the manually entered warehouse address matches the identity-bound `base_url`, you can select the corresponding identity when confirming the parameters; otherwise, you can remain anonymous
 
-套餐操作：
+#### Skills
 
-- 非团队用户且已开通高级套餐时，顶部显示到期时间和自动续费开关
-- 可直接开通专业版或旗舰版
-- 开通前会弹出确认框
-- 开通成功后刷新钱包、套餐状态和交易记录
-- 如果当前是旗舰版，不再显示专业版开通按钮
+The `Skills` button will open the skill selection panel.
 
-### 4. 我的积分
+Current implementation:- Pull skill list from backend
+-Display by tags
+-Support multiple selections
+- Some default skills cannot be canceled
+- The number of selected skills is displayed on the button
 
-`我的积分` 当前包含：
+#### Parameter confirmation before executionAfter clicking `execution`, the `task parameter` pop-up window will open.
 
-- 当前可用积分
-- 邀请注册
-- 社区活动
-- 每日签到
-- 兑换积分
+Current pop-up fields include:
 
-当前可用积分拆分为：
+- Large model
+- Warehouse branch
+- Warehouse identity credentials
 
-- `长期积分`
-- `今日积分（凌晨自动清零）`
+Only sub-accounts are additionally displayed:
 
-充值：
+-Host
+-System imageAdditional instructions:- The warehouse selected from `My Warehouse` will no longer be repeatedly asked to select identity credentials.
+- Repository branches and repository credentials are not displayed when using ZIP code sources
+- The currently created task is fixed to use `OpenCode`
+- If the platform built-in model is selected, the platform built-in host will be forced to be used.
+- When the task is created, the fixed resources are 2-core CPU, 8GB memory, and 3-hour life cycle
+- The last selected large model, host, and image will be written into the local parameter cache and reused when creating subsequent tasks.
+- Help button next to large model field to open `Model Pricing`
 
-- 点击 `充值` 打开充值弹窗
-- 选择充值档位后点击 `确认充值`
-- 前端向后端请求支付链接
-- 请求成功后在新标签页打开支付页面
+#### Concurrency limit
 
-固定充值档位：
+If the backend returns a concurrency limit error, a concurrency limit prompt box will pop up.The pop-up window will:- List currently running or waiting tasks
+- Allows direct termination of these tasks
+- Provide basic version users with access to upgrade to professional or ultimate versions
 
-- `10,000 积分`，价格 `¥50`
-- `50,000 积分`，价格 `¥200`，原价 `¥250`，页面标记为 `8 折`
-- `300,000 积分`，价格 `¥1000`，原价 `¥1500`，页面标记为 `6.7 折`
+### 3. Quick start task pop-up window
 
-邀请注册：
+Sidebar `Start Task` will open the quick task creation pop-up window.
 
-- 系统生成个人邀请链接：`https://monkeycode-ai.com/?ic=当前用户ID`
-- 点击 `复制邀请链接` 会复制完整链接
-- 好友通过该链接注册后，邀请人获得 `5000 积分`
-- 支持展开查看最近邀请用户列表
-- 首次请求前 20 条邀请记录
+It is basically the same as the task input capability of the new task page, but the model, host, mirror, branch and other parameters are collected into the `Advanced Options` area.
 
-每日签到：
+After the pop-up window is closed, the input content, code source, skill selection and advanced options will be reset.
 
-- 每天可签到 1 次
-- 每次获得 100 积分
-- 钱包内也可发起签到
+### 4. Task list
 
-兑换积分：
+The task list is displayed in the form of cards. Currently, 24 items are loaded on each page, and infinite scrolling is supported.
 
-- 输入兑换码后点击 `兑换`
-- 按回车也会触发兑换
-- 兑换成功后刷新钱包余额
+Card information includes:
 
-### 5. 积分记录
+-Task name
+-Repository name or ZIP file name
+-Task status
+-Token usage
+-Creation timeCurrent task status display:- `finished`: Display `Terminated`
+- `error`: Display `Startup failed`
+- `pending`: Display `Starting`
+- `processing`: Display `Running`
 
-`积分记录` 用于查看积分流水。
+Card support:
 
-当前实现：
-
-- 单次请求 20 条记录
-- 支持滚动加载更多
-- 正向记录显示为 `+积分`
-- 消耗记录显示为 `-积分`
-
-常见记录类型包括：
-
-- `新用户注册奖励`
-- `通过兑换码领取`
-- `邀请注册奖励`
-- `每日签到奖励`
-- `套餐升级退款`
-- `当日钱包发放`
-- `充值积分`
-- `开发环境消耗`
-- `大模型消耗`
-- `MCP 工具消耗`
-- `兑换专业版`
-- `专业版自动续费`
-- `兑换旗舰版`
-- `旗舰版自动续费`
-
-### 6. 模型定价
-
-`模型定价` 页面用于展示不同模型与积分消耗之间的关系。
-
-当前展示字段：
-
-- 模型名称
-- 每百万 token 消耗积分
-- 代码能力分
-- 标签
-
-支持排序：
-
-- 性价比排序
-- 代码能力排序
-- 按名字排序
-
-当前内置模型价格表来自 `frontend/src/utils/common.tsx` 的 `modelPricingList`：
-
-- `minimax-m2.7`：200 积分，标签 `免费`
-- `qwen3.5-plus`：120 积分，标签 `免费`
-- `gpt-5.5`：1000 积分，标签 `最新`、`很强`
-- `gpt-5.4`：600 积分，标签 `能力强`
-- `gpt-5.2`：400 积分
-- `gpt-5.3-codex`：400 积分，标签 `能力强`、`性价比`
-- `glm-5.1`：600 积分
-- `glm-5`：400 积分
-- `glm-4.7`：200 积分，标签 `性价比`
-- `kimi-k2.6`：700 积分，标签 `新`、`能力强`
-- `qwen3-max`：400 积分
-- `qwen3.6-plus`：200 积分，标签 `性价比`
-- `kimi-k2.5`：400 积分
-
-说明：
-
-- 标记为 `免费` 的模型会优先使用平台共享免费模型池
-- 当共享免费额度耗尽后，会按模型正常价格扣除积分
+- Click on the title to enter the task details
+- Modify the task name in the upper right corner menu
+- Execute `terminate` on waiting/running tasks
+- Execute `Delete` on all tasks
+- Hover to view detailed information such as task name, task content, task status, task type, code warehouse, code files, warehouse branches, development tools, large models, creation time, etc.
 
 ---
 
-## 五、智能任务
+## 6. Task details page
 
-### 1. 新任务页
+### 1. Path-`/console/task/:taskId`
 
-新任务页路径：
+### 2. Page structure
 
-- `/console/tasks`
+The current task details page mainly consists of the following areas:
 
-页面由两部分组成：
+- Top status and toolbar
+-Central message area
+- File panel on the right
+- Bottom terminal panel
+- Online preview pop-up window
 
-- 上方任务输入区
-- 下方任务卡片列表
+Top buttons currently include:
 
-页面标题：
+-`Terminal`
+-`File`
+-`Preview`Description:- The `file` button will display the current number of changed files
+- The `preview` button will display the number of previewable ports currently discovered
+- When the task is not running, these three buttons are disabled
 
-- `MonkeyCode 智能任务`
+### 3. Top model and context
 
-### 2. 创建任务
+The current task model is displayed on the top left side and supports switching models when the task can be input.
 
-#### 任务输入
+Switch model process:
 
-主输入框支持：
+1. Click the current model drop-down menu
+2. Select the target model
+3. Pop up confirmation box
+4. After confirmation, switch the model through the mission control connection
 
-- 输入自然语言需求
-- 语音输入
+The top also shows:
 
-当前输入框没有在代码里单独处理 `Enter` 提交，主要通过点击 `执行` 创建任务。
+-Cumulative consumption of tokens
+- Context usage progress
 
-#### 任务类型
+When context usage information is available, click the progress circle to open the context popup.
 
-当前有三种类型：
+Contextual pop-ups support:- `Compact context`: Send `/compact` to the current task
+- `Reset context`: Restart the session and clear the current context after confirmation### 4. Environment preparation status
 
-- `开发`
-- `设计`
-- `审查`
+If the development environment corresponding to the task is not ready yet, the preparation view will be displayed in the main area.
 
-说明：
+Currently displayed:
 
-- `开发`：根据需求执行开发编码任务
-- `设计`：进行架构设计，输出技术方案与设计文档
-- `审查`：审查代码，识别风险，提出改进建议
+- Development environment status description
+-Latest environmental condition message
 
-#### 代码来源
+This part not only covers the creation, but also covers the failure status of some environments.
 
-`代码` 菜单当前支持三种来源：
+### 5. Message area
 
-- `ZIP 文件`
-- `我的仓库`
-- `其他仓库`
+The message area is used to display complete task dialogue and tool execution information.
 
-`ZIP 文件`：
+Support:- Automatically attach real-time message streams to running tasks
+- Load historical round messages
+- Loading history round by round via `Loading history messages` / `Loading more`
+- Automatic scroll to bottom
+- Scroll to top/bottom with one click
+-Show planning step blocks
+- Display floating error details for message errors
+- Provide `try-to-repair` to the failure message, which will reload the session and send the continue execution command
 
-- 仅接受 `.zip`
-- 文件大小上限 10MB
-- 先上传到对象存储，再作为本次任务代码来源
+If the task has ended and there are no real-time streaming messages, the page will automatically load the historical rounds.
 
-`我的仓库`：
+### 6. Talk to AI
 
-- 按已绑定 Git 身份分组展示
-- 支持 GitHub App、Gitee、Gitea、GitLab OAuth 身份
-- 支持在每个身份下搜索仓库
-- 支持刷新单个身份下的授权仓库列表
-- 选中仓库后自动关联对应 Git 身份凭证
-- 如果没有可选 Git 身份，会提示去设置绑定
+When the task is running and the current flow is not executed, the input box is displayed at the bottom.
 
-`其他仓库`：
+The input area supports:
 
-- 手动输入完整仓库地址
-- 按回车确认
-- 下方展示从任务列表中归纳出的历史仓库地址
-- 如果手动输入的仓库地址匹配已绑定身份的 `base_url`，参数确认时可选择对应身份；否则可匿名
+- `Enter` Send
+- `Shift + Enter` line feed
+-Voice input
+- Slash command insertionThe slash command comes from the `availableCommands` returned by the live connection.While executing:- The text input box will be hidden
+- The page displays the current time taken
+- The send button is switched to the stop button to send a cancel command
 
-#### 技能
+When the task is no longer running, the bottom shows:
 
-`技能` 按钮会打开技能选择面板。
+-`The mission has ended`
 
-当前实现：
+### 7. AI reverse question
 
-- 从后端拉取技能列表
-- 按标签分类展示
-- 支持多选
-- 部分默认技能不可取消
-- 按钮上显示已选技能数量
+The task message flow supports `ask_user_question` type messages.
 
-#### 执行前参数确认
+The current implementation supports:
 
-点击 `执行` 后会打开 `任务参数` 弹窗。
+-Multiple choice questions
+-Multiple choice questions
+- Customized supplementary answers
+- Submit answers directly in the message card
 
-当前弹窗字段包括：
+If the question comes from a historical message, or the live connection has been closed, the question will be marked as expired and answers can no longer be submitted.
 
-- 大模型
-- 仓库分支
-- 仓库身份凭证
+### 8. File panel
 
-仅子账号额外显示：
+After clicking `File` at the top, the file panel will expand on the right.
 
-- 宿主机
-- 系统镜像
+The file panel contains two modes:
 
-补充说明：
+-`Directory`
+-`Change`
 
-- 从 `我的仓库` 里选中的仓库，不再重复要求选择身份凭证
-- 使用 ZIP 代码源时，不显示仓库分支和仓库身份凭证
-- 当前创建的任务固定使用 `OpenCode`
-- 如果选择了平台内置模型，会强制使用平台内置宿主机
-- 任务创建时固定资源为 2 核 CPU、8GB 内存、3 小时生命周期
-- 上一次选择的大模型、宿主机、镜像会写入本地参数缓存，后续创建任务时复用
-- 大模型字段旁边的帮助按钮可打开 `模型定价`
+#### Directory modeSupport:- Browse the task workspace file tree
+- Expand/collapse directory
+- Open text files for read-only preview
+-Refresh file tree
+-Create file in current directory
+-Create directory
+-Upload files
+-Copy files
+- Move files/directories
+- Download files/directories
+- Delete files/directories
 
-#### 并发限制
+Additional instructions:
 
-如果后端返回并发限制错误，会弹出并发限制提示框。
+- File preview is read-only
+- Preview is not supported for files over 100KB
+- Binary files do not support preview
 
-弹窗会：
+#### Change mode
 
-- 列出当前正在运行或等待中的任务
-- 允许直接终止这些任务
-- 对基础版用户提供升级专业版或旗舰版入口
+Support:
 
-### 3. 快速启动任务弹窗
+- View a list of all changed files
+- Display the number of new/deleted rows
+- Click on an individual file to view the Diff
+-Diff is displayed in columns
 
-侧边栏 `启动任务` 会打开快速任务创建弹窗。
+### 9. Terminal panel
 
-它和新任务页的任务输入能力基本一致，但把模型、宿主机、镜像、分支等参数收纳到 `高级选项` 区域。
+After clicking `Terminal` at the top, the terminal area will expand at the bottom of the page.Terminal area supports:- View the list of terminal sessions of the current task-bound development environment
+- Create a new terminal session
+- Switch terminal sessions
+-Refresh session list
+- Close the terminal session
+- View connection status icon
 
-弹窗关闭后会重置输入内容、代码来源、技能选择和高级选项。
+### 10. Online preview
 
-### 4. 任务列表
+Clicking on `Preview` at the top will open the online preview pop-up window.
 
-任务列表以卡片方式展示，当前每页加载 24 条，支持无限滚动。
+Pop-up window support:
 
-卡片信息包括：
+- List discovered listening ports
+-Refresh port list
+- Direct access when the port already has an accessible address
+- Display error or temporarily inaccessible status when the port is inaccessible
 
-- 任务名称
-- 仓库名或 ZIP 文件名
-- 任务状态
-- Token 用量
-- 创建时间
+Description:
 
-当前任务状态展示：
-
-- `finished`：显示 `已终止`
-- `error`：显示 `启动失败`
-- `pending`：显示 `正在启动`
-- `processing`：显示 `运行中`
-
-卡片支持：
-
-- 点击标题进入任务详情
-- 右上角菜单修改任务名称
-- 对等待中 / 运行中的任务执行 `终止`
-- 对所有任务执行 `删除`
-- 悬浮查看任务名称、任务内容、任务状态、任务类型、代码仓库、代码文件、仓库分支、开发工具、大模型、创建时间等详细信息
+- The preview in the task details page is mainly responsible for display and access
+- Port opening, closing and whitelist editing are completed in `Online Preview/Port Management` on the independent terminal page
 
 ---
 
-## 六、任务详情页
+## 7. Git robot/code review### 1. Path-`/console/gitbot`Currently, this page does not have a fixed sidebar entrance and requires direct access to the address.
 
-### 1. 路径
+### 2. Page tab
 
-- `/console/task/:taskId`
+The page contains two tabs:
 
-### 2. 页面结构
+-`Review task`
+-`robot`
 
-当前任务详情页主要由以下区域组成：
+### 3. Review tasks
 
-- 顶部状态与工具栏
-- 中央消息区
-- 右侧文件面板
-- 底部终端面板
-- 在线预览弹窗
+`Review Tasks` page supports:
 
-顶部按钮当前包括：
+- View the list of review tasks triggered by the bot
+- 24 items per page and supports infinite scrolling
+-Show task status
+- Show associated platform robots
+- Click on the title to jump to the corresponding PR / MR page
+- Manually refresh the list
 
-- `终端`
-- `文件`
-- `预览`
+Provided in empty state:
 
-说明：
+-`Refresh`
+-`How to use? `
 
-- `文件` 按钮会显示当前已变更文件数量
-- `预览` 按钮会显示当前发现的可预览端口数量
-- 当任务不处于运行中时，这三个按钮会禁用
+### 4. Robot
 
-### 3. 顶部模型与上下文
+`robot` page supports:
 
-顶部左侧展示当前任务模型，并支持在任务可输入时切换模型。
+-Create review bots
+- View webhook information
+- Modify the robot
+- Modify viewing permissions
+- Delete bots
 
-切换模型流程：
+Need to fill in when creating a robot:
 
-1. 点击当前模型下拉菜单
-2. 选择目标模型
-3. 弹出确认框
-4. 确认后通过任务控制连接切换模型
-
-顶部还会展示：
-
-- 累计消耗 token
-- 上下文使用进度
-
-当上下文使用信息可用时，点击圆形进度可打开上下文弹窗。
-
-上下文弹窗支持：
-
-- `压缩上下文`：向当前任务发送 `/compact`
-- `重置上下文`：确认后重启会话并清空当前上下文
-
-### 4. 环境准备状态
-
-如果任务对应开发环境尚未就绪，主区域会显示准备视图。
-
-当前会展示：
-
-- 开发环境状态说明
-- 最近一次环境条件消息
-
-这部分不仅覆盖正在创建，也覆盖部分环境失败状态。
-
-### 5. 消息区
-
-消息区用于展示任务完整对话和工具执行信息。
-
-支持：
-
-- 自动附着运行中任务的实时消息流
-- 加载历史轮次消息
-- 通过 `加载历史消息` / `加载更多` 逐轮加载历史
-- 自动滚动到底部
-- 一键滚动到顶部 / 底部
-- 显示计划步骤块
-- 对消息错误展示悬浮错误详情
-- 对失败消息提供 `尝试修复`，会重新加载会话并发送继续执行指令
-
-如果任务已经结束、且当前没有实时流消息，页面会自动加载历史轮次。
-
-### 6. 与 AI 对话
-
-任务运行中且当前流未执行时，底部显示输入框。
-
-输入区支持：
-
-- `Enter` 发送
-- `Shift + Enter` 换行
-- 语音输入
-- 斜杠命令插入
-
-斜杠命令来自实时连接返回的 `availableCommands`。
-
-执行中时：
-
-- 文本输入框会隐藏
-- 页面显示当前耗时
-- 发送按钮切换为停止按钮，可发送取消命令
-
-当任务不再处于运行中时，底部显示：
-
-- `任务已结束`
-
-### 7. AI 反向提问
-
-任务消息流里支持 `ask_user_question` 类型消息。
-
-当前实现支持：
-
-- 单选题
-- 多选题
-- 自定义补充答案
-- 直接在消息卡片中提交回答
-
-如果问题来自历史消息，或实时连接已经关闭，问题会被标记为过期，无法再提交回答。
-
-### 8. 文件面板
-
-点击顶部 `文件` 后，会在右侧展开文件面板。
-
-文件面板包含两个模式：
-
-- `目录`
-- `变更`
-
-#### 目录模式
-
-支持：
-
-- 浏览任务工作区文件树
-- 展开 / 折叠目录
-- 打开文本文件只读预览
-- 刷新文件树
-- 在当前目录创建文件
-- 创建目录
-- 上传文件
-- 复制文件
-- 移动文件 / 目录
-- 下载文件 / 目录
-- 删除文件 / 目录
-
-补充说明：
-
-- 文件预览为只读
-- 超过 100KB 的文件不支持预览
-- 二进制文件不支持预览
-
-#### 变更模式
-
-支持：
-
-- 查看全部已变更文件列表
-- 显示新增 / 删除行数
-- 点击单个文件查看 Diff
-- Diff 以分栏形式展示
-
-### 9. 终端面板
-
-点击顶部 `终端` 后，会在页面下方展开终端区。
-
-终端区支持：
-
-- 查看当前任务绑定开发环境的终端会话列表
-- 新建终端会话
-- 切换终端会话
-- 刷新会话列表
-- 关闭终端会话
-- 查看连接状态图标
-
-### 10. 在线预览
-
-点击顶部 `预览` 会打开在线预览弹窗。
-
-弹窗支持：
-
-- 列出已发现的监听端口
-- 刷新端口列表
-- 当端口已有可访问地址时直接访问
-- 当端口不可访问时显示错误或暂不可访问状态
-
-说明：
-
-- 任务详情页里的预览主要负责展示和访问
-- 端口的开放、关闭和白名单编辑在独立终端页的 `在线预览 / 端口管理` 中完成
-
----
-
-## 七、Git 机器人 / 代码审查
-
-### 1. 路径
-
-- `/console/gitbot`
-
-当前这个页面没有固定侧边栏入口，需要直接访问地址。
-
-### 2. 页面页签
-
-页面包含两个标签：
-
-- `审查任务`
-- `机器人`
-
-### 3. 审查任务
-
-`审查任务` 页支持：
-
-- 查看机器人触发的审查任务列表
-- 每页 24 条并支持无限滚动
-- 显示任务状态
-- 显示关联平台机器人
-- 点击标题跳转到对应 PR / MR 页面
-- 手动刷新列表
-
-空状态下提供：
-
-- `刷新`
-- `如何使用？`
-
-### 4. 机器人
-
-`机器人` 页支持：
-
-- 创建审查机器人
-- 查看 Webhook 信息
-- 修改机器人
-- 修改查看权限
-- 删除机器人
-
-创建机器人时需要填写：
-
-- 备注
-- 宿主机
-- Git 平台
+- Remarks
+-Host
+- Git platform
 - Access Token
 
-创建成功后，页面会自动弹出 Webhook 信息，包括：
+After successful creation, the page will automatically pop up Webhook information, including:
 
-- Webhook 地址
-- Secret Token
+- Webhook address
+- Secret Token### 5. View permissionsRobot `Permissions` pop-up window supports:
 
-### 5. 查看权限
-
-机器人 `权限` 弹窗支持：
-
-- 选择团队成员
-- 保存后，这些成员可以看到该机器人执行过的任务
+- Select team members
+- After saving, these members can see the tasks performed by the robot
 
 ---
 
-## 八、项目协作
+## 8. Project collaboration
 
-### 1. 路径
+### 1.Path
 
-- `/console/project/:projectId`
+-`/console/project/:projectId`
 
-如果项目数据异常、没有绑定仓库，当前会直接显示 `项目异常` 空状态。
+If the project data is abnormal and there is no bound warehouse, the `project exception` empty status will be directly displayed.
 
-### 2. 项目头部
+### 2. Project header
 
-项目头部展示：
+Project header display:
 
-- 项目名称
-- 项目描述或 `未绑定仓库`
-- 自动 Review 状态
-- `启动 AI`
-- 更多菜单
+- Project name
+- Item description or `Unbound warehouse`
+- Automatic Review status
+-`Start AI`
+-More menus
 
-更多菜单包括：
+More menus include:
 
-- 修改名称
-- 环境变量
-- 开发镜像
-- 移除项目
+-Modify name
+- environment variables
+- Development image
+- Remove items
 
-### 3. 自动 Review
+### 3. Automatic Review
 
-点击 `未开启自动 Review / 已开启自动 Review` 会打开配置弹窗。
+Clicking `Auto Review is not enabled / Automatic Review is enabled` will open the configuration pop-up window.
 
-当前弹窗能力：
+Current pop-up capabilities:
 
-- 查看项目名称
-- 切换自动 Review 开关
+- View project name
+- Toggle automatic review switchAfter opening, the front-end description is:- Automatically configure warehouse Webhook
+- Automatically start the Review task when a new PR/MR is submitted
 
-开启后，前端说明为：
+### 4. Start AI`Start AI` on the project page will open the project-specific task pop-up window.
 
-- 自动配置仓库 Webhook
-- 当提交新的 PR / MR 时自动启动 Review 任务
+Currently configurable:
 
-### 4. 启动 AI
+- Project
+- Code repository branch
+- Large model
+- Mission content
 
-项目页的 `启动 AI` 会打开项目专用任务弹窗。
+Additional instructions:
 
-当前可配置：
+- If the project platform is internal, the code repository branch will not be displayed
+- For ordinary Git platforms, the branch list will be pulled first
+- If obtaining the branch list fails, you can manually enter the branch
+- Create development tasks associated with the current project after submission
+- Project task life cycle is 2 hours
 
-- 项目
-- 代码仓库分支
-- 大模型
-- 任务内容
+### 5. Project page tab
 
-补充说明：
+The current project page has three fixed tabs:
 
-- 如果项目平台是 internal，不显示代码仓库分支
-- 对普通 Git 平台会优先拉取分支列表
-- 如果分支列表获取失败，可手动输入分支
-- 提交后创建与当前项目关联的开发任务
-- 项目任务生命周期为 2 小时
+-`Information`
+-`Requirements`
+-`Task`
 
-### 5. 项目页页签
+#### Information
 
-当前项目页固定有三个页签：
+The `info` tab contains:1. Project file browser
+2. Project root directory `README.md` automatically loads and rendersProject File Browser supports:
 
-- `信息`
-- `需求`
-- `任务`
+- Browse the project repository file tree
+- Switch views by branch
+- Open file for read-only preview
+- Jump to visit the original warehouse
 
-#### 信息
+Additional instructions:
 
-`信息` 页签包含：
+- This is a repository browser, not a writable file manager in a development environment
+- README will give priority to `main`, followed by `master`, otherwise use the first branch after sorting
+- If there is no `README.md` in the warehouse root directory, the page will display `No document`
 
-1. 项目文件浏览器
-2. 项目根目录 `README.md` 自动加载与渲染
+#### Requirements
 
-项目文件浏览器支持：
+`Requirements` page label supports:
 
-- 浏览项目仓库文件树
-- 按分支切换查看
-- 打开文件只读预览
-- 跳转访问原仓库
+- Filter by status
+- Filter by priority
+-Create requirements
+- View requirement details
 
-补充说明：
+Status filters include:
 
-- 这里是仓库浏览器，不是开发环境里的可写文件管理器
-- README 会优先选择 `main`，其次 `master`，否则使用排序后的第一个分支
-- 如果仓库根目录没有 `README.md`，页面会显示 `暂无文档`
+- All status
+- not completed
+- Completed
+- Closed
 
-#### 需求
+Priority filters include:
 
-`需求` 页签支持：
+- All priorities
+-high
+- Medium
+-lowThe current fields when creating a requirement are:
 
-- 按状态筛选
-- 按优先级筛选
-- 创建需求
-- 查看需求详情
+- Requirement title
+- Original requirement description (Markdown)Requirement details pop-up window supports:
 
-状态筛选包括：
+- Click the title directly to edit the title
+- View/edit original requirements document
+- View/edit technical solution documents
+-Modify status
+-Modify priority
+- View the creator
+- View creation time
 
-- 全部状态
-- 未完成
-- 已完成
-- 已关闭
+More operation support:
 
-优先级筛选包括：
+- Start design task
+- Start development tasks
+-Delete requirement
 
-- 全部优先级
-- 高
-- 中
-- 低
+The design task will automatically generate a design plan based on the requirements document.
 
-创建需求时当前字段为：
+When starting a design task/development task you need to select:
 
-- 需求标题
-- 原始需求说明（Markdown）
+- Work branches, except internal projects
+- AI large model
 
-需求详情弹窗支持：
+After confirmation, a task with a 2-hour life cycle will be created and jump to the task details page.
 
-- 直接点击标题编辑标题
-- 查看 / 编辑原始需求文档
-- 查看 / 编辑技术方案文档
-- 修改状态
-- 修改优先级
-- 查看创建者
-- 查看创建时间
+Development tasks are automatically generated based on requirements documents and design documents.#### TaskThe `Task` tab displays the list of task cards under the current project.
 
-更多操作支持：
+Support:- View task details
+-Infinite scroll loading
+-Modify task name
+-Delete tasks
 
-- 启动设计任务
-- 启动开发任务
-- 删除需求
-
-设计任务会根据需求文档自动生成设计方案。
-
-启动设计任务 / 开发任务时需要选择：
-
-- 工作分支，内部项目除外
-- AI 大模型
-
-确认后会创建 2 小时生命周期的任务，并跳转到任务详情页。
-
-开发任务会根据需求文档和设计文档自动生成开发任务。
-
-#### 任务
-
-`任务` 页签展示当前项目下的任务卡片列表。
-
-支持：
-
-- 查看任务详情
-- 无限滚动加载
-- 修改任务名称
-- 删除任务
-
-当前项目任务页签没有单独的终止任务操作。
+There is no separate task termination operation on the current project task tab.
 
 ---
 
-## 九、配置
+## 9. Configuration
 
-配置通过普通用户控制台左侧侧边栏底部 `配置` 打开。
+The configuration is opened through `configuration` at the bottom of the left sidebar of the normal user console.
 
-当前配置弹窗固定有 7 个分区：
+The current configuration pop-up window has 7 fixed partitions:
 
-- `Git 身份`
-- `MCP 与工具`
-- `AI 大模型`
-- `系统镜像`
-- `宿主机`
-- `开发环境`
-- `通知`
+-`Git identity`
+-`MCP and Tools`
+-`AI large model`
+-`System Image`
+-`Host`
+-`Development environment`
+-`Notification`
 
-### 1. Git 身份
+### 1. Git identity
 
-当前支持的绑定方式包括：
+Currently supported binding methods include:
 
-- GitHub App 安装绑定
-- Gitee OAuth 绑定
-- Gitea OAuth 绑定
-- GitLab OAuth 绑定
-- 手动录入 GitHub / GitLab / Gitea / Gitee 身份
+- GitHub App installation binding
+- Gitee OAuth binding
+- Gitea OAuth binding
+- GitLab OAuth binding
+- Manually enter GitHub/GitLab/Gitea/Gitee identity
 
-已绑定身份支持：
+Bound identity supports:
 
-- 查看平台与地址
-- 修改
-- 移除
+- View platform and address
+-Modify
+- Remove
 
-未绑定时，页面会展示对应平台的绑定卡片。
-
-手动录入身份需要填写：
-
-- Git 平台类型
-- Git 平台地址
+When not bound, the page will display the binding card for the corresponding platform.To manually enter your identity, you need to fill in:-Git platform type
+- Git platform address
 - Access Token
-- Username
+-Username
 - Email
-- 备注（可选）
+- Remarks (optional)
 
-GitHub App 安装完成后，配置弹窗会显示安装成功或失败提示，并刷新身份列表。
+After the GitHub App is installed, the configuration pop-up window will display a successful or failed installation prompt and refresh the identity list.
 
-### 2. MCP 与工具
+### 2. MCP and tools
 
-`MCP 与工具` 用于管理 MCP 服务器及其提供的工具能力。
+`MCP with tools` is used to manage the MCP server and the tool capabilities it provides.
 
-当前支持：
+Currently supported:
 
-- 查看 MCP 服务列表
-- 查看内置平台 MCP 服务
-- 添加用户 MCP 服务器
-- 修改用户 MCP 服务器
-- 同步用户 MCP 服务器
-- 删除用户 MCP 服务器
-- 查看服务下工具列表
-- 启用 / 禁用工具
-- 查看工具说明
-- 查看工具调用价格，单位为 `积分/次`
+- View MCP service list
+- View built-in platform MCP services
+- Add user MCP server
+- Modify user MCP server
+- Sync user MCP server
+- Delete user MCP server
+- View the list of tools under the service
+- Enable/disable tools
+- View tool description
+- Check the tool call price, the unit is `points/time`
 
-添加 / 修改 MCP 服务器时需要：
+When adding/modifying MCP servers you need:
 
-- 名称
-- MCP 服务器地址
-- HTTP Header（JSON 对象，可选）
+- name
+- MCP server address
+- HTTP Header (JSON object, optional)Description:- The tool prefix is automatically converted from pinyin / slug to the name
+- HTTP Header must be a JSON object
+- The platform's built-in MCP service cannot be edited or deleted, but the tool switch can be operated.
 
-说明：
+### 3. AI large modelModel list supports:
 
-- 工具前缀由名称自动转拼音 / slug
-- HTTP Header 必须是 JSON 对象
-- 平台内置 MCP 服务不可编辑或删除，但工具开关可操作
+- View interface type
+- View attribution type
+- Modify private models
+- Remove private models
+-Add private model
 
-### 3. AI 大模型
+Description:- Public models will be displayed but cannot be modified or removed here
+- There is no independent health check button on the ordinary user side and it is set as the default entrance.
+- When adding/modifying a private model, you need to select the interface format, fill in the model API address, API Token and model name
+- Interface format supports `OpenAI Responses`, `OpenAI Chat`, `Anthropic`
+- After filling in the Token, you can pull the model list; if the interface does not return a model, you can also manually enter the model name
+- A model health check will be performed before saving, adding/modifying
 
-模型列表支持：
+### 4. System image
 
-- 查看接口类型
-- 查看归属类型
-- 修改私有模型
-- 移除私有模型
-- 添加私有模型
+Mirror list supports:
 
-说明：
+- View image comments and image name
+- View attribution type
+- Modify private image
+- Remove mirror
+-Add image
 
-- 公开模型会展示但不能在这里修改或移除
-- 普通用户侧没有独立健康检查按钮和设为默认入口
-- 添加 / 修改私有模型时需要选择接口格式、填写模型 API 地址、API Token 和模型名称
-- 接口格式支持 `OpenAI Responses`、`OpenAI Chat`、`Anthropic`
-- 填写 Token 后可拉取模型列表；如果接口未返回模型，也可以手动输入模型名称
-- 保存添加 / 修改前会执行一次模型健康检查
+Description:- Public images will be displayed but cannot be modified here
+- There is currently no image set as the default entry on the ordinary user side.
 
-### 4. 系统镜像
+### 5. Host
 
-镜像列表支持：
+Host page supports:
 
-- 查看镜像备注和镜像名
-- 查看归属类型
-- 修改私有镜像
-- 移除镜像
-- 添加镜像
+-Generate and copy installation commands
+- Bind the Linux host through commands
+- View host status and tags
+- Check the number of development environments on the host machine
+- Modify remarks
+- Remove private host
 
-说明：
+Description:
 
-- 公开镜像会展示但不能在这里修改
-- 普通用户侧当前没有镜像设为默认入口
+- Currently, only the team space on the ordinary user side supports binding to the host.
+- There is currently no host set as the default entrance on the ordinary user side.
 
-### 5. 宿主机
+### 6. Development environment
 
-宿主机页面支持：
+This refers to an independently created and managed development environment, not a temporary interaction area in the task details page.
 
-- 生成并复制安装命令
-- 通过命令绑定 Linux 宿主机
-- 查看宿主机状态和标签
-- 查看宿主机上的开发环境数量
-- 修改备注
-- 移除私有宿主机
+Support:-Create development environment
+- View online/offline environment
+- Open terminal
+- Open file management
+-Renewal
+- Remove
+- Switch whether to display the offline development environment
 
-说明：
+Configurable when creating a development environment:
 
-- 当前普通用户侧仅团队空间支持绑定宿主机
-- 普通用户侧当前没有宿主机设为默认入口
+-Host
+- Development environment name
+- Warehouse address
+- Warehouse branch
+- Warehouse identity credentials
+-System image
+- AI large model
+-CPU
+-memory
+- life cycleAdditional instructions:- Currently only the team space supports creating a development environment
+- The platform's built-in host currently only allows you to select a life cycle of no more than 3 hours.
+- The platform’s built-in host has up to 8-core CPU and 32GB of memory
+- CPU/memory options for other hosts are derived from the host specs
+- Life cycle options are 1 hour, 2 hours, 3 hours, 6 hours, 12 hours, 1 day, 3 days, 7 days
+- The renewal pop-up window currently supports additional 1 / 2 / 3 hours
 
-### 6. 开发环境
+### 7. Notification
 
-这里指独立创建和管理的开发环境，不是任务详情页里的临时交互区。
+User-level notifications currently support four types of receivers:
 
-支持：
-
-- 创建开发环境
-- 查看在线 / 离线环境
-- 打开终端
-- 打开文件管理
-- 续期
-- 移除
-- 切换是否显示离线开发环境
-
-创建开发环境时可配置：
-
-- 宿主机
-- 开发环境名称
-- 仓库地址
-- 仓库分支
-- 仓库身份凭证
-- 系统镜像
-- AI 大模型
-- CPU
-- 内存
-- 生命周期
-
-补充说明：
-
-- 当前仅团队空间支持创建开发环境
-- 平台内置宿主机当前只允许选择不超过 3 小时的生命周期
-- 平台内置宿主机最多 8 核 CPU、32GB 内存
-- 其他宿主机的 CPU / 内存选项来自宿主机规格
-- 生命周期可选 1 小时、2 小时、3 小时、6 小时、12 小时、1 天、3 天、7 天
-- 续期弹窗当前支持追加 1 / 2 / 3 小时
-
-### 7. 通知
-
-用户级通知当前支持四类接收端：
-
-- 钉钉机器人
-- 飞书机器人
-- 企业微信机器人
+- DingTalk Robot
+- Feishu Robot
+- Enterprise WeChat robot
 - Webhook
 
-每个接收端支持：
+Each receiver supports:
 
-- 名称
-- Webhook 地址
-- Secret（可选）
-- 订阅事件类型
+- name
+- Webhook address
+- Secret (optional)
+-Subscription event type
 
-可执行操作：
+Possible operations:
 
-- 添加
-- 编辑
-- 测试发送
-- 移除
+-Add
+-Edit
+-Test sending
+- Remove
 
----
+---## 10. Independent terminal, file management and remote assistance### 1. Independent terminal
 
-## 十、独立终端、文件管理与远程协助
+Path:
 
-### 1. 独立终端
+-`/console/terminal?envid=...`
 
-路径：
+This is a terminal page opened separately for a certain development environment.
 
-- `/console/terminal?envid=...`
+Current capabilities include:
 
-这是针对某个开发环境单独打开的终端页。
+- View the development environment name, status, and operating system
+- Select an existing terminal connection when entering for the first time
+- Create a new terminal connection
+- Connect to an existing terminal connection
+- Close terminal connection
+- Manual reconnect
+- Switch terminal color theme
+-Open independent file management
+- Open port management/online preview
+-Initiate remote assistance
 
-当前能力包括：
+The terminal connection selection pop-up window will display:
 
-- 查看开发环境名称、状态、操作系统
-- 首次进入时选择已有终端连接
-- 新建终端连接
-- 连接已有终端连接
-- 关闭终端连接
-- 手动重新连接
-- 切换终端配色主题
-- 打开独立文件管理
-- 打开端口管理 / 在线预览
-- 发起远程协助
+-Terminal connection ID
+-Creation time
+- Current number of connections
 
-终端连接选择弹窗中会显示：
+### 2. Port management`Online preview` in the independent terminal page actually opens the port management pop-up window.Currently supported:- View port list
+-Refresh port list
+- Open access
+- Access open ports
+-Copy access address
+-Edit whitelist IP
+- Close access/recycle port
 
-- 终端连接 ID
-- 创建时间
-- 当前连接数
+Additional instructions:
 
-### 2. 端口管理
+- When opening access, the front end will first try to obtain the current visitor IP
+- If the acquisition is successful, the IP will be written into the whitelist
+- The whitelist editing pop-up window requires you to enter one IP per line, and fill in at least one IP
 
-独立终端页里的 `在线预览` 实际打开端口管理弹窗。
+### 3. Remote assistance
 
-当前支持：
+The independent terminal page supports generating remote assistance connection information.
 
-- 查看端口列表
-- 刷新端口列表
-- 开放访问
-- 访问已开放端口
-- 复制访问地址
-- 编辑白名单 IP
-- 关闭访问 / 回收端口
+There are two modes:
 
-补充说明：
+- `Read-only mode`: The other party can only see the terminal interface and cannot input or operate.
+- `Control mode`: The other party can see the terminal interface and can input and interact.
 
-- 开放访问时，前端会先尝试获取当前访问者 IP
-- 如果获取成功，会把该 IP 写入白名单
-- 白名单编辑弹窗要求每行输入一个 IP，且至少填写一个 IP
+After generation you will get:- shared address
+- Connection password
 
-### 3. 远程协助
+Support:- Copy the entire invitation message with one click### 4. Remote assistance page
 
-独立终端页支持生成远程协助连接信息。
+Path:
 
-模式有两种：
+-`/sharedterminal?id=...`
 
-- `只读模式`：对方只能看到终端界面，无法输入或操作
-- `控制模式`：对方可以看到终端界面，且可进行输入和交互
+Visitors need to enter the connection password before joining the shared terminal.
 
-生成后会得到：
+Page support:
 
-- 共享地址
-- 连接密码
+- Check connection status
+- View the name and avatar of the sharer
+- Switch terminal theme
 
-支持：
+### 5. Independent file management
 
-- 一键复制整段邀请信息
+Path:
 
-### 4. 远程协助页
+-`/console/files?envid=...&path=...`
 
-路径：
+This is a complete file management page for a development environment.
 
-- `/sharedterminal?id=...`
+Currently supported:
 
-访问者进入后需要先输入连接密码，之后才能加入共享终端。
+-Browse catalog
+- Breadcrumb navigation
+- Return to the upper level directory
+-Refresh file list
+-Create new file
+-Create new directory
+-Upload files
+-Copy files
+- Move files/directories
+- Download files/directories
+- Edit text files online
+-Delete files
 
-页面支持：
+List display fields include:
 
-- 查看连接状态
-- 查看分享者名称和头像
-- 切换终端主题
+- name
+- size
+-User
+- Permission attributes
+-Modification timeAdditional instructions:
 
-### 5. 独立文件管理
-
-路径：
-
-- `/console/files?envid=...&path=...`
-
-这是针对某个开发环境的完整文件管理页。
-
-当前支持：
-
-- 浏览目录
-- 面包屑导航
-- 返回上级目录
-- 刷新文件列表
-- 新建文件
-- 新建目录
-- 上传文件
-- 复制文件
-- 移动文件 / 目录
-- 下载文件 / 目录
-- 在线编辑文本文件
-- 删除文件
-
-列表展示字段包括：
-
-- 名称
-- 大小
-- 用户
-- 权限属性
-- 修改时间
-
-补充说明：
-
-- 超过 1MB 的文件不允许在线编辑
-- 当前独立文件管理页里，复制和删除菜单只对文件开放
-- 移动和下载支持文件 / 目录
+- Online editing is not allowed for files over 1MB
+- In the current independent file management page, the copy and delete menus are only open to files.
+- Moving and downloading support files/directories
 
 ---
 
-## 十一、IDE 辅助工具
+## 11. IDE auxiliary tools
 
-路径：
+Path:
 
-- `/console/ide`
+-`/console/ide`
 
-当前这个页面仍是占位页，但已经提供两个外链：
+Currently this page is still a placeholder page, but two external links have been provided:
 
-- 开源仓库
-- 官方文档
+- Open source warehouse
+-Official documentation
 
-页面文案为 `敬请期待`，不应描述为已完整交付的功能页。
-
----
-
-## 十二、开发者广场
-
-### 1. 广场列表
-
-路径：
-
-- `/playground`
-
-当前已实现：
-
-- 搜索内容
-- 浏览文章 / 任务分享卡片
-- 查看封面、标题、摘要
-- 查看作者与浏览量
-- 登录后发布内容
-- 未登录点击 `发布` 会跳到登录页
-
-### 2. 发布内容
-
-路径：
-
-- `/playground/create`
-
-当前可选发布类型只有两种：
-
-- `写一篇文章`
-- `分享你执行过的任务`
-
-说明：
-
-- 代码里仍保留了 `project` 类型的旧状态变量，但当前 UI 没有开放项目分享入口
-- 如果以 `/playground/create?taskid=...` 打开，页面会自动进入任务分享模式并预选该任务
-
-#### 文章发布
-
-支持：
-
-- 标题
-- Markdown 内容
-- 图片上传
-
-#### 任务分享
-
-支持：
-
-- 从自己的任务列表中选择任务
-- 填写标题
-- 填写 Markdown 内容
-- 上传图片
-
-补充说明：
-
-- 当前前端要求至少上传 1 张图片才能发布
-- 当所选任务仍在运行中，且开发环境在线时，还可以额外选择 `产出物` 文件
-- 这些产出物会先被前端打包成 ZIP，再随分享一起上传
-- 发布成功后提示 `审核后会显示在广场上`
-
-## 十三、公开任务
-
-路径：
-
-- `/tasks/public?id=...`
-
-这个页面当前不是独立展示页，而是一个跳转入口：
-
-- 如果带有 `id`，会直接跳转到 `/console/task/:taskId`
-- 如果没有 `id`，会跳回首页
-
-因此不应把它描述成公开任务列表页或独立公开详情页。
+The page copy is `Stay tuned` and should not be described as a fully delivered feature page.
 
 ---
 
-## 十四、企业管理后台
+## 12. Developer Plaza
 
-### 1. 路径与导航
+### 1. Square list
 
-企业管理后台路径：
+Path:
 
-- `/manager`
+-`/playground`
 
-默认进入：
+Currently implemented:
 
-- `/manager/dashboard`
+-Search content
+- Browse articles/task sharing cards
+- View cover, title, abstract
+- View author and views
+- Post content after logging in
+- If you are not logged in, clicking `Publish` will jump to the login page.
 
-左侧菜单当前包含：
+### 2. Publish contentPath:-`/playground/create`Currently there are only two available publishing types:
 
-- 仪表盘
-- 成员管理
-- 开发环境
-- AI 大模型
-- 系统镜像
-- 管理员
-- 操作记录
-- 其他配置
+-`Write an article`
+-`Share the tasks you have performed`
 
-右上角提供：
+Description:
 
-- `刷新`
+- The old state variables of type `project` are still retained in the code, but the current UI does not have an open project sharing entrance
+- If opened with `/playground/create?taskid=...`, the page will automatically enter task sharing mode and pre-select the task
 
-左下角管理员用户菜单支持：
+#### Article release
 
-- 修改密码
-- 登出
+Support:
 
-### 2. 仪表盘
+- title
+- Markdown content
+-Image upload
 
-当前仍是占位页，显示：
+#### Task sharing
 
-- `敬请期待`
+Support:- Select tasks from your own task list
+- Fill in the title
+- Fill in the Markdown content
+-Upload picturesAdditional instructions:- The current front-end requires at least 1 image to be uploaded before it can be published.
+- You can additionally select `output` files while the selected task is still running and the development environment is online
+- These outputs will be packaged into ZIP by the front end and then uploaded together with the sharing
+- Prompt `will be displayed on the square after review` after successful release
 
-### 3. 成员管理
+## 13. Public tasks
 
-成员管理页由两张卡片组成：
+Path:
 
-- `团队成员`
-- `分组`
+-`/tasks/public?id=...`
 
-#### 团队成员
+This page is currently not an independent display page, but a jump entrance:
 
-支持：
+- If it contains `id`, it will jump directly to `/console/task/:taskId`
+- If there is no `id`, it will jump back to the homepage
 
-- 查看成员数量与上限
-- 批量添加成员
-- 添加时一次输入多个邮箱
-- 添加成员时支持逗号、换行或分号分隔邮箱，并会校验邮箱格式
-- 禁用 / 启用成员
-- 为成员发送重置密码邮件
-- 查看成员加入时间和最近使用时间
-- 查看成员所属分组
+Therefore it should not be described as a public task list page or a separate public details page.
 
-#### 分组
+---## 14. Enterprise management background
 
-支持：
+### 1. Path and navigation
 
-- 新建分组
-- 修改分组名称
-- 删除分组
-- 查看分组成员数量
-- 查看分组成员列表
-- 调整分组成员
+Enterprise management background path:
 
-### 4. 开发环境
+-`/manager`
 
-团队级开发环境页面管理的是宿主机。
+Enter by default:-`/manager/dashboard`The left menu currently contains:
 
-支持：
+- Dashboard
+- Member management
+- Development environment
+- AI large model
+-System image
+-Administrator
+- Operation records
+-Other configurations
 
-- 绑定宿主机
-- 查看宿主机状态、规格、架构和 IP
-- 查看宿主机上的开发环境数量
-- 修改宿主机信息
-- 删除宿主机
-- 查看宿主机所属分组
-- 查看宿主机上正在使用的虚拟机
+The upper right corner provides:
 
-修改宿主机时可配置备注和可使用该宿主机的分组。
+-`Refresh`
 
-### 5. AI 大模型
+The administrator user menu in the lower left corner supports:
 
-团队模型支持：
+-Change password
+- Log out
 
-- 添加
-- 修改
-- 健康检查
-- 删除
-- 查看所属分组
+### 2. Dashboard
 
-添加 / 修改团队模型时可配置接口格式、模型 API 地址、API Token、模型名称和可使用该模型的分组；保存前会执行模型健康检查。
+It is still a placeholder page, showing:
 
-### 6. 系统镜像
+-`Stay tuned`
 
-团队镜像支持：
+### 3. Member Management
 
-- 添加
-- 修改
-- 删除
-- 查看所属分组
+The member management page consists of two cards:
 
-添加 / 修改团队镜像时可配置镜像名、备注和可使用该镜像的分组。
+-`Team Member`
+-`Group`#### Team membersSupport:- Check the number and upper limit of members
+-Add members in batches
+- Enter multiple email addresses at once when adding
+- When adding members, commas, newlines or semicolons are supported to separate mailboxes, and the mailbox format will be verified.
+- Disable/enable members
+- Send password reset emails to members
+- View member joining time and recent usage time
+- View the groups members belong to
 
-### 7. 管理员
+#### Grouping
 
-管理员页支持：
+Support:
 
-- 查看所有管理员
-- 添加管理员
-- 为管理员发送密码重置邮件
+-Create new group
+- Modify group name
+- Delete group
+- View the number of group members
+- View the list of group members
+-Adjust group members
 
-### 8. 操作记录
+### 4. Development environment
 
-操作记录页支持：
+The team-level development environment page manages the host machine.
 
-- 查看审计日志表格
-- 查看时间、用户、操作、来源 IP
-- 查看请求内容
-- 查看响应内容
-- 游标分页
-- 切换每页条数
+Support:-Bind to host
+- View host status, specifications, architecture and IP
+- Check the number of development environments on the host machine
+- Modify host information
+-Delete the host
+- View the group to which the host belongs
+- View the virtual machines in use on the host
 
-### 9. 其他配置
+When modifying the host, you can configure comments and groups that can use the host.
 
-当前 `其他配置` 里已经实现的是团队级消息通知。
+### 5. AI large model
 
-能力与用户侧通知基本一致，支持：
+Team model supports:
 
-- 钉钉机器人
-- 飞书机器人
-- 企业微信机器人
+-Add
+-Modify
+-Health check
+-Delete
+- Check the group you belong to
+
+When adding/modifying a team model, you can configure the interface format, model API address, API Token, model name, and groups that can use the model; a model health check will be performed before saving.
+
+### 6. System image
+
+Team image support:
+
+-Add
+-Modify
+-Delete
+- Check the group you belong to
+
+When adding/modifying a team image, you can configure the image name, comments, and groups that can use the image.### 7. Administrator
+
+Admin page supports:
+
+- View all admins
+-Add administrator
+- Send password reset email to administrator
+
+### 8. Operation record
+
+The operation record page supports:
+
+- View audit log form
+- View time, user, operation, source IP
+- View request content
+- View response content
+- Cursor paging
+- Switch the number of items per page
+
+### 9. Other configurations
+
+Currently, team-level message notifications have been implemented in `Other configurations`.
+
+The capabilities are basically the same as user-side notifications, supporting:
+
+- DingTalk Robot
+- Feishu Robot
+- Enterprise WeChat robot
 - Webhook
-- 添加
-- 编辑
-- 测试
-- 删除
-- 选择订阅事件
+-Add
+-Edit
+-Test
+-Delete
+- Choose to subscribe to events
 
 ---

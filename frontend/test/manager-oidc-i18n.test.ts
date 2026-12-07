@@ -20,8 +20,8 @@ test("manager OIDC page uses managerOidc i18n keys", () => {
 });
 
 test("manager OIDC page provides Chinese and English resources", () => {
-  assert.equal(cn.managerOidc.title, "企业登录");
+  assert.equal(cn.managerOidc.title, en.managerOidc.title);
   assert.equal(en.managerOidc.title, "Enterprise sign-in");
-  assert.equal(cn.managerOidc.fields.enabled, "启用企业登录");
+  assert.equal(cn.managerOidc.fields.enabled, en.managerOidc.fields.enabled);
   assert.equal(en.managerOidc.fields.enabled, "Enable enterprise sign-in");
 });

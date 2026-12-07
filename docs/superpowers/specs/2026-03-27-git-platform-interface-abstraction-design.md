@@ -1,261 +1,237 @@
-# Git 平台接口抽象设计
+# Git platform interface abstract design
 
-## 背景
+## Background
 
-当前 GitHub、GitLab、Gitea（及 Gitee）四个 Git 平台的客户端实现存在大量冗余：
+Currently, there is a lot of redundancy in the client implementations of the four Git platforms: GitHub, GitLab, and Gitea (and Gitee):
 
-1. **类型重复** — `TreeEntry`、`GetBlobResp`、`GitCommit`、`BranchInfo`、`PlatformUserInfo`、`BindRepository` 等在四个包中逐字段重复定义。
-2. **调用层 switch 膨胀** — `ProjectUsecase` 中 `GetProjectTree`、`GetProjectBlob`、`GetProjectLogs`、`GetProjectArchive` 每个方法都有 4-way switch，逻辑几乎相同。`githubLogsToProjectLogs` / `gitlabLogsToProjectLogs` / `giteaLogsToProjectLogs` / `giteeLogsToProjectLogs` 四个函数体完全一样。
-3. **Webhook handler 重复** — 三个 handler 结构体字段相同，流程相同（解析 ID → 获取 bot → 读 body → 验证签名 → 分发事件 → 构造任务），仅签名验证方式、事件头名称、payload 结构有差异。
+1. **Type duplication** — `TreeEntry`, `GetBlobResp`, `GitCommit`, `BranchInfo`, `PlatformUserInfo`, `BindRepository`, etc. are repeatedly defined field by field in four packages.
+2. **Calling layer switch expansion** — In `ProjectUsecase`, each method of `GetProjectTree`, `GetProjectBlob`, `GetProjectLogs`, and `GetProjectArchive` has a 4-way switch, and the logic is almost the same. The four function bodies of `githubLogsToProjectLogs` / `gitlabLogsToProjectLogs` / `giteaLogsToProjectLogs` / `giteeLogsToProjectLogs` are exactly the same.
+3. **Webhook handler duplication** — The three handler structure fields are the same and the process is the same (parse ID → get bot → read body → verify signature → distribute event → construct task). Only the signature verification method, event header name, and payload structure are different.
 
-## 设计目标
+## Design goals
 
-- 消除重复类型定义，统一到 domain 层
-- 定义 `GitPlatformClient` 接口，各平台实现该接口
-- 用 Options struct 统一方法参数，平台特有配置在构造时注入
-- Webhook handler 提取公共流程，平台差异通过策略模式注入
-- 保持 API 路由兼容，不改变外部行为
+- Eliminate duplicate type definitions and unify them to the domain layer
+- Define `GitPlatformClient` interface, each platform implements this interface
+- Use Options struct to unify method parameters, and platform-specific configurations are injected during construction
+- Webhook handler extracts common processes, and platform differences are injected through strategy mode
+- Maintain API routing compatibility without changing external behavior
 
-## 设计决策
+## Design Decisions
 
-| 决策项 | 选择 | 理由 |
+| Decision items | Choice | Reasons |
 |--------|------|------|
-| 抽象范围 | 全面抽象（认证 + 仓库操作 + Webhook） | 三类方法都有明显冗余 |
-| 参数统一方式 | 混合方式：构造时注入平台配置 + Options struct 承载通用参数 | 兼顾类型安全和接口简洁 |
-| 重复类型处理 | 统一到 domain 层 | domain 已有 `AuthRepository`，自然扩展 |
-| Webhook 处理 | 一并抽象，策略模式 | handler 流程高度一致，差异可封装 |
+| Abstract scope | Comprehensive abstraction (authentication + warehouse operation + Webhook) | All three types of methods have obvious redundancy |
+| Parameter unification method | Hybrid method: platform configuration is injected during construction + Options struct carries common parameters | Taking into account type safety and interface simplicity |
+| Duplicate type processing | Unified to domain layer | domain already has `AuthRepository`, natural expansion |
+| Webhook processing | All abstracted, strategy pattern | The handler process is highly consistent, and differences can be encapsulated |
 
-## 详细设计
+## Detailed design
 
-### 1. 统一类型定义（domain/gitplatform.go）
+### 1. Unified type definition (domain/gitplatform.go)
 
-将各平台包中重复的类型统一到 `domain/gitplatform.go`：
-
-```go
+Unify the repeated types in each platform package to `domain/gitplatform.go`:```go
 package domain
 
 import "io"
 
-// TreeEntry 文件树节点
-type TreeEntry struct {
-    Mode           int
-    Name           string
-    Path           string
-    Sha            string
-    Size           int
-    LastModifiedAt int64 // GitHub 特有，其他平台为 0
+//TreeEntry file tree node
+typeTreeEntry struct {
+    Mode int
+    Name string
+    Path string
+    Sha string
+    Size int
+    LastModifiedAt int64 // GitHub specific, 0 on other platforms
 }
 
-// GetRepoTreeResp 获取仓库文件树响应
+// GetRepoTreeResp gets the warehouse file tree response
 type GetRepoTreeResp struct {
-    Entries []*TreeEntry
-    SHA     string
+    Entries[]*TreeEntry
+    SHA string
 }
 
-// GetBlobResp 获取单文件内容响应
+// GetBlobResp gets the single file content response
 type GetBlobResp struct {
-    Content  []byte
+    Content[]byte
     IsBinary bool
-    Sha      string
-    Size     int
+    Sha string
+    Size int
 }
 
-// GitUser 提交用户信息
+// GitUser submits user information
 type GitUser struct {
     Email string
-    Name  string
-    When  int64
+    Name string
+    When int64
 }
 
-// GitCommit 提交信息
+// GitCommit commit information
 type GitCommit struct {
-    Author     *GitUser
-    Committer  *GitUser
-    Message    string
-    ParentShas []string
-    Sha        string
-    TreeSha    string
+    Author *GitUser
+    Committer *GitUser
+    Message string
+    ParentShas[]string
+    Sha string
+    TreeSha string
 }
 
-// GitCommitEntry 包装 commit 对象
+// GitCommitEntry wraps the commit object
 type GitCommitEntry struct {
     Commit *GitCommit
-}
-
-// GetGitLogsResp 获取提交历史响应
+}// GetGitLogsResp Gets the commit history response
 type GetGitLogsResp struct {
-    Count   int
+    Count int
     Entries []*GitCommitEntry
 }
 
-// GetRepoArchiveResp 获取仓库压缩包响应
+// GetRepoArchiveResp Gets the warehouse compressed package response
 type GetRepoArchiveResp struct {
     ContentLength int64
-    ContentType   string
-    Reader        io.ReadCloser
+    ContentType string
+    Readerio.ReadCloser
 }
 
-// BranchInfo 分支信息
+// BranchInfo branch information
 type BranchInfo struct {
     Name string
 }
 
-// PlatformUserInfo 平台用户信息（合并各平台重复定义）
+// PlatformUserInfo platform user information (merge duplicate definitions for each platform)
 type PlatformUserInfo struct {
     Name string
 }
 
-// BindRepository 绑定仓库信息（合并各平台重复定义）
+// BindRepository binds warehouse information (merges duplicate definitions on each platform)
 type BindRepository struct {
-    RepoID          string
-    RepoName        string
-    FullName        string
-    RepoURL         string
+    RepoID string
+    RepoName string
+    FullName string
+    RepoURL string
     RepoDescription string
-    IsPrivate       bool
-    Platform        string
+    IsPrivate bool
+    Platform string
 }
-```
+```Removed duplicate definitions in `backend/pkg/git/{github,gitlab,gitea,gitee}/types.go`, and `PlatformUserInfo` and `BindRepository` in `github.go`/`gitlab.go`/`gitea.go` on each platform.### 2. Unified interface definition (domain/gitplatform.go)
 
-删除 `backend/pkg/git/{github,gitlab,gitea,gitee}/types.go` 中的重复定义，以及各平台 `github.go`/`gitlab.go`/`gitea.go` 中的 `PlatformUserInfo` 和 `BindRepository`。
-
-### 2. 统一接口定义（domain/gitplatform.go）
-
-替代现有的 `GitPlatformClient[T]` 泛型接口：
-
-```go
-// GitPlatformClient Git 平台统一客户端接口
+Replaces the existing `GitPlatformClient[T]` generic interface:```go
+// GitPlatformClient Git platform unified client interface
 type GitPlatformClient interface {
-    // 认证
+    // Authentication
     CheckPAT(ctx context.Context, token, repoURL string) (bool, *BindRepository, error)
     UserInfo(ctx context.Context, token string) (*PlatformUserInfo, error)
     Repositories(ctx context.Context, token string) ([]AuthRepository, error)
 
-    // 仓库操作
+    // warehouse operations
     Tree(ctx context.Context, opts *TreeOptions) (*GetRepoTreeResp, error)
     Blob(ctx context.Context, opts *BlobOptions) (*GetBlobResp, error)
     Logs(ctx context.Context, opts *LogsOptions) (*GetGitLogsResp, error)
     Archive(ctx context.Context, opts *ArchiveOptions) (*GetRepoArchiveResp, error)
-    Branches(ctx context.Context, opts *BranchesOptions) ([]*BranchInfo, error)
-
-    // Webhook
+    Branches(ctx context.Context, opts *BranchesOptions) ([]*BranchInfo, error)// Webhook
     DeleteWebhook(ctx context.Context, opts *WebhookOptions) error
     CreateWebhook(ctx context.Context, opts *CreateWebhookOptions) error
 }
-```
-
-Options 结构体定义：
-
-```go
-// TreeOptions 获取文件树参数
-type TreeOptions struct {
-    Token     string
-    Owner     string
-    Repo      string
-    Ref       string
-    Path      string
+```Options structure definition:```go
+//TreeOptions gets file tree parameters
+typeTreeOptions struct {
+    Token string
+    Owner string
+    Repo string
+    Ref string
+    Path string
     Recursive bool
-    InstallID int64 // GitHub App 模式，其他平台忽略
-    IsOAuth   bool  // GitLab/Gitea OAuth 模式，其他平台忽略
+    InstallID int64 // GitHub App mode, ignored by other platforms
+    IsOAuth bool // GitLab/Gitea OAuth mode, ignored by other platforms
 }
 
-// BlobOptions 获取文件内容参数
-type BlobOptions struct {
-    Token     string
-    Owner     string
-    Repo      string
-    Ref       string
-    Path      string
+// BlobOptions gets file content parameters
+typeBlobOptions struct {
+    Token string
+    Owner string
+    Repo string
+    Ref string
+    Path string
     InstallID int64
-    IsOAuth   bool
+    IsOAuth bool
 }
 
-// LogsOptions 获取提交历史参数
+//LogsOptions Get submission history parameters
 type LogsOptions struct {
-    Token     string
-    Owner     string
-    Repo      string
-    Ref       string
-    Path      string
-    Limit     int
-    Offset    int
+    Token string
+    Owner string
+    Repo string
+    Ref string
+    Path string
+    Limit int
+    Offset int
     InstallID int64
-    IsOAuth   bool
-}
-
-// ArchiveOptions 获取归档参数
+    IsOAuth bool
+}// ArchiveOptions gets archive parameters
 type ArchiveOptions struct {
-    Token     string
-    Owner     string
-    Repo      string
-    Ref       string
+    Token string
+    Owner string
+    Repo string
+    Ref string
     InstallID int64
-    IsOAuth   bool
+    IsOAuth bool
 }
 
-// BranchesOptions 列出分支参数
+// BranchesOptions lists branch parameters
 type BranchesOptions struct {
-    Token     string
-    Owner     string
-    Repo      string
-    Page      int
-    PerPage   int
+    Token string
+    Owner string
+    Repo string
+    Page int
+    PerPage int
     InstallID int64
-    IsOAuth   bool
+    IsOAuth bool
 }
 
-// WebhookOptions Webhook 操作参数
+// WebhookOptions Webhook operation parameters
 type WebhookOptions struct {
-    Token      string
-    RepoURL    string
+    Token string
+    RepoURL string
     WebhookURL string
-    IsOAuth    bool
+    IsOAuth bool
 }
 
-// CreateWebhookOptions 创建 Webhook 参数
-type CreateWebhookOptions struct {
-    Token       string
-    RepoURL     string
-    WebhookURL  string
+// CreateWebhookOptions creates Webhook parameters
+typeCreateWebhookOptions struct {
+    Token string
+    RepoURL string
+    WebhookURL string
     SecretToken string
-    Events      []string
-    IsOAuth     bool
+    Events[]string
+    IsOAuth bool
 }
-```
+```### 3. Platform implementationEach platform injects platform-specific configuration (baseURL, isOAuth, etc.) during construction, and the interface method only receives general Options parameters.
 
-### 3. 平台实现
+**GitHub** (`pkg/git/github/github.go`):
+- Structure: `NewGithub(logger, cfg)` unchanged
+- `installID` obtained from Options
+- Implement the `GitPlatformClient` interface and internally call go-github SDK
 
-各平台在构造时注入平台特有配置（baseURL、isOAuth 等），接口方法只接收通用 Options 参数。
+**GitLab** (`pkg/git/gitlab/gitlab.go`):
+- Structure: `NewGitlab(baseURL, token, logger)` unchanged
+- `isOAuth` is set via construction parameters or `WithOAuth(bool)` method
+- `Owner`/`Repo` is internally spliced to `projectPath`
 
-**GitHub**（`pkg/git/github/github.go`）：
-- 构造：`NewGithub(logger, cfg)` 不变
-- `installID` 从 Options 中获取
-- 实现 `GitPlatformClient` 接口，内部调用 go-github SDK
+**Gitea** (`pkg/git/gitea/gitea.go`):
+- Structure: `NewGitea(logger, baseURL)` unchanged
+- `baseURL` has been injected during construction and no longer needs to be passed in the method.
 
-**GitLab**（`pkg/git/gitlab/gitlab.go`）：
-- 构造：`NewGitlab(baseURL, token, logger)` 不变
-- `isOAuth` 通过构造参数或 `WithOAuth(bool)` 方法设置
-- `Owner`/`Repo` 在实现内部拼接为 `projectPath`
+### 4. Simplify the call layer (ProjectUsecase)
 
-**Gitea**（`pkg/git/gitea/gitea.go`）：
-- 构造：`NewGitea(logger, baseURL)` 不变
-- `baseURL` 已在构造时注入，方法内不再需要传入
-
-### 4. 调用层简化（ProjectUsecase）
-
-**工厂方法**：
-
-```go
-// ClientContext 平台客户端上下文
-type ClientContext struct {
-    Owner         string
-    Repo          string
+**Factory Method**:```go
+// ClientContext platform client context
+typeClientContext struct {
+    Owner string
+    Repo string
     DefaultBranch string
-    InstallID     int64
-    Token         string
+    InstallID int64
+    Token string
 }
 
-// getClient 根据项目平台返回对应客户端和上下文
+// getClient returns the corresponding client and context according to the project platform
 func (u *ProjectUsecase) getClient(p *db.Project) (domain.GitPlatformClient, *ClientContext, error) {
     gi := p.Edges.GitIdentity
     if gi == nil {
@@ -272,9 +248,7 @@ func (u *ProjectUsecase) getClient(p *db.Project) (domain.GitPlatformClient, *Cl
         return u.gh, &ClientContext{
             Owner: parsed.Owner, Repo: parsed.Repo,
             DefaultBranch: p.Branch, InstallID: gi.InstallationID, Token: token,
-        }, nil
-
-    case consts.GitPlatformGitLab:
+        }, nil    case consts.GitPlatformGitLab:
         gl := u.getGitlabClientByBaseURL(gi.BaseURL)
         projectPath, _ := gitlab.ParseProjectPath(p.RepoURL)
         return gl, &ClientContext{
@@ -287,15 +261,11 @@ func (u *ProjectUsecase) getClient(p *db.Project) (domain.GitPlatformClient, *Cl
             Owner: owner, Repo: repo, DefaultBranch: p.Branch, Token: token,
         }, nil
 
-    default:
+default:
         return nil, nil, errcode.ErrGitOperation.Wrap(fmt.Errorf("unsupported platform: %s", p.Platform))
     }
 }
-```
-
-**调用简化示例**（以 GetProjectTree 为例）：
-
-```go
+```**Simplified example of calling** (take GetProjectTree as an example):```go
 func (u *ProjectUsecase) GetProjectTree(ctx context.Context, uid uuid.UUID, req *domain.GetProjectTreeReq) (domain.ProjectTree, error) {
     p, err := u.repo.Get(ctx, uid, req.ID)
     if err != nil {
@@ -312,12 +282,12 @@ func (u *ProjectUsecase) GetProjectTree(ctx context.Context, uid uuid.UUID, req 
     resp, err := client.Tree(ctx, &domain.TreeOptions{
         Token: cc.Token, Owner: cc.Owner, Repo: cc.Repo,
         Ref: ref, Path: req.Path, Recursive: req.Recursive,
-        InstallID: cc.InstallID,
+        InstallID:cc.InstallID,
     })
     if err != nil {
         return nil, errcode.ErrGitOperation.Wrap(err)
     }
-    // 直接转换 domain.TreeEntry → domain.ProjectTreeEntry，无需平台特定转换函数
+    // Convert domain.TreeEntry → domain.ProjectTreeEntry directly, no platform-specific conversion functions are needed
     return cvt.Iter(resp.Entries, func(_ int, e *domain.TreeEntry) *domain.ProjectTreeEntry {
         return &domain.ProjectTreeEntry{
             Mode: e.Mode, Name: e.Name, Path: e.Path,
@@ -325,16 +295,10 @@ func (u *ProjectUsecase) GetProjectTree(ctx context.Context, uid uuid.UUID, req 
         }
     }), nil
 }
-```
+```In the same way, `GetProjectBlob`, `GetProjectLogs`, and `GetProjectArchive` all become unified modes, and four repeated conversion functions such as `githubLogsToProjectLogs` are deleted.### 5. Webhook Handler Unification
 
-同理 `GetProjectBlob`、`GetProjectLogs`、`GetProjectArchive` 都变成统一模式，删除 `githubLogsToProjectLogs` 等 4 个重复转换函数。
-
-### 5. Webhook Handler 统一
-
-**策略接口**（`biz/git/handler/v1/webhook_strategy.go`）：
-
-```go
-// WebhookStrategy 平台 Webhook 策略
+**Strategy Interface** (`biz/git/handler/v1/webhook_strategy.go`):```go
+// WebhookStrategy platform Webhook strategy
 type WebhookStrategy interface {
     ValidateSignature(secret string, r *http.Request, body []byte) error
     EventType(r *http.Request) string
@@ -342,34 +306,26 @@ type WebhookStrategy interface {
     ParsePREvent(payload []byte) (*PREvent, error)
     Platform() consts.GitPlatform
     TokenEnvKey() string
-}
-
-// PREvent 统一的 PR/MR 事件
+}// PREvent unified PR/MR event
 type PREvent struct {
     Action string
-    ID     int
+    ID int
     Number int
-    Title  string
-    Body   string
-    URL    string
+    Title string
+    Body string
+    URL string
     Branch string
-    Repo   domain.Repo
-    User   domain.User
+    Repo domain.Repo
+    User domain.User
 }
-```
-
-**统一 handler**（`biz/git/handler/v1/webhook.go`）：
-
-```go
+```**Unified handler** (`biz/git/handler/v1/webhook.go`):```go
 type WebhookHandler struct {
-    cfg            *config.Config
-    logger         *slog.Logger
-    redis          *redis.Client
-    gitbotUsecase  domain.GitBotUsecase
+    cfg *config.Config
+    logger *slog.Logger
+    redis *redis.Client
+    gitbotUsecase domain.GitBotUsecase
     gitTaskUsecase domain.GitTaskUsecase
-}
-
-func (h *WebhookHandler) Handle(s WebhookStrategy) web.HandlerFunc {
+}func (h *WebhookHandler) Handle(s WebhookStrategy) web.HandlerFunc {
     return func(c *web.Context) error {
         ctx := c.Request().Context()
         id, err := uuid.Parse(c.Param("id"))
@@ -400,7 +356,7 @@ func (h *WebhookHandler) handlePR(ctx context.Context, s WebhookStrategy, bot *d
         h.logger.With("error", err).ErrorContext(ctx, "failed to parse PR event")
         return
     }
-    // 统一 action 过滤
+    // Unify action filtering
     switch strings.ToLower(ev.Action) {
     case "opened", "synchronize", "synchronized", "reopened", "open", "reopen", "update":
     default:
@@ -414,96 +370,86 @@ func (h *WebhookHandler) handlePR(ctx context.Context, s WebhookStrategy, bot *d
         return
     }
     h.gitTaskUsecase.Create(ctx, domain.CreateGitTaskReq{
-        HostID:   bot.Host.ID,
-        ImageID:  uuid.MustParse(h.cfg.Task.ImageID),
-        Prompt:   ev.URL,
-        Git:      taskflow.Git{Token: token},
-        Subject:  domain.Subject{ID: fmt.Sprintf("%d", ev.ID), Type: "PullRequest", Title: ev.Title, URL: ev.URL, Number: ev.Number},
-        Repo:     ev.Repo,
+        HostID: bot.Host.ID,
+        ImageID: uuid.MustParse(h.cfg.Task.ImageID),
+        Prompt: ev.URL,
+        Git: taskflow.Git{Token: token},
+        Subject: domain.Subject{ID: fmt.Sprintf("%d", ev.ID), Type: "PullRequest", Title: ev.Title, URL: ev.URL, Number: ev.Number},
+        Repo: ev.Repo,
         Platform: s.Platform(),
-        User:     ev.User,
-        Body:     ev.Body,
-        Time:     time.Now(),
-        Env:      map[string]string{s.TokenEnvKey(): token},
-        Bot:      bot,
+        User: ev.User,
+        Body: ev.Body,
+        Time: time.Now(),
+        Env: map[string]string{s.TokenEnvKey(): token},
+        Bot: bot,
     })
 }
-```
+```**Strategy implementation for each platform** (lightweight file):
 
-**各平台策略实现**（轻量文件）：
+- `webhook_strategy_github.go` — HMAC-SHA256 verification, `X-Github-Event` header, parsing GitHub PR payload
+- `webhook_strategy_gitlab.go` — Token direct comparison, `X-Gitlab-Event` header, parsing GitLab MR payload
+- `webhook_strategy_gitea.go` — HMAC-SHA256 verification, `X-Gitea-Event` header, parsing Gitea PR payload
+- `webhook_strategy_gitee.go` — HMAC-SHA256 verification, `X-Gitee-Event` header, parsing Gitee PR payload
 
-- `webhook_strategy_github.go` — HMAC-SHA256 验证，`X-Github-Event` 头，解析 GitHub PR payload
-- `webhook_strategy_gitlab.go` — Token 直接比对，`X-Gitlab-Event` 头，解析 GitLab MR payload
-- `webhook_strategy_gitea.go` — HMAC-SHA256 验证，`X-Gitea-Event` 头，解析 Gitea PR payload
-- `webhook_strategy_gitee.go` — HMAC-SHA256 验证，`X-Gitee-Event` 头，解析 Gitee PR payload
-
-**路由注册**（保持 API 兼容）：
-
-```go
+**Route Registration** (to maintain API compatibility):```go
 w.Group("/api/v1").POST("/github/webhook/:id", web.BaseHandler(h.Handle(githubStrategy)))
 w.Group("/api/v1").POST("/gitlab/webhook/:id", web.BaseHandler(h.Handle(gitlabStrategy)))
 w.Group("/api/v1").POST("/gitea/webhook/:id", web.BaseHandler(h.Handle(giteaStrategy)))
 w.Group("/api/v1").POST("/gitee/webhook/:id", web.BaseHandler(h.Handle(giteeStrategy)))
-```
+```## File change list
 
-## 文件变更清单
+### New
+- `domain/gitplatform.go` — unified type + interface + Options definition
+- `biz/git/handler/v1/webhook.go` — unified webhook handler
+- `biz/git/handler/v1/webhook_strategy.go` — WebhookStrategy interface + PREvent
+-`biz/git/handler/v1/webhook_strategy_github.go`
+-`biz/git/handler/v1/webhook_strategy_gitlab.go`
+-`biz/git/handler/v1/webhook_strategy_gitea.go`
+-`biz/git/handler/v1/webhook_strategy_gitee.go`
 
-### 新增
-- `domain/gitplatform.go` — 统一类型 + 接口 + Options 定义
-- `biz/git/handler/v1/webhook.go` — 统一 webhook handler
-- `biz/git/handler/v1/webhook_strategy.go` — WebhookStrategy 接口 + PREvent
-- `biz/git/handler/v1/webhook_strategy_github.go`
-- `biz/git/handler/v1/webhook_strategy_gitlab.go`
-- `biz/git/handler/v1/webhook_strategy_gitea.go`
-- `biz/git/handler/v1/webhook_strategy_gitee.go`
+### Modify
+- `pkg/git/github/github.go` — implement `GitPlatformClient`, return domain type; delete the definitions of `PlatformUserInfo` and `BindRepository` in the package
+- `pkg/git/github/operation.go` — The method signature is changed to an interface method, returning domain type
+- `pkg/git/gitlab/gitlab.go` — Same as above
+- `pkg/git/gitlab/operation.go` — Same as above
+- `pkg/git/gitea/gitea.go` — Same as above
+- `pkg/git/gitea/operation.go` — Same as above
+- `pkg/git/gitee/gitee.go` — Same as above
+- `pkg/git/gitee/operation.go` — Same as above
+- `biz/project/usecase/project.go` — Use `getClient()` factory to replace switch and delete the four repeated conversion functions `githubLogsToProjectLogs`/`gitlabLogsToProjectLogs`/`giteaLogsToProjectLogs`/`giteeLogsToProjectLogs` (directly replaced by a unified domain type)
+- `biz/git/usecase/identity.go` — uses new interface
+- `domain/gitidentity.go` — Remove old `GitPlatformClient[T]` and `AuthRepositoryInterface`
 
-### 修改
-- `pkg/git/github/github.go` — 实现 `GitPlatformClient`，返回 domain 类型；删除包内 `PlatformUserInfo`、`BindRepository` 定义
-- `pkg/git/github/operation.go` — 方法签名改为接口方法，返回 domain 类型
-- `pkg/git/gitlab/gitlab.go` — 同上
-- `pkg/git/gitlab/operation.go` — 同上
-- `pkg/git/gitea/gitea.go` — 同上
-- `pkg/git/gitea/operation.go` — 同上
-- `pkg/git/gitee/gitee.go` — 同上
-- `pkg/git/gitee/operation.go` — 同上
-- `biz/project/usecase/project.go` — 用 `getClient()` 工厂替代 switch，删除 `githubLogsToProjectLogs`/`gitlabLogsToProjectLogs`/`giteaLogsToProjectLogs`/`giteeLogsToProjectLogs` 四个重复转换函数（由统一的 domain 类型直接替代）
-- `biz/git/usecase/identity.go` — 使用新接口
-- `domain/gitidentity.go` — 删除旧的 `GitPlatformClient[T]` 和 `AuthRepositoryInterface`
+### Delete
+-`pkg/git/github/types.go`
+-`pkg/git/gitlab/types.go`
+-`pkg/git/gitea/types.go`
+-`pkg/git/gitee/operation_types.go`
+-`biz/git/handler/v1/webhook_github.go`
+-`biz/git/handler/v1/webhook_gitlab.go`
+-`biz/git/handler/v1/webhook_gitea.go`
+-`biz/git/handler/v1/webhook_gitee.go`
 
-### 删除
-- `pkg/git/github/types.go`
-- `pkg/git/gitlab/types.go`
-- `pkg/git/gitea/types.go`
-- `pkg/git/gitee/operation_types.go`
-- `biz/git/handler/v1/webhook_github.go`
-- `biz/git/handler/v1/webhook_gitlab.go`
-- `biz/git/handler/v1/webhook_gitea.go`
-- `biz/git/handler/v1/webhook_gitee.go`
+## isOAuth handling
 
-## isOAuth 处理
-
-GitLab 和 Gitea 的部分方法需要 `isOAuth` 参数来区分 PAT 和 OAuth token。处理方式：在构造客户端时通过选项注入：
-
-```go
+Some methods in GitLab and Gitea require the `isOAuth` parameter to distinguish PAT and OAuth tokens. Processing method: Through option injection when constructing the client:```go
 // GitLab
 gl := gitlab.NewGitlab(baseURL, token, logger, gitlab.WithOAuth(true))
 
-// 或在 ClientContext 中携带
-type ClientContext struct {
-    Owner         string
-    Repo          string
+// Or carried in ClientContext
+typeClientContext struct {
+    Owner string
+    Repo string
     DefaultBranch string
-    InstallID     int64
-    Token         string
-    IsOAuth       bool  // GitLab/Gitea 使用
+    InstallID int64
+    Token string
+    IsOAuth bool // GitLab/Gitea use
 }
-```
+```It is recommended to use the `ClientContext` method because `isOAuth` depends on the specific GitIdentity rather than the platform client instance. Each platform implements the unified addition of the `IsOAuth bool` field in Options, and GitHub can ignore it.
 
-推荐使用 `ClientContext` 方式，因为 `isOAuth` 取决于具体的 GitIdentity 而非平台客户端实例。各平台实现在 Options 中统一加 `IsOAuth bool` 字段，GitHub 忽略即可。
+## Compatibility
 
-## 兼容性
-
-- API 路由路径不变
-- Webhook 签名验证逻辑不变
-- 外部行为无变化
-- 四个平台（GitHub、GitLab、Gitea、Gitee）全部纳入抽象范围
+- API routing path remains unchanged
+- Webhook signature verification logic remains unchanged
+- No change in external behavior
+- All four platforms (GitHub, GitLab, Gitea, Gitee) are included in the abstract scope

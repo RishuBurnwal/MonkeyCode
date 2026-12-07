@@ -13,14 +13,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/notify/dispatcher"
 )
 
-// TaskNotifyHook 任务状态变更时发送通知
 type TaskNotifyHook struct {
 	notify *dispatcher.Dispatcher
 	logger *slog.Logger
 	repo   domain.TaskRepo
 }
 
-// NewTaskNotifyHook 创建任务通知 Hook
 func NewTaskNotifyHook(i *do.Injector) *TaskNotifyHook {
 	return &TaskNotifyHook{
 		notify: do.MustInvoke[*dispatcher.Dispatcher](i),
@@ -31,7 +29,7 @@ func NewTaskNotifyHook(i *do.Injector) *TaskNotifyHook {
 
 func (h *TaskNotifyHook) Name() string  { return "task-notify-hook" }
 func (h *TaskNotifyHook) Priority() int { return 50 }
-func (h *TaskNotifyHook) Async() bool   { return true } // 异步执行，不阻塞状态转换
+func (h *TaskNotifyHook) Async() bool   { return true }
 
 func (h *TaskNotifyHook) OnStateChange(ctx context.Context, taskID uuid.UUID, from, to consts.TaskStatus, metadata TaskMetadata) error {
 	var eventType consts.NotifyEventType

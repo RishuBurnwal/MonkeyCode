@@ -20,14 +20,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GitTaskRepo GitTask 数据访问层
 type GitTaskRepo struct {
 	cfg    *config.Config
 	db     *db.Client
 	logger *slog.Logger
 }
 
-// NewGitTaskRepo 创建 GitTaskRepo
 func NewGitTaskRepo(i *do.Injector) (domain.GitTaskRepoInterface, error) {
 	return &GitTaskRepo{
 		cfg:    do.MustInvoke[*config.Config](i),
@@ -36,9 +34,7 @@ func NewGitTaskRepo(i *do.Injector) (domain.GitTaskRepoInterface, error) {
 	}, nil
 }
 
-// upsertUser 查找或创建 gittask 角色用户
 func (g *GitTaskRepo) upsertUser(ctx context.Context, tx *db.Tx, u *domain.User) (*db.User, error) {
-	// 通过 name + role=gittask 查找已有用户
 	existing, err := tx.User.Query().
 		Where(user.Name(u.Name), user.Role(consts.UserRoleGitTask)).
 		First(ctx)
@@ -72,7 +68,6 @@ func (g *GitTaskRepo) Create(ctx context.Context, req domain.CreateGitTaskReq, f
 			return fmt.Errorf("failed to parse model id: %w", err)
 		}
 
-		// 查找 review 模型
 		m, err := tx.Model.Query().
 			Where(model.ID(mid)).
 			First(ctx)
@@ -104,7 +99,6 @@ func (g *GitTaskRepo) Create(ctx context.Context, req domain.CreateGitTaskReq, f
 			return err
 		}
 
-		// 创建 GitTask 关联
 		if err := tx.GitTask.Create().
 			SetTaskID(tk.ID).
 			SetGithubInstallationID(req.GithubInstallationID).
@@ -153,7 +147,6 @@ func (g *GitTaskRepo) Create(ctx context.Context, req domain.CreateGitTaskReq, f
 			return err
 		}
 
-		// 关联 GitBotTask
 		if req.Bot != nil {
 			if err := tx.GitBotTask.Create().
 				SetGitBotID(req.Bot.ID).

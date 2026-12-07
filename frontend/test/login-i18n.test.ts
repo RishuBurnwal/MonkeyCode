@@ -10,7 +10,7 @@ const loginSource = readFileSync(
   "utf8",
 );
 
-test("登录页使用 i18n 翻译 key 渲染主要文案", () => {
+test("The login page uses i18n translation key to render the main copy", () => {
   assert.match(loginSource, /useTranslation/);
   assert.match(loginSource, /t\("login\.title"\)/);
   assert.match(loginSource, /t\("login\.tabs\.user"\)/);
@@ -20,18 +20,18 @@ test("登录页使用 i18n 翻译 key 渲染主要文案", () => {
   assert.match(loginSource, /t\("login\.toast\.missingCredentials"\)/);
 });
 
-test("登录页根据服务端 region=en 展示海外登录入口", () => {
+test("The login page displays the overseas login entrance based on the server region=en", () => {
   assert.match(loginSource, /useAppRuntime/);
-  assert.match(loginSource, /serverRegion === "en"/);
-  assert.match(loginSource, /!isEnRegion/);
+  assert.match(loginSource, /const isGlobalRegion = serverRegion === "global"/);
+  assert.match(loginSource, /!IS_OFFLINE_EDITION && isGlobalRegion &&/);
 });
 
-test("登录页翻译资源提供中英文文案", () => {
-  assert.equal(cn.login.title, "MonkeyCode 智能开发平台");
+test("Login page translation resources provide Chinese and English copywriting", () => {
+  assert.equal(cn.login.title, en.login.title);
   assert.equal(en.login.title, "MonkeyCode AI Platform");
   assert.equal(en.login.tabs.manager, "Admin");
-  assert.equal(cn.login.choices.google, "Google 登录");
+  assert.equal(cn.login.choices.google, en.login.choices.google);
   assert.equal(en.login.choices.google, "Google Sign-in");
-  assert.equal(cn.login.toast.captchaFailed, "验证码验证失败");
+  assert.equal(cn.login.toast.captchaFailed, en.login.toast.captchaFailed);
   assert.equal(en.login.toast.captchaFailed, "Captcha verification failed");
 });

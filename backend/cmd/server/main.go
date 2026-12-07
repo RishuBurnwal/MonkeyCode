@@ -19,20 +19,16 @@ import (
 )
 
 func main() {
-	// 初始化配置
 	cfg, err := config.Init("./config/server")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to load config: %v\n", err)
 		os.Exit(1)
 	}
 
-	// 创建 DI 容器
 	injector := do.New()
 
-	// 注入配置
 	do.ProvideValue(injector, cfg)
 
-	// 注册基础设施
 	if err := pkg.RegisterInfra(injector); err != nil {
 		fmt.Fprintf(os.Stderr, "failed to register infra: %v\n", err)
 		os.Exit(1)
@@ -54,19 +50,16 @@ func main() {
 		}
 	}()
 
-	// 运行数据库迁移
 	if err := store.MigrateSQL(cfg, l); err != nil {
 		l.Error("failed to migrate database", "error", err)
 		os.Exit(1)
 	}
 
-	// 注册业务模块
 	biz.RegisterAll(injector)
 	biz.RegisterOpenSource(injector)
 	biz.InvokeAll(injector)
 	biz.InvokeOpenSource(injector)
 
-	// 获取 web 实例并启动服务
 	w.PrintRoutes()
 	svc := service.NewService(
 		service.WithPprof(),

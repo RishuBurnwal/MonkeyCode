@@ -54,7 +54,7 @@ func TestContinueRecordsVMActivityAfterTaskflowAcceptsInput(t *testing.T) {
 	u, user, taskID, taskRefresher := newContinueTaskUsecase(t, manager, idleRefresher)
 	taskRefresher.err = errors.New("db write failed")
 
-	if err := u.Continue(context.Background(), user, taskID, domain.ContinueTaskReq{Content: []byte("继续执行")}); err != nil {
+	if err := u.Continue(context.Background(), user, taskID, domain.ContinueTaskReq{Content: []byte("Continue execution")}); err != nil {
 		t.Fatal(err)
 	}
 	if !manager.called {
@@ -77,7 +77,7 @@ func TestContinueDoesNotRecordVMActivityWhenTaskflowRejectsInput(t *testing.T) {
 	idleRefresher := &vmIdleRefresherStub{}
 	u, user, taskID, taskRefresher := newContinueTaskUsecase(t, manager, idleRefresher)
 
-	err := u.Continue(context.Background(), user, taskID, domain.ContinueTaskReq{Content: []byte("继续执行")})
+	err := u.Continue(context.Background(), user, taskID, domain.ContinueTaskReq{Content: []byte("Continue execution")})
 	if !errors.Is(err, wantErr) {
 		t.Fatalf("Continue() error = %v, want %v", err, wantErr)
 	}

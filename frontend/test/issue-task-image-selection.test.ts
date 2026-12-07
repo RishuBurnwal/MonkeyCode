@@ -26,7 +26,7 @@ const sources = {
   ),
 };
 
-test("需求设计和开发任务共享镜像选择并优先使用项目镜像", () => {
+test("Requirements design and development task sharing mirror selection and priority use of project mirrors", () => {
   assert.match(sources.shared, /export function useIssueTaskImageSelection/);
   assert.match(
     sources.shared,
@@ -49,7 +49,7 @@ test("需求设计和开发任务共享镜像选择并优先使用项目镜像",
   }
 });
 
-test("需求设计和开发任务在离线模式选择本地在线宿主机", () => {
+test("Requirements design and development tasks select local online host in offline mode", () => {
   assert.match(sources.shared, /export function useIssueTaskHostSelection/);
   assert.match(
     sources.shared,
@@ -72,7 +72,7 @@ test("需求设计和开发任务在离线模式选择本地在线宿主机", ()
   }
 });
 
-test("所有直接创建任务的对话框都提供镜像选择", () => {
+test("All dialog boxes for direct job creation offer mirroring options", () => {
   assert.match(sources.design, /<IssueTaskImageSelect/);
   assert.match(sources.develop, /<IssueTaskImageSelect/);
 
@@ -89,31 +89,31 @@ test("所有直接创建任务的对话框都提供镜像选择", () => {
   }
 });
 
-test("需求任务镜像选择提供中英文文案", () => {
-  assert.equal(cn.consoleProject.issueTask.image, "系统镜像");
+test("Requirements task mirror selection provides Chinese and English copywriting", () => {
+  assert.equal(cn.consoleProject.issueTask.image, en.consoleProject.issueTask.image);
   assert.equal(en.consoleProject.issueTask.image, "System image");
   assert.equal(
     cn.consoleProject.issueTask.toast.imageRequired,
-    "请选择系统镜像",
+    en.consoleProject.issueTask.toast.imageRequired,
   );
   assert.equal(
     en.consoleProject.issueTask.toast.imageRequired,
     "Please select a system image",
   );
-  assert.equal(cn.consoleProject.issueTask.toast.hostRequired, "请选择宿主机");
+  assert.equal(cn.consoleProject.issueTask.toast.hostRequired, en.consoleProject.issueTask.toast.hostRequired);
   assert.equal(
     en.consoleProject.issueTask.toast.hostRequired,
     "Please select a host",
   );
 });
 
-test("通用任务入口提交前校验系统镜像", () => {
+test("Verify the system image before submitting the general task entry", () => {
   for (const source of [sources.taskInput, sources.defaultTask]) {
     assert.match(source, /if \(!selectedImageId\)/);
     assert.match(source, /t\("taskWorkflow\.toast\.missingImage"\)/);
   }
 
-  assert.equal(cn.taskWorkflow.toast.missingImage, "请选择系统镜像");
+  assert.equal(cn.taskWorkflow.toast.missingImage, en.taskWorkflow.toast.missingImage);
   assert.equal(
     en.taskWorkflow.toast.missingImage,
     "Please select a system image",

@@ -139,6 +139,48 @@ func (_c *UserCreate) SetDefaultConfigs(v map[consts.DefaultConfigType]uuid.UUID
 	return _c
 }
 
+// SetSystemPrompt sets the "system_prompt" field.
+func (_c *UserCreate) SetSystemPrompt(v string) *UserCreate {
+	_c.mutation.SetSystemPrompt(v)
+	return _c
+}
+
+// SetNillableSystemPrompt sets the "system_prompt" field if the given value is not nil.
+func (_c *UserCreate) SetNillableSystemPrompt(v *string) *UserCreate {
+	if v != nil {
+		_c.SetSystemPrompt(*v)
+	}
+	return _c
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (_c *UserCreate) SetAgentFallbackEnabled(v bool) *UserCreate {
+	_c.mutation.SetAgentFallbackEnabled(v)
+	return _c
+}
+
+// SetNillableAgentFallbackEnabled sets the "agent_fallback_enabled" field if the given value is not nil.
+func (_c *UserCreate) SetNillableAgentFallbackEnabled(v *bool) *UserCreate {
+	if v != nil {
+		_c.SetAgentFallbackEnabled(*v)
+	}
+	return _c
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (_c *UserCreate) SetAgentFallbackModelID(v uuid.UUID) *UserCreate {
+	_c.mutation.SetAgentFallbackModelID(v)
+	return _c
+}
+
+// SetNillableAgentFallbackModelID sets the "agent_fallback_model_id" field if the given value is not nil.
+func (_c *UserCreate) SetNillableAgentFallbackModelID(v *uuid.UUID) *UserCreate {
+	if v != nil {
+		_c.SetAgentFallbackModelID(*v)
+	}
+	return _c
+}
+
 // SetCreatedAt sets the "created_at" field.
 func (_c *UserCreate) SetCreatedAt(v time.Time) *UserCreate {
 	_c.mutation.SetCreatedAt(v)
@@ -529,6 +571,10 @@ func (_c *UserCreate) defaults() error {
 		v := user.DefaultIsBlocked
 		_c.mutation.SetIsBlocked(v)
 	}
+	if _, ok := _c.mutation.AgentFallbackEnabled(); !ok {
+		v := user.DefaultAgentFallbackEnabled
+		_c.mutation.SetAgentFallbackEnabled(v)
+	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
 		if user.DefaultCreatedAt == nil {
 			return fmt.Errorf("db: uninitialized user.DefaultCreatedAt (forgotten import db/runtime?)")
@@ -564,6 +610,9 @@ func (_c *UserCreate) check() error {
 	}
 	if _, ok := _c.mutation.IsBlocked(); !ok {
 		return &ValidationError{Name: "is_blocked", err: errors.New(`db: missing required field "User.is_blocked"`)}
+	}
+	if _, ok := _c.mutation.AgentFallbackEnabled(); !ok {
+		return &ValidationError{Name: "agent_fallback_enabled", err: errors.New(`db: missing required field "User.agent_fallback_enabled"`)}
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
 		return &ValidationError{Name: "created_at", err: errors.New(`db: missing required field "User.created_at"`)}
@@ -642,6 +691,18 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.DefaultConfigs(); ok {
 		_spec.SetField(user.FieldDefaultConfigs, field.TypeJSON, value)
 		_node.DefaultConfigs = value
+	}
+	if value, ok := _c.mutation.SystemPrompt(); ok {
+		_spec.SetField(user.FieldSystemPrompt, field.TypeString, value)
+		_node.SystemPrompt = value
+	}
+	if value, ok := _c.mutation.AgentFallbackEnabled(); ok {
+		_spec.SetField(user.FieldAgentFallbackEnabled, field.TypeBool, value)
+		_node.AgentFallbackEnabled = value
+	}
+	if value, ok := _c.mutation.AgentFallbackModelID(); ok {
+		_spec.SetField(user.FieldAgentFallbackModelID, field.TypeUUID, value)
+		_node.AgentFallbackModelID = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
 		_spec.SetField(user.FieldCreatedAt, field.TypeTime, value)
@@ -1192,6 +1253,54 @@ func (u *UserUpsert) ClearDefaultConfigs() *UserUpsert {
 	return u
 }
 
+// SetSystemPrompt sets the "system_prompt" field.
+func (u *UserUpsert) SetSystemPrompt(v string) *UserUpsert {
+	u.Set(user.FieldSystemPrompt, v)
+	return u
+}
+
+// UpdateSystemPrompt sets the "system_prompt" field to the value that was provided on create.
+func (u *UserUpsert) UpdateSystemPrompt() *UserUpsert {
+	u.SetExcluded(user.FieldSystemPrompt)
+	return u
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (u *UserUpsert) ClearSystemPrompt() *UserUpsert {
+	u.SetNull(user.FieldSystemPrompt)
+	return u
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (u *UserUpsert) SetAgentFallbackEnabled(v bool) *UserUpsert {
+	u.Set(user.FieldAgentFallbackEnabled, v)
+	return u
+}
+
+// UpdateAgentFallbackEnabled sets the "agent_fallback_enabled" field to the value that was provided on create.
+func (u *UserUpsert) UpdateAgentFallbackEnabled() *UserUpsert {
+	u.SetExcluded(user.FieldAgentFallbackEnabled)
+	return u
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (u *UserUpsert) SetAgentFallbackModelID(v uuid.UUID) *UserUpsert {
+	u.Set(user.FieldAgentFallbackModelID, v)
+	return u
+}
+
+// UpdateAgentFallbackModelID sets the "agent_fallback_model_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdateAgentFallbackModelID() *UserUpsert {
+	u.SetExcluded(user.FieldAgentFallbackModelID)
+	return u
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (u *UserUpsert) ClearAgentFallbackModelID() *UserUpsert {
+	u.SetNull(user.FieldAgentFallbackModelID)
+	return u
+}
+
 // SetCreatedAt sets the "created_at" field.
 func (u *UserUpsert) SetCreatedAt(v time.Time) *UserUpsert {
 	u.Set(user.FieldCreatedAt, v)
@@ -1422,6 +1531,62 @@ func (u *UserUpsertOne) UpdateDefaultConfigs() *UserUpsertOne {
 func (u *UserUpsertOne) ClearDefaultConfigs() *UserUpsertOne {
 	return u.Update(func(s *UserUpsert) {
 		s.ClearDefaultConfigs()
+	})
+}
+
+// SetSystemPrompt sets the "system_prompt" field.
+func (u *UserUpsertOne) SetSystemPrompt(v string) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetSystemPrompt(v)
+	})
+}
+
+// UpdateSystemPrompt sets the "system_prompt" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdateSystemPrompt() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateSystemPrompt()
+	})
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (u *UserUpsertOne) ClearSystemPrompt() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearSystemPrompt()
+	})
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (u *UserUpsertOne) SetAgentFallbackEnabled(v bool) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAgentFallbackEnabled(v)
+	})
+}
+
+// UpdateAgentFallbackEnabled sets the "agent_fallback_enabled" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdateAgentFallbackEnabled() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAgentFallbackEnabled()
+	})
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (u *UserUpsertOne) SetAgentFallbackModelID(v uuid.UUID) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAgentFallbackModelID(v)
+	})
+}
+
+// UpdateAgentFallbackModelID sets the "agent_fallback_model_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdateAgentFallbackModelID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAgentFallbackModelID()
+	})
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (u *UserUpsertOne) ClearAgentFallbackModelID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearAgentFallbackModelID()
 	})
 }
 
@@ -1826,6 +1991,62 @@ func (u *UserUpsertBulk) UpdateDefaultConfigs() *UserUpsertBulk {
 func (u *UserUpsertBulk) ClearDefaultConfigs() *UserUpsertBulk {
 	return u.Update(func(s *UserUpsert) {
 		s.ClearDefaultConfigs()
+	})
+}
+
+// SetSystemPrompt sets the "system_prompt" field.
+func (u *UserUpsertBulk) SetSystemPrompt(v string) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetSystemPrompt(v)
+	})
+}
+
+// UpdateSystemPrompt sets the "system_prompt" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdateSystemPrompt() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateSystemPrompt()
+	})
+}
+
+// ClearSystemPrompt clears the value of the "system_prompt" field.
+func (u *UserUpsertBulk) ClearSystemPrompt() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearSystemPrompt()
+	})
+}
+
+// SetAgentFallbackEnabled sets the "agent_fallback_enabled" field.
+func (u *UserUpsertBulk) SetAgentFallbackEnabled(v bool) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAgentFallbackEnabled(v)
+	})
+}
+
+// UpdateAgentFallbackEnabled sets the "agent_fallback_enabled" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdateAgentFallbackEnabled() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAgentFallbackEnabled()
+	})
+}
+
+// SetAgentFallbackModelID sets the "agent_fallback_model_id" field.
+func (u *UserUpsertBulk) SetAgentFallbackModelID(v uuid.UUID) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAgentFallbackModelID(v)
+	})
+}
+
+// UpdateAgentFallbackModelID sets the "agent_fallback_model_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdateAgentFallbackModelID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAgentFallbackModelID()
+	})
+}
+
+// ClearAgentFallbackModelID clears the value of the "agent_fallback_model_id" field.
+func (u *UserUpsertBulk) ClearAgentFallbackModelID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearAgentFallbackModelID()
 	})
 }
 

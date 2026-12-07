@@ -1,20 +1,11 @@
 /**
- * 任务实时数据流客户端（WebSocket）—— 移植自 Web 端 TaskStreamClient。
  *
- * 端点：wss://<host>/api/v1/users/tasks/stream?id=<taskId>&mode=attach|new
- *  - attach：仅订阅当前轮次（回放 + 实时），用于打开运行中任务
- *  - new   ：开启新一轮，连接建立后立即上行 user-input
  *
- * 上行（client -> server）JSON：
  *  - { type:"user-input", data: b64(JSON.stringify({ content: b64(text), attachments:[{url,filename}] })) }
- *    attachments 为图片附件（已上传到对象存储，url 即 presign 的 access_url）。
  *  - { type:"user-cancel" }
  *  - { type:"reply-question", data: b64(JSON.stringify({ request_id, answers_json, cancelled:false })) }
  *
- * 下行（server -> client）JSON：{ type, kind, data, timestamp, seq }，喂给 TaskMessageHandler。
  *
- * 鉴权：复用会话 Cookie。Android 的 RN WebSocket（OkHttp）会带上共享 Cookie；
- * iOS 多数情况下也会随 NSURLSession 携带。
  */
 import { getBaseUrl, openWebSocket } from './client';
 import { base64Encode } from '@/messages/base64';
@@ -28,7 +19,6 @@ export type CloseReason = 'manual' | 'task_ended' | 'unknown' | null;
 export type SendReplyResult = 'sent' | 'queued' | 'rejected';
 export type ReplyDeliveryStatus = SendReplyResult;
 
-/** 用户消息携带的图片附件（已上传，url 为对象存储可访问地址）。 */
 export interface UserAttachment {
   url: string;
   filename: string;
@@ -159,7 +149,6 @@ export class TaskStreamClient {
     return this.buildState();
   }
 
-  /* ----------------------------- 内部 ----------------------------- */
 
   private openSocket() {
     let socket: WebSocket;
@@ -200,7 +189,6 @@ export class TaskStreamClient {
     };
 
     socket.onerror = () => {
-      /* onclose 里统一处理重连 */
     };
 
     socket.onclose = () => {

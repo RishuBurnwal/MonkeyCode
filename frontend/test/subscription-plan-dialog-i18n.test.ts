@@ -8,7 +8,7 @@ import en from "../src/i18n/resources/en.ts";
 const source = readFileSync(new URL("../src/components/console/nav/subscription-plan-dialog.tsx", import.meta.url), "utf8");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("套餐弹窗使用 subscriptionPlan i18n key", () => {
+test("The package pop-up window uses subscriptionPlan i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("subscriptionPlan\.dialog\.title"\)/);
   assert.match(source, /t\("subscriptionPlan\.plans\.pro\.name"\)/);
@@ -17,16 +17,16 @@ test("套餐弹窗使用 subscriptionPlan i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("套餐弹窗提供中英文资源", () => {
-  assert.equal(cn.subscriptionPlan.dialog.title, "我的套餐");
+test("The package pop-up window provides resources in Chinese and English", () => {
+  assert.equal(cn.subscriptionPlan.dialog.title, en.subscriptionPlan.dialog.title);
   assert.equal(en.subscriptionPlan.dialog.title, "My plan");
-  assert.equal(cn.subscriptionPlan.plans.pro.name, "专业会员");
+  assert.equal(cn.subscriptionPlan.plans.pro.name, en.subscriptionPlan.plans.pro.name);
   assert.equal(en.subscriptionPlan.plans.pro.name, "Pro");
-  assert.equal(cn.subscriptionPlan.actions.subscribePlan, "开通{{plan}}");
+  assert.equal(cn.subscriptionPlan.actions.subscribePlan, en.subscriptionPlan.actions.subscribePlan);
   assert.equal(en.subscriptionPlan.actions.subscribePlan, "Subscribe to {{plan}}");
 });
 
-test("套餐弹窗使用固定设计高度并限制极小视口", () => {
+test("The package pop-up window uses a fixed design height and limits the minimum viewport", () => {
   assert.match(source, /h-120/);
   assert.match(source, /max-h-\[calc\(100dvh-2rem\)\]/);
   assert.doesNotMatch(source, /h-\[40vh\]|max-h-\[80vh\]/);

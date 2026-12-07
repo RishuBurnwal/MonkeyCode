@@ -8,7 +8,7 @@ function readSource(path) {
 
 const selector = readSource(
   "../src/components/console/task/task-skill-selector.tsx",
-);
+).replaceAll("\r\n", "\n");
 const startTask = readSource(
   "../src/components/console/project/start-develop-task-dialog.tsx",
 );
@@ -26,7 +26,7 @@ function loadWheelScrollDelta() {
     /function getWheelScrollDelta\([^)]*\) \{([\s\S]*?)\n\}\n\ntype DomainSkill/,
   );
 
-  assert.ok(match, "未找到滚轮增量换算函数");
+  assert.ok(match, "Roller increment conversion function not found");
 
   const body = match[1]
     .replaceAll("DOM_DELTA_LINE", "1")
@@ -36,7 +36,7 @@ function loadWheelScrollDelta() {
   return new Function("deltaY", "deltaMode", "pageHeight", body);
 }
 
-test("启动任务技能选择器启用滚轮回退", () => {
+test("Launch the mission skill selector to enable wheel rollback", () => {
   assert.match(selector, /enableWheelScrollFallback\?: boolean/);
   assert.match(selector, /addEventListener\("wheel", handleSkillListWheel, \{ passive: false \}\)/);
   assert.match(selector, /event\.preventDefault\(\)/);
@@ -67,7 +67,7 @@ test("启动任务技能选择器启用滚轮回退", () => {
   );
 });
 
-test("滚轮回退按 deltaMode 换算滚动距离", () => {
+test("When the scroll wheel returns, press deltaMode to convert the scroll distance.", () => {
   const getWheelScrollDelta = loadWheelScrollDelta();
 
   assert.equal(getWheelScrollDelta(24, 0, 300), 24);
@@ -76,7 +76,7 @@ test("滚轮回退按 deltaMode 换算滚动距离", () => {
   assert.equal(getWheelScrollDelta(-2, 1, 300), -32);
 });
 
-test("创建任务入口启用回退且任务首页保持默认行为", () => {
+test("Create a task entry to enable fallback and keep the default behavior on the task home page", () => {
   assert.equal(
     taskSkillSelectorTags(defaultTask).some((tag) =>
       /\benableWheelScrollFallback\b/.test(tag),

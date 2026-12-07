@@ -5,10 +5,8 @@ import (
 	"strconv"
 )
 
-// 默认 OpenAPI 域名（公网公共站）
 const DefaultOpenAPIHost = "openapi-rdc.aliyuncs.com"
 
-// flexibleInt 兼容云效返回的 int 或字符串数字（如 "1666"）。
 type flexibleInt int
 
 func (f *flexibleInt) UnmarshalJSON(data []byte) error {
@@ -30,10 +28,7 @@ func (f *flexibleInt) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// Repository 仓库信息
 //
-// 字段以「查询代码库列表」文档为准；HTTPCloneURL / SSHCloneURL / DefaultBranch / Permissions
-// 在列表接口里不一定出现，但「查询单个代码库」可能返回，保留为可选字段不影响反序列化。
 type Repository struct {
 	ID            int64    `json:"id,omitempty"`
 	Name          string   `json:"name,omitempty"`
@@ -50,14 +45,12 @@ type Repository struct {
 	Archived      bool     `json:"archived,omitempty"`
 }
 
-// Branch 分支
 type Branch struct {
 	Name      string         `json:"name,omitempty"`
 	Protected bool           `json:"protected,omitempty"`
 	Commit    *CommitSummary `json:"commit,omitempty"`
 }
 
-// CommitSummary 分支挂载的提交摘要
 type CommitSummary struct {
 	ID        string `json:"id,omitempty"`
 	ShortID   string `json:"shortId,omitempty"`
@@ -65,7 +58,6 @@ type CommitSummary struct {
 	AuthoredAt string `json:"authoredDate,omitempty"`
 }
 
-// TreeNode 文件树节点
 type TreeNode struct {
 	ID    string `json:"id,omitempty"`
 	Name  string `json:"name,omitempty"`
@@ -75,9 +67,7 @@ type TreeNode struct {
 	IsLFS bool   `json:"isLFS,omitempty"`
 }
 
-// FileBlob 文件内容
 //
-// 注意：云效返回的 size 字段有时是字符串（如 "1666"），有时是数字，用 flexibleInt 兼容。
 type FileBlob struct {
 	FileName    string       `json:"fileName,omitempty"`
 	FilePath    string       `json:"filePath,omitempty"`
@@ -90,14 +80,12 @@ type FileBlob struct {
 	BlobID      string       `json:"blobId,omitempty"`
 }
 
-// CommitStats 提交变更行数统计
 type CommitStats struct {
 	Additions int `json:"additions,omitempty"`
 	Deletions int `json:"deletions,omitempty"`
 	Total     int `json:"total,omitempty"`
 }
 
-// CommitItem 完整提交信息
 type CommitItem struct {
 	ID             string       `json:"id,omitempty"`
 	ShortID        string       `json:"shortId,omitempty"`
@@ -114,7 +102,6 @@ type CommitItem struct {
 	WebURL         string       `json:"webUrl,omitempty"`
 }
 
-// OrganizationItem 云效组织条目（来自 /oapi/v1/platform/organizations）
 type OrganizationItem struct {
 	ID          string `json:"id,omitempty"`
 	Name        string `json:"name,omitempty"`
@@ -125,14 +112,12 @@ type OrganizationItem struct {
 	UpdateAt    string `json:"updateAt,omitempty"`
 }
 
-// WebhookItem 仓库 webhook
 type WebhookItem struct {
 	ID          int64  `json:"id,omitempty"`
 	URL         string `json:"url,omitempty"`
 	Description string `json:"description,omitempty"`
 }
 
-// errorResponse 云效错误响应
 type errorResponse struct {
 	ErrorCode    string `json:"errorCode,omitempty"`
 	ErrorMessage string `json:"errorMessage,omitempty"`

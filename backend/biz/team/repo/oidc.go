@@ -51,7 +51,7 @@ func (r *TeamOIDCRepo) UpsertConfig(ctx context.Context, teamID uuid.UUID, req *
 	}
 	displayName := strings.TrimSpace(req.DisplayName)
 	if displayName == "" {
-		displayName = "企业登录"
+		displayName = "Enterprise login"
 	}
 	create := r.db.TeamOIDCConfig.Create().
 		SetID(uuid.New()).

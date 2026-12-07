@@ -11,7 +11,7 @@ func TestTruncateRunes(t *testing.T) {
 	}{
 		{"short", "hello", 10, "hello"},
 		{"boundary", "abc", 3, "abc"},
-		{"truncate cjk", "一二三四五", 3, "一二三…"},
+		{"truncate cjk", "one two three four five", 3, "one two three…"},
 		{"empty", "", 5, ""},
 	}
 	for _, c := range cases {

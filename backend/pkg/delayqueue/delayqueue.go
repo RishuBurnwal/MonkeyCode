@@ -12,7 +12,6 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-// Job 表示一个延迟任务（泛型载荷）
 type Job[T any] struct {
 	ID       string
 	Queue    string
@@ -20,10 +19,8 @@ type Job[T any] struct {
 	Attempts int
 }
 
-// Handler 处理任务（泛型载荷）
 type Handler[T any] func(ctx context.Context, job *Job[T]) error
 
-// RedisDelayQueue 基于 Redis 的延迟队列（泛型载荷）
 type RedisDelayQueue[T any] struct {
 	rdb          *redis.Client
 	logger       *slog.Logger
@@ -35,7 +32,6 @@ type RedisDelayQueue[T any] struct {
 	jobTTL       time.Duration
 }
 
-// Option 可选项（泛型载荷）
 type Option[T any] func(*RedisDelayQueue[T])
 
 const (
@@ -47,10 +43,8 @@ const (
 	defaultJobTTL       = 7 * 24 * time.Hour
 )
 
-// ErrRetryAfterMaxAttempts 让已耗尽普通尝试次数的任务继续保留并重试。
 var ErrRetryAfterMaxAttempts = errors.New("retry delay queue job after max attempts")
 
-// NewRedisDelayQueue 创建延迟队列（泛型）
 func NewRedisDelayQueue[T any](rdb *redis.Client, logger *slog.Logger, opts ...Option[T]) *RedisDelayQueue[T] {
 	q := &RedisDelayQueue[T]{
 		rdb:          rdb,
@@ -92,14 +86,10 @@ func WithJobTTL[T any](d time.Duration) Option[T] {
 	return func(q *RedisDelayQueue[T]) { q.jobTTL = d }
 }
 
-// IsFinalAttempt 判断当前处理是否为队列允许的最后一次尝试。
 func (q *RedisDelayQueue[T]) IsFinalAttempt(job *Job[T]) bool {
 	return job != nil && job.Attempts+1 >= q.maxAttempts
 }
 
-// Enqueue 入队：始终写入/覆盖 payload 并更新到期时间。
-// 这样即使 pollOnce 在 handleJob 完成后删除了旧 job key，
-// 新的 Enqueue 调用也能重建 job 数据，避免 ZSet 中存在孤立条目。
 func (q *RedisDelayQueue[T]) Enqueue(ctx context.Context, queue string, payload T, runAt time.Time, id string) (string, error) {
 	if id == "" {
 		id = uuid.NewString()
@@ -123,7 +113,6 @@ func (q *RedisDelayQueue[T]) Enqueue(ctx context.Context, queue string, payload 
 	return id, nil
 }
 
-// EnqueueIfMissing 仅在延迟队列中不存在指定 ID 时入队。
 func (q *RedisDelayQueue[T]) EnqueueIfMissing(ctx context.Context, queue string, payload T, runAt time.Time, id string) (string, bool, error) {
 	if id == "" {
 		id = uuid.NewString()
@@ -143,7 +132,6 @@ func (q *RedisDelayQueue[T]) EnqueueIfMissing(ctx context.Context, queue string,
 	return id, added == 1, nil
 }
 
-// GetJobInfo 查询任务信息
 func (q *RedisDelayQueue[T]) GetJobInfo(ctx context.Context, queue, id string) (*Job[T], time.Time, bool, error) {
 	runAt, ok, err := q.GetRunAt(ctx, queue, id)
 	if err != nil || !ok {
@@ -171,7 +159,6 @@ func (q *RedisDelayQueue[T]) GetRunAt(ctx context.Context, queue, id string) (ti
 	return time.UnixMilli(int64(score)), true, nil
 }
 
-// Remove 移除任务
 func (q *RedisDelayQueue[T]) Remove(ctx context.Context, queue, id string) error {
 	if err := q.rdb.ZRem(ctx, q.zsetKey(queue), id).Err(); err != nil {
 		return err
@@ -179,7 +166,6 @@ func (q *RedisDelayQueue[T]) Remove(ctx context.Context, queue, id string) error
 	return q.rdb.Del(ctx, q.jobKey(queue, id)).Err()
 }
 
-// RemoveByPrefix 批量移除匹配前缀的任务
 func (q *RedisDelayQueue[T]) RemoveByPrefix(ctx context.Context, queue, prefix string) (int, error) {
 	zkey := q.zsetKey(queue)
 	cursor := uint64(0)
@@ -204,7 +190,6 @@ func (q *RedisDelayQueue[T]) RemoveByPrefix(ctx context.Context, queue, prefix s
 	return removed, nil
 }
 
-// StartConsumer 启动消费循环（阻塞）
 func (q *RedisDelayQueue[T]) StartConsumer(ctx context.Context, queue string, handler Handler[T]) error {
 	ticker := time.NewTicker(q.pollInterval)
 	defer ticker.Stop()
@@ -253,7 +238,6 @@ func (q *RedisDelayQueue[T]) pollOnce(ctx context.Context, queue string, handler
 				q.logger.Error("save job failed when requeue", "queue", queue, "id", id, "err", err)
 				continue
 			}
-			// 直接操作 ZSet 重新入队，不调用 Enqueue 以避免覆盖 saveJob 保存的 attempts
 			requeueAt := time.Now().Add(q.requeueDelay)
 			if err := q.rdb.ZAdd(ctx, q.zsetKey(queue), redis.Z{
 				Score:  float64(requeueAt.UnixMilli()),
@@ -327,7 +311,6 @@ func (q *RedisDelayQueue[T]) deleteJob(ctx context.Context, queue, id string) er
 	return q.rdb.Del(ctx, q.jobKey(queue, id)).Err()
 }
 
-// ExtendTTL 续期任务存储 TTL
 func (q *RedisDelayQueue[T]) ExtendTTL(ctx context.Context, queue, id string, ttl time.Duration) error {
 	return q.rdb.Expire(ctx, q.jobKey(queue, id), ttl).Err()
 }

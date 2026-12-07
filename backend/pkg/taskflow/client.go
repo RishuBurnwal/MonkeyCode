@@ -12,9 +12,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// ==================== 接口定义 ====================
 
-// Clienter taskflow 客户端接口
 type Clienter interface {
 	VirtualMachiner() VirtualMachiner
 	Host() Hoster
@@ -25,26 +23,22 @@ type Clienter interface {
 	TaskLive(ctx context.Context, taskID string, flush bool, fn func(*TaskChunk) error) error
 }
 
-// Sheller 终端 shell 接口
 type Sheller interface {
 	Write(TerminalData) error
 	Stop()
 	BlockRead(fn func(TerminalData)) error
 }
 
-// Reporter 报告订阅接口
 type Reporter interface {
 	Stop()
 	BlockRead(fn func(ReportEntry)) error
 }
 
-// Hoster 宿主机管理接口
 type Hoster interface {
 	List(ctx context.Context, userID string) (map[string]*Host, error)
 	IsOnline(ctx context.Context, req *IsOnlineReq[string]) (*IsOnlineResp, error)
 }
 
-// VirtualMachiner 虚拟机管理接口
 type VirtualMachiner interface {
 	Create(ctx context.Context, req *CreateVirtualMachineReq) (*VirtualMachine, error)
 	Delete(ctx context.Context, req *DeleteVirtualMachineReq) error
@@ -59,14 +53,12 @@ type VirtualMachiner interface {
 	IsOnline(ctx context.Context, req *IsOnlineReq[string]) (*IsOnlineResp, error)
 }
 
-// FileManager 文件管理接口
 type FileManager interface {
 	Operate(ctx context.Context, req FileReq) ([]*File, error)
 	Download(ctx context.Context, req FileReq, fn func(uint64, []byte) error) error
 	Upload(ctx context.Context, req FileReq, data <-chan []byte) error
 }
 
-// TaskManager 任务管理接口
 type TaskManager interface {
 	Create(ctx context.Context, req CreateTaskReq) error
 	Stop(ctx context.Context, req TaskReq) error
@@ -81,7 +73,6 @@ type TaskManager interface {
 	FileChanges(ctx context.Context, req RepoFileChangesReq) (*RepoFileChanges, error)
 }
 
-// PortForwarder 端口转发管理接口
 type PortForwarder interface {
 	List(ctx context.Context, req ListPortforwadReq) (*ListPortforwadResp, error)
 	Create(ctx context.Context, req CreatePortForward) (*PortForwardInfo, error)
@@ -89,9 +80,7 @@ type PortForwarder interface {
 	Update(ctx context.Context, req UpdatePortForward) (*PortForwardInfo, error)
 }
 
-// ==================== 客户端实现 ====================
 
-// Client taskflow 客户端
 type Client struct {
 	client            *request.Client
 	hostclient        Hoster
@@ -102,28 +91,24 @@ type Client struct {
 	logger            *slog.Logger
 }
 
-// Opt 客户端选项
 type Opt func(*Client)
 
-// WithLogger 设置日志
 func WithLogger(logger *slog.Logger) Opt {
 	return func(c *Client) {
 		c.logger = logger
 	}
 }
 
-// WithDebug 开启调试模式
 func WithDebug(debug bool) Opt {
 	return func(c *Client) {
 		c.client.SetDebug(debug)
 	}
 }
 
-// NewClient 创建 taskflow 客户端
 func NewClient(opts ...Opt) Clienter {
 	server := os.Getenv("TASKFLOW_SERVER")
 	if server == "" {
-		panic(fmt.Errorf("TASKFLOW_SERVER must be set"))
+		server = "http://127.0.0.1:7000"
 	}
 
 	u, err := url.Parse(server)
@@ -165,7 +150,6 @@ func (c *Client) FileManager() FileManager         { return c.fm }
 func (c *Client) TaskManager() TaskManager         { return c.taskClient }
 func (c *Client) PortForwarder() PortForwarder     { return c.portForwardClient }
 
-// Stats 获取统计信息
 func (c *Client) Stats(ctx context.Context) (*Stats, error) {
 	resp, err := request.Get[Resp[*Stats]](c.client, ctx, "/internal/stats")
 	if err != nil {

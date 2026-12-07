@@ -28,8 +28,8 @@ test("manager image pages use managerImages i18n keys", () => {
 });
 
 test("manager image pages provide Chinese and English resources", () => {
-  assert.equal(cn.managerImages.title, "系统镜像");
+  assert.equal(cn.managerImages.title, en.managerImages.title);
   assert.equal(en.managerImages.title, "System images");
-  assert.equal(cn.managerImages.add.title, "绑定系统镜像");
+  assert.equal(cn.managerImages.add.title, en.managerImages.add.title);
   assert.equal(en.managerImages.add.title, "Bind system image");
 });

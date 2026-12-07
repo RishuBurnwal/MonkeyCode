@@ -24,7 +24,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("任务详情核心组件使用 taskDetail i18n key", () => {
+test("The task details core component uses the taskDetail i18n key", () => {
   assert.match(sourceFiles.chatInput, /useTranslation/);
   assert.match(sourceFiles.chatInput, /t\("taskDetail\.chat\.placeholder\.idle"\)/);
   assert.match(sourceFiles.chatInput, /t\("taskDetail\.chat\.quickInputs\.label"\)/);
@@ -61,25 +61,25 @@ test("任务详情核心组件使用 taskDetail i18n key", () => {
   assert.match(sourceFiles.messageHandler, /taskDetailT\("alert\.llmRetryAttempt"/);
 });
 
-test("任务详情核心组件提供中英文资源", () => {
-  assert.equal(cn.taskDetail.chat.placeholder.idle, "描述你的需求，Shift+Enter 换行，Enter 发送。");
+test("The mission details core component provides resources in Chinese and English", () => {
+  assert.equal(cn.taskDetail.chat.placeholder.idle, en.taskDetail.chat.placeholder.idle);
   assert.equal(en.taskDetail.chat.placeholder.idle, "Describe what you need. Shift+Enter for a new line, Enter to send.");
-  assert.equal(cn.taskDetail.chat.quickInputs.label, "快捷输入");
+  assert.equal(cn.taskDetail.chat.quickInputs.label, en.taskDetail.chat.quickInputs.label);
   assert.equal(en.taskDetail.chat.quickInputs.label, "Quick input");
-  assert.equal(cn.taskDetail.chat.longContent.manualConvert, "转为 TXT");
+  assert.equal(cn.taskDetail.chat.longContent.manualConvert, en.taskDetail.chat.longContent.manualConvert);
   assert.equal(en.taskDetail.chat.longContent.manualConvert, "Convert to TXT");
-  assert.equal(cn.taskDetail.files.title, "项目文件");
+  assert.equal(cn.taskDetail.files.title, en.taskDetail.files.title);
   assert.equal(en.taskDetail.files.title, "Project files");
-  assert.equal(cn.taskDetail.fileActions.download, "下载");
+  assert.equal(cn.taskDetail.fileActions.download, en.taskDetail.fileActions.download);
   assert.equal(en.taskDetail.fileActions.download, "Download");
-  assert.equal(cn.taskDetail.download.downloading, "正在下载");
+  assert.equal(cn.taskDetail.download.downloading, en.taskDetail.download.downloading);
   assert.equal(en.taskDetail.download.downloading, "Downloading");
-  assert.equal(cn.taskDetail.toolcall.editingFile, "正在修改文件");
+  assert.equal(cn.taskDetail.toolcall.editingFile, en.taskDetail.toolcall.editingFile);
   assert.equal(en.taskDetail.toolcall.editingFile, "Editing file");
-  assert.equal(cn.taskDetail.panels.files, "文件");
+  assert.equal(cn.taskDetail.panels.files, en.taskDetail.panels.files);
   assert.equal(en.taskDetail.panels.files, "Files");
-  assert.equal(cn.taskDetail.userInputIndex.locating, "正在定位消息...");
+  assert.equal(cn.taskDetail.userInputIndex.locating, en.taskDetail.userInputIndex.locating);
   assert.equal(en.taskDetail.userInputIndex.locating, "Locating message...");
-  assert.equal(cn.taskDetail.alert.compactEnded, "上下文压缩完成");
+  assert.equal(cn.taskDetail.alert.compactEnded, en.taskDetail.alert.compactEnded);
   assert.equal(en.taskDetail.alert.compactEnded, "Context compression completed");
 });

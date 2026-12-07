@@ -1,4 +1,3 @@
-// Package llm 提供精简版 LLM 健康检查
 package llm
 
 import (
@@ -14,7 +13,6 @@ import (
 	"github.com/anthropics/anthropic-sdk-go"
 )
 
-// InterfaceType 定义 API 接口类型
 type InterfaceType string
 
 const (
@@ -23,7 +21,6 @@ const (
 	InterfaceAnthropic       InterfaceType = "anthropic"
 )
 
-// Config 健康检查配置
 type Config struct {
 	BaseURL       string        `json:"base_url,omitempty"`
 	APIKey        string        `json:"api_key"`
@@ -32,8 +29,6 @@ type Config struct {
 	HTTPClient    *http.Client  `json:"-"`
 }
 
-// HealthCheck 模型的健康检查
-// 只验证 API 连通性、认证和模型是否存在，不校验回答内容
 func HealthCheck(ctx context.Context, cfg Config) error {
 	interfaceType := fillInterfaceType(cfg.Model, cfg.InterfaceType)
 

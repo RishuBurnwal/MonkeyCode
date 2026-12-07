@@ -11,16 +11,16 @@ const defaultTaskDialogSource = readFileSync(
   "utf8",
 );
 
-test("任务输入框在 offline 模式下也加载并展示 Skills", () => {
+test("The task input box also loads and displays Skills in offline mode", () => {
   assert.match(taskInputSource, /apiRequest\('v1SkillsList'/);
   assert.doesNotMatch(taskInputSource, /const fetchSkillList = \(\) => \{\s*if \(IS_OFFLINE_EDITION\)/);
   assert.doesNotMatch(taskInputSource, /\{!IS_OFFLINE_EDITION && \(\s*<TaskSkillSelector/);
   assert.match(taskInputSource, /filterSelectableSkillIds\(prev, skills\)/);
 });
 
-test("默认任务弹窗在 offline 模式下也加载并展示 Skills", () => {
+test("The default task popup also loads and displays Skills in offline mode", () => {
   const loadEffectMatch = defaultTaskDialogSource.match(
-    /useEffect\(\(\) => \{[\s\S]*?\}, \[open, skillList, skillList\.length, t\]\)/,
+    /useEffect\(\(\) => \{[\s\S]*?\}, \[open, skillList, skillsLoaded, t\]\)/,
   );
   assert.ok(loadEffectMatch, "default task dialog should have resource-loading effect");
 

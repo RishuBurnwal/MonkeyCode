@@ -332,7 +332,7 @@ func parseYAMLTags(value string) []string {
 	if strings.HasPrefix(value, "[") && strings.HasSuffix(value, "]") {
 		value = strings.TrimPrefix(strings.TrimSuffix(value, "]"), "[")
 	}
-	parts := regexp.MustCompile(`[，,;]`).Split(value, -1)
+	parts := regexp.MustCompile(`[,;]`).Split(value, -1)
 	out := make([]string, 0, len(parts))
 	seen := map[string]bool{}
 	for _, part := range parts {

@@ -9,7 +9,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// VMExpireQueue VM 过期队列
 type VMExpireQueue struct {
 	*RedisDelayQueue[*domain.VmExpireInfo]
 }

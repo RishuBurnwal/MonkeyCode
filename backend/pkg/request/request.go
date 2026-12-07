@@ -17,7 +17,6 @@ import (
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 )
 
-// Client HTTP 客户端
 type Client struct {
 	scheme string
 	host   string
@@ -27,19 +26,14 @@ type Client struct {
 	logger *slog.Logger
 }
 
-// SetLogger 设置日志
 func (c *Client) SetLogger(logger *slog.Logger) { c.logger = logger }
 
-// SetDebug 设置调试模式
 func (c *Client) SetDebug(debug bool) { c.debug = debug }
 
-// GetScheme 获取协议
 func (c *Client) GetScheme() string { return c.scheme }
 
-// GetHost 获取主机地址
 func (c *Client) GetHost() string { return c.host }
 
-// NewClient 创建 HTTP 客户端
 func NewClient(scheme string, host string, timeout time.Duration, opts ...ReqOpt) *Client {
 	req := &Client{
 		scheme: scheme,
@@ -160,31 +154,26 @@ func sendRequest[T any](c *Client, method, path string, opts ...Opt) (*T, error)
 	return &rr, nil
 }
 
-// Get 发送 GET 请求
 func Get[T any](c *Client, ctx context.Context, path string, opts ...Opt) (*T, error) {
 	opts = append(opts, WithContext(ctx))
 	return sendRequest[T](c, http.MethodGet, path, opts...)
 }
 
-// Post 发送 POST 请求
 func Post[T any](c *Client, ctx context.Context, path string, body any, opts ...Opt) (*T, error) {
 	opts = append(opts, WithBody(body), WithContext(ctx))
 	return sendRequest[T](c, http.MethodPost, path, opts...)
 }
 
-// Put 发送 PUT 请求
 func Put[T any](c *Client, ctx context.Context, path string, body any, opts ...Opt) (*T, error) {
 	opts = append(opts, WithBody(body), WithContext(ctx))
 	return sendRequest[T](c, http.MethodPut, path, opts...)
 }
 
-// Delete 发送 DELETE 请求
 func Delete[T any](c *Client, ctx context.Context, path string, opts ...Opt) (*T, error) {
 	opts = append(opts, WithContext(ctx))
 	return sendRequest[T](c, http.MethodDelete, path, opts...)
 }
 
-// PostURL 向完整 URL 发送 POST 请求（无需 Client 实例）
 func PostURL[T any](ctx context.Context, rawURL string, body any, opts ...Opt) (*T, error) {
 	c := &Ctx{}
 	for _, opt := range opts {
@@ -242,8 +231,6 @@ func PostURL[T any](ctx context.Context, rawURL string, body any, opts ...Opt) (
 	return &rr, nil
 }
 
-// GetHeaderMap 解析 header 字符串为 map
-// 格式: "Key1=Value1\nKey2=Value2"
 func GetHeaderMap(header string) map[string]string {
 	headerMap := make(map[string]string)
 	for h := range strings.SplitSeq(header, "\n") {

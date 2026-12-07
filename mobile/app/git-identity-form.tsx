@@ -1,9 +1,4 @@
 /**
- * 绑定 / 编辑 Git 账号 —— 对齐 Web add-identity.tsx 与 edit-identity.tsx。
- *  - 新增（无 id）：选平台 + 填 Access Token/用户名/邮箱/备注，自动带出默认 Base URL。
- *  - 编辑（带 ?id=）：回填该身份；platform / base_url 锁定不可改；用户名/邮箱/备注可改；
- *    Access Token 留空表示不修改。GitHub App 安装的身份（is_installation_app）隐藏 token 字段。
- * 保存成功后返回，身份列表在 focus 时刷新。
  */
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -19,7 +14,6 @@ import { spacing, useTheme } from '@/theme';
 const TOKEN_DOC_URL = 'https://monkeycode.docs.baizhi.cloud/node/019a95ee-6277-7412-842a-587f25330ae6';
 
 const isValidEmail = (email: string) => /^[a-zA-Z0-9+\-\_\.]+@[0-9a-zA-Z\.-]+$/.test(email);
-// 禁止括号、引号等特殊字符（与 Web isValidUsername 一致），允许中文等 Unicode
 const isValidUsername = (name: string) => !/[!@#$%\^\&\*\[\]\(\)\<\>'"]/.test(name);
 
 export default function GitIdentityFormScreen() {
@@ -36,11 +30,11 @@ export default function GitIdentityFormScreen() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [remark, setRemark] = useState('');
-  const [isInstallationApp, setIsInstallationApp] = useState(false); // GitHub App 安装：无需 token
+  const [isInstallationApp, setIsInstallationApp] = useState(false);
   const [showToken, setShowToken] = useState(true);
   const [focused, setFocused] = useState<string | null>(null);
   const [platformPicking, setPlatformPicking] = useState(false);
-  const [loading, setLoading] = useState(editing); // 编辑模式先拉取回填
+  const [loading, setLoading] = useState(editing);
   const [saving, setSaving] = useState(false);
 
   const leave = useCallback(() => {
@@ -49,7 +43,6 @@ export default function GitIdentityFormScreen() {
     else router.replace('/git-identities');
   }, [navigation, router]);
 
-  // 编辑模式：从列表取回该身份并回填（platform/base_url/username/email/remark；token 不回填，留空=不改）
   useEffect(() => {
     if (!editing) return;
     let active = true;
@@ -58,7 +51,7 @@ export default function GitIdentityFormScreen() {
         if (!active) return;
         const it = list.find((x) => x.id === params.id);
         if (!it) {
-          Alert.alert('账号不存在', '该 Git 账号可能已被移除。');
+          Alert.alert('Account not found', 'This Git account may have been removed.');
           leave();
           return;
         }
@@ -72,13 +65,12 @@ export default function GitIdentityFormScreen() {
       })
       .catch((e) => {
         if (!active) return;
-        Alert.alert('加载失败', e instanceof ApiError ? e.message : '请稍后重试');
+        Alert.alert('Failed to load', e instanceof ApiError ? e.message : 'Please try again later');
         leave();
       });
     return () => { active = false; };
   }, [editing, params.id, leave]);
 
-  // 选平台（仅新增）：自动填默认地址（地址为空或仍是上一个平台默认值即用户没自定义时覆盖）
   const pickPlatform = useCallback((k: string) => {
     const def = gitPlatformDef(k);
     setPlatformPicking(false);
@@ -105,24 +97,22 @@ export default function GitIdentityFormScreen() {
     [],
   );
 
-  // 编辑态隐藏 token 字段：仅 GitHub App 安装的身份（其余 PAT / OAuth 身份都可改 token）
   const showTokenField = !isInstallationApp;
-  const tokenRequired = !editing; // 新增必填；编辑留空=不改
+  const tokenRequired = !editing;
 
   const onSave = useCallback(async () => {
     if (saving) return;
-    if (!platform) { Alert.alert('提示', '请选择 Git 平台类型'); return; }
-    if (!baseUrl.trim()) { Alert.alert('提示', '请输入 Git 平台地址'); return; }
-    if (tokenRequired && showTokenField && !accessToken.trim()) { Alert.alert('提示', '请输入 Access Token'); return; }
-    if (!username.trim()) { Alert.alert('提示', '请输入用户名'); return; }
-    if (!isValidUsername(username.trim())) { Alert.alert('提示', '用户名不能包含括号、引号等特殊字符'); return; }
-    if (!email.trim()) { Alert.alert('提示', '请输入邮箱地址'); return; }
-    if (!isValidEmail(email.trim())) { Alert.alert('提示', '请输入有效的邮箱地址'); return; }
+    if (!platform) { Alert.alert('Notice', 'Select the Git platform type'); return; }
+    if (!baseUrl.trim()) { Alert.alert('Notice', 'Enter the Git platform URL'); return; }
+    if (tokenRequired && showTokenField && !accessToken.trim()) { Alert.alert('Notice', 'Enter the Access Token'); return; }
+    if (!username.trim()) { Alert.alert('Notice', 'Enter the username'); return; }
+    if (!isValidUsername(username.trim())) { Alert.alert('Notice', 'The username cannot contain brackets, quotes or other special characters'); return; }
+    if (!email.trim()) { Alert.alert('Notice', 'Enter the email address'); return; }
+    if (!isValidEmail(email.trim())) { Alert.alert('Notice', 'Enter a valid email address'); return; }
 
     setSaving(true);
     try {
       if (editing) {
-        // 只提交可改字段；token 留空表示不动（不传该字段）
         await updateGitIdentity(params.id!, {
           username: username.trim(),
           email: email.trim(),
@@ -141,7 +131,7 @@ export default function GitIdentityFormScreen() {
       }
       leave();
     } catch (e) {
-      Alert.alert(editing ? '保存失败' : '绑定失败', e instanceof ApiError ? e.message : '请检查信息后重试');
+      Alert.alert(editing ? 'Save failed' : 'Binding failed', e instanceof ApiError ? e.message : 'Check the information and try again');
     } finally {
       setSaving(false);
     }
@@ -149,14 +139,13 @@ export default function GitIdentityFormScreen() {
 
   const platformDef = gitPlatformDef(platform);
   const PlatIcon = Icons[providerIcon(platform || undefined)] ?? Icons.git;
-  // 编辑态锁定平台与地址（对齐 Web edit-identity 的 disabled）
   const lockPlatform = editing;
 
   if (loading) {
     return (
       <View style={{ flex: 1, backgroundColor: t.bg }}>
-        <LoadingView label="加载账号…" />
-        <GlassNav title="编辑 Git 账号" onBack={leave} />
+        <LoadingView label="Loading account…" />
+        <GlassNav title="Edit Git account" onBack={leave} />
       </View>
     );
   }
@@ -168,7 +157,7 @@ export default function GitIdentityFormScreen() {
           contentContainerStyle={{ paddingTop: insets.top + 64, paddingHorizontal: spacing.pad, paddingBottom: insets.bottom + 110 }}
           keyboardShouldPersistTaps="handled"
         >
-          {label('Git 平台类型', 0)}
+          {label('Git platform type', 0)}
           <Pressable onPress={() => setPlatformPicking(true)} disabled={saving || lockPlatform} style={({ pressed }) => [{
             flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: lockPlatform ? t.bg4 : t.bg3, borderWidth: 1, borderColor: t.line2,
             borderRadius: 14, paddingHorizontal: 14, height: 50,
@@ -177,29 +166,29 @@ export default function GitIdentityFormScreen() {
               <PlatIcon size={17} color={platform ? t.acTx : t.tx3} sw={1.8} />
             </View>
             <Text style={{ flex: 1, fontSize: 15, fontWeight: platform ? '600' : '400', color: platform ? (lockPlatform ? t.tx2 : t.tx) : t.tx3 }}>
-              {platform ? gitPlatformLabel(platform) : '请选择平台'}
+              {platform ? gitPlatformLabel(platform) : 'Select a platform'}
             </Text>
             {lockPlatform
               ? <Icons.shield size={15} color={t.tx3} sw={1.8} />
               : <Icons.chevron size={17} color={t.tx3} sw={1.9} style={{ transform: [{ rotate: '90deg' }] }} />}
           </Pressable>
 
-          {label('Git 平台地址')}
-          <TextInput value={baseUrl} onChangeText={setBaseUrl} placeholder={platformDef?.defaultBaseUrl || '例如：https://gitlab.com'}
+          {label('Git platform URL')}
+          <TextInput value={baseUrl} onChangeText={setBaseUrl} placeholder={platformDef?.defaultBaseUrl || 'Example: https://gitlab.com'}
             placeholderTextColor={t.tx3} autoCapitalize="none" autoCorrect={false} keyboardType="url" editable={!saving && !lockPlatform}
             style={fieldStyle('baseUrl', lockPlatform)} {...focusProps('baseUrl')} />
 
           {showTokenField ? (
             <>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, marginBottom: 8 }}>
-                <Text style={{ fontSize: 13, color: t.tx2, fontWeight: '600' }}>Access Token{editing ? <Text style={{ color: t.tx3, fontWeight: '400' }}>（留空不修改）</Text> : null}</Text>
+                <Text style={{ fontSize: 13, color: t.tx2, fontWeight: '600' }}>Access Token{editing ? <Text style={{ color: t.tx3, fontWeight: '400' }}> (leave empty to keep it)</Text> : null}</Text>
                 <Pressable onPress={() => Linking.openURL(TOKEN_DOC_URL).catch(() => undefined)} hitSlop={6} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 4 }, pressed && { opacity: 0.6 }]}>
                   <Icons.alert size={13} color={t.tx2} sw={1.8} />
-                  <Text style={{ fontSize: 12.5, color: t.tx2, fontWeight: '600' }}>如何获取</Text>
+                  <Text style={{ fontSize: 12.5, color: t.tx2, fontWeight: '600' }}>How to get it</Text>
                 </Pressable>
               </View>
               <View style={[fieldStyle('token'), { flexDirection: 'row', alignItems: 'center', paddingVertical: 0, paddingRight: 6 }]}>
-                <TextInput value={accessToken} onChangeText={setAccessToken} placeholder={editing ? '留空表示不修改' : '请输入 Access Token'} placeholderTextColor={t.tx3}
+                <TextInput value={accessToken} onChangeText={setAccessToken} placeholder={editing ? 'Leave empty to keep the current value' : 'Enter the Access Token'} placeholderTextColor={t.tx3}
                   secureTextEntry={!showToken} autoCapitalize="none" autoCorrect={false} editable={!saving}
                   style={{ flex: 1, color: t.tx, fontSize: 15, paddingVertical: Platform.OS === 'ios' ? 13 : 9 }} {...focusProps('token')} />
                 <Pressable onPress={() => setShowToken((v) => !v)} hitSlop={8} style={{ padding: 8 }}>
@@ -209,33 +198,33 @@ export default function GitIdentityFormScreen() {
             </>
           ) : null}
 
-          {label('用户名')}
-          <TextInput value={username} onChangeText={setUsername} placeholder="Git 平台用户名" placeholderTextColor={t.tx3}
+          {label('Username')}
+          <TextInput value={username} onChangeText={setUsername} placeholder="Git platform username" placeholderTextColor={t.tx3}
             autoCapitalize="none" autoCorrect={false} editable={!saving} style={fieldStyle('username')} {...focusProps('username')} />
 
-          {label('邮箱')}
-          <TextInput value={email} onChangeText={setEmail} placeholder="提交代码用的邮箱地址" placeholderTextColor={t.tx3}
+          {label('Email')}
+          <TextInput value={email} onChangeText={setEmail} placeholder="Email address used for commits" placeholderTextColor={t.tx3}
             autoCapitalize="none" autoCorrect={false} keyboardType="email-address" editable={!saving}
             style={fieldStyle('email')} {...focusProps('email')} />
 
-          {label('备注（选填）')}
-          <TextInput value={remark} onChangeText={setRemark} placeholder="便于区分多个账号，如「我的 GitHub」" placeholderTextColor={t.tx3}
+          {label('Note (optional)')}
+          <TextInput value={remark} onChangeText={setRemark} placeholder="Helps tell accounts apart, e.g. 'My GitHub'" placeholderTextColor={t.tx3}
             editable={!saving} style={fieldStyle('remark')} {...focusProps('remark')} />
 
           <Text style={{ color: t.tx3, fontSize: 11.5, marginTop: 14, lineHeight: 17 }}>
             {isInstallationApp
-              ? '该账号通过 GitHub App 安装，访问凭证由 App 自动管理，无需手动填写 Token。'
-              : 'Token 用于在 Git 仓库中拉取与提交代码，请使用具备仓库读写权限的 Access Token。'}
+              ? 'This account was installed through the GitHub App; the App manages the credentials, no Token is needed.'
+              : 'The Token is used to pull from and commit to Git repositories. Use an Access Token with repository read/write permission.'}
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
 
-      <GlassNav title={editing ? '编辑 Git 账号' : '绑定 Git 账号'} onBack={leave} />
+      <GlassNav title={editing ? 'Edit Git account' : 'Link Git account'} onBack={leave} />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: spacing.pad, paddingTop: 12, paddingBottom: insets.bottom + 12, backgroundColor: t.bg }}>
-        <PrimaryButton block label={saving ? '保存中…' : editing ? '保存修改' : '保存并绑定'} icon={saving ? undefined : 'check'} disabled={saving} onPress={onSave} />
+        <PrimaryButton block label={saving ? 'Saving…' : editing ? 'Save changes' : 'Save and link'} icon={saving ? undefined : 'check'} disabled={saving} onPress={onSave} />
       </View>
 
-      <PickerSheet visible={platformPicking} title="选择 Git 平台" options={platformOptions} selected={platform || undefined}
+      <PickerSheet visible={platformPicking} title="Select Git platform" options={platformOptions} selected={platform || undefined}
         onPick={pickPlatform} onClose={() => setPlatformPicking(false)} />
     </View>
   );

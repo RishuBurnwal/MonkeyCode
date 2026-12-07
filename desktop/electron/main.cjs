@@ -5,7 +5,7 @@ const path = require("path")
 const isDev = !app.isPackaged
 const DEFAULT_PROD_URL = "https://monkeycode-ai.com"
 const ERR_ABORTED = -3
-/** 桌面端启动路径（相对站点根），可用 MONKEYCODE_DESKTOP_START_PATH 覆盖 */
+/** Desktop start path (relative to the site root); override with MONKEYCODE_DESKTOP_START_PATH */
 const START_PATH = (process.env.MONKEYCODE_DESKTOP_START_PATH || "/console/").replace(/\/$/, "") || "/console"
 
 function desktopEntryUrl(base) {
@@ -13,7 +13,7 @@ function desktopEntryUrl(base) {
   return new URL(`${START_PATH.startsWith("/") ? START_PATH : `/${START_PATH}`}`, href).href
 }
 
-/** 开发 / 源码运行：前端构建产物在仓库 frontend/dist；安装包内为 web-dist */
+/** Development / source run: the frontend build output is in repo frontend/dist; packaged app uses web-dist */
 function localDistIndexHtml() {
   if (app.isPackaged) {
     return path.join(__dirname, "..", "web-dist", "index.html")
@@ -21,7 +21,7 @@ function localDistIndexHtml() {
   return path.join(__dirname, "..", "..", "frontend", "dist", "index.html")
 }
 
-/** Windows 任务栏/窗口图标不能从 app.asar 内读，需配合 package.json 的 asarUnpack */
+/** Windows taskbar/window icon cannot be read from app.asar; pair this with asarUnpack in package.json */
 function windowIconPath() {
   if (app.isPackaged) {
     const unpacked = path.join(process.resourcesPath, "app.asar.unpacked", "electron", "icon.png")
@@ -31,7 +31,7 @@ function windowIconPath() {
   return fs.existsSync(local) ? local : undefined
 }
 
-/** 避免 ready-to-show 迟迟不触发时窗口永远隐藏（用户以为程序没启动） */
+/** Avoid the window staying hidden forever if ready-to-show never fires (users think the app did not start) */
 function ensureWindowVisible(win, ms = 2000) {
   const show = () => {
     if (!win.isDestroyed() && !win.isVisible()) win.show()
@@ -60,7 +60,7 @@ function createWindow() {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
       nodeIntegration: false,
-      // 加载完整 Web 应用时 sandbox 可能导致部分站点行为异常，桌面壳使用非沙箱更稳妥
+      // When loading the full web app, sandbox can break some site behavior; the desktop shell is safer without sandbox
       sandbox: false,
     },
   })
@@ -74,7 +74,7 @@ function createWindow() {
     if (isDev) return
     dialog.showErrorBox(
       "MonkeyCode",
-      `页面加载失败（${code}）\n${desc}\n\n${url}\n\n请检查网络或代理；也可设置环境变量 MONKEYCODE_DESKTOP_URL 指向可访问的地址。`
+      `Failed to load page (${code})\n${desc}\n\n${url}\n\nCheck your network or proxy; you can also set MONKEYCODE_DESKTOP_URL to a reachable address.`
     )
   })
 
@@ -92,7 +92,7 @@ function createWindow() {
     if (!fs.existsSync(indexHtml)) {
       dialog.showErrorBox(
         "MonkeyCode",
-        "未找到本地前端构建。请先于仓库根执行：cd desktop && pnpm electron:build:dist（或先 pnpm electron:sync-web 再打安装包），或不要使用 MONKEYCODE_LOAD_LOCAL_DIST。"
+        "Local frontend build not found. From the repo root, run: cd desktop && pnpm electron:build:dist (or pnpm electron:sync-web before packaging), or stop using MONKEYCODE_LOAD_LOCAL_DIST."
       )
       app.quit()
       return
@@ -117,7 +117,7 @@ if (!gotLock) {
   })
 
   app.whenReady().then(() => {
-    // Windows / Linux：去掉顶部「文件、编辑…」应用菜单栏
+    // Windows / Linux: remove the top "File, Edit..." application menu bar
     if (process.platform !== "darwin") {
       Menu.setApplicationMenu(null)
     } else {

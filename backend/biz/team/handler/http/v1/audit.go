@@ -11,13 +11,11 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// AuditHandler 审计日志处理器
 type AuditHandler struct {
 	logger  *slog.Logger
 	usecase domain.AuditUsecase
 }
 
-// NewAuditHandler 创建审计日志处理器
 func NewAuditHandler(i *do.Injector) (*AuditHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	logger := do.MustInvoke[*slog.Logger](i)
@@ -36,18 +34,11 @@ func NewAuditHandler(i *do.Injector) (*AuditHandler, error) {
 	return h, nil
 }
 
-// ListAudits 查询审计日志列表
 //
-//	@Summary		查询审计日志
-//	@Description	查询审计日志列表，支持条件过滤和分页
-//	@Tags			【Team管理员】审计日志
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			req	query		domain.ListAuditsRequest	false	"查询参数"
 //	@Success		200	{object}	domain.ListAuditsResponse
-//	@Failure		401	{object}	web.Resp	"未授权"
-//	@Failure		500	{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/teams/audits [get]
 func (h *AuditHandler) ListAudits(c *web.Context, req domain.ListAuditsRequest) error {
 	if req.Limit <= 0 {

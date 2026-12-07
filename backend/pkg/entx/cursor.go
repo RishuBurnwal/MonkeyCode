@@ -11,9 +11,6 @@ const (
 	CursorKindUpdatedAt CursorKind = "updated_at"
 )
 
-// CursorPagination 标记该 Schema 需要生成游标分页
-// Cursor 目前实现了基于 created_at, id; updated_at, id 的游标分页逻辑
-// kind: 指定游标类型，目前支持 created_at 和 updated_at
 type CursorPagination struct {
 	Kind CursorKind `json:"kind"`
 }

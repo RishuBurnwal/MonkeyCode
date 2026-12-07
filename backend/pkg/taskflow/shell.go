@@ -11,7 +11,6 @@ import (
 	"github.com/coder/websocket"
 )
 
-// Shell WebSocket 终端 shell 实现，支持自动重连和 keepalive
 type Shell struct {
 	ctx        context.Context
 	cancel     context.CancelCauseFunc
@@ -100,7 +99,6 @@ func (s *Shell) reconnect(ctx context.Context) error {
 	}
 }
 
-// BlockRead 阻塞读取终端数据，支持自动重连
 func (s *Shell) BlockRead(fn func(TerminalData)) error {
 	for {
 		select {
@@ -141,7 +139,6 @@ func (s *Shell) BlockRead(fn func(TerminalData)) error {
 	}
 }
 
-// Stop 停止终端连接
 func (s *Shell) Stop() {
 	s.mu.Lock()
 	if s.pingTicker != nil {
@@ -158,7 +155,6 @@ func (s *Shell) Stop() {
 	s.cancel(fmt.Errorf("stop by user"))
 }
 
-// Write 向终端写入数据，支持超时和自动重连
 func (s *Shell) Write(data TerminalData) error {
 	writeOnce := func(conn *websocket.Conn) error {
 		wctx, cancel := context.WithTimeout(s.ctx, 10*time.Second)

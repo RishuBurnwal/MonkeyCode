@@ -17,7 +17,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// giteaAPIGet 通用 Gitea API GET 请求
 func giteaAPIGet(ctx context.Context, apiURL, token string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, apiURL, nil)
 	if err != nil {
@@ -40,7 +39,6 @@ func giteaAPIGet(ctx context.Context, apiURL, token string) ([]byte, error) {
 	return io.ReadAll(resp.Body)
 }
 
-// GetRepoTree 获取 Gitea 仓库文件树
 func (g *Gitea) GetRepoTree(ctx context.Context, baseURL, token, owner, repo, ref, treePath string, recursive, isOAuth bool) (*GetRepoTreeResp, error) {
 	if ref == "" {
 		ref = "master"
@@ -107,7 +105,6 @@ func (g *Gitea) GetRepoTree(ctx context.Context, baseURL, token, owner, repo, re
 	}, nil
 }
 
-// GetBlob 获取 Gitea 仓库单文件内容
 func (g *Gitea) GetBlob(ctx context.Context, baseURL, token, owner, repo, ref, path string, isOAuth bool) (*GetBlobResp, error) {
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	for i, part := range parts {
@@ -153,7 +150,6 @@ func (g *Gitea) GetBlob(ctx context.Context, baseURL, token, owner, repo, ref, p
 	}, nil
 }
 
-// GetGitLogs 获取 Gitea 仓库提交历史
 func (g *Gitea) GetGitLogs(ctx context.Context, baseURL, token, owner, repo, ref, path string, limit, offset int, isOAuth bool) (*GetGitLogsResp, error) {
 	if limit <= 0 {
 		limit = 50
@@ -240,7 +236,6 @@ func (g *Gitea) GetGitLogs(ctx context.Context, baseURL, token, owner, repo, ref
 	}, nil
 }
 
-// GetRepoArchive 获取 Gitea 仓库压缩包
 func (g *Gitea) GetRepoArchive(ctx context.Context, baseURL, token, owner, repo, ref string, isOAuth bool) (*GetRepoArchiveResp, error) {
 	apiURL := fmt.Sprintf("%s/api/v1/repos/%s/%s/archive/%s.tar.gz",
 		baseURL, owner, repo, url.PathEscape(ref))
@@ -266,7 +261,6 @@ func (g *Gitea) GetRepoArchive(ctx context.Context, baseURL, token, owner, repo,
 	}, nil
 }
 
-// ListBranches 获取 Gitea 仓库分支列表
 func ListBranches(ctx context.Context, baseURL, token, owner, repo string, page, perPage int, isOAuth bool) ([]*BranchInfo, error) {
 	apiURL := fmt.Sprintf("%s/api/v1/repos/%s/%s/branches?page=%d&limit=%d",
 		baseURL, url.PathEscape(owner), url.PathEscape(repo), page, perPage)
@@ -288,7 +282,6 @@ func ListBranches(ctx context.Context, baseURL, token, owner, repo string, page,
 	return result, nil
 }
 
-// GetAuthorizedRepositories 获取 token 可访问的仓库列表
 func (g *Gitea) GetAuthorizedRepositories(ctx context.Context, token string) ([]domain.AuthRepository, error) {
 	apiURL := fmt.Sprintf("%s/api/v1/user/repos?limit=100", g.baseURL)
 	var all []domain.AuthRepository
@@ -371,7 +364,6 @@ func isBinaryContent(content []byte) bool {
 	return bytes.Contains(check, []byte{0})
 }
 
-// CheckPAT 实现 GitPlatformClient 接口
 func (g *Gitea) CheckPAT(ctx context.Context, token string, repoURL string) (bool, *domain.BindRepository, error) {
 	repo, err := g.GetRepoInfoByPAT(ctx, g.baseURL, token, repoURL)
 	if err != nil {
@@ -398,15 +390,10 @@ func (g *Gitea) CheckPAT(ctx context.Context, token string, repoURL string) (boo
 	return false, nil, fmt.Errorf("insufficient permissions")
 }
 
-// UserInfo 实现 GitPlatformClient 接口
 func (g *Gitea) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	return g.GetUserInfoByPAT(ctx, g.baseURL, token)
 }
 
-// Repositories 实现 GitPlatformClient 接口。
-// opts.Page>0 时做服务端分页：拉全量后按 keyword 过滤再切片
-// （Gitea /user/repos 不支持搜索词，统一在内存里过滤，与 GitHub 行为一致）；
-// opts.Page==0 时返回全量，PageInfo 为 nil。
 func (g *Gitea) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	all, err := g.GetAuthorizedRepositories(ctx, opts.Token)
 	if err != nil {
@@ -418,7 +405,6 @@ func (g *Gitea) Repositories(ctx context.Context, opts *domain.RepositoryOptions
 	return &domain.RepositoryPage{Repositories: all}, nil
 }
 
-// Tree 实现 GitPlatformClient 接口
 func (g *Gitea) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	resp, err := g.GetRepoTree(ctx, g.baseURL, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Recursive, opts.IsOAuth)
 	if err != nil {
@@ -431,7 +417,6 @@ func (g *Gitea) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.Get
 	return &domain.GetRepoTreeResp{Entries: entries, SHA: resp.SHA}, nil
 }
 
-// Blob 实现 GitPlatformClient 接口
 func (g *Gitea) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	resp, err := g.GetBlob(ctx, g.baseURL, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.IsOAuth)
 	if err != nil {
@@ -440,7 +425,6 @@ func (g *Gitea) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.Get
 	return &domain.GetBlobResp{Content: resp.Content, IsBinary: resp.IsBinary, Sha: resp.Sha, Size: resp.Size}, nil
 }
 
-// Logs 实现 GitPlatformClient 接口
 func (g *Gitea) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
 	resp, err := g.GetGitLogs(ctx, g.baseURL, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Limit, opts.Offset, opts.IsOAuth)
 	if err != nil {
@@ -462,7 +446,6 @@ func (g *Gitea) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.Get
 	return &domain.GetGitLogsResp{Count: resp.Count, Entries: entries}, nil
 }
 
-// Archive 实现 GitPlatformClient 接口
 func (g *Gitea) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	resp, err := g.GetRepoArchive(ctx, g.baseURL, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.IsOAuth)
 	if err != nil {
@@ -471,7 +454,6 @@ func (g *Gitea) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*doma
 	return &domain.GetRepoArchiveResp{ContentLength: resp.ContentLength, ContentType: resp.ContentType, Reader: resp.Reader}, nil
 }
 
-// Branches 实现 GitPlatformClient 接口
 func (g *Gitea) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
 	apiURL := fmt.Sprintf("%s/api/v1/repos/%s/%s/branches?page=%d&limit=%d", g.baseURL, opts.Owner, opts.Repo, opts.Page, opts.PerPage)
 	body, err := giteaAPIGet(ctx, apiURL, opts.Token)
@@ -491,7 +473,6 @@ func (g *Gitea) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*
 	return result, nil
 }
 
-// DeleteWebhook 实现 GitPlatformClient 接口
 func (g *Gitea) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	owner, repo, err := parseGiteaRepoPath(opts.RepoURL)
 	if err != nil {
@@ -544,7 +525,6 @@ func (g *Gitea) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) 
 	return nil
 }
 
-// CreateWebhook 实现 GitPlatformClient 接口
 func (g *Gitea) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	owner, repo, err := parseGiteaRepoPath(opts.RepoURL)
 	if err != nil {

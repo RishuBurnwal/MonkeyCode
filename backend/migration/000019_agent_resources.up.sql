@@ -1,7 +1,7 @@
 BEGIN;
 
 -- =====================================================================
--- agent_rules: 全局规则资源（Markdown 全量内容由 DB 权威）
+-- agent_rules: global rule resources (full content of Markdown is authoritative from DB)
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS agent_rules (
   id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -41,7 +41,7 @@ CREATE INDEX IF NOT EXISTS idx_agent_rule_versions_rule
   ON agent_rule_versions (rule_id);
 
 -- =====================================================================
--- agent_skill_repos: 三级 scope + bare 类型一步到位
+-- agent_skill_repos: Level 3 scope + bare type in one step
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS agent_skill_repos (
   id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -90,7 +90,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uniq_agent_skill_repos_bare_scope
   WHERE source_type = 'bare' AND is_deleted = FALSE;
 
 -- =====================================================================
--- agent_plugin_repos: 同上 + npm
+-- agent_plugin_repos: Same as above + npm
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS agent_plugin_repos (
   id                                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -144,7 +144,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uniq_agent_plugin_repos_bare_scope
   WHERE source_type = 'bare' AND is_deleted = FALSE;
 
 -- =====================================================================
--- agent_skills: 字段一步到位(enabled + admin overrides + extension)
+-- agent_skills: fields in one step (enabled + admin overrides + extension)
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS agent_skills (
   id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -177,7 +177,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uniq_agent_skills_repo_name
   ON agent_skills (repo_id, name);
 
 -- =====================================================================
--- agent_plugins: 同 agent_skills 结构(无 admin overrides / extension)
+-- agent_plugins: same as agent_skills structure (without admin overrides / extension)
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS agent_plugins (
   id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -286,7 +286,7 @@ CREATE INDEX IF NOT EXISTS idx_agent_skill_group_bindings_group
   ON agent_skill_group_bindings (group_id);
 
 -- =====================================================================
--- active_version_id 反向 FK
+-- active_version_id reverse FK
 -- =====================================================================
 ALTER TABLE agent_rules
   ADD CONSTRAINT agent_rules_active_version_fk
@@ -301,7 +301,7 @@ ALTER TABLE agent_plugins
   FOREIGN KEY (active_version_id) REFERENCES agent_plugin_versions(id);
 
 -- =====================================================================
--- Backfill: 每个 team provision bare skill_repo + bare plugin_repo
+-- Backfill: per team provision bare skill_repo + bare plugin_repo
 -- =====================================================================
 INSERT INTO agent_skill_repos (id, name, scope_type, scope_id, created_by, source_type, is_deleted, created_at, updated_at)
 SELECT gen_random_uuid(),
@@ -342,7 +342,7 @@ WHERE NOT EXISTS (
 );
 
 -- =====================================================================
--- 废弃旧团队 skill 模型 (000016_team_skills 创建的表)
+-- Deprecated old team skill model (table created by 000016_team_skills)
 -- =====================================================================
 DROP TABLE IF EXISTS team_group_skills;
 DROP TABLE IF EXISTS team_skills;

@@ -17,7 +17,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("设置模型页面使用 consoleSettings models i18n key", () => {
+test("Set the model page using consoleSettings models i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleSettings\.models\./);
@@ -29,18 +29,18 @@ test("设置模型页面使用 consoleSettings models i18n key", () => {
   assert.match(sourceFiles.editModel, /t\("consoleSettings\.models\.edit\.title"\)/);
 });
 
-test("设置模型页面提供中英文资源", () => {
-  assert.equal(cn.consoleSettings.models.title, "AI 大模型");
+test("The setting model page provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleSettings.models.title, en.consoleSettings.models.title);
   assert.equal(en.consoleSettings.models.title, "AI models");
-  assert.equal(cn.consoleSettings.models.actions.bind, "绑定");
+  assert.equal(cn.consoleSettings.models.actions.bind, en.consoleSettings.models.actions.bind);
   assert.equal(en.consoleSettings.models.actions.bind, "Bind");
-  assert.equal(cn.consoleSettings.models.actions.copy, "复制");
+  assert.equal(cn.consoleSettings.models.actions.copy, en.consoleSettings.models.actions.copy);
   assert.equal(en.consoleSettings.models.actions.copy, "Copy");
-  assert.equal(cn.consoleSettings.models.remove.description, "确定要移除模型 \"{{name}}\" 吗？此操作不可撤销。");
+  assert.equal(cn.consoleSettings.models.remove.description, en.consoleSettings.models.remove.description);
   assert.equal(en.consoleSettings.models.remove.description, "Remove model \"{{name}}\"? This action cannot be undone.");
 });
 
-test("模型设置提供共享的可搜索模型选择器", () => {
+test("Model settings provide a shared searchable model selector", () => {
   assert.match(sourceFiles.providerModelCombobox, /CommandInput/);
   assert.match(sourceFiles.providerModelCombobox, /filterAndGroupProviderModels/);
   assert.match(sourceFiles.providerModelCombobox, /useDeferredValue/);
@@ -57,14 +57,14 @@ test("模型设置提供共享的可搜索模型选择器", () => {
   assert.match(sourceFiles.providerModelCombobox, /--radix-popover-content-available-height/);
 });
 
-test("模型搜索提供中英文文案", () => {
-  assert.equal(cn.consoleSettings.models.placeholders.searchModel, "搜索模型 ID");
+test("Model search provides Chinese and English copywriting", () => {
+  assert.equal(cn.consoleSettings.models.placeholders.searchModel, en.consoleSettings.models.placeholders.searchModel);
   assert.equal(en.consoleSettings.models.placeholders.searchModel, "Search model ID");
-  assert.equal(cn.consoleSettings.models.noSearchResults, "未找到匹配的模型");
+  assert.equal(cn.consoleSettings.models.noSearchResults, en.consoleSettings.models.noSearchResults);
   assert.equal(en.consoleSettings.models.noSearchResults, "No matching models");
 });
 
-test("新增和编辑模型表单复用模型搜索组件", () => {
+test("Add and edit model forms to reuse model search components", () => {
   assert.match(sourceFiles.addModel, /ProviderModelCombobox/);
   assert.match(sourceFiles.editModel, /ProviderModelCombobox/);
   assert.doesNotMatch(sourceFiles.addModel, /const getGroupedModels/);

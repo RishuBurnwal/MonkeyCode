@@ -1,6 +1,3 @@
-// Package usecase — 团队管理员侧 skill 的业务逻辑:zip 校验 + OSS 上传 +
-// agent_skill upsert + new version + group binding 替换。D3 语义:Content
-// 非空 → 新版本;只改元数据 → mutate 行。
 package usecase
 
 import (
@@ -23,7 +20,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/cvt"
 )
 
-// skillS3KeyPrefix:S3 上每个 skill 版本对应的 key 形如
 //   agent-resources/skills/team/<team_id>/<skill_id>/<version>.zip
 const skillS3KeyPrefix = "agent-resources/skills/team"
 
@@ -58,7 +54,6 @@ func (u *teamSkillUsecase) List(ctx context.Context, teamUser *domain.TeamUser) 
 }
 
 func (u *teamSkillUsecase) Add(ctx context.Context, teamUser *domain.TeamUser, req *domain.AddTeamSkillReq) (*domain.TeamSkill, error) {
-	// JSON 入口:把 Content (SKILL.md 文本) 打成单文件 zip,再走 AddPackage 路径。
 	data, err := packageSkillMarkdownContent(req.Content)
 	if err != nil {
 		return nil, err
@@ -80,49 +75,41 @@ func (u *teamSkillUsecase) AddPackage(ctx context.Context, teamUser *domain.Team
 		return nil, err
 	}
 
-	// 取 team 的 bare repo;不存在视为系统级 bug(InitTeam 应已 provision)。
 	repoID, err := u.repo.GetBareRepoID(ctx, teamID)
 	if err != nil {
 		return nil, err
 	}
 
-	// upsert agent_skill 行
 	skill, err := u.repo.UpsertSkill(ctx, teamID, repoID, userID, req.Name, req.Description, req.IsForceDelivery, req.ExtensionPackageID)
 	if err != nil {
 		return nil, err
 	}
 
-	// 算 next version
 	nextVer, err := u.repo.NextVersionFor(ctx, skill.ID)
 	if err != nil {
 		return nil, err
 	}
 
-	// 上传 OSS
 	s3Key := fmt.Sprintf("%s/%s/%s/%s.zip", skillS3KeyPrefix, teamID.String(), skill.ID.String(), nextVer)
 	prefix, filename := path.Split(s3Key)
 	if err := u.objstore.PutFile(ctx, strings.TrimSuffix(prefix, "/"), filename, bytes.NewReader(req.PackageData)); err != nil {
 		return nil, err
 	}
 
-	// tags 优先级:form 字段 present → 覆盖;absent → 用 frontmatter 解析出来的
 	tags := req.Tags
 	if tags == nil {
 		tags = frontmatterTags
 	}
 
-	// 写新 version + 切 active_version_id
 	if _, err := u.repo.CreateVersion(ctx, skill.ID, nextVer, s3Key, domain.SkillVersionMeta{
 		Description: req.Description,
 		Tags:        tags,
-		// Categories: 当前 frontmatter 解析不暴露,留空。
 		SourceType:  req.SourceType,
 		SourceLabel: req.SourceLabel,
 	}); err != nil {
 		return nil, err
 	}
 
-	// group binding 全量替换
 	if err := u.repo.ReplaceGroupBindings(ctx, teamID, skill.ID, req.GroupIDs); err != nil {
 		return nil, err
 	}
@@ -133,14 +120,11 @@ func (u *teamSkillUsecase) AddPackage(ctx context.Context, teamUser *domain.Team
 func (u *teamSkillUsecase) Update(ctx context.Context, teamUser *domain.TeamUser, req *domain.UpdateTeamSkillReq) (*domain.TeamSkill, error) {
 	teamID := teamUser.GetTeamID()
 
-	// D3:Content 非空 → 内容变更 → 新版本;否则只改元数据。
 	if strings.TrimSpace(req.Content) != "" {
-		// 走 Add 同款流程:打包 + upload + new version
 		data, err := packageSkillMarkdownContent(req.Content)
 		if err != nil {
 			return nil, err
 		}
-		// 先 load skill 拿 name(name 不允许改);再走 AddPackage
 		skills, err := u.repo.List(ctx, teamID)
 		if err != nil {
 			return nil, err
@@ -173,11 +157,9 @@ func (u *teamSkillUsecase) Update(ctx context.Context, teamUser *domain.TeamUser
 		return u.AddPackage(ctx, teamUser, pkg)
 	}
 
-	// 仅 metadata 更新(name / description / is_force_delivery)
 	if _, err := u.repo.UpdateMeta(ctx, teamID, req.SkillID, req.Name, req.Description, req.IsForceDelivery); err != nil {
 		return nil, err
 	}
-	// tags 存在 active version 的 parsed_meta 上,原地更新(不建新版本)。
 	if req.Tags != nil {
 		if err := u.repo.UpdateActiveVersionTags(ctx, req.SkillID, req.Tags); err != nil {
 			return nil, err
@@ -239,8 +221,6 @@ func (u *teamSkillUsecase) skillToDTO(ctx context.Context, s *db.AgentSkill) (*d
 
 // ---- zip helpers ----
 
-// validateSkillZipPackage 校验 zip 至少含一个 SKILL.md(大小写不敏感),返回
-// frontmatter 解析出的 tags(没有则 nil)。
 func validateSkillZipPackage(data []byte) ([]string, error) {
 	reader, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
@@ -267,13 +247,11 @@ func validateSkillZipPackage(data []byte) ([]string, error) {
 	return nil, errcode.ErrBadRequest.Wrap(fmt.Errorf("zip package missing SKILL.md"))
 }
 
-// parseFrontmatterTags 极简 YAML frontmatter 解析:支持
 //   tags: ["a", "b"]
 //   tags: [a, b]
 //   tags:
 //     - a
 //     - b
-// 找不到/形式不对就返回 nil(降级到 frontmatter 无 tags)。
 func parseFrontmatterTags(body []byte) []string {
 	s := string(body)
 	if !strings.HasPrefix(s, "---") {

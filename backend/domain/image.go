@@ -9,7 +9,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db"
 )
 
-// ImageUsecase 镜像配置业务逻辑接口
 type ImageUsecase interface {
 	List(ctx context.Context, uid uuid.UUID, cursor CursorReq) (*ListImageResp, error)
 	Create(ctx context.Context, uid uuid.UUID, req *CreateImageReq) (*Image, error)
@@ -17,7 +16,6 @@ type ImageUsecase interface {
 	Update(ctx context.Context, uid uuid.UUID, id uuid.UUID, req *UpdateImageReq) (*Image, error)
 }
 
-// ImageRepo 镜像配置数据仓库接口
 type ImageRepo interface {
 	List(ctx context.Context, uid uuid.UUID, cursor CursorReq) ([]*db.Image, *db.Cursor, error)
 	Create(ctx context.Context, uid uuid.UUID, req *CreateImageReq) (*db.Image, error)
@@ -26,7 +24,6 @@ type ImageRepo interface {
 	GetByID(ctx context.Context, id uuid.UUID, uid uuid.UUID) (*db.Image, error)
 }
 
-// Image 镜像配置信息
 type Image struct {
 	ID        uuid.UUID `json:"id"`
 	Name      string    `json:"name"`
@@ -36,7 +33,6 @@ type Image struct {
 	Owner     *Owner    `json:"owner"`
 }
 
-// From 从数据库模型转换为领域模型
 func (i *Image) From(src *db.Image) *Image {
 	if src == nil {
 		return i
@@ -87,30 +83,25 @@ func (i *Image) GetIsDefault(user *db.User) bool {
 	return false
 }
 
-// ListImageResp 获取用户镜像配置列表响应
 type ListImageResp struct {
 	Images []*Image   `json:"images"`
 	Page   *db.Cursor `json:"page"`
 }
 
-// CreateImageReq 创建镜像配置请求
 type CreateImageReq struct {
 	ImageName string `json:"image_name" validate:"required"`
 	Remark    string `json:"remark,omitempty"`
 	IsDefault bool   `json:"is_default,omitempty"`
 }
 
-// CreateImageResp 创建镜像配置响应
 type CreateImageResp struct {
 	ID uuid.UUID `json:"id"`
 }
 
-// DeleteImageReq 删除镜像配置请求
 type DeleteImageReq struct {
 	ID uuid.UUID `param:"id" validate:"required"`
 }
 
-// UpdateImageReq 更新镜像配置请求
 type UpdateImageReq struct {
 	ID        uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	ImageName *string   `json:"image_name,omitempty"`
@@ -118,7 +109,6 @@ type UpdateImageReq struct {
 	IsDefault *bool     `json:"is_default,omitempty"`
 }
 
-// Owner 资源所有者
 type Owner struct {
 	ID   string           `json:"id"`
 	Type consts.OwnerType `json:"type"`

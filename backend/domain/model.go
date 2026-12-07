@@ -9,7 +9,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db"
 )
 
-// ModelUsecase 模型配置业务逻辑接口
 type ModelUsecase interface {
 	List(ctx context.Context, uid uuid.UUID, cursor CursorReq) (*ListModelResp, error)
 	Create(ctx context.Context, uid uuid.UUID, req *CreateModelReq) (*Model, error)
@@ -20,7 +19,6 @@ type ModelUsecase interface {
 	GetProviderModelList(ctx context.Context, req *GetProviderModelListReq) (*GetProviderModelListResp, error)
 }
 
-// ModelRepo 模型配置数据仓库接口
 type ModelRepo interface {
 	Get(ctx context.Context, uid, id uuid.UUID) (*db.Model, error)
 	CreateRuntimeAPIKey(ctx context.Context, uid, modelID uuid.UUID, vmID string) (string, error)
@@ -31,7 +29,6 @@ type ModelRepo interface {
 	UpdateCheckResult(ctx context.Context, id uuid.UUID, success bool, errMsg string) error
 }
 
-// Model 模型配置
 type Model struct {
 	ID               uuid.UUID            `json:"id"`
 	Provider         string               `json:"provider"`
@@ -47,7 +44,7 @@ type Model struct {
 	Owner            *Owner               `json:"owner,omitempty"`
 	InterfaceType    consts.InterfaceType `json:"interface_type"`
 	IsFree           bool                 `json:"is_free"`
-	AccessLevel      string               `json:"access_level"` // 访问级别 basic | pro
+	AccessLevel      string               `json:"access_level"`
 	LastCheckAt      int64                `json:"last_check_at"`
 	LastCheckSuccess bool                 `json:"last_check_success"`
 	LastCheckError   string               `json:"last_check_error"`
@@ -189,13 +186,11 @@ func (m *Model) GetIsDefault(user *db.User) bool {
 	return false
 }
 
-// ListModelResp 获取用户模型配置列表响应
 type ListModelResp struct {
 	Models []*Model   `json:"models"`
 	Page   *db.Cursor `json:"page"`
 }
 
-// CreateModelReq 创建模型配置请求
 type CreateModelReq struct {
 	Provider        string               `json:"provider" validate:"required"`
 	APIKey          string               `json:"api_key" validate:"required"`
@@ -212,22 +207,18 @@ type CreateModelReq struct {
 	OutputLimit     *int                 `json:"output_limit"`
 }
 
-// CreateModelResp 创建模型配置响应
 type CreateModelResp struct {
 	ID uuid.UUID `json:"id"`
 }
 
-// DeleteModelConfigReq 删除模型配置请求
 type DeleteModelConfigReq struct {
 	ID uuid.UUID `param:"id" validate:"required"`
 }
 
-// CheckModelReq 检查模型健康状态请求（通过ID）
 type CheckModelReq struct {
 	ID uuid.UUID `param:"id" validate:"required"`
 }
 
-// CheckByConfigReq 检查模型健康状态请求（通过配置）
 type CheckByConfigReq struct {
 	Provider      consts.ModelProvider `json:"provider" validate:"required"`
 	APIKey        string               `json:"api_key" validate:"required"`
@@ -236,13 +227,11 @@ type CheckByConfigReq struct {
 	InterfaceType consts.InterfaceType `json:"interface_type,omitempty" validate:"omitempty,oneof=openai_chat openai_responses anthropic"`
 }
 
-// CheckModelResp 检查模型健康状态响应
 type CheckModelResp struct {
 	Success bool   `json:"success"`
 	Error   string `json:"error,omitempty"`
 }
 
-// UpdateModelReq 更新模型配置请求
 type UpdateModelReq struct {
 	ID              uuid.UUID             `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Provider        *string               `json:"provider,omitempty"`

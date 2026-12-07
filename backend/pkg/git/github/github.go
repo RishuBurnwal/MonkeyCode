@@ -1,4 +1,3 @@
-// Package github 提供 GitHub 客户端功能（PAT 模式，不含 GitHub App）
 package github
 
 import (
@@ -20,14 +19,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// Github GitHub 客户端（PAT 模式）
 type Github struct {
 	logger    *slog.Logger
 	baseURL   string
 	githubapp githubapp.ClientCreator
 }
 
-// NewGithub 创建 GitHub 客户端
 func NewGithub(logger *slog.Logger, cfg *config.Config) *Github {
 	ga, err := githubapp.NewDefaultCachingClientCreator(
 		githubapp.Config{
@@ -53,7 +50,6 @@ func NewGithub(logger *slog.Logger, cfg *config.Config) *Github {
 	}
 }
 
-// GetInstallationToken 通过 GitHub App 获取 installation access token
 func (g *Github) GetInstallationToken(ctx context.Context, installID int64) (string, error) {
 	client, err := g.githubapp.NewAppClient()
 	if err != nil {
@@ -66,7 +62,6 @@ func (g *Github) GetInstallationToken(ctx context.Context, installID int64) (str
 	return token.GetToken(), nil
 }
 
-// GetClient 使用 PAT 或 Installation 创建 GitHub 客户端
 func (g *Github) GetClient(ctx context.Context, token string, installID int64) (*github.Client, error) {
 	if installID > 0 {
 		return g.githubapp.NewInstallationClient(installID)
@@ -88,7 +83,6 @@ func parseRepoURL(repoURL string) (owner, repo string, err error) {
 	return parts[0], parts[1], nil
 }
 
-// GetRepoInfoByPAT 根据 PAT 获取仓库信息
 func (g *Github) GetRepoInfoByPAT(ctx context.Context, token string, repoURL string) (*github.Repository, error) {
 	owner, repo, err := parseRepoURL(repoURL)
 	if err != nil {
@@ -105,7 +99,6 @@ func (g *Github) GetRepoInfoByPAT(ctx context.Context, token string, repoURL str
 	return repository, nil
 }
 
-// GetUserInfoByPAT 根据 PAT 获取用户信息
 func (g *Github) GetUserInfoByPAT(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	client, err := g.GetClient(ctx, token, 0)
 	if err != nil {
@@ -120,7 +113,6 @@ func (g *Github) GetUserInfoByPAT(ctx context.Context, token string) (*domain.Pl
 	}, nil
 }
 
-// CheckPAT 校验 PAT
 func (g *Github) CheckPAT(ctx context.Context, token string, repoURL string) (bool, *domain.BindRepository, error) {
 	repository, err := g.GetRepoInfoByPAT(ctx, token, repoURL)
 	if err != nil {
@@ -145,7 +137,6 @@ func (g *Github) CheckPAT(ctx context.Context, token string, repoURL string) (bo
 	return false, nil, fmt.Errorf("token has no access to this repository")
 }
 
-// ListBranches 获取仓库分支列表（Installation App 模式优先）
 func (g *Github) ListBranches(ctx context.Context, installID int64, token, owner, repo string, page, perPage int) ([]*BranchInfo, error) {
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
@@ -166,7 +157,6 @@ func (g *Github) ListBranches(ctx context.Context, installID int64, token, owner
 	return result, nil
 }
 
-// GetRepoDescription 获取仓库描述（PAT 模式）
 func (g *Github) GetRepoDescription(ctx context.Context, token, owner, repo string) (string, error) {
 	client, err := g.GetClient(ctx, token, 0)
 	if err != nil {
@@ -201,8 +191,6 @@ func (g *Github) ListInstallationRepos(ctx context.Context, installID int64) ([]
 	return all, nil
 }
 
-// GetAuthorizedRepositories 获取可访问的仓库列表
-// installID > 0 时使用 GitHub App Installation API，否则使用 PAT 的 /user/repos
 func (g *Github) GetAuthorizedRepositories(ctx context.Context, token string, installID int64) ([]domain.AuthRepository, error) {
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
@@ -264,9 +252,6 @@ func (g *Github) listUserRepos(ctx context.Context, client *github.Client) ([]do
 	return all, nil
 }
 
-// repositoriesPage 服务端分页拉取单页仓库。
-// 无关键字时走平台原生分页；带关键字时拉全量后内存过滤再切片
-// （GitHub 列表 API 不支持搜索词，Search API 又有 scope/限流限制）。
 func (g *Github) repositoriesPage(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	if opts.Keyword != "" {
 		all, err := g.GetAuthorizedRepositories(ctx, opts.Token, opts.InstallID)
@@ -341,7 +326,6 @@ func (g *Github) listUserReposPage(ctx context.Context, client *github.Client, p
 	}, nil
 }
 
-// DeleteWebhookByURL 根据 webhook URL 精确匹配删除 GitHub 仓库上的 webhook
 func (g *Github) DeleteWebhookByURL(ctx context.Context, token, owner, repo, webhookURL string) error {
 	client, err := g.GetClient(ctx, token, 0)
 	if err != nil {
@@ -371,7 +355,6 @@ func (g *Github) DeleteWebhookByURL(ctx context.Context, token, owner, repo, web
 	return nil
 }
 
-// CreateRepoWebhook 在仓库上注册 webhook
 func (g *Github) CreateRepoWebhook(ctx context.Context, token, owner, repo, webhookURL, secret string, events []string) error {
 	client, err := g.GetClient(ctx, token, 0)
 	if err != nil {

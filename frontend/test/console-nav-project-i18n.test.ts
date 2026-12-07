@@ -8,7 +8,7 @@ import en from "../src/i18n/resources/en.ts";
 const source = readFileSync(new URL("../src/components/console/nav/nav-project.tsx", import.meta.url), "utf8");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("项目导航使用 navProject i18n key", () => {
+test("Project navigation uses navProject i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("navProject\.emptyProject"\)/);
   assert.match(source, /t\("navProject\.actions\.startTask"\)/);
@@ -17,11 +17,11 @@ test("项目导航使用 navProject i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("项目导航提供中英文资源", () => {
-  assert.equal(cn.navProject.emptyProject, "空项目");
+test("Project navigation provides resources in Chinese and English", () => {
+  assert.equal(cn.navProject.emptyProject, en.navProject.emptyProject);
   assert.equal(en.navProject.emptyProject, "Unlinked tasks");
-  assert.equal(cn.navProject.actions.startTask, "启动任务");
+  assert.equal(cn.navProject.actions.startTask, en.navProject.actions.startTask);
   assert.equal(en.navProject.actions.startTask, "Start task");
-  assert.equal(cn.navProject.deleteTask.confirm, "删除任务");
+  assert.equal(cn.navProject.deleteTask.confirm, en.navProject.deleteTask.confirm);
   assert.equal(en.navProject.deleteTask.confirm, "Delete task");
 });

@@ -29,14 +29,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// TaskRepo 任务数据访问层
 type TaskRepo struct {
 	cfg    *config.Config
 	db     *db.Client
 	logger *slog.Logger
 }
 
-// NewTaskRepo 创建新的任务数据访问层实例
 func NewTaskRepo(i *do.Injector) (domain.TaskRepo, error) {
 	return &TaskRepo{
 		cfg:    do.MustInvoke[*config.Config](i),
@@ -204,13 +202,11 @@ func (t *TaskRepo) List(ctx context.Context, u *domain.User, req domain.TaskList
 		return []*db.ProjectTask{}, pageInfo, nil
 	}
 
-	// 获取任务 ID 列表
 	taskIDs := make([]uuid.UUID, len(tasks))
 	for i, tk := range tasks {
 		taskIDs[i] = tk.ID
 	}
 
-	// 通过 ProjectTask 查询关联的任务信息
 	projectTasks, err := t.db.ProjectTask.Query().
 		WithModel().
 		WithImage().
@@ -223,7 +219,6 @@ func (t *TaskRepo) List(ctx context.Context, u *domain.User, req domain.TaskList
 		return nil, nil, err
 	}
 
-	// 构建 taskID -> ProjectTask 的映射
 	taskMap := make(map[uuid.UUID]*db.ProjectTask)
 	for _, pt := range projectTasks {
 		if pt.Edges.Task != nil {
@@ -231,7 +226,6 @@ func (t *TaskRepo) List(ctx context.Context, u *domain.User, req domain.TaskList
 		}
 	}
 
-	// 按照 tasks 的顺序（创建时间倒序）构建结果
 	result := make([]*db.ProjectTask, 0, len(tasks))
 	for _, tk := range tasks {
 		if pt, ok := taskMap[tk.ID]; ok {
@@ -308,12 +302,10 @@ func (t *TaskRepo) Delete(ctx context.Context, user *domain.User, id uuid.UUID) 
 	return err
 }
 
-// UpdateAgentResourceSelection 更新任务的 skill/plugin 基线选择
 func (t *TaskRepo) UpdateAgentResourceSelection(ctx context.Context, taskID uuid.UUID, skillIDs, pluginIDs []string) error {
 	return t.db.Task.UpdateOneID(taskID).SetSkillIds(skillIDs).SetPluginIds(pluginIDs).Exec(ctx)
 }
 
-// UpdateProjectTaskModel 更新项目任务当前模型
 func (t *TaskRepo) UpdateProjectTaskModel(ctx context.Context, taskID, modelID uuid.UUID) error {
 	count, err := t.db.ProjectTask.Update().
 		Where(projecttask.TaskID(taskID)).
@@ -328,7 +320,6 @@ func (t *TaskRepo) UpdateProjectTaskModel(ctx context.Context, taskID, modelID u
 	return nil
 }
 
-// CreateModelSwitch 创建任务模型切换记录
 func (t *TaskRepo) CreateModelSwitch(ctx context.Context, item *domain.TaskModelSwitch) error {
 	create := t.db.TaskModelSwitch.Create().
 		SetID(item.ID).
@@ -343,7 +334,6 @@ func (t *TaskRepo) CreateModelSwitch(ctx context.Context, item *domain.TaskModel
 	return create.Exec(ctx)
 }
 
-// FinishModelSwitch 完成任务模型切换记录
 func (t *TaskRepo) FinishModelSwitch(ctx context.Context, id uuid.UUID, success bool, message, sessionID string) error {
 	return t.db.TaskModelSwitch.UpdateOneID(id).
 		SetSuccess(success).

@@ -28,7 +28,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/entx"
 )
 
-// TeamGroupUserRepo 团队分组成员数据访问层
 type TeamGroupUserRepo struct {
 	db     *db.Client
 	redis  *redis.Client
@@ -36,9 +35,8 @@ type TeamGroupUserRepo struct {
 	logger *slog.Logger
 }
 
-const defaultTeamGroupName = "默认分组"
+const defaultTeamGroupName = "Default group"
 
-// NewTeamGroupUserRepo 创建团队分组成员数据访问层 (samber/do 风格)
 func NewTeamGroupUserRepo(i *do.Injector) (domain.TeamGroupUserRepo, error) {
 	return &TeamGroupUserRepo{
 		db:     do.MustInvoke[*db.Client](i),
@@ -48,7 +46,6 @@ func NewTeamGroupUserRepo(i *do.Injector) (domain.TeamGroupUserRepo, error) {
 	}, nil
 }
 
-// List 获取团队分组列表
 func (r *TeamGroupUserRepo) List(ctx context.Context, teamID uuid.UUID) ([]*db.TeamGroup, error) {
 	return r.db.TeamGroup.Query().
 		Where(teamgroup.TeamIDEQ(teamID)).
@@ -62,12 +59,10 @@ func (r *TeamGroupUserRepo) List(ctx context.Context, teamID uuid.UUID) ([]*db.T
 		All(ctx)
 }
 
-// Get 获取团队分组
 func (r *TeamGroupUserRepo) Get(ctx context.Context, groupID uuid.UUID) (*db.TeamGroup, error) {
 	return r.db.TeamGroup.Get(ctx, groupID)
 }
 
-// Create 创建团队分组
 func (r *TeamGroupUserRepo) Create(ctx context.Context, teamID uuid.UUID, req *domain.AddTeamGroupReq) (*db.TeamGroup, error) {
 	return r.db.TeamGroup.Create().
 		SetTeamID(teamID).
@@ -117,20 +112,17 @@ func (r *TeamGroupUserRepo) countNewTeamMembers(ctx context.Context, teamID uuid
 	return count, nil
 }
 
-// Update 更新团队分组
 func (r *TeamGroupUserRepo) Update(ctx context.Context, req *domain.UpdateTeamGroupReq) (*db.TeamGroup, error) {
 	return r.db.TeamGroup.UpdateOneID(req.GroupID).
 		SetName(req.Name).
 		Save(ctx)
 }
 
-// Delete 删除团队分组
 func (r *TeamGroupUserRepo) Delete(ctx context.Context, teamID, groupID uuid.UUID) error {
 	err := r.db.TeamGroup.DeleteOneID(groupID).Exec(ctx)
 	return err
 }
 
-// ListGroupUsers 获取团队组成员列表
 func (r *TeamGroupUserRepo) ListGroupUsers(ctx context.Context, groupID uuid.UUID) ([]*db.TeamGroupMember, error) {
 	return r.db.TeamGroupMember.Query().
 		Where(
@@ -141,12 +133,10 @@ func (r *TeamGroupUserRepo) ListGroupUsers(ctx context.Context, groupID uuid.UUI
 		All(ctx)
 }
 
-// ModifyGroupUsers 添加团队组成员
 func (r *TeamGroupUserRepo) ModifyGroupUsers(ctx context.Context, groupID uuid.UUID, userIDs []uuid.UUID) ([]*db.TeamGroupMember, error) {
 	var members []*db.TeamGroupMember
 
 	for _, userID := range userIDs {
-		// 检查是否已在组中
 		existing, err := r.db.TeamGroupMember.Query().
 			Where(
 				teamgroupmember.GroupIDEQ(groupID),
@@ -157,7 +147,6 @@ func (r *TeamGroupUserRepo) ModifyGroupUsers(ctx context.Context, groupID uuid.U
 			continue
 		}
 
-		// 添加到组
 		member, err := r.db.TeamGroupMember.Create().
 			SetGroupID(groupID).
 			SetUserID(userID).
@@ -171,7 +160,6 @@ func (r *TeamGroupUserRepo) ModifyGroupUsers(ctx context.Context, groupID uuid.U
 	return members, nil
 }
 
-// DeleteGroupUser 删除团队组成员
 func (r *TeamGroupUserRepo) DeleteGroupUser(ctx context.Context, groupID, userID uuid.UUID) error {
 	_, err := r.db.TeamGroupMember.Delete().
 		Where(
@@ -181,7 +169,6 @@ func (r *TeamGroupUserRepo) DeleteGroupUser(ctx context.Context, groupID, userID
 	return err
 }
 
-// Login 团队用户登录
 func (r *TeamGroupUserRepo) Login(ctx context.Context, req *domain.TeamLoginReq) (*db.User, error) {
 	usr, err := r.db.User.Query().
 		WithTeams().
@@ -200,7 +187,6 @@ func (r *TeamGroupUserRepo) Login(ctx context.Context, req *domain.TeamLoginReq)
 	return usr, nil
 }
 
-// MemberList 获取团队成员列表
 func (r *TeamGroupUserRepo) MemberList(ctx context.Context, teamID uuid.UUID, role consts.TeamMemberRole) ([]*db.TeamMember, error) {
 	query := r.db.TeamMember.Query().
 		Where(
@@ -216,7 +202,6 @@ func (r *TeamGroupUserRepo) MemberList(ctx context.Context, teamID uuid.UUID, ro
 	return query.All(ctx)
 }
 
-// ChangePassword 修改密码
 func (r *TeamGroupUserRepo) ChangePassword(ctx context.Context, userID uuid.UUID, currentPassword, newPassword string) error {
 	uu, err := r.db.User.Query().Where(user.IDEQ(userID)).First(ctx)
 	if err != nil {
@@ -238,12 +223,10 @@ func (r *TeamGroupUserRepo) ChangePassword(ctx context.Context, userID uuid.UUID
 	return r.db.User.UpdateOneID(userID).SetPassword(hashedNewPassword).Exec(ctx)
 }
 
-// GetTeam 获取团队
 func (r *TeamGroupUserRepo) GetTeam(ctx context.Context, teamID uuid.UUID) (*db.Team, error) {
 	return r.db.Team.Get(ctx, teamID)
 }
 
-// UpdateUser 更新团队用户信息
 func (r *TeamGroupUserRepo) UpdateUser(ctx context.Context, userID uuid.UUID, req *domain.UpdateTeamUserReq) (*db.User, error) {
 	update := r.db.User.UpdateOneID(userID)
 	if req.Name != nil {
@@ -272,7 +255,6 @@ func (r *TeamGroupUserRepo) DeleteUser(ctx context.Context, teamID, userID uuid.
 	return r.db.User.DeleteOneID(userID).Exec(ctx)
 }
 
-// GetMembersByIDs 根据用户ID列表获取团队成员
 func (r *TeamGroupUserRepo) GetMembersByIDs(ctx context.Context, teamID uuid.UUID, userIDs []uuid.UUID) ([]*db.TeamMember, error) {
 	return r.db.TeamMember.Query().
 		Where(
@@ -283,7 +265,6 @@ func (r *TeamGroupUserRepo) GetMembersByIDs(ctx context.Context, teamID uuid.UUI
 		All(ctx)
 }
 
-// GetMember 获取团队成员
 func (r *TeamGroupUserRepo) GetMember(ctx context.Context, teamID, userID uuid.UUID) (*db.TeamMember, error) {
 	return r.db.TeamMember.Query().
 		Where(
@@ -295,7 +276,6 @@ func (r *TeamGroupUserRepo) GetMember(ctx context.Context, teamID, userID uuid.U
 		First(ctx)
 }
 
-// InitTeam 初始化团队：创建管理员、普通成员、团队和默认资源。
 func (r *TeamGroupUserRepo) InitTeam(ctx context.Context, email string, name string, password string, imageName string) (*domain.InitTeamResult, error) {
 	var result *domain.InitTeamResult
 	err := entx.WithTx2(ctx, r.db, func(tx *db.Tx) error {
@@ -328,7 +308,6 @@ func (r *TeamGroupUserRepo) InitTeam(ctx context.Context, email string, name str
 				return err
 			}
 
-			// 创建团队
 			initTeam, err = tx.Team.Create().
 				SetID(uuid.New()).
 				SetName(name).
@@ -338,7 +317,6 @@ func (r *TeamGroupUserRepo) InitTeam(ctx context.Context, email string, name str
 				return err
 			}
 
-			// 将用户添加为团队管理员
 			if _, err = tx.TeamMember.Create().
 				SetID(uuid.New()).
 				SetTeamID(initTeam.ID).
@@ -371,8 +349,6 @@ func (r *TeamGroupUserRepo) InitTeam(ctx context.Context, email string, name str
 		if err := r.ensureInitTeamMember(ctx, tx, initTeam.ID, email, name, hashedPassword, defaultGroup.ID); err != nil {
 			return err
 		}
-		// Provision team 私有的 bare skill_repo / plugin_repo,供团队管理员
-		// 后续上传 zip 时挂载子 skill。幂等(已存在则跳过)。
 		if _, _, err := agentresource.EnsureTeamBareReposTx(ctx, tx, initTeam.ID, initUser.ID); err != nil {
 			return err
 		}
@@ -504,7 +480,7 @@ func (r *TeamGroupUserRepo) initTeamImage(ctx context.Context, tx *db.Tx, teamID
 			SetID(uuid.New()).
 			SetUserID(userID).
 			SetName(imageName).
-			SetRemark("MonkeyCode-AI 默认开发环境").
+			SetRemark("MonkeyCode-AI default development environment").
 			Save(ctx)
 		if err != nil {
 			return err

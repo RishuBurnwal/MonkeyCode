@@ -20,18 +20,18 @@ export function getDouyinClientKey(): string {
 
 export async function authorizeDouyin(): Promise<DouyinAuthResult> {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
-    throw new Error('当前平台不支持抖音登录');
+    throw new Error('Douyin sign-in is not supported on this platform');
   }
   if (!NativeDouyinAuth?.authorize) {
-    throw new Error('当前安装包不支持抖音登录，请安装最新版本');
+    throw new Error('This build does not support Douyin sign-in. Please install the latest version');
   }
   const clientKey = getDouyinClientKey();
   if (!clientKey) {
-    throw new Error('缺少抖音 ClientKey 配置');
+    throw new Error('The Douyin ClientKey configuration is missing');
   }
   const result = await NativeDouyinAuth.authorize(clientKey);
   if (!result?.code) {
-    throw new Error('未获取到抖音授权码');
+    throw new Error('No Douyin authorization code received');
   }
   return result;
 }

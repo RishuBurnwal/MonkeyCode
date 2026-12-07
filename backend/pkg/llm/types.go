@@ -7,7 +7,6 @@ import (
 	"github.com/sashabaranov/go-openai"
 )
 
-// Client LLM 客户端
 type Client struct {
 	openaiClient    *openai.Client
 	anthropicClient *anthropic.Client
@@ -18,10 +17,8 @@ type Client struct {
 	interfaceType   InterfaceType
 }
 
-// ClientOption 客户端配置选项
 type ClientOption func(*Client)
 
-// ChatRequest 聊天请求
 type ChatRequest struct {
 	Messages      []Message     `json:"messages"`
 	Model         string        `json:"model,omitempty"`
@@ -31,19 +28,16 @@ type ChatRequest struct {
 	InterfaceType InterfaceType `json:"interface_type,omitempty"`
 }
 
-// Message 聊天消息
 type Message struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
 }
 
-// ChatResponse 聊天响应
 type ChatResponse struct {
 	Content string `json:"content"`
 	Usage   Usage  `json:"usage"`
 }
 
-// Usage token 使用情况
 type Usage struct {
 	PromptTokens     int `json:"prompt_tokens"`
 	CompletionTokens int `json:"completion_tokens"`
@@ -51,7 +45,6 @@ type Usage struct {
 	TotalTokens      int `json:"total_tokens"`
 }
 
-// ==================== OpenAI Responses API 类型 ====================
 
 type openAIResponsesRequest struct {
 	Model          string                 `json:"model"`

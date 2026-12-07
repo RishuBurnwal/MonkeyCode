@@ -14,7 +14,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("开发者广场页面使用 playground i18n key", () => {
+test("The developer square page uses the playground i18n key", () => {
   assert.match(sourceFiles.playground, /useTranslation/);
   assert.match(sourceFiles.playground, /t\("playground\.title"\)/);
   assert.match(sourceFiles.playground, /t\("playground\.actions\.publish"\)/);
@@ -25,11 +25,11 @@ test("开发者广场页面使用 playground i18n key", () => {
   assert.match(sourceFiles.postCreate, /t\("playground\.create\.toast\.shareSuccess"\)/);
 });
 
-test("开发者广场提供中英文资源", () => {
-  assert.equal(cn.playground.title, "开发者广场");
+test("Developer Plaza provides resources in Chinese and English", () => {
+  assert.equal(cn.playground.title, en.playground.title);
   assert.equal(en.playground.title, "Developer Playground");
-  assert.equal(cn.playground.create.typeTitle, "选择发布类型");
+  assert.equal(cn.playground.create.typeTitle, en.playground.create.typeTitle);
   assert.equal(en.playground.create.typeTitle, "Choose post type");
-  assert.equal(cn.playground.create.task.selectedFiles, "已选择 {{count}} 个文件");
+  assert.equal(cn.playground.create.task.selectedFiles, en.playground.create.task.selectedFiles);
   assert.equal(en.playground.create.task.selectedFiles, "{{count}} files selected");
 });

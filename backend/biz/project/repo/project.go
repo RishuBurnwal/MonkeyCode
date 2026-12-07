@@ -26,13 +26,11 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/entx"
 )
 
-// ProjectRepo 项目数据访问层
 type ProjectRepo struct {
 	db     *db.Client
 	logger *slog.Logger
 }
 
-// NewProjectRepo 创建项目数据访问层
 func NewProjectRepo(i *do.Injector) (domain.ProjectRepo, error) {
 	return &ProjectRepo{
 		db:     do.MustInvoke[*db.Client](i),
@@ -47,7 +45,6 @@ func (r *ProjectRepo) getProjectQuery(uid uuid.UUID) predicate.Project {
 	)
 }
 
-// Get 获取项目
 func (r *ProjectRepo) Get(ctx context.Context, uid, id uuid.UUID) (*db.Project, error) {
 	return r.db.Project.Query().
 		Where(
@@ -66,7 +63,6 @@ func (r *ProjectRepo) Get(ctx context.Context, uid, id uuid.UUID) (*db.Project, 
 		First(ctx)
 }
 
-// GetByID 根据 ID 获取项目
 func (r *ProjectRepo) GetByID(ctx context.Context, id uuid.UUID) (*db.Project, error) {
 	return r.db.Project.Query().
 		Where(project.IDEQ(id)).
@@ -74,7 +70,6 @@ func (r *ProjectRepo) GetByID(ctx context.Context, id uuid.UUID) (*db.Project, e
 		First(ctx)
 }
 
-// List 列出用户的所有项目
 func (r *ProjectRepo) List(ctx context.Context, uid uuid.UUID, cursor domain.CursorReq) ([]*db.Project, *db.Cursor, error) {
 	projects, cur, err := r.db.Project.Query().
 		Where(r.getProjectQuery(uid)).
@@ -108,7 +103,6 @@ func (r *ProjectRepo) List(ctx context.Context, uid uuid.UUID, cursor domain.Cur
 	return projects, cur, nil
 }
 
-// Create 创建项目
 func (r *ProjectRepo) Create(ctx context.Context, uid uuid.UUID, req *domain.CreateProjectReq) (*db.Project, error) {
 	var projectID uuid.UUID
 	err := entx.WithTx2(ctx, r.db, func(tx *db.Tx) error {
@@ -152,7 +146,6 @@ func (r *ProjectRepo) Create(ctx context.Context, uid uuid.UUID, req *domain.Cre
 	return r.db.Project.Query().Where(project.IDEQ(projectID)).First(ctx)
 }
 
-// Update 更新项目
 func (r *ProjectRepo) Update(ctx context.Context, u *domain.User, req *domain.UpdateProjectReq) (*db.Project, error) {
 	teamIDs := []uuid.UUID{}
 	err := r.db.TeamMember.Query().
@@ -279,7 +272,6 @@ func (r *ProjectRepo) Update(ctx context.Context, u *domain.User, req *domain.Up
 		First(ctx)
 }
 
-// Delete 删除项目
 func (r *ProjectRepo) Delete(ctx context.Context, uid, id uuid.UUID) error {
 	p, err := r.db.Project.Query().Where(project.IDEQ(id)).First(ctx)
 	if err != nil {
@@ -320,7 +312,6 @@ func (r *ProjectRepo) Delete(ctx context.Context, uid, id uuid.UUID) error {
 	})
 }
 
-// ListIssues 列出项目问题
 func (r *ProjectRepo) ListIssues(ctx context.Context, uid uuid.UUID, req *domain.ListIssuesReq) ([]*db.ProjectIssue, *db.Cursor, error) {
 	return r.db.ProjectIssue.Query().
 		Where(projectissue.HasProjectWith(project.IDEQ(req.ID), r.getProjectQuery(uid))).
@@ -329,7 +320,6 @@ func (r *ProjectRepo) ListIssues(ctx context.Context, uid uuid.UUID, req *domain
 		After(ctx, req.Cursor, req.Limit)
 }
 
-// CreateIssue 创建问题
 func (r *ProjectRepo) CreateIssue(ctx context.Context, uid uuid.UUID, req *domain.CreateIssueReq) (*db.ProjectIssue, error) {
 	p, err := r.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -378,7 +368,6 @@ func (r *ProjectRepo) CreateIssue(ctx context.Context, uid uuid.UUID, req *domai
 	return r.db.ProjectIssue.Get(ctx, issueID)
 }
 
-// UpdateIssue 更新问题
 func (r *ProjectRepo) UpdateIssue(ctx context.Context, uid uuid.UUID, req *domain.UpdateIssueReq) (*db.ProjectIssue, error) {
 	p, err := r.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -434,7 +423,6 @@ func (r *ProjectRepo) UpdateIssue(ctx context.Context, uid uuid.UUID, req *domai
 	return r.db.ProjectIssue.Get(ctx, req.IssueID)
 }
 
-// DeleteIssue 删除问题
 func (r *ProjectRepo) DeleteIssue(ctx context.Context, uid uuid.UUID, req *domain.DeleteIssueReq) error {
 	p, err := r.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -479,7 +467,6 @@ func (r *ProjectRepo) DeleteIssue(ctx context.Context, uid uuid.UUID, req *domai
 	return nil
 }
 
-// UpdateIssueDoc 更新问题文档
 func (r *ProjectRepo) UpdateIssueDoc(ctx context.Context, req *domain.UpdateIssueDocReq) (*db.ProjectIssue, error) {
 	upt := r.db.ProjectIssue.UpdateOneID(req.IssueID)
 	if req.RequirementDocument != "" {
@@ -495,7 +482,6 @@ func (r *ProjectRepo) UpdateIssueDoc(ctx context.Context, req *domain.UpdateIssu
 	return r.db.ProjectIssue.Get(ctx, req.IssueID)
 }
 
-// GetIssue 获取单个问题
 func (r *ProjectRepo) GetIssue(ctx context.Context, uid uuid.UUID, projectID, issueID uuid.UUID) (*db.ProjectIssue, error) {
 	issue, err := r.db.ProjectIssue.Query().
 		Where(
@@ -512,7 +498,6 @@ func (r *ProjectRepo) GetIssue(ctx context.Context, uid uuid.UUID, projectID, is
 	return issue, nil
 }
 
-// UpdateIssueSummary 更新问题摘要
 func (r *ProjectRepo) UpdateIssueSummary(ctx context.Context, issueID uuid.UUID, summary string) error {
 	err := r.db.ProjectIssue.UpdateOneID(issueID).SetSummary(summary).Exec(ctx)
 	if err != nil {
@@ -522,7 +507,6 @@ func (r *ProjectRepo) UpdateIssueSummary(ctx context.Context, issueID uuid.UUID,
 	return nil
 }
 
-// ListCollaborators 列出项目协作者
 func (r *ProjectRepo) ListCollaborators(ctx context.Context, uid uuid.UUID, req *domain.ListCollaboratorsReq) ([]*db.ProjectCollaborator, error) {
 	return r.db.ProjectCollaborator.Query().
 		Where(projectcollaborator.HasProjectWith(project.IDEQ(req.ID), r.getProjectQuery(uid))).
@@ -530,7 +514,6 @@ func (r *ProjectRepo) ListCollaborators(ctx context.Context, uid uuid.UUID, req 
 		All(ctx)
 }
 
-// ListIssueComments 列出问题评论
 func (r *ProjectRepo) ListIssueComments(ctx context.Context, uid uuid.UUID, req *domain.ListIssueCommentsReq) ([]*db.ProjectIssueComment, *db.Cursor, error) {
 	return r.db.ProjectIssueComment.Query().
 		Where(
@@ -550,7 +533,6 @@ func (r *ProjectRepo) ListIssueComments(ctx context.Context, uid uuid.UUID, req 
 		After(ctx, req.Cursor, req.Limit)
 }
 
-// CreateIssueComment 创建问题评论
 func (r *ProjectRepo) CreateIssueComment(ctx context.Context, uid uuid.UUID, req *domain.CreateIssueCommentReq) (*db.ProjectIssueComment, error) {
 	_, err := r.db.ProjectIssue.Query().
 		Where(
@@ -582,7 +564,6 @@ func (r *ProjectRepo) CreateIssueComment(ctx context.Context, uid uuid.UUID, req
 		First(ctx)
 }
 
-// HasReadWritePerm 判断用户是否有读写权限
 func (r *ProjectRepo) HasReadWritePerm(ctx context.Context, uid uuid.UUID, projectID uuid.UUID) bool {
 	collaborator, err := r.db.ProjectCollaborator.Query().
 		Where(projectcollaborator.ProjectIDEQ(projectID), projectcollaborator.UserIDEQ(uid)).
@@ -593,7 +574,6 @@ func (r *ProjectRepo) HasReadWritePerm(ctx context.Context, uid uuid.UUID, proje
 	return collaborator.Role == consts.ProjectCollaboratorRoleReadWrite
 }
 
-// GetProjectIDByTask 根据 task_id 获取 project
 func (r *ProjectRepo) GetProjectIDByTask(ctx context.Context, taskID string) (*db.Project, error) {
 	tid, err := uuid.Parse(taskID)
 	if err != nil {
@@ -615,7 +595,6 @@ func (r *ProjectRepo) GetProjectIDByTask(ctx context.Context, taskID string) (*d
 	return pt.Edges.Project, nil
 }
 
-// GetIssueByTaskID 根据 task_id 获取 issue
 func (r *ProjectRepo) GetIssueByTaskID(ctx context.Context, taskID string) (*db.ProjectIssue, error) {
 	tid, err := uuid.Parse(taskID)
 	if err != nil {
@@ -649,7 +628,6 @@ func (r *ProjectRepo) GetIssueByTaskID(ctx context.Context, taskID string) (*db.
 	return issue, nil
 }
 
-// GetUserProjectPerm 获取用户的项目权限
 func (r *ProjectRepo) GetUserProjectPerm(ctx context.Context, uid uuid.UUID, projectID uuid.UUID) (consts.ProjectCollaboratorRole, error) {
 	collaborator, err := r.db.ProjectCollaborator.Query().
 		Where(projectcollaborator.ProjectIDEQ(projectID), projectcollaborator.UserIDEQ(uid)).

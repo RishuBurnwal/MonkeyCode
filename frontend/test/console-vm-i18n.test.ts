@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("终端连接和 VM 弹窗使用 consoleVm i18n key", () => {
+test("Terminal connection and VM pop-up window use consoleVm i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleVm\./);
@@ -28,11 +28,11 @@ test("终端连接和 VM 弹窗使用 consoleVm i18n key", () => {
   assert.match(sourceFiles.renew, /t\("consoleVm\.renew\.title"\)/);
 });
 
-test("终端连接和 VM 弹窗提供中英文资源", () => {
-  assert.equal(cn.consoleVm.connection.title, "选择终端连接");
+test("Terminal connection and VM pop-up windows provide Chinese and English resources", () => {
+  assert.equal(cn.consoleVm.connection.title, en.consoleVm.connection.title);
   assert.equal(en.consoleVm.connection.title, "Select terminal connection");
-  assert.equal(cn.consoleVm.port.title, "端口管理");
+  assert.equal(cn.consoleVm.port.title, en.consoleVm.port.title);
   assert.equal(en.consoleVm.port.title, "Port management");
-  assert.equal(cn.consoleVm.renew.confirm, "确认续期");
+  assert.equal(cn.consoleVm.renew.confirm, en.consoleVm.renew.confirm);
   assert.equal(en.consoleVm.renew.confirm, "Renew");
 });

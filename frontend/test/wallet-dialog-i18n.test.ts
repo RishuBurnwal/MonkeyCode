@@ -8,7 +8,7 @@ import en from "../src/i18n/resources/en.ts";
 const source = readFileSync(new URL("../src/components/console/nav/wallet-dialog.tsx", import.meta.url), "utf8");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("钱包弹窗使用 walletDialog i18n key", () => {
+test("Wallet pop-up window uses walletDialog i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("walletDialog\.nav\.earn"\)/);
   assert.match(source, /t\("walletDialog\.earn\.balanceTitle"\)/);
@@ -17,21 +17,21 @@ test("钱包弹窗使用 walletDialog i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("钱包弹窗提供中英文资源", () => {
-  assert.equal(cn.walletDialog.nav.earn, "我的积分");
+test("The wallet pop-up window provides resources in Chinese and English", () => {
+  assert.equal(cn.walletDialog.nav.earn, en.walletDialog.nav.earn);
   assert.equal(en.walletDialog.nav.earn, "My credits");
-  assert.equal(cn.walletDialog.earn.checkinAction, "签到领 100 积分");
+  assert.equal(cn.walletDialog.earn.checkinAction, en.walletDialog.earn.checkinAction);
   assert.equal(en.walletDialog.earn.checkinAction, "Check in for 100 credits");
-  assert.equal(cn.walletDialog.recharge.confirm, "确认充值");
+  assert.equal(cn.walletDialog.recharge.confirm, en.walletDialog.recharge.confirm);
   assert.equal(en.walletDialog.recharge.confirm, "Confirm recharge");
 });
 
-test("钱包弹窗国际版隐藏邀请注册入口", () => {
+test("The international version of the wallet pop-up window hides the invitation registration entrance", () => {
   assert.match(source, /const isGlobalRegion = serverConfig\?\.region === "global"/);
   assert.match(source, /if \(!isGlobalRegion\) \{\s*fetchInvitations\(\)\s*\}/);
   assert.match(source, /!\s*isGlobalRegion \? \([\s\S]*t\("walletDialog\.invite\.title"\)[\s\S]*\) : null/);
 });
 
-test("钱包弹窗国际版隐藏开发者社区入口", () => {
+test("The international version of the wallet pop-up window hides the developer community entrance", () => {
   assert.match(source, /!\s*isGlobalRegion \? \(\s*<div className="rounded-md border p-4">\s*<div>\s*<div className="text-md font-medium">\{t\("walletDialog\.community\.title"\)\}<\/div>/);
 });

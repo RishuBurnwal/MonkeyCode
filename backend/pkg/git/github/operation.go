@@ -17,16 +17,13 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// treeCommitInfoPath 为 GitHub 专属的「树+最近提交信息」接口
 const treeCommitInfoPath = "repos/%s/%s/tree-commit-info/%s"
 
-// GetRepoTree 获取仓库文件树（Installation App 模式优先）
 func (g *Github) GetRepoTree(ctx context.Context, installID int64, token, owner, repo, ref, path string, recursive bool) (*GetRepoTreeResp, error) {
 	if ref == "" {
 		ref = "HEAD"
 	}
 
-	// 优先使用 GitHub 专属 tree-commit-info 接口
 	if resp, err := g.getRepoTreeCommitInfo(ctx, installID, token, owner, repo, ref, path, recursive); err == nil {
 		return resp, nil
 	}
@@ -82,7 +79,6 @@ func (g *Github) GetRepoTree(ctx context.Context, installID int64, token, owner,
 	}, nil
 }
 
-// fillLastModifiedAt 通过 Commits API 按路径查最近一次提交时间
 func fillLastModifiedAt(ctx context.Context, cli *github.Client, owner, repo, ref, basePath string, entries []*TreeEntry) {
 	const concurrency = 8
 	type item struct {
@@ -120,7 +116,6 @@ func fillLastModifiedAt(ctx context.Context, cli *github.Client, owner, repo, re
 	}
 }
 
-// treeCommitInfoEntryRaw tree-commit-info 接口条目的原始结构
 type treeCommitInfoEntryRaw struct {
 	Mode           int    `json:"mode"`
 	Name           string `json:"name"`
@@ -139,9 +134,7 @@ type treeCommitInfoEntryRaw struct {
 	} `json:"commit"`
 }
 
-// getRepoTreeCommitInfo 调用 GitHub tree-commit-info 接口
 func (g *Github) getRepoTreeCommitInfo(ctx context.Context, installID int64, token, owner, repo, ref, path string, recursive bool) (*GetRepoTreeResp, error) {
-	// 获取正确的认证客户端
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
 		return nil, err
@@ -168,7 +161,6 @@ func (g *Github) getRepoTreeCommitInfo(ctx context.Context, installID int64, tok
 		return nil, err
 	}
 
-	// 使用 client 的 transport 来发送请求，这样会自动带上正确的认证
 	resp, err := client.Client().Do(req)
 	if err != nil {
 		return nil, err
@@ -249,7 +241,6 @@ func parseTreeCommitInfoDate(e *treeCommitInfoEntryRaw) int64 {
 	return 0
 }
 
-// GetBlob 获取单文件内容（PAT 模式）
 func (g *Github) GetBlob(ctx context.Context, installID int64, token, owner, repo, ref, path string) (*GetBlobResp, error) {
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
@@ -280,7 +271,6 @@ func (g *Github) GetBlob(ctx context.Context, installID int64, token, owner, rep
 	}, nil
 }
 
-// GetGitLogs 获取提交历史（PAT 模式）
 func (g *Github) GetGitLogs(ctx context.Context, installID int64, token, owner, repo, ref, path string, limit, offset int) (*GetGitLogsResp, error) {
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
@@ -350,7 +340,6 @@ func (g *Github) GetGitLogs(ctx context.Context, installID int64, token, owner, 
 	}, nil
 }
 
-// GetRepoArchive 获取仓库压缩包（PAT 模式）
 func (g *Github) GetRepoArchive(ctx context.Context, installID int64, token, owner, repo, ref string) (*GetRepoArchiveResp, error) {
 	client, err := g.GetClient(ctx, token, installID)
 	if err != nil {
@@ -399,12 +388,10 @@ func dirContentToTreeResp(contents []*github.RepositoryContent) *GetRepoTreeResp
 	return &GetRepoTreeResp{Entries: entries}
 }
 
-// UserInfo 实现 GitPlatformClient 接口
 func (g *Github) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	return g.GetUserInfoByPAT(ctx, token)
 }
 
-// Repositories 实现 GitPlatformClient 接口
 func (g *Github) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	if opts.Page > 0 {
 		return g.repositoriesPage(ctx, opts)
@@ -416,7 +403,6 @@ func (g *Github) Repositories(ctx context.Context, opts *domain.RepositoryOption
 	return &domain.RepositoryPage{Repositories: all}, nil
 }
 
-// Tree 实现 GitPlatformClient 接口
 func (g *Github) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	resp, err := g.GetRepoTree(ctx, opts.InstallID, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Recursive)
 	if err != nil {
@@ -436,7 +422,6 @@ func (g *Github) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.Ge
 	return &domain.GetRepoTreeResp{Entries: entries, SHA: resp.SHA}, nil
 }
 
-// Blob 实现 GitPlatformClient 接口
 func (g *Github) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	resp, err := g.GetBlob(ctx, opts.InstallID, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path)
 	if err != nil {
@@ -450,7 +435,6 @@ func (g *Github) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.Ge
 	}, nil
 }
 
-// Logs 实现 GitPlatformClient 接口
 func (g *Github) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
 	resp, err := g.GetGitLogs(ctx, opts.InstallID, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Limit, opts.Offset)
 	if err != nil {
@@ -472,7 +456,6 @@ func (g *Github) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.Ge
 	return &domain.GetGitLogsResp{Count: resp.Count, Entries: entries}, nil
 }
 
-// Archive 实现 GitPlatformClient 接口
 func (g *Github) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	resp, err := g.GetRepoArchive(ctx, opts.InstallID, opts.Token, opts.Owner, opts.Repo, opts.Ref)
 	if err != nil {
@@ -485,7 +468,6 @@ func (g *Github) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*dom
 	}, nil
 }
 
-// Branches 实现 GitPlatformClient 接口
 func (g *Github) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
 	resp, err := g.ListBranches(ctx, opts.InstallID, opts.Token, opts.Owner, opts.Repo, opts.Page, opts.PerPage)
 	if err != nil {
@@ -498,7 +480,6 @@ func (g *Github) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]
 	return result, nil
 }
 
-// DeleteWebhook 实现 GitPlatformClient 接口
 func (g *Github) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	owner, repo, err := parseRepoURL(opts.RepoURL)
 	if err != nil {
@@ -507,7 +488,6 @@ func (g *Github) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions)
 	return g.DeleteWebhookByURL(ctx, opts.Token, owner, repo, opts.WebhookURL)
 }
 
-// CreateWebhook 实现 GitPlatformClient 接口
 func (g *Github) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	owner, repo, err := parseRepoURL(opts.RepoURL)
 	if err != nil {

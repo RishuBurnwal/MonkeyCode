@@ -1,20 +1,15 @@
-// Package taskflow 提供 taskflow 服务的客户端实现
 package taskflow
 
 import "github.com/google/uuid"
 
-// ==================== 通用响应 ====================
 
-// Resp 通用 API 响应包装
 type Resp[T any] struct {
 	Code    int    `json:"code"`
 	Message string `json:"message"`
 	Data    T      `json:"data,omitempty"`
 }
 
-// ==================== Host 类型 ====================
 
-// Host 宿主机信息
 type Host struct {
 	ID         string `json:"id"`
 	UserID     string `json:"user_id"`
@@ -32,19 +27,15 @@ type Host struct {
 	Version    string `json:"version"`
 }
 
-// IsOnlineReq 在线状态查询请求
 type IsOnlineReq[T any] struct {
 	IDs []T `json:"ids"`
 }
 
-// IsOnlineResp 在线状态查询响应
 type IsOnlineResp struct {
 	OnlineMap map[string]bool `json:"online_map"`
 }
 
-// ==================== VirtualMachine 类型 ====================
 
-// VirtualMachineStatus 虚拟机状态
 type VirtualMachineStatus string
 
 const (
@@ -55,21 +46,18 @@ const (
 	VirtualMachineStatusHibernated VirtualMachineStatus = "hibernated"
 )
 
-// TTLKind TTL 类型
 type TTLKind uint8
 
 const (
-	TTLForever   TTLKind = iota + 1 // 永不过期
-	TTLCountDown                    // 计时器过期
+	TTLForever   TTLKind = iota + 1
+	TTLCountDown
 )
 
-// TTL 生命周期
 type TTL struct {
 	Kind    TTLKind `json:"kind"`
 	Seconds int64   `json:"seconds"`
 }
 
-// VirtualMachine 虚拟机信息
 type VirtualMachine struct {
 	ID            string               `json:"id"`
 	AccessToken   string               `json:"access_token,omitempty"`
@@ -91,7 +79,6 @@ type VirtualMachine struct {
 	Version       string               `json:"version"`
 }
 
-// ConditionStatus 条件状态
 type ConditionStatus int32
 
 const (
@@ -101,7 +88,6 @@ const (
 	ConditionStatusFalse      ConditionStatus = 3
 )
 
-// Condition 细粒度状态条件
 type Condition struct {
 	Type               string          `json:"type,omitempty"`
 	Status             ConditionStatus `json:"status,omitempty"`
@@ -111,15 +97,12 @@ type Condition struct {
 	Progress           *int32          `json:"progress,omitempty"`
 }
 
-// VirtualMachineCondition 虚拟机条件集合
 type VirtualMachineCondition struct {
 	EnvID      string       `json:"env_id"`
 	Conditions []*Condition `json:"conditions,omitempty"`
 }
 
-// ==================== 创建/删除 VM 请求 ====================
 
-// CreateVirtualMachineReq 创建虚拟机请求
 type CreateVirtualMachineReq struct {
 	ID                  string         `json:"id,omitempty"`
 	UserID              string         `json:"user_id" validate:"required"`
@@ -138,7 +121,6 @@ type CreateVirtualMachineReq struct {
 	LogStore            string         `json:"log_store,omitempty"`
 }
 
-// Git 仓库信息
 type Git struct {
 	URL      string `json:"url"`
 	Token    string `json:"token"`
@@ -148,14 +130,12 @@ type Git struct {
 	Email    string `json:"email,omitempty"`
 }
 
-// LLMProvider 模型提供商
 type LLMProvider string
 
 const (
 	LlmProviderOpenAI LLMProvider = "openai"
 )
 
-// LLMProviderReq 模型提供商配置
 type LLMProviderReq struct {
 	Provider    LLMProvider `json:"provider"`
 	ApiKey      string      `json:"api_key"`
@@ -164,16 +144,13 @@ type LLMProviderReq struct {
 	Temperature *float32    `json:"temperature,omitempty"`
 }
 
-// DeleteVirtualMachineReq 删除虚拟机请求
 type DeleteVirtualMachineReq struct {
 	HostID string `json:"host_id" query:"host_id" validate:"required"`
 	UserID string `json:"user_id" query:"user_id" validate:"required"`
 	ID     string `json:"id" query:"id" validate:"required"`
 }
 
-// ==================== Terminal 类型 ====================
 
-// TerminalMode 终端模式
 type TerminalMode uint8
 
 const (
@@ -181,13 +158,11 @@ const (
 	TerminalModeReadOnly
 )
 
-// TerminalSize 终端尺寸
 type TerminalSize struct {
 	Col uint32 `json:"col" query:"col"`
 	Row uint32 `json:"row" query:"row"`
 }
 
-// TerminalReq 终端连接请求
 type TerminalReq struct {
 	ID         string       `json:"id" query:"id"`
 	Mode       TerminalMode `json:"mode" query:"mode"`
@@ -196,7 +171,6 @@ type TerminalReq struct {
 	TerminalSize
 }
 
-// TerminalData 终端数据
 type TerminalData struct {
 	Data      []byte        `json:"data,omitempty"`
 	Connected bool          `json:"connected"`
@@ -204,13 +178,11 @@ type TerminalData struct {
 	Error     *string       `json:"error,omitempty"`
 }
 
-// CloseTerminalReq 关闭终端请求
 type CloseTerminalReq struct {
 	ID         string `json:"id" query:"id"`
 	TerminalID string `json:"terminal_id" query:"terminal_id"`
 }
 
-// Terminal 终端信息
 type Terminal struct {
 	ID             string `json:"id"`
 	Title          string `json:"title"`
@@ -218,9 +190,7 @@ type Terminal struct {
 	CreatedAt      int64  `json:"created_at"`
 }
 
-// ==================== PortForward 类型 ====================
 
-// PortForwardInfo 端口转发信息
 type PortForwardInfo struct {
 	Port         int32    `json:"port"`
 	Status       string   `json:"status"`
@@ -233,7 +203,6 @@ type PortForwardInfo struct {
 	WhitelistIPs []string `json:"whitelist_ips"`
 }
 
-// CreatePortForward 创建端口转发请求
 type CreatePortForward struct {
 	ID           string   `json:"id" query:"id" validate:"required"`
 	UserID       string   `json:"user_id"`
@@ -241,22 +210,18 @@ type CreatePortForward struct {
 	WhitelistIPs []string `json:"whitelist_ips"`
 }
 
-// UpdatePortForward 更新端口转发请求
 type UpdatePortForward struct {
 	ID           string   `json:"id" query:"id" validate:"required"`
 	ForwardID    string   `json:"forward_id"`
 	WhitelistIPs []string `json:"whitelist_ips"`
 }
 
-// ClosePortForward 关闭端口转发请求
 type ClosePortForward struct {
 	ID        string `json:"id" query:"id" validate:"required"`
 	ForwardID string `json:"forward_id"`
 }
 
-// ==================== Stats 类型 ====================
 
-// Stats 统计信息
 type Stats struct {
 	OnlineHostCount        int `json:"online_host_count"`
 	OnlineTaskCount        int `json:"online_task_count"`
@@ -265,9 +230,7 @@ type Stats struct {
 	UsingTerminalUserCount int `json:"using_terminal_user_count"`
 }
 
-// ==================== Internal Callback 类型（taskflow → 本服务回调） ====================
 
-// TokenKind token 类型
 type TokenKind string
 
 const (
@@ -275,7 +238,6 @@ const (
 	AgentToken        TokenKind = "agent"
 )
 
-// CheckTokenReq 认证请求
 type CheckTokenReq struct {
 	Token     string `json:"token" validate:"required"`
 	MachineID string `json:"machine_id"`
@@ -289,7 +251,6 @@ type GetTaskLogStoreResp struct {
 	LogStore string `json:"log_store"`
 }
 
-// TokenUser token 中的用户信息
 type TokenUser struct {
 	ID        string     `json:"id"`
 	Name      string     `json:"name"`
@@ -298,13 +259,11 @@ type TokenUser struct {
 	Team      *TokenTeam `json:"team"`
 }
 
-// TokenTeam token 中的团队信息
 type TokenTeam struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
 }
 
-// Token 认证结果
 type Token struct {
 	Kind        TokenKind  `json:"kind"`
 	User        *TokenUser `json:"user"`
@@ -317,13 +276,11 @@ type Token struct {
 	Version     string     `json:"version"`
 }
 
-// ListLLMReq 列出 LLM 请求
 type ListLLMReq struct {
 	VmID   string `json:"vm_id" validate:"required"`
 	HostID string `json:"host_id" validate:"required"`
 }
 
-// LLMInfo LLM 信息
 type LLMInfo struct {
 	ApiKey      string   `json:"api_key"`
 	BaseURL     string   `json:"base_url"`
@@ -331,33 +288,27 @@ type LLMInfo struct {
 	Temperature *float32 `json:"temperature,omitempty"`
 }
 
-// GetCodingConfigReq 获取编码配置请求
 type GetCodingConfigReq struct {
 	VmID string `json:"vm_id"`
 }
 
-// CodingConfig 编码配置
 type CodingConfig struct{}
 
-// GitCredentialRequest git 凭证请求
 type GitCredentialRequest struct {
-	TaskID   string `json:"task_id"`  // 任务 id
-	VMID     string `json:"vm_id"`    // 虚拟机 id
-	Protocol string `json:"protocol"` // git 协议 (e.g., "https")
+	TaskID   string `json:"task_id"`
+	VMID     string `json:"vm_id"`
+	Protocol string `json:"protocol"`
 	Host     string `json:"host"`     // git server host (e.g., "gitlab.example.com")
-	Path     string `json:"path"`     // 仓库路径 (e.g., "owner/repo.git")
+	Path     string `json:"path"`
 }
 
-// GitCredentialResponse git 凭证响应
 type GitCredentialResponse struct {
 	Username *string `json:"username,omitempty"`
 	Password *string `json:"password,omitempty"`
 	Error    *string `json:"error,omitempty"`
 }
 
-// ==================== Task Stream 类型 ====================
 
-// TaskChunk Loki 日志中的任务数据块
 type TaskChunk struct {
 	Data      []byte `json:"data,omitempty"`
 	Event     string `json:"event"`
@@ -366,7 +317,6 @@ type TaskChunk struct {
 	Timestamp int64  `json:"timestamp,omitempty"`
 }
 
-// AskUserQuestionResponse 用户回答 AI 提问的响应
 type AskUserQuestionResponse struct {
 	TaskId      string `json:"task_id,omitempty"`
 	RequestId   string `json:"request_id,omitempty"`
@@ -375,35 +325,28 @@ type AskUserQuestionResponse struct {
 	LogStore    string `json:"log_store,omitempty"`
 }
 
-// ApplyWebClientIPReq 同步 Web 客户端 IP 请求
 type ApplyWebClientIPReq struct {
 	ClientIP string `json:"client_ip"`
 }
 
-// GetTaskStreamIPsReq 获取任务 WebSocket 连接 IP 请求
 type GetTaskStreamIPsReq struct {
 	TaskID string `json:"task_id"`
 }
 
-// GetTaskStreamIPsResp 获取任务 WebSocket 连接 IP 响应
 type GetTaskStreamIPsResp struct {
 	IPs []string `json:"ips"`
 }
 
-// BatchGetVmIDsByEnvIDsReq 批量查询 environmentID -> vmID 映射请求
 type BatchGetVmIDsByEnvIDsReq struct {
 	EnvIDs []string `json:"env_ids" validate:"required,max=100"`
 }
 
-// ==================== Repo 操作类型 ====================
 
-// RepoFileChangesReq 文件变动列表请求
 type RepoFileChangesReq struct {
 	TaskId    string `json:"task_id,omitempty"`
 	RequestId string `json:"request_id"`
 }
 
-// RepoFileChanges 文件变动列表响应
 type RepoFileChanges struct {
 	TaskId     string                `json:"task_id,omitempty"`
 	RequestId  string                `json:"request_id,omitempty"`
@@ -414,7 +357,6 @@ type RepoFileChanges struct {
 	Error      *string               `json:"error,omitempty"`
 }
 
-// RepoFileChangeInfo 单个文件变动信息
 type RepoFileChangeInfo struct {
 	Path      string  `json:"path,omitempty"`
 	Status    string  `json:"status,omitempty"`
@@ -423,7 +365,6 @@ type RepoFileChangeInfo struct {
 	OldPath   *string `json:"old_path,omitempty"`
 }
 
-// RepoListFilesReq 列出文件请求
 type RepoListFilesReq struct {
 	TaskId        string  `json:"task_id,omitempty"`
 	RequestId     string  `json:"request_id"`
@@ -432,7 +373,6 @@ type RepoListFilesReq struct {
 	IncludeHidden bool    `json:"include_hidden"`
 }
 
-// RepoListFiles 列出文件响应
 type RepoListFiles struct {
 	TaskId    string          `json:"task_id,omitempty"`
 	RequestId string          `json:"request_id"`
@@ -442,7 +382,6 @@ type RepoListFiles struct {
 	Error     *string         `json:"error,omitempty"`
 }
 
-// RepoEntryMode 文件条目类型
 type RepoEntryMode int32
 
 const (
@@ -454,7 +393,6 @@ const (
 	RepoEntryModeSubmodule   RepoEntryMode = 5
 )
 
-// RepoFileInfo 文件信息
 type RepoFileInfo struct {
 	Name          string        `json:"name,omitempty"`
 	Path          string        `json:"path,omitempty"`
@@ -465,7 +403,6 @@ type RepoFileInfo struct {
 	SymlinkTarget *string       `json:"symlink_target,omitempty"`
 }
 
-// RepoReadFileReq 读取文件请求
 type RepoReadFileReq struct {
 	TaskId    string `json:"task_id,omitempty"`
 	RequestId string `json:"request_id"`
@@ -474,7 +411,6 @@ type RepoReadFileReq struct {
 	Length    *int64 `json:"length"`
 }
 
-// RepoReadFile 读取文件响应
 type RepoReadFile struct {
 	TaskId      string  `json:"task_id,omitempty"`
 	RequestId   string  `json:"request_id"`
@@ -488,7 +424,6 @@ type RepoReadFile struct {
 	Error       *string `json:"error,omitempty"`
 }
 
-// RepoFileDiffReq 文件 diff 请求
 type RepoFileDiffReq struct {
 	TaskId       string `json:"task_id,omitempty"`
 	RequestId    string `json:"request_id"`
@@ -497,7 +432,6 @@ type RepoFileDiffReq struct {
 	ContextLines *int32 `json:"context_lines"`
 }
 
-// RepoFileDiff 文件 diff 响应
 type RepoFileDiff struct {
 	TaskId    string  `json:"task_id,omitempty"`
 	RequestId string  `json:"request_id"`
@@ -507,7 +441,6 @@ type RepoFileDiff struct {
 	Error     *string `json:"error,omitempty"`
 }
 
-// RestartTaskReq 重启任务请求
 type RestartTaskReq struct {
 	ID              uuid.UUID            `json:"id"`
 	RequestId       string               `json:"request_id,omitempty"`
@@ -516,7 +449,6 @@ type RestartTaskReq struct {
 	LogStore        string               `json:"log_store,omitempty"`
 }
 
-// RestartTaskResp 重启任务响应
 type RestartTaskResp struct {
 	ID        uuid.UUID `json:"id"`
 	RequestId string    `json:"request_id,omitempty"`
@@ -525,19 +457,16 @@ type RestartTaskResp struct {
 	SessionID string    `json:"session_id"`
 }
 
-// TaskApproveReq 任务自动批准请求
 type TaskApproveReq struct {
 	ID          uuid.UUID `json:"id"`
 	AutoApprove *bool     `json:"auto_approve,omitempty"`
 }
 
-// TaskReq 任务请求（通用）
 type TaskReq struct {
 	VirtualMachine *VirtualMachine `json:"virtual_machine,omitempty"`
 	Task           *Task           `json:"task,omitempty"`
 }
 
-// Task 任务信息
 type Task struct {
 	ID          uuid.UUID    `json:"id"`
 	Text        string       `json:"text"`
@@ -551,9 +480,7 @@ type Attachment struct {
 	Filename string `json:"filename"`
 }
 
-// ==================== CreateTask 类型 ====================
 
-// CodingAgent 编码代理类型
 type CodingAgent int
 
 const (
@@ -563,23 +490,20 @@ const (
 	CodingAgentOpenCode
 )
 
-// LLM 模型配置
 type LLM struct {
 	ApiKey      string   `json:"api_key"`
 	BaseURL     string   `json:"base_url"`
 	Model       string   `json:"model"`
-	ApiType     string   `json:"api_type,omitempty"` // 接口类型 anthropic | openai
+	ApiType     string   `json:"api_type,omitempty"`
 	Temperature *float32 `json:"temperature,omitempty"`
 }
 
-// ConfigFile 配置文件
 type ConfigFile struct {
 	Path    string  `json:"path"`
 	Content string  `json:"content"`
 	Mode    *uint32 `json:"mode,omitempty"`
 }
 
-// TaskExecutionConfig 任务运行配置
 type TaskExecutionConfig struct {
 	Envs           map[string]string `json:"envs,omitempty"`
 	ConfigFiles    []ConfigFile      `json:"config_files,omitempty"`
@@ -587,13 +511,11 @@ type TaskExecutionConfig struct {
 	AgentResources *AgentResources   `json:"agent_resources,omitempty"`
 }
 
-// McpHttpHeader MCP HTTP 头
 type McpHttpHeader struct {
 	Name  string `json:"name,omitempty"`
 	Value string `json:"value,omitempty"`
 }
 
-// McpServerConfig MCP 服务器配置
 type McpServerConfig struct {
 	Type    string            `json:"type,omitempty"`
 	Name    string            `json:"name,omitempty"`
@@ -623,7 +545,6 @@ type AgentResources struct {
 	Plugins []*AgentResourceAssetRef `json:"plugins,omitempty"`
 }
 
-// CreateTaskReq 创建任务请求
 type CreateTaskReq struct {
 	ID             uuid.UUID         `json:"id"`
 	VMID           string            `json:"vm_id"`
@@ -639,26 +560,20 @@ type CreateTaskReq struct {
 	AgentResources *AgentResources   `json:"agent_resources,omitempty"` // skill/plugin presigned URLs + rule content forwarded to codingmatrix agent
 }
 
-// ==================== VirtualMachine 查询类型 ====================
 
-// VirtualMachineInfoReq 虚拟机信息查询请求
 type VirtualMachineInfoReq struct {
 	ID     string `json:"id" query:"id"`
 	UserID string `json:"user_id" query:"user_id"`
 }
 
-// ==================== Report 类型 ====================
 
-// ReportSubscribeReq 报告订阅请求
 type ReportSubscribeReq struct {
 	ID      string `json:"id" query:"id" validate:"required"`
 	History int64  `json:"history" query:"history"`
 	FromID  string `json:"from_id" query:"from_id"`
 }
 
-// ==================== FileManager 类型 ====================
 
-// FileKind 文件类型
 type FileKind string
 
 const (
@@ -668,7 +583,6 @@ const (
 	FileKindSymlink FileKind = "symlink"
 )
 
-// FileOP 文件操作类型
 type FileOP string
 
 const (
@@ -681,7 +595,6 @@ const (
 	FileOpDownload FileOP = "download"
 )
 
-// FileReq 文件操作请求
 type FileReq struct {
 	Operate FileOP `json:"operate" query:"operate"`
 	UserID  string `json:"user_id" query:"user_id"`
@@ -692,7 +605,6 @@ type FileReq struct {
 	Content string `json:"content,omitempty" query:"content"`
 }
 
-// File 文件信息
 type File struct {
 	Name          string   `json:"name"`
 	User          string   `json:"user"`
@@ -707,21 +619,21 @@ type File struct {
 }
 
 type HibernateVirtualMachineReq struct {
-	HostID        string `json:"host_id" query:"host_id" validate:"required"` // 宿主机 id
-	UserID        string `json:"user_id" query:"user_id" validate:"required"` // 用户id
-	ID            string `json:"id" query:"id" validate:"required"`           // 虚拟机 id
+	HostID        string `json:"host_id" query:"host_id" validate:"required"`
+	UserID        string `json:"user_id" query:"user_id" validate:"required"`
+	ID            string `json:"id" query:"id" validate:"required"`
 	EnvironmentID string `json:"environment_id" query:"environment_id"`       // environment id
 }
 
 type ResumeVirtualMachineReq struct {
-	HostID        string `json:"host_id" query:"host_id" validate:"required"` // 宿主机 id
-	UserID        string `json:"user_id" query:"user_id" validate:"required"` // 用户id
-	ID            string `json:"id" query:"id" validate:"required"`           // 虚拟机 id
+	HostID        string `json:"host_id" query:"host_id" validate:"required"`
+	UserID        string `json:"user_id" query:"user_id" validate:"required"`
+	ID            string `json:"id" query:"id" validate:"required"`
 	EnvironmentID string `json:"environment_id" query:"environment_id"`       // environment id
 }
 
 type ListPortforwadReq struct {
-	ID        string `json:"id" query:"id" validate:"required"` // 虚拟机 id
+	ID        string `json:"id" query:"id" validate:"required"`
 	RequestId string `json:"request_id,omitempty"`
 }
 

@@ -49,7 +49,6 @@ func (v *virtualMachineClient) Delete(ctx context.Context, req *DeleteVirtualMac
 	})
 }
 
-// IsVirtualMachineNotFound 判断删除失败是否表示远端环境已经不存在。
 func IsVirtualMachineNotFound(err error) bool {
 	return err != nil && strings.Contains(err.Error(), "environment not found:")
 }

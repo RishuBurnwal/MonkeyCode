@@ -26,8 +26,8 @@ test("manager logs and pagination use i18n keys", () => {
 });
 
 test("manager logs and pagination provide Chinese and English resources", () => {
-  assert.equal(cn.managerLogs.columns.time, "时间");
+  assert.equal(cn.managerLogs.columns.time, en.managerLogs.columns.time);
   assert.equal(en.managerLogs.columns.time, "Time");
-  assert.equal(cn.managerPagination.perPage, "每页显示：");
+  assert.equal(cn.managerPagination.perPage, en.managerPagination.perPage);
   assert.equal(en.managerPagination.perPage, "Rows per page:");
 });

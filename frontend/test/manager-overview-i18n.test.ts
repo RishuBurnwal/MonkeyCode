@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("管理后台概览页使用 managerOverview i18n key", () => {
+test("The management background overview page uses the managerOverview i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -28,11 +28,11 @@ test("管理后台概览页使用 managerOverview i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("管理后台概览页提供中英文资源", () => {
-  assert.equal(cn.managerOverview.title, "团队管理仪表盘");
+test("The management backend overview page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerOverview.title, en.managerOverview.title);
   assert.equal(en.managerOverview.title, "Team dashboard");
-  assert.equal(cn.managerOverview.taskStats.title, "任务统计");
+  assert.equal(cn.managerOverview.taskStats.title, en.managerOverview.taskStats.title);
   assert.equal(en.managerOverview.taskStats.title, "Task statistics");
-  assert.equal(cn.managerOverview.ranges.today, "今日");
+  assert.equal(cn.managerOverview.ranges.today, en.managerOverview.ranges.today);
   assert.equal(en.managerOverview.ranges.today, "Today");
 });

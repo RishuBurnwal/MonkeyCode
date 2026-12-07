@@ -67,10 +67,8 @@ type Config struct {
 	StaticFiles   StaticFilesConfig `mapstructure:"static_files"`
 	HostInstaller HostInstaller     `mapstructure:"host_installer"`
 
-	// Context7 API 配置
 	Context7ApiKey string `mapstructure:"context7_api_key"`
 
-	// Git 平台配置
 	Github  GithubConfig  `mapstructure:"github"`
 	Gitlab  GitlabConfig  `mapstructure:"gitlab"`
 	Gitea   GiteaConfig   `mapstructure:"gitea"`
@@ -79,17 +77,14 @@ type Config struct {
 	Cnb     CnbConfig     `mapstructure:"cnb"`
 	Atomgit AtomgitConfig `mapstructure:"atomgit"`
 
-	// 微信配置（开放平台 OAuth 登录 + 公众号消息推送）
 	Wechat WechatConfig `mapstructure:"wechat"`
 
 	OAuthLogin OAuthLoginConfig `mapstructure:"oauth_login"`
 
 	InitTeam InitTeam `mapstructure:"init_team"`
 
-	// 语音识别配置（阿里云 NLS，用于一段录音 POST 接口）
 	NLS NLS `mapstructure:"nls"`
 
-	// 流式语音识别配置（豆包 SAUC bigmodel，用于 WS 实时流式接口）
 	Doubao Doubao `mapstructure:"doubao"`
 
 	ReviewAgent ReviewAgent `mapstructure:"review_agent"`
@@ -142,26 +137,17 @@ type AliyunConfig struct {
 	PrivateOSS AliyunOSSConfig `mapstructure:"private_oss"`
 }
 
-// NLS 阿里云语音识别配置
 type NLS struct {
 	AppKey string `mapstructure:"app_key"`
 	AkID   string `mapstructure:"ak_id"`
 	AkKey  string `mapstructure:"ak_key"`
 }
 
-// Doubao 豆包流式语音识别 2.0 配置 (火山引擎 SAUC bigmodel)。
-// 新版控制台:只需 AppKey 一个鉴权字段 (作为 X-Api-Key header)。
 type Doubao struct {
-	// 火山控制台获取的 App Key,作为 X-Api-Key header 发送
 	AppKey string `mapstructure:"app_key"`
-	// 资源 ID;ASR 2.0 取值: volc.seedasr.sauc.duration (按时长) 或 volc.seedasr.sauc.concurrent (按并发)
 	ResourceID string `mapstructure:"resource_id"`
-	// WebSocket URL,默认 wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async
 	URL string `mapstructure:"url"`
-	// 自学习平台上预建的热词词表 ID (单表最多 5000 个热词)。
-	// BoostingTableID 与 BoostingTableName 二选一即可,同时配置时豆包优先用 ID。
 	BoostingTableID string `mapstructure:"boosting_table_id"`
-	// 自学习平台上预建的热词词表名称,可替代 BoostingTableID 使用 (改名会失效,推荐用 ID)
 	BoostingTableName string `mapstructure:"boosting_table_name"`
 }
 
@@ -198,10 +184,9 @@ func (c MCPHub) UpstreamTimeoutDuration() time.Duration {
 	return d
 }
 
-// PublicHost 公共主机配置（可选，内部项目通过 WithPublicHost 注入时生效）
 type PublicHost struct {
-	CountLimit int   `mapstructure:"count_limit"` // 每用户公共主机 VM 数量限制，0 表示不限制
-	TTLLimit   int64 `mapstructure:"ttl_limit"`   // 公共主机 VM 续期上限（秒），0 表示不限制
+	CountLimit int   `mapstructure:"count_limit"`
+	TTLLimit   int64 `mapstructure:"ttl_limit"`
 }
 
 type Attachment struct {
@@ -238,32 +223,29 @@ type HostInstaller struct {
 	BundlePath string `mapstructure:"bundle_path"`
 }
 
-// Task 任务相关配置
 type Task struct {
-	LogLimit            int    `mapstructure:"log_limit"`              // Loki tail 日志 limit
-	TaskerTTLSeconds    int    `mapstructure:"tasker_ttl_seconds"`     // Tasker 状态机 TTL（秒）
-	CreateReqTTLSeconds int    `mapstructure:"create_req_ttl_seconds"` // 创建任务请求 Redis TTL（秒）
-	ImageID             string `mapstructure:"image_id"`               // 默认镜像 ID
-	Core                int    `mapstructure:"core"`                   // VM CPU 核数
-	Memory              uint64 `mapstructure:"memory"`                 // VM 内存（字节）
+	LogLimit            int    `mapstructure:"log_limit"`
+	TaskerTTLSeconds    int    `mapstructure:"tasker_ttl_seconds"`
+	CreateReqTTLSeconds int    `mapstructure:"create_req_ttl_seconds"`
+	ImageID             string `mapstructure:"image_id"`
+	Core                int    `mapstructure:"core"`
+	Memory              uint64 `mapstructure:"memory"`
 }
 
-// TaskSummary 任务摘要生成配置
 type TaskSummary struct {
-	Enabled       bool   `mapstructure:"enabled"`        // 是否启用
-	Model         string `mapstructure:"model"`          // 摘要生成模型 ID
+	Enabled       bool   `mapstructure:"enabled"`
+	Model         string `mapstructure:"model"`
 	BaseURL       string `mapstructure:"base_url"`       // API Base URL
 	ApiKey        string `mapstructure:"api_key"`        // API Key // nolint:revive
-	InterfaceType string `mapstructure:"interface_type"` // API 接口类型（openai_chat/openai_responses/anthropic）
-	Delay         int    `mapstructure:"delay"`          // 延迟时间（秒），默认 3600
-	MaxChars      int    `mapstructure:"max_chars"`      // 摘要最大字符数，默认 300
-	MaxRounds     int    `mapstructure:"max_rounds"`     // 最近对话轮数，默认 3
-	MaxWorkers    int    `mapstructure:"max_workers"`    // 最大消费者数量，默认 5
+	InterfaceType string `mapstructure:"interface_type"`
+	Delay         int    `mapstructure:"delay"`
+	MaxChars      int    `mapstructure:"max_chars"`
+	MaxRounds     int    `mapstructure:"max_rounds"`
+	MaxWorkers    int    `mapstructure:"max_workers"`
 }
 
-// Loki Loki 日志配置
 type Loki struct {
-	Addr string `mapstructure:"addr"` // Loki 服务地址
+	Addr string `mapstructure:"addr"`
 }
 
 type ClickHouse struct {
@@ -281,7 +263,6 @@ type ClickHouse struct {
 	ConnMaxLifetime int    `mapstructure:"conn_max_lifetime"`
 }
 
-// LLM 大语言模型配置
 type LLM struct {
 	BaseURL       string `mapstructure:"base_url"`
 	APIKey        string `mapstructure:"api_key"`
@@ -289,16 +270,15 @@ type LLM struct {
 	InterfaceType string `mapstructure:"interface_type"` // openai_chat, openai_responses, anthropic
 }
 
-// Notify 通知配置
 type Notify struct {
-	VMExpireWarningMinutes int `mapstructure:"vm_expire_warning_minutes"` // VM 过期预警时间（分钟）
+	VMExpireWarningMinutes int `mapstructure:"vm_expire_warning_minutes"`
 }
 
 type VMIdle struct {
-	SleepSeconds                  int   `mapstructure:"sleep_seconds"`                     // VM 空闲休眠时间（秒）
-	RecycleSeconds                int   `mapstructure:"recycle_seconds"`                   // VM 空闲回收时间（秒）
-	RecycleWarnWechatLeadSeconds  []int `mapstructure:"recycle_warn_wechat_lead_seconds"`  // VM 回收前，微信公众号档每个 tier 的提前预警时长（秒），可配多档；缺省 [7200, 900]
-	RecycleWarnDefaultLeadSeconds int   `mapstructure:"recycle_warn_default_lead_seconds"` // VM 回收前，非微信公众号渠道（钉钉/飞书等）的提前预警时长（秒），<=0 视为禁用该档；缺省 3600
+	SleepSeconds                  int   `mapstructure:"sleep_seconds"`
+	RecycleSeconds                int   `mapstructure:"recycle_seconds"`
+	RecycleWarnWechatLeadSeconds  []int `mapstructure:"recycle_warn_wechat_lead_seconds"`
+	RecycleWarnDefaultLeadSeconds int   `mapstructure:"recycle_warn_default_lead_seconds"`
 }
 
 type Session struct {
@@ -414,8 +394,6 @@ func Init(dir string) (*Config, error) {
 	v.SetDefault("wechat.mp.app_secret", "")
 	v.SetDefault("wechat.mp.token", "")
 	v.SetDefault("wechat.mp.templates", map[string]string{})
-	// 这些 key 必须注册 default，否则 viper 的 AutomaticEnv 在 Unmarshal 时不认识它们，
-	// 仅靠 MCAI_WECHAT_MP_* 环境变量（本项目无 config.yaml，全靠 env 注入）会被静默忽略。
 	v.SetDefault("wechat.mp.mirror_mode", false)
 	v.SetDefault("wechat.mp.qa.enabled", false)
 	v.SetDefault("wechat.mp.qa.base_url", "")
@@ -488,7 +466,6 @@ func normalizeWechatMPTemplateKey(key string) string {
 	}
 }
 
-// GithubConfig GitHub 配置
 type GithubConfig struct {
 	Token   string            `mapstructure:"token"`
 	Enabled bool              `mapstructure:"enabled"`
@@ -500,17 +477,15 @@ type GithubAppConfig struct {
 	ID            int64  `mapstructure:"id"`
 	WebhookSecret string `mapstructure:"webhook_secret"`
 	PrivateKey    string `mapstructure:"private_key"`
-	RedirectURL   string `mapstructure:"redirect_url"` // 安装完 GitHub App 后的跳转地址
+	RedirectURL   string `mapstructure:"redirect_url"`
 }
 
-// GithubOAuthConfig GitHub OAuth 配置
 type GithubOAuthConfig struct {
 	ClientID     string `mapstructure:"client_id"`
 	ClientSecret string `mapstructure:"client_secret"`
 	RedirectURL  string `mapstructure:"redirect_url"`
 }
 
-// GitlabConfig GitLab 配置
 type GitlabConfig struct {
 	Default        string                    `mapstructure:"default"`
 	Instances      map[string]GitlabInstance `mapstructure:"instances"`
@@ -518,7 +493,6 @@ type GitlabConfig struct {
 	AllowedDomains []string                  `mapstructure:"allowed_domains"`
 }
 
-// GitlabInstance GitLab 实例配置
 type GitlabInstance struct {
 	Token   string            `mapstructure:"token"`
 	BaseURL string            `mapstructure:"base_url"`
@@ -526,7 +500,6 @@ type GitlabInstance struct {
 	OAuth   GitlabOAuthConfig `mapstructure:"oauth"`
 }
 
-// GitlabOAuthConfig GitLab OAuth 配置
 type GitlabOAuthConfig struct {
 	ClientID     string   `mapstructure:"client_id"`
 	ClientSecret string   `mapstructure:"client_secret"`
@@ -534,7 +507,6 @@ type GitlabOAuthConfig struct {
 	Scope        []string `mapstructure:"scope"`
 }
 
-// GiteaConfig Gitea 配置
 type GiteaConfig struct {
 	BaseURL string           `mapstructure:"base_url"`
 	Token   string           `mapstructure:"token"`
@@ -542,14 +514,12 @@ type GiteaConfig struct {
 	OAuth   GiteaOAuthConfig `mapstructure:"oauth"`
 }
 
-// GiteaOAuthConfig Gitea OAuth 配置
 type GiteaOAuthConfig struct {
 	ClientID     string `mapstructure:"client_id"`
 	ClientSecret string `mapstructure:"client_secret"`
 	RedirectURL  string `mapstructure:"redirect_url"`
 }
 
-// GiteeConfig Gitee 配置
 type GiteeConfig struct {
 	BaseURL string           `mapstructure:"base_url"`
 	Token   string           `mapstructure:"token"`
@@ -557,72 +527,51 @@ type GiteeConfig struct {
 	OAuth   GiteeOAuthConfig `mapstructure:"oauth"`
 }
 
-// GiteeOAuthConfig Gitee OAuth 配置
 type GiteeOAuthConfig struct {
 	ClientID     string `mapstructure:"client_id"`
 	ClientSecret string `mapstructure:"client_secret"`
 	RedirectURL  string `mapstructure:"redirect_url"`
 }
 
-// CodeupConfig 阿里云云效 Codeup 配置
 type CodeupConfig struct {
-	// OpenAPI 域名（默认 https://openapi-rdc.aliyuncs.com，专有云可覆盖）
 	BaseURL string            `mapstructure:"base_url"`
 	Enabled bool              `mapstructure:"enabled"`
 	OAuth   CodeupOAuthConfig `mapstructure:"oauth"`
 }
 
-// CodeupOAuthConfig Codeup OAuth 配置（走阿里云账号 OAuth2）
 //
-// ⚠️ 暂未启用：云效 OAuth（POST /login/oauth/create）官方仍在内测，且响应不返回
-// refresh_token / expires_in，与现有 OAuth2 刷新模型不兼容。当前 codeup 一律走 PAT
-// 模式（identity.AccessToken 存用户填写的 PAT）。等云效放开公网接入并补齐响应字段后，
-// 再补 Authorize/Callback handler 和 token 持久化逻辑。
 type CodeupOAuthConfig struct {
 	ClientID     string `mapstructure:"client_id"`
 	ClientSecret string `mapstructure:"client_secret"`
 	RedirectURL  string `mapstructure:"redirect_url"`
-	// TokenURL 阿里云 OAuth2 token endpoint，默认 https://account.aliyun.com/oauth2/v1/token
 	TokenURL string `mapstructure:"token_url"`
-	// AuthorizeURL 阿里云 OAuth2 authorize endpoint，默认 https://account.aliyun.com/oauth2/v1/auth
 	AuthorizeURL string `mapstructure:"authorize_url"`
 }
 
-// CnbConfig 腾讯 CNB (cnb.cool) 配置
 type CnbConfig struct {
-	// OpenAPI 域名（默认 https://api.cnb.cool）
 	BaseURL string `mapstructure:"base_url"`
-	// Web 域名（默认 https://cnb.cool，OAuth authorize / token endpoint 走这个）
 	WebBaseURL string         `mapstructure:"web_base_url"`
 	Enabled    bool           `mapstructure:"enabled"`
 	OAuth      CnbOAuthConfig `mapstructure:"oauth"`
 }
 
-// CnbOAuthConfig CNB OAuth2 配置（标准授权码模式 + refresh_token）
 type CnbOAuthConfig struct {
 	ClientID     string `mapstructure:"client_id"`
 	ClientSecret string `mapstructure:"client_secret"`
 	RedirectURL  string `mapstructure:"redirect_url"`
-	// Scope 默认 "repo-basic-info repo-code account-profile"
 	Scope string `mapstructure:"scope"`
 }
 
-// AtomgitConfig atomgit (https://atomgit.com) 配置
 //
-// 当前实现仅支持 PAT 模式; OAuth authorize/callback 链路待补 (token endpoint 已在文档中:
-// POST https://api.atomgit.com/login/oauth/access_token, refresh_token 也走该地址)。
 type AtomgitConfig struct {
-	// OpenAPI 域名（默认 https://api.atomgit.com）
 	BaseURL string `mapstructure:"base_url"`
 	Enabled bool   `mapstructure:"enabled"`
 }
 
-// IsGithubEnabled 检查 GitHub 是否启用
 func (c *Config) IsGithubEnabled() bool {
 	return c.Github.Enabled
 }
 
-// GetGitlabToken 获取 GitLab token
 func (c *Config) GetGitlabToken(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -631,7 +580,6 @@ func (c *Config) GetGitlabToken(instanceName string) string {
 	return instance.Token
 }
 
-// GetGitlabBaseURL 获取指定 GitLab 实例的 Base URL
 func (c *Config) GetGitlabBaseURL(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -640,7 +588,6 @@ func (c *Config) GetGitlabBaseURL(instanceName string) string {
 	return instance.BaseURL
 }
 
-// IsGitlabInstanceEnabled 检查指定 GitLab 实例是否启用
 func (c *Config) IsGitlabInstanceEnabled(instanceName string) bool {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -649,37 +596,30 @@ func (c *Config) IsGitlabInstanceEnabled(instanceName string) bool {
 	return instance.Enabled
 }
 
-// GetGiteaBaseURL 获取 Gitea Base URL
 func (c *Config) GetGiteaBaseURL() string {
 	return c.Gitea.BaseURL
 }
 
-// GetGiteaToken 获取 Gitea token
 func (c *Config) GetGiteaToken() string {
 	return c.Gitea.Token
 }
 
-// IsGiteaEnabled 检查 Gitea 是否启用
 func (c *Config) IsGiteaEnabled() bool {
 	return c.Gitea.Enabled
 }
 
-// GetGiteeBaseURL 获取 Gitee Base URL
 func (c *Config) GetGiteeBaseURL() string {
 	return c.Gitee.BaseURL
 }
 
-// GetGiteeToken 获取 Gitee token
 func (c *Config) GetGiteeToken() string {
 	return c.Gitee.Token
 }
 
-// IsGiteeEnabled 检查 Gitee 是否启用
 func (c *Config) IsGiteeEnabled() bool {
 	return c.Gitee.Enabled
 }
 
-// GetGitlabOAuthClientID 获取指定 GitLab 实例的 OAuth Client ID
 func (c *Config) GetGitlabOAuthClientID(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -688,7 +628,6 @@ func (c *Config) GetGitlabOAuthClientID(instanceName string) string {
 	return instance.OAuth.ClientID
 }
 
-// GetGitlabOAuthClientSecret 获取指定 GitLab 实例的 OAuth Client Secret
 func (c *Config) GetGitlabOAuthClientSecret(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -697,7 +636,6 @@ func (c *Config) GetGitlabOAuthClientSecret(instanceName string) string {
 	return instance.OAuth.ClientSecret
 }
 
-// GetGitlabOAuthRedirectURL 获取指定 GitLab 实例的 OAuth Redirect URL
 func (c *Config) GetGitlabOAuthRedirectURL(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -709,7 +647,6 @@ func (c *Config) GetGitlabOAuthRedirectURL(instanceName string) string {
 	return c.Server.BaseURL + "/api/v1/oauth/gitlab/callback"
 }
 
-// GetGitlabOAuthScope 获取指定 GitLab 实例的 OAuth Scope
 func (c *Config) GetGitlabOAuthScope(instanceName string) string {
 	instance, exists := c.Gitlab.Instances[instanceName]
 	if !exists {
@@ -721,17 +658,14 @@ func (c *Config) GetGitlabOAuthScope(instanceName string) string {
 	return "api"
 }
 
-// GetGiteaOAuthClientID 获取 Gitea OAuth Client ID
 func (c *Config) GetGiteaOAuthClientID() string {
 	return c.Gitea.OAuth.ClientID
 }
 
-// GetGiteaOAuthClientSecret 获取 Gitea OAuth Client Secret
 func (c *Config) GetGiteaOAuthClientSecret() string {
 	return c.Gitea.OAuth.ClientSecret
 }
 
-// GetGiteaOAuthRedirectURL 获取 Gitea OAuth Redirect URL
 func (c *Config) GetGiteaOAuthRedirectURL() string {
 	if c.Gitea.OAuth.RedirectURL != "" {
 		return c.Gitea.OAuth.RedirectURL
@@ -739,17 +673,14 @@ func (c *Config) GetGiteaOAuthRedirectURL() string {
 	return c.Server.BaseURL + "/api/v1/oauth/gitea/callback"
 }
 
-// GetGiteeOAuthClientID 获取 Gitee OAuth Client ID
 func (c *Config) GetGiteeOAuthClientID() string {
 	return c.Gitee.OAuth.ClientID
 }
 
-// GetGiteeOAuthClientSecret 获取 Gitee OAuth Client Secret
 func (c *Config) GetGiteeOAuthClientSecret() string {
 	return c.Gitee.OAuth.ClientSecret
 }
 
-// GetGiteeOAuthRedirectURL 获取 Gitee OAuth Redirect URL
 func (c *Config) GetGiteeOAuthRedirectURL() string {
 	if c.Gitee.OAuth.RedirectURL != "" {
 		return c.Gitee.OAuth.RedirectURL
@@ -757,12 +688,10 @@ func (c *Config) GetGiteeOAuthRedirectURL() string {
 	return c.Server.BaseURL + "/api/v1/oauth/gitee/callback"
 }
 
-// IsCodeupEnabled 检查 Codeup 是否启用
 func (c *Config) IsCodeupEnabled() bool {
 	return c.Codeup.Enabled
 }
 
-// GetCodeupBaseURL 获取 Codeup OpenAPI 域名（默认公共站）
 func (c *Config) GetCodeupBaseURL() string {
 	if c.Codeup.BaseURL != "" {
 		return c.Codeup.BaseURL
@@ -770,17 +699,14 @@ func (c *Config) GetCodeupBaseURL() string {
 	return "https://openapi-rdc.aliyuncs.com"
 }
 
-// GetCodeupOAuthClientID 获取 Codeup OAuth Client ID
 func (c *Config) GetCodeupOAuthClientID() string {
 	return c.Codeup.OAuth.ClientID
 }
 
-// GetCodeupOAuthClientSecret 获取 Codeup OAuth Client Secret
 func (c *Config) GetCodeupOAuthClientSecret() string {
 	return c.Codeup.OAuth.ClientSecret
 }
 
-// GetCodeupOAuthRedirectURL 获取 Codeup OAuth Redirect URL
 func (c *Config) GetCodeupOAuthRedirectURL() string {
 	if c.Codeup.OAuth.RedirectURL != "" {
 		return c.Codeup.OAuth.RedirectURL
@@ -788,7 +714,6 @@ func (c *Config) GetCodeupOAuthRedirectURL() string {
 	return c.Server.BaseURL + "/api/v1/oauth/codeup/callback"
 }
 
-// GetCodeupOAuthTokenURL 获取 Codeup OAuth token endpoint（默认阿里云账号通用网关）
 func (c *Config) GetCodeupOAuthTokenURL() string {
 	if c.Codeup.OAuth.TokenURL != "" {
 		return c.Codeup.OAuth.TokenURL
@@ -796,7 +721,6 @@ func (c *Config) GetCodeupOAuthTokenURL() string {
 	return "https://account.aliyun.com/oauth2/v1/token"
 }
 
-// GetCodeupOAuthAuthorizeURL 获取 Codeup OAuth authorize endpoint
 func (c *Config) GetCodeupOAuthAuthorizeURL() string {
 	if c.Codeup.OAuth.AuthorizeURL != "" {
 		return c.Codeup.OAuth.AuthorizeURL
@@ -804,12 +728,10 @@ func (c *Config) GetCodeupOAuthAuthorizeURL() string {
 	return "https://account.aliyun.com/oauth2/v1/auth"
 }
 
-// IsCnbEnabled 检查 CNB 是否启用
 func (c *Config) IsCnbEnabled() bool {
 	return c.Cnb.Enabled
 }
 
-// GetCnbBaseURL 获取 CNB OpenAPI 域名（默认 https://api.cnb.cool）
 func (c *Config) GetCnbBaseURL() string {
 	if c.Cnb.BaseURL != "" {
 		return c.Cnb.BaseURL
@@ -817,7 +739,6 @@ func (c *Config) GetCnbBaseURL() string {
 	return "https://api.cnb.cool"
 }
 
-// GetCnbWebBaseURL 获取 CNB Web 域名（OAuth authorize/token 走此域名）
 func (c *Config) GetCnbWebBaseURL() string {
 	if c.Cnb.WebBaseURL != "" {
 		return c.Cnb.WebBaseURL
@@ -825,17 +746,14 @@ func (c *Config) GetCnbWebBaseURL() string {
 	return "https://cnb.cool"
 }
 
-// GetCnbOAuthClientID 获取 CNB OAuth Client ID
 func (c *Config) GetCnbOAuthClientID() string {
 	return c.Cnb.OAuth.ClientID
 }
 
-// GetCnbOAuthClientSecret 获取 CNB OAuth Client Secret
 func (c *Config) GetCnbOAuthClientSecret() string {
 	return c.Cnb.OAuth.ClientSecret
 }
 
-// GetCnbOAuthRedirectURL 获取 CNB OAuth Redirect URL
 func (c *Config) GetCnbOAuthRedirectURL() string {
 	if c.Cnb.OAuth.RedirectURL != "" {
 		return c.Cnb.OAuth.RedirectURL
@@ -843,7 +761,6 @@ func (c *Config) GetCnbOAuthRedirectURL() string {
 	return c.Server.BaseURL + "/api/v1/oauth/cnb/callback"
 }
 
-// GetCnbOAuthScope 获取 CNB OAuth scope（多 scope 空格分隔）
 func (c *Config) GetCnbOAuthScope() string {
 	if c.Cnb.OAuth.Scope != "" {
 		return c.Cnb.OAuth.Scope
@@ -851,12 +768,10 @@ func (c *Config) GetCnbOAuthScope() string {
 	return "repo-basic-info repo-code account-profile"
 }
 
-// IsAtomgitEnabled 检查 atomgit 是否启用
 func (c *Config) IsAtomgitEnabled() bool {
 	return c.Atomgit.Enabled
 }
 
-// GetAtomgitBaseURL 获取 atomgit OpenAPI 域名（默认 https://api.atomgit.com）
 func (c *Config) GetAtomgitBaseURL() string {
 	if c.Atomgit.BaseURL != "" {
 		return c.Atomgit.BaseURL
@@ -864,13 +779,11 @@ func (c *Config) GetAtomgitBaseURL() string {
 	return "https://api.atomgit.com"
 }
 
-// WechatConfig 微信配置（包含开放平台和公众号两部分）
 type WechatConfig struct {
 	Open WechatOpenConfig `mapstructure:"open"`
 	MP   WechatMPConfig   `mapstructure:"mp"`
 }
 
-// WechatOpenConfig 微信开放平台配置 - 用于网站扫码登录
 type WechatOpenConfig struct {
 	AppID       string `mapstructure:"app_id"`
 	AppSecret   string `mapstructure:"app_secret"`
@@ -879,7 +792,6 @@ type WechatOpenConfig struct {
 	Debug       bool   `mapstructure:"debug"`
 }
 
-// WechatMPConfig 微信公众号配置 - 用于消息推送
 type WechatMPConfig struct {
 	AppID          string            `mapstructure:"app_id"`
 	AppSecret      string            `mapstructure:"app_secret"`
@@ -887,13 +799,12 @@ type WechatMPConfig struct {
 	EncodingAESKey string            `mapstructure:"encoding_aes_key"`
 	Templates      map[string]string `mapstructure:"templates"`
 	MirrorMode     bool              `mapstructure:"mirror_mode"`
-	QA             WechatMPQAConfig  `mapstructure:"qa"` // 文本消息自动问答
+	QA             WechatMPQAConfig  `mapstructure:"qa"`
 }
 
-// WechatMPQAConfig 公众号文本消息自动问答（接 baizhi 知识库 chat/completions）
 type WechatMPQAConfig struct {
 	Enabled bool   `mapstructure:"enabled"`
-	BaseURL string `mapstructure:"base_url"` // 形如 https://monkeycode.docs.baizhi.cloud
-	APIKey  string `mapstructure:"api_key"`  // 知识库 share token
-	Model   string `mapstructure:"model"`    // 形如 deepseek-v3.2
+	BaseURL string `mapstructure:"base_url"`
+	APIKey  string `mapstructure:"api_key"`
+	Model   string `mapstructure:"model"`
 }

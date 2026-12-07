@@ -79,7 +79,7 @@ func (u *TeamOIDCUsecase) SaveConfig(ctx context.Context, teamUser *domain.TeamU
 		req.Scopes = "openid email profile"
 	}
 	if req.DisplayName == "" {
-		req.DisplayName = "企业登录"
+		req.DisplayName = "Enterprise login"
 	}
 	cfg, err := u.repo.UpsertConfig(ctx, teamUser.GetTeamID(), req)
 	if err != nil {
@@ -379,7 +379,7 @@ func (u *TeamOIDCUsecase) PasswordLoginAllowed(ctx context.Context, teamID uuid.
 func (u *TeamOIDCUsecase) emptyConfig(teamID uuid.UUID) *domain.TeamOIDCConfig {
 	return &domain.TeamOIDCConfig{
 		TeamID:             teamID,
-		DisplayName:        "企业登录",
+		DisplayName:        "Enterprise login",
 		Scopes:             "openid email profile",
 		AllowPasswordLogin: true,
 		RedirectURI:        u.redirectURI(),

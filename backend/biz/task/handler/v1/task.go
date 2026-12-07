@@ -30,7 +30,6 @@ import (
 
 var errTurnEnded = errors.New("turn ended")
 
-// TaskHandler 任务处理器
 type TaskHandler struct {
 	cfg           *config.Config
 	usecase       domain.TaskUsecase
@@ -39,8 +38,8 @@ type TaskHandler struct {
 	logger        *slog.Logger
 	taskflow      taskflow.Clienter
 	tasklog       *tasklog.Gateway
-	nls           *nls.NLS        // 一段录音的 POST 接口 (SpeechToText) 仍走阿里云 NLS
-	asr           asr.Transcriber // 流式 WS 接口 (SpeechToTextStream) 走豆包等中性 ASR
+	nls           *nls.NLS
+	asr           asr.Transcriber
 	taskConns     *ws.TaskConn
 	controlConns  *ws.ControlConn
 	taskSummary   *service.TaskSummaryService
@@ -49,7 +48,6 @@ type TaskHandler struct {
 	activeRepo    domain.UserActiveRepo
 }
 
-// NewTaskHandler 创建任务处理器
 func NewTaskHandler(i *do.Injector) (*TaskHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	cfg := do.MustInvoke[*config.Config](i)
@@ -77,7 +75,6 @@ func NewTaskHandler(i *do.Injector) (*TaskHandler, error) {
 		nlsSvc = n
 	}
 
-	// asr 用于流式 WS 接口,配置未填时 Provider 返回 nil,handler 内部判空降级
 	var asrSvc asr.Transcriber
 	if a, err := do.Invoke[asr.Transcriber](i); err == nil {
 		asrSvc = a
@@ -103,14 +100,12 @@ func NewTaskHandler(i *do.Injector) (*TaskHandler, error) {
 		activeRepo:    activeRepo,
 	}
 
-	// 注册路由
 	v1 := w.Group("/api/v1/users/tasks")
 
 	v1.GET("/public-stream", web.BindHandler(h.PublicStream), auth.Check())
 
 	v1.Use(auth.Auth(), targetActive.TargetActive())
 
-	// 任务管理接口
 	v1.GET("", web.BindHandler(h.List, web.WithPage()))
 	v1.GET("/:id", web.BindHandler(h.Info))
 	v1.GET("/stream", web.BindHandler(h.Stream))
@@ -121,25 +116,16 @@ func NewTaskHandler(i *do.Injector) (*TaskHandler, error) {
 	v1.PUT("/stop", web.BindHandler(h.Stop))
 	v1.DELETE("/:id", web.BindHandler(h.Delete))
 	v1.PUT("/:id", web.BindHandler(h.Update))
-	// 语音识别文字接口
 	v1.POST("/speech-to-text", web.BaseHandler(h.SpeechToText))
-	// 实时语音转写(WebSocket 流式),见 docs/speech-to-text-stream.md
 	v1.GET("/speech-to-text-stream", web.BaseHandler(h.SpeechToTextStream))
 
 	return h, nil
 }
 
-// Delete 删除任务
 //
-//	@Summary		删除任务
-//	@Description	删除任务。任务处于运行中（pending/processing）或虚拟机仍在线时不允许删除。
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string		true	"任务 ID"
-//	@Success		200	{object}	web.Resp{}	"成功"
-//	@Failure		500	{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/users/tasks/{id} [delete]
 func (h *TaskHandler) Delete(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	user := middleware.GetUser(c)
@@ -149,18 +135,10 @@ func (h *TaskHandler) Delete(c *web.Context, req domain.IDReq[uuid.UUID]) error 
 	return c.Success(nil)
 }
 
-// Update 更新任务
 //
-//	@Summary		更新任务
-//	@Description	更新任务信息（如标题）
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		path		string					true	"任务 ID"
-//	@Param			param	body		domain.UpdateTaskReq	true	"请求参数"
-//	@Success		200		{object}	web.Resp{}				"成功"
-//	@Failure		500		{object}	web.Resp				"服务器内部错误"
 //	@Router			/api/v1/users/tasks/{id} [put]
 func (h *TaskHandler) Update(c *web.Context, req domain.UpdateTaskReq) error {
 	user := middleware.GetUser(c)
@@ -170,16 +148,10 @@ func (h *TaskHandler) Update(c *web.Context, req domain.UpdateTaskReq) error {
 	return c.Success(nil)
 }
 
-// Stop 停止任务
 //
-//	@Summary		停止任务
-//	@Description	停止任务
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	body		domain.IDReq[uuid.UUID]	true	"任务 id"
-//	@Success		200	{object}	web.Resp{}				"成功回包"
 //	@Router			/api/v1/users/tasks/stop [put]
 func (h *TaskHandler) Stop(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	user := middleware.GetUser(c)
@@ -189,17 +161,10 @@ func (h *TaskHandler) Stop(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	return c.Success(nil)
 }
 
-// List 任务列表
 //
-//	@Summary		任务列表
-//	@Description	获取属于该用户的所有任务，仅支持普通分页
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	query		domain.TaskListReq					true	"分页参数（page/size）"
-//	@Success		200	{object}	web.Resp{data=domain.ListTaskResp}	"成功"
-//	@Failure		500	{object}	web.Resp							"服务器内部错误"
 //	@Router			/api/v1/users/tasks [get]
 func (h *TaskHandler) List(c *web.Context, req domain.TaskListReq) error {
 	req.Pagination = c.Page()
@@ -220,17 +185,10 @@ func (h *TaskHandler) List(c *web.Context, req domain.TaskListReq) error {
 	return c.Success(resp)
 }
 
-// Info 任务详情
 //
-//	@Summary		任务详情
-//	@Description	任务详情
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string						true	"任务 ID"
-//	@Success		200	{object}	web.Resp{data=domain.Task}	"成功"
-//	@Failure		500	{object}	web.Resp					"服务器内部错误"
 //	@Router			/api/v1/users/tasks/{id} [get]
 func (h *TaskHandler) Info(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	user := middleware.GetUser(c)
@@ -241,26 +199,15 @@ func (h *TaskHandler) Info(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	return c.Success(t)
 }
 
-// Create 创建任务
 //
-//	@Summary		创建任务
-//	@Description	创建任务
-//	@Description	`attachments` 为可选附件列表，最多 10 个；每项包含 `url` 和 `filename`，URL 需要匹配后端配置的附件白名单前缀。创建任务后，首轮 user-input 日志会按 `{ "content": "base64文本", "attachments": [] }` 结构返回。
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	body		domain.CreateTaskReq				true	"请求参数"
-//	@Success		200		{object}	web.Resp{data=domain.ProjectTask}	"成功"
-//	@Failure		500		{object}	web.Resp							"服务器内部错误"
 //	@Router			/api/v1/users/tasks [post]
 func (h *TaskHandler) Create(c *web.Context, req domain.CreateTaskReq) error {
 	user := middleware.GetUser(c)
 
-	// skill_ids / plugin_ids 的 UUID 校验放到 usecase 层做，单条非法时跳过
-	// 该 ID 并打 WARN 日志，避免脏数据把整个任务创建打挂。
 
-	// 公共主机处理
 	if req.HostID == consts.PUBLIC_HOST_ID {
 		if req.Resource.Life > 3*60*60 {
 			return errcode.ErrPublicHostBeyondLimit
@@ -281,13 +228,11 @@ func (h *TaskHandler) Create(c *web.Context, req domain.CreateTaskReq) error {
 		return errcode.ErrBadRequest.Wrap(err)
 	}
 
-	// token 由 usecase 根据 req.GitIdentityID 解析，此处传空
 	task, err := h.usecase.Create(c.Request().Context(), user, req)
 	if err != nil {
 		return err
 	}
 
-	// 异步入队摘要生成
 	go func() {
 		if err := h.taskSummary.EnqueueSummary(context.Background(), task.ID.String(), time.Unix(task.CreatedAt, 0)); err != nil {
 			h.logger.Error("failed to enqueue task summary", "task_id", task.ID, "error", err)
@@ -297,17 +242,10 @@ func (h *TaskHandler) Create(c *web.Context, req domain.CreateTaskReq) error {
 	return c.Success(task)
 }
 
-// PublicStream 公开的任务数据流 WebSocket
 //
-//	@Summary		公开的任务数据流 WebSocket
-//	@Description	数据格式约定参考任务数据流 WebSocket 接口
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	query		string		true	"任务 ID"
-//	@Success		200	{object}	web.Resp{}	"成功"
-//	@Failure		500	{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/users/tasks/public-stream [get]
 func (h *TaskHandler) PublicStream(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	user := middleware.GetUser(c)
@@ -320,56 +258,25 @@ func (h *TaskHandler) PublicStream(c *web.Context, req domain.IDReq[uuid.UUID]) 
 	return h.stream(c, user, task, false, "attach")
 }
 
-// Stream 任务数据流 WebSocket
 //
-//	@Summary		任务数据流 WebSocket
-//	@Description	功能定位：该接口通过 WebSocket 转发任务运行数据。任务对话继续输入使用 `type=user-input`。
-//	@Description	数据格式约定：当前仅支持文本帧透传。服务端将 Agent 的原始文本数据包装为如下结构返回给前端（对应 domain.TaskStream）：
 //	@Description	```json
 //	@Description	{ "type": "string", "data": "string", "kind": "string", "timestamp": 0 }
 //	@Description	```
-//	@Description	user-input 上行新格式：
 //	@Description	```json
 //	@Description	{ "type": "user-input", "data": "{\"content\":\"57un57ut5aSE55CG6L+Z5Liq6Zeu6aKY\",\"attachments\":[{\"url\":\"https://example-bucket.oss-cn-hangzhou.aliyuncs.com/temp/a.txt\",\"filename\":\"a.txt\"}]}" }
 //	@Description	```
-//	@Description	user-input 上行旧格式仍兼容：
 //	@Description	```json
-//	@Description	{ "type": "user-input", "data": "继续处理这个问题" }
 //	@Description	```
-//	@Description	user-input 下行和历史返回统一使用新 JSON payload 字符串：
 //	@Description	```json
 //	@Description	{ "type": "user-input", "data": "{\"content\":\"57un57ut5aSE55CG6L+Z5Liq6Zeu6aKY\",\"attachments\":[]}", "timestamp": 0 }
 //	@Description	```
-//	@Description	`attachments` 为可选附件列表，最多 10 个；每项包含 `url` 和 `filename`，URL 需要匹配后端配置的附件白名单前缀。
-//	@Description	type 字段说明：
-//	@Description	- task-started: 本轮任务启动
-//	@Description	- task-ended: 本轮任务结束
-//	@Description	- task-error: 本轮任务发生错误
-//	@Description	- task-running: 任务正在运行
-//	@Description	- task-event: 任务临时事件, 不持久化
-//	@Description	- file-change: 文件变动事件
-//	@Description	- permission-resp: 用户的权限响应
-//	@Description	- auto-approve: 开启自动批准
-//	@Description	- disable-auto-approve: 关闭自动批准
-//	@Description	- user-input: 用户输入
-//	@Description	- user-cancel: 取消当前操作，不会终止任务
-//	@Description	- reply-question: 回复 AI 的提问
-//	@Description	- cursor: 历史游标，用于通过 /rounds 接口加载更早的轮次
 //	@Description
-//	@Description	cursor 消息结构：
 //	@Description	```json
 //	@Description	{ "type": "cursor", "data": { "cursor": "<nextCursor>", "has_more": true }, "timestamp": 0 }
 //	@Description	```
-//	@Description	- cursor: 当前分页游标，作为 GET /rounds 接口的 cursor 参数向前翻页
-//	@Description	- has_more: 是否存在更早的轮次。为 false 时表示当前轮次即为第一轮，无需再翻页
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		query		string		true	"任务 ID"
-//	@Param			mode	query		string		false	"模式：new(等待用户输入)|attach(仅拉取当前轮次)，默认 new"
-//	@Success		200		{object}	web.Resp{}	"成功"
-//	@Failure		500		{object}	web.Resp	"服务器内部错误"
 //	@Router			/api/v1/users/tasks/stream [get]
 func (h *TaskHandler) Stream(c *web.Context, req domain.TaskStreamReq) error {
 	user := middleware.GetUser(c)
@@ -409,8 +316,6 @@ func (h *TaskHandler) stream(c *web.Context, user *domain.User, task *domain.Tas
 	}
 
 	if mode != "new" {
-		// 在 goroutine 中执行 attach 流程（replay 历史 + 消费实时流），
-		// 避免阻塞 readClientMessages 处理客户端输入
 		go func() {
 			if err := h.attachStream(ctx, cancel, wsConn, logger, task); err != nil {
 				h.writeError(wsConn, fmt.Errorf("failed to attach stream"))
@@ -418,7 +323,6 @@ func (h *TaskHandler) stream(c *web.Context, user *domain.User, task *domain.Tas
 		}()
 	}
 
-	// attach 模式下实时流已在 attachStream 中订阅，无需再次订阅
 	streamStarted := mode != "new"
 	return h.readClientMessages(ctx, wsConn, logger, user, task, writable, cancel, streamStarted)
 }
@@ -427,7 +331,6 @@ func (h *TaskHandler) attachStream(ctx context.Context, cancel context.CancelCau
 	taskID := task.ID.String()
 	taskCreatedAt := time.Unix(task.CreatedAt, 0)
 
-	// 先订阅实时流（触发 flush）
 	streamCh := make(chan *taskflow.TaskChunk, 100)
 	go func() {
 		_ = h.taskflow.TaskLive(ctx, taskID, true, func(chunk *taskflow.TaskChunk) error {
@@ -458,7 +361,6 @@ func (h *TaskHandler) attachStream(ctx context.Context, cancel context.CancelCau
 		return nil
 	}
 
-	// 消费实时流
 	h.consumeLiveStream(ctx, cancel, wsConn, streamCh, attachNow.UnixNano())
 	return nil
 }
@@ -661,7 +563,6 @@ func (h *TaskHandler) readClientMessages(ctx context.Context, wsConn *ws.Websock
 			continue
 		}
 
-		// new 模式：收到第一条 user-input 后启动实时流订阅
 		if !streamStarted && m.Type == consts.TaskStreamTypeUserInput {
 			streamStarted = true
 			go h.subscribeRealtimeStream(ctx, cancel, wsConn, logger, task.ID.String())
@@ -682,7 +583,6 @@ func (h *TaskHandler) readClientMessages(ctx context.Context, wsConn *ws.Websock
 }
 
 func (h *TaskHandler) handleClientMessage(ctx context.Context, logger *slog.Logger, user *domain.User, task *domain.Task, m domain.TaskStream) {
-	// 记录用户活跃时间
 	if err := h.activeRepo.RecordActiveRecord(ctx, consts.UserActiveKey, user.ID.String(), time.Now()); err != nil {
 		logger.With("error", err).WarnContext(ctx, "failed to record user active time")
 	}
@@ -762,7 +662,6 @@ func (h *TaskHandler) writeError(wsConn *ws.WebsocketManager, err error) {
 	})
 }
 
-// writeCursor 向 WebSocket 发送 cursor 消息，通知前端可以通过 /rounds 接口加载更早的历史轮次
 func (h *TaskHandler) writeCursor(wsConn *ws.WebsocketManager, cursor string, hasMore bool) {
 	if cursor == "" {
 		return
@@ -778,33 +677,15 @@ func (h *TaskHandler) writeCursor(wsConn *ws.WebsocketManager, cursor string, ha
 	})
 }
 
-// TaskTurns 查询任务历史轮次（原始 TaskChunk，双向翻页）
 //
-//	@Summary		查询任务历史轮次
-//	@Description	根据 cursor 翻页查询任务的历史轮次。limit 为轮次数（非条目数），
-//	@Description	limit=2 表示返回 2 轮的完整消息。direction=backward（默认）从 cursor 往更早翻，轮间倒序（最新轮在前）；
-//	@Description	direction=forward 往更新翻，轮间正序（最旧轮在前）；轮内消息始终按时间正序。
-//	@Description	即响应中最后一轮总是与 next_cursor 相邻的那一轮。前端应以每条 chunk 的 seq 做分组排序，不依赖数组顺序。
-//	@Description	日志存储为 ClickHouse 时 cursor 即轮次号 seq，可配合 inclusive=true 实现"跳转到第 seq 轮"；
-//	@Description	Loki 仅支持 backward 且不支持 inclusive，违反时返回 err-task-rounds-direction-unsupported。
-//	@Description	返回的 user-input.data 统一为 JSON payload 字符串，例如 `{"content":"57un57ut5aSE55CG","attachments":[]}`；content 为用户输入文本的 base64 编码，旧历史裸文本也会按该结构包装返回。
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id			query		string									true	"任务 ID"
-//	@Param			cursor		query		string									false	"分页游标（ClickHouse 下即轮次号 seq）"
-//	@Param			limit		query		int										false	"轮次数（默认 2，上限 10）"
-//	@Param			direction	query		string									false	"翻页方向：backward（默认）/ forward"
-//	@Param			inclusive	query		bool									false	"是否包含 cursor 指向的那一轮（跳转定位用）"
-//	@Success		200			{object}	web.Resp{data=domain.TaskRoundsResp}	"成功"
-//	@Failure		500			{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/users/tasks/rounds [get]
 func (h *TaskHandler) TaskTurns(c *web.Context, req domain.TaskRoundsReq) error {
 	ctx := c.Request().Context()
 	user := middleware.GetUser(c)
 
-	// 验证任务属于当前用户
 	task, _, err := h.usecase.Info(ctx, user, req.ID)
 	if err != nil {
 		return err
@@ -840,8 +721,6 @@ func (h *TaskHandler) TaskTurns(c *web.Context, req domain.TaskRoundsReq) error 
 		})
 	}
 
-	// 兼容逻辑：触达最老一轮且第一条不是 user-input 时，从 db content 补充。
-	// backward 下 !HasMore 即触达最老；forward 下只有不带 cursor 的第一页才从最老开始。
 	reachedOldest := false
 	switch opts.Direction {
 	case "", tasklog.DirectionBackward:
@@ -871,28 +750,15 @@ func (h *TaskHandler) TaskTurns(c *web.Context, req domain.TaskRoundsReq) error 
 	return c.Success(resp)
 }
 
-// TaskUserInputs 查询任务的所有 user-input 列表（侧边栏快速跳转用）
 //
-//	@Summary		查询任务用户输入列表
-//	@Description	查询任务的 user-input 消息（倒序，最新在前），根据 cursor 向更早翻页，用于聊天页侧边栏快速跳转到指定一轮对话。
-//	@Description	单条返回的 id 形如 `user-input-{timestamp_ns}`，与前端聊天页消息列表中的 `data-message-id` 对齐。
-//	@Description	content 已解码为明文，超出 500 字符会截断并将 truncated 置为 true。
-//	@Description	日志存储为 ClickHouse 时每条带 seq（轮次号），可作为 /rounds 接口的 cursor 配合 inclusive=true 跳转定位；Loki 下无 seq。
-//	@Tags			【用户】任务管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		query		string										true	"任务 ID"
-//	@Param			cursor	query		string										false	"分页游标，第一页留空"
-//	@Param			limit	query		int											false	"返回条数（默认 20，上限 100）"
-//	@Success		200		{object}	web.Resp{data=domain.TaskUserInputsResp}	"成功"
-//	@Failure		500		{object}	web.Resp									"服务器内部错误"
 //	@Router			/api/v1/users/tasks/user-inputs [get]
 func (h *TaskHandler) TaskUserInputs(c *web.Context, req domain.TaskUserInputsReq) error {
 	ctx := c.Request().Context()
 	user := middleware.GetUser(c)
 
-	// 验证任务属于当前用户
 	task, _, err := h.usecase.Info(ctx, user, req.ID)
 	if err != nil {
 		return err
@@ -911,9 +777,6 @@ func (h *TaskHandler) TaskUserInputs(c *web.Context, req domain.TaskUserInputsRe
 		items = append(items, buildTaskUserInputItem(e.Timestamp, e.Data, e.TurnSeq))
 	}
 
-	// 兼容历史任务：仅当 ClickHouse/Loki 里完全没有 user-input 记录时，才用 task.Content
-	// 合成一条首条（对齐 /rounds 的兜底语义）。不要根据时间戳启发式判断，因为 task.CreatedAt
-	// 和实际第一条 user-input 落库时间天然会差几十秒（用户思考 + 输入），会误判出重复。
 	if req.Cursor == "" && !result.HasMore && len(items) == 0 && len(task.Content) > 0 {
 		synth := buildTaskUserInputItem(taskCreatedAt.UnixNano(), normalizeUserInputData([]byte(task.Content)), 0)
 		items = append([]*domain.TaskUserInputItem{synth}, items...)
@@ -934,9 +797,6 @@ const taskUserInputPreviewMaxRunes = 500
 func buildTaskUserInputItem(timestampNS int64, data []byte, turnSeq uint32) *domain.TaskUserInputItem {
 	parsed := parseUserInputData(data)
 	content, truncated := truncateRunes(string(parsed.Content), taskUserInputPreviewMaxRunes)
-	// 截到毫秒边界：WebSocket 推送 chunk 时做了 ns/1e6 整数除（task.go: chunk.Timestamp/1e6），
-	// sub-ms 精度已经丢失。这里也截到 ms 边界，保证同一条消息无论从 REST `/user-inputs`、
-	// REST `/rounds` 还是 WS 进入前端都生成相同的 user-input-{ns} 标识。
 	alignedNS := (timestampNS / 1_000_000) * 1_000_000
 	return &domain.TaskUserInputItem{
 		ID:        fmt.Sprintf("user-input-%d", alignedNS),

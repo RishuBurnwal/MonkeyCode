@@ -23,7 +23,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/random"
 )
 
-// TeamGroupUserUsecase 团队分组成员业务逻辑层
 type TeamGroupUserUsecase struct {
 	repo                    domain.TeamGroupUserRepo
 	activeRepo              domain.UserActiveRepo
@@ -35,7 +34,6 @@ type TeamGroupUserUsecase struct {
 	extensionPackageUsecase domain.TeamExtensionPackageUsecase
 }
 
-// NewTeamGroupUserUsecase 创建团队分组成员业务逻辑层实例
 func NewTeamGroupUserUsecase(i *do.Injector) (domain.TeamGroupUserUsecase, error) {
 	cfg := do.MustInvoke[*config.Config](i)
 
@@ -128,7 +126,6 @@ func (u *TeamGroupUserUsecase) importInitTeamExtensionPackages(ctx context.Conte
 	}
 }
 
-// List 获取团队分组列表
 func (u *TeamGroupUserUsecase) List(ctx context.Context, teamUser *domain.TeamUser) (*domain.ListTeamGroupsResp, error) {
 	groups, err := u.repo.List(ctx, teamUser.GetTeamID())
 	if err != nil {
@@ -141,7 +138,6 @@ func (u *TeamGroupUserUsecase) List(ctx context.Context, teamUser *domain.TeamUs
 	}, nil
 }
 
-// Add 创建团队分组
 func (u *TeamGroupUserUsecase) Add(ctx context.Context, teamUser *domain.TeamUser, req *domain.AddTeamGroupReq) (*domain.TeamGroup, error) {
 	group, err := u.repo.Create(ctx, teamUser.GetTeamID(), req)
 	if err != nil {
@@ -166,7 +162,6 @@ func (u *TeamGroupUserUsecase) ResetPassword(ctx context.Context, teamUser *doma
 	return resp, nil
 }
 
-// Update 更新团队分组
 func (u *TeamGroupUserUsecase) Update(ctx context.Context, req *domain.UpdateTeamGroupReq) (*domain.TeamGroup, error) {
 	group, err := u.repo.Update(ctx, req)
 	if err != nil {
@@ -175,12 +170,10 @@ func (u *TeamGroupUserUsecase) Update(ctx context.Context, req *domain.UpdateTea
 	return cvt.From(group, &domain.TeamGroup{}), nil
 }
 
-// Delete 删除团队分组
 func (u *TeamGroupUserUsecase) Delete(ctx context.Context, teamUser *domain.TeamUser, req *domain.DeleteTeamGroupReq) error {
 	return u.repo.Delete(ctx, teamUser.GetTeamID(), req.GroupID)
 }
 
-// ListGroups 获取团队组成员列表
 func (u *TeamGroupUserUsecase) ListGroups(ctx context.Context, req *domain.ListTeamGroupUsersReq) (*domain.ListTeamGroupUsersResp, error) {
 	members, err := u.repo.ListGroupUsers(ctx, req.GroupID)
 	if err != nil {
@@ -193,7 +186,6 @@ func (u *TeamGroupUserUsecase) ListGroups(ctx context.Context, req *domain.ListT
 	}, nil
 }
 
-// ModifyGroups 添加团队组成员
 func (u *TeamGroupUserUsecase) ModifyGroups(ctx context.Context, req *domain.AddTeamGroupUsersReq) (*domain.AddTeamGroupUsersResp, error) {
 	members, err := u.repo.ModifyGroupUsers(ctx, req.GroupID, req.UserIDs)
 	if err != nil {
@@ -206,12 +198,10 @@ func (u *TeamGroupUserUsecase) ModifyGroups(ctx context.Context, req *domain.Add
 	}, nil
 }
 
-// DeleteGroups 删除团队组成员
 func (u *TeamGroupUserUsecase) DeleteGroups(ctx context.Context, req *domain.DeleteTeamGroupUserReq) error {
 	return u.repo.DeleteGroupUser(ctx, req.GroupID, req.UserID)
 }
 
-// Login 团队用户登录
 func (u *TeamGroupUserUsecase) Login(ctx context.Context, req *domain.TeamLoginReq) (*domain.User, error) {
 	user, err := u.repo.Login(ctx, req)
 	if err != nil {
@@ -220,7 +210,6 @@ func (u *TeamGroupUserUsecase) Login(ctx context.Context, req *domain.TeamLoginR
 	return cvt.From(user, &domain.User{}), nil
 }
 
-// MemberList 获取团队成员列表
 func (u *TeamGroupUserUsecase) MemberList(ctx context.Context, teamUser *domain.TeamUser, req *domain.MemberListReq) (*domain.MemberListResp, error) {
 	team, err := u.repo.GetTeam(ctx, teamUser.GetTeamID())
 	if err != nil {
@@ -253,7 +242,6 @@ func (u *TeamGroupUserUsecase) MemberList(ctx context.Context, teamUser *domain.
 	}, nil
 }
 
-// ChangePassword 修改密码
 func (u *TeamGroupUserUsecase) ChangePassword(ctx context.Context, userID uuid.UUID, req *domain.ChangePasswordReq) error {
 	err := u.repo.ChangePassword(ctx, userID, req.CurrentPassword, req.NewPassword)
 	if err != nil {
@@ -263,7 +251,6 @@ func (u *TeamGroupUserUsecase) ChangePassword(ctx context.Context, userID uuid.U
 	return nil
 }
 
-// UpdateUser 更新用户信息
 func (u *TeamGroupUserUsecase) UpdateUser(ctx context.Context, req *domain.UpdateTeamUserReq) (*domain.UpdateTeamUserResp, error) {
 	user, err := u.repo.UpdateUser(ctx, req.UserID, req)
 	if err != nil {
@@ -281,14 +268,10 @@ func (u *TeamGroupUserUsecase) DeleteUser(ctx context.Context, teamUser *domain.
 	return u.repo.DeleteUser(ctx, teamUser.GetTeamID(), req.UserID)
 }
 
-// generateResetPWDToken 生成重置密码的 token
-// 使用 UUID 作为随机 handle，实际过期时间由 Redis TTL 控制，
-// 避免 base32 填充字符在邮件传输中被破坏。
 func (u *TeamGroupUserUsecase) generateResetPWDToken(ctx context.Context, userID uuid.UUID) (string, error) {
 	return uuid.NewString(), nil
 }
 
-// sendResetPasswordEmail 发送重置密码邮件
 func (u *TeamGroupUserUsecase) sendResetPasswordEmail(ctx context.Context, email, username, token string) error {
 	resetURL := fmt.Sprintf("%s/resetpassword?token=%s", u.config.Server.BaseURL, token)
 	err := u.smtpClient.SendResetPasswordEmail(ctx, email, username, resetURL)

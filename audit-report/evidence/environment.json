@@ -1,0 +1,18 @@
+{
+  "branch": "HEAD",
+  "head": "fd025f90495a3c525415da1cedffcf2cc24952e1",
+  "os": "Windows-11-10.0.26300-SP0",
+  "modified": 490,
+  "untracked": 10,
+  "status_lines": 503,
+  "versions": {
+    "go": "go version go1.27.0 windows/amd64",
+    "node": "v24.22.0",
+    "pnpm": "10.33.0",
+    "python": "Python 3.15.0",
+    "psql": "psql (PostgreSQL) 16.16"
+  },
+  "recent": [
+    "fd025f9 Merge pull request #934 from xiaomakuaiz/feat/alipay-app-login"
+  ]
+}

@@ -1,5 +1,3 @@
-// Package v1 暴露 /api/v1/plugins 端点，从 agentresource.Repo 读 DB。仅
-// OpenCode CLI 会真正下发 plugin 资产，但列表端点对所有任务创建器可见。
 package v1
 
 import (
@@ -15,14 +13,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// PluginHandler plugin 列表处理器
 type PluginHandler struct {
 	repo   agentresource.Repo
 	db     *db.Client
 	logger *slog.Logger
 }
 
-// NewPluginHandler 创建 plugin handler
 func NewPluginHandler(i *do.Injector) (*PluginHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	repo := do.MustInvoke[agentresource.Repo](i)
@@ -41,16 +37,10 @@ func NewPluginHandler(i *do.Injector) (*PluginHandler, error) {
 	return h, nil
 }
 
-// ListEnabled 获取当前用户视角下的 Plugins 列表
 //
-//	@Summary		获取 Plugins 列表
-//	@Description	并集返回 (global ∪ 用户 active team) 两级 scope 下的 plugin,同名 team>global 覆盖;disabled 仍返回但 enabled=false。
-//	@Tags			【公共】plugin
 //	@Security		MonkeyCodeAIAuth
 //	@Accept			json
 //	@Produce		json
-//	@Success		200	{object}	web.Resp{data=[]domain.PluginListItem}	"获取成功"
-//	@Failure		500	{object}	web.Resp								"服务器内部错误"
 //	@Router			/api/v1/plugins [get]
 func (h *PluginHandler) ListEnabled(c *web.Context) error {
 	scope := h.userScope(c)

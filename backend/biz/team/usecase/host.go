@@ -22,7 +22,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/vmstatus"
 )
 
-// TeamHostUsecase 团队宿主机业务逻辑层
 type TeamHostUsecase struct {
 	repo     domain.TeamHostRepo
 	redis    *redis.Client
@@ -31,7 +30,6 @@ type TeamHostUsecase struct {
 	taskflow taskflow.Clienter
 }
 
-// NewTeamHostUsecase 创建团队宿主机业务逻辑层实例
 func NewTeamHostUsecase(i *do.Injector) (domain.TeamHostUsecase, error) {
 	return &TeamHostUsecase{
 		repo:     do.MustInvoke[domain.TeamHostRepo](i),
@@ -42,7 +40,6 @@ func NewTeamHostUsecase(i *do.Injector) (domain.TeamHostUsecase, error) {
 	}, nil
 }
 
-// GetInstallCommand 获取宿主机安装命令
 func (u *TeamHostUsecase) GetInstallCommand(ctx context.Context, teamUser *domain.TeamUser) (string, error) {
 	token := uuid.NewString()
 	ub, err := json.Marshal(teamUser.User)
@@ -66,7 +63,6 @@ func (u *TeamHostUsecase) GetInstallCommand(ctx context.Context, teamUser *domai
 	return fmt.Sprintf(`bash -c "$(curl -fsSL '%s')"`, baseurl.String()), nil
 }
 
-// List 获取团队宿主机列表
 func (u *TeamHostUsecase) List(ctx context.Context, teamUser *domain.TeamUser) (*domain.ListTeamHostsResp, error) {
 	hosts, err := u.repo.List(ctx, teamUser.GetTeamID())
 	if err != nil {
@@ -126,7 +122,6 @@ func (u *TeamHostUsecase) List(ctx context.Context, teamUser *domain.TeamUser) (
 	}, nil
 }
 
-// Delete 删除团队宿主机
 func (u *TeamHostUsecase) Delete(ctx context.Context, teamUser *domain.TeamUser, req *domain.DeleteTeamHostReq) error {
 	return u.repo.Delete(ctx, teamUser, req.HostID)
 }

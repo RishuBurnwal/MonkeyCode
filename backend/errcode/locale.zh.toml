@@ -1,305 +1,307 @@
 [err-unauthorized]
-other = "未授权"
+other = "Unauthorized"
 
 [err-forbidden]
-other = "禁止访问"
+other = "Forbidden"
 
 [err-bad-request]
-other = "请求错误"
+other = "Bad request"
 
 [err-internal-server]
-other = "内部服务器错误"
+other = "Internal server error"
 
 [err-permision-denied]
-other = "权限不足"
+other = "Permission denied"
 
 [err-not-found]
-other = "资源不存在"
+other = "Resource not found"
 
 [err-duplicate]
-other = "重复条目"
+other = "Duplicate entry"
 
 [err-database-query]
-other = "数据库查询失败"
+other = "Database query failed"
 
 [err-database-operation-failed]
-other = "数据库操作失败"
+other = "Database operation failed"
 
 [err-http-request-failed]
-other = "HTTP请求失败"
+other = "HTTP request failed"
 
 [err-file-permision-denied]
-other = "无权操作 {{.file}}"
-
-[err-stream-disconnect]
-other = "与开发环境断开连接， 请稍后再试"
-
-[err-file-op]
-other = "文件操作失败"
-
-[err-file-too-large]
-other = "单个文件不能超过 10MB"
+other = "{{.file}} permission denied"
 
 [err-vm-id-required]
-other = "开发环境ID必填"
+other = "VM ID is required"
 
 [err-vm-not-belong-to-user]
-other = "开发环境不属于该用户"
-
-[err-vm-removed]
-other = "开发环境已被回收"
+other = "VM does not belong to user"
 
 [err-host-id-required]
-other = "宿主机ID必填"
+other = "Host ID is required"
 
 [err-public-host-cannot-renew]
-other = "公共宿主机不能续费"
+other = "Public hosts cannot be renewed"
 
 [err-public-host-beyond-limit]
-other = "公共宿主机超过配额"
+other = "Number of public hosts beyond limit"
 
 [err-vm-beyond-expire-time]
-other = "虚拟机过期时间超额"
+other = "Virtual machine expiration time exceeded"
 
 [err-model-id-required]
-other = "模型ID必填"
+other = "Model ID is required"
 
 [err-invalid-parameter]
-other = "参数无效"
+other = "Invalid parameter"
 
 [err-invalid-platform]
-other = "平台无效"
+other = "Invalid platform"
 
 [err-invalid-token]
-other = "令牌无效"
+other = "Invalid token"
 
 [err-invalid-collaborarator]
-other = "协作者无效"
+other = "Invalid collaborator"
 
 [err-update-project-failed]
-other = "更新项目失败"
+other = "Update project failed"
 
 [err-git-operation]
-other = "Git操作失败"
+other = "Git operation failed"
 
 [err-project-git-identity-required]
-other = "项目需要先关联 Git 身份"
+other = "Project must be linked to a Git identity first"
 
 [err-repo-already-linked]
-other = "重复绑定仓库"
+other = "Repository already linked, duplicate binding not allowed"
 
 [err-git-identity-in-use-by-project]
-other = "该 Git 身份已被项目使用，无法删除"
+other = "This Git identity is in use by project(s), cannot delete"
 
 [err-codeup-oauth-not-supported]
-other = "云效（Codeup）暂不支持 OAuth 接入，请改用个人访问令牌（PAT）绑定"
+other = "Codeup OAuth is not supported yet; please bind with a Personal Access Token (PAT) instead"
 
 [err-team-member-limit-exceeded]
-other = "团队成员数量已达上限"
+other = "Team member limit exceeded"
 
 [err-team-admin-limit-exceeded]
-other = "团队管理员数量已达上限"
+other = "Team admin limit exceeded"
 
 [err-team-user-deleted]
-other = "该用户已被删除，不能重复添加"
+other = "This user has been deleted and cannot be added again"
 
 [err-invalid-password]
-other = "密码无效"
+other = "Invalid password"
 
 [err-password-length]
-other = "密码长度必须在 8 到 32 个字符之间"
+other = "Password must be between 8 and 32 characters"
 
 [err-sms-failed]
-other = "短信发送失败"
+other = "SMS send failed"
 
 [err-identity-already-bound]
-other = "该身份已被绑定"
+other = "Identity already bound"
 
 [err-invalid-state]
-other = "状态无效"
+other = "Invalid state"
 
 [err-not-logged-in]
-other = "未登录"
+other = "Not logged in"
 
 [err-user-blocked]
-other = "用户账号已被封禁"
+other = "User account is blocked"
+
+[err-not-allow-individual]
+other = "Individual users do not have permission to operate"
 
 [err-login-failed]
-other = "登录失败"
+other = "Login failed"
 
 [err-invalid-coupon]
-other = "兑换码无效"
+other = "Invalid coupon"
 
 [err-reset-password-failed]
-other = "重置密码失败"
-
+other = "Reset password failed"
 [err-create-captcha-failed]
-other = "创建验证码失败"
+other = "Failed to create captcha"
 
 [err-redeem-captcha-failed]
-other = "兑换验证码失败"
+other = "Failed to redeem captcha"
 
 [err-public-host-not-found]
-other = "公网宿主机未找到"
+other = "Public host not found"
 
 [err-host-offline]
-other = "主机不在线"
+other = "Host is offline"
 
 [err-wallet-insufficient]
-other = "余额不足"
+other = "Insufficient wallet balance"
 
 [err-account-overdraft]
-other = "账户超支"
+other = "Account overdraft"
 
 [err-email-verify-failed]
-other = "邮箱验证失败"
+other = "Email verification failed"
 
 [err-email-already-bound]
-other = "该邮箱已绑定"
+other = "Email already bound"
 
 [err-email-taken]
-other = "该邮箱已被使用"
+other = "Email already taken by another user"
 
 [err-email-required]
-other = "邮箱不能为空"
+other = "Email is required"
 
 [err-email-not-bound]
-other = "存在未绑定邮箱的用户，请绑定邮箱后再重置密码"
+other = "Some emails are not bound, please bind email before resetting password"
 
 [err-enterprise-reset-password-denied]
-other = "企业用户不支持重置密码，请联系开发人员"
+other = "Enterprise users are not allowed to reset password, please contact the developer"
 
 [err-deposit-failed]
-other = "充值失败"
+other = "Deposit failed"
 
 [err-vm-expired]
-other = "开发环境已过期"
+other = "Virtual machine expired"
 
 [err-apply-port-failed]
-other = "申请端口失败"
+other = "Failed to apply port"
 
 [err-recycle-port-failed]
-other = "回收端口失败"
+other = "Failed to recycle port"
 
 [err-kb-nil-tree]
-other = "树结构为空"
+other = "Tree is nil"
 
 [err-kb-empty-path]
-other = "路径为空"
+other = "Path is empty"
 
 [err-kb-path-not-found]
-other = "路径不存在"
+other = "Path not found"
 
 [err-kb-not-file]
-other = "路径是目录而非文件"
+other = "Path is a directory, not a file"
 
 [err-kb-not-dir]
-other = "路径是文件而非目录"
+other = "Path is a file, not a directory"
 
 [err-kb-dir-not-empty]
-other = "目录非空"
+other = "Directory is not empty"
 
 [err-kb-already-exists]
-other = "路径已存在但类型不同"
+other = "Path already exists with different type"
 
 [err-task-cannot-delete]
-other = "任务运行中或虚拟机在线，无法删除"
+other = "Task is running or VM is online, cannot delete"
 
 [err-task-concurrency-limit]
-other = "你已有一个正在运行的任务，请等待完成后再创建新任务"
+other = "You already have a running task, please wait for it to finish before creating a new one"
 
 [err-task-rounds-direction-unsupported]
-other = "当前任务的日志存储不支持该翻页方向"
+other = "The task's log store does not support this paging direction"
 
 [err-model-not-found]
-other = "模型配置未找到"
+other = "Model not found"
 
 [err-image-not-found]
-other = "镜像配置未找到"
+other = "Image not found"
 
 [err-model-access-denied]
-other = "无权使用该模型"
+other = "Model access denied"
 
 [err-oidc-disabled]
-other = "企业登录未启用"
+other = "Enterprise login is disabled"
 
 [err-oidc-config-invalid]
-other = "企业登录配置无效"
+other = "Enterprise login configuration is invalid"
 
 [err-oidc-state-invalid]
-other = "企业登录状态已失效，请重新登录"
+other = "Enterprise login state has expired"
 
 [err-oidc-token-invalid]
-other = "企业登录身份校验失败"
+other = "Enterprise identity verification failed"
 
 [err-oidc-email-required]
-other = "企业身份未返回邮箱"
+other = "Enterprise identity did not return an email"
 
 [err-oidc-email-not-verified]
-other = "企业邮箱未验证"
+other = "Enterprise email is not verified"
 
 [err-oidc-email-domain-denied]
-other = "企业邮箱域名不允许登录"
+other = "Enterprise email domain is not allowed"
 
 [err-oidc-team-member-required]
-other = "账号未加入该团队"
+other = "Account is not a member of this team"
 
 [err-password-login-disabled]
-other = "该团队已关闭账号密码登录"
+other = "Password login is disabled for this team"
 
 [err-oauth-login-provider-disabled]
-other = "该登录方式暂未启用"
+other = "This login method is not enabled"
 
 [err-oauth-login-state-invalid]
-other = "登录状态已失效，请重新登录"
+other = "Login state has expired, please try again"
 
 [err-oauth-login-email-required]
-other = "第三方账号未返回可用邮箱"
+other = "The third-party account did not return a usable email"
 
 [err-oauth-login-email-unverified]
-other = "第三方账号邮箱未验证"
+other = "The third-party account email is not verified"
 
 [err-oauth-login-role-denied]
-other = "该账号不允许使用第三方登录"
+other = "This account is not allowed to use third-party login"
 
 [err-oauth-login-failed]
-other = "第三方登录失败"
+other = "Third-party login failed"
 
 [err-oauth-login-redirect-invalid]
-other = "登录跳转地址无效"
+other = "Login redirect URL is invalid"
 
 [err-has-invalid-entry]
-other = "存在无效条目"
+other = "Invalid entry exists"
+
+[err-stream-disconnect]
+other = "Disconnected from development environment, please try again later"
+
+[err-file-op]
+other = "File operation failed"
+
+[err-file-too-large]
+other = "A single file cannot exceed 10MB"
+
+[err-vm-removed]
+other = "VM has been recycled"
 
 [err-forbidden-base-url]
-other = "不允许访问该地址"
+other = "Base URL is not allowed"
 
 [err-user-already-exists]
-other = "用户已存在"
+other = "User already exists"
 
 [err-change-password-failed]
-other = "修改密码失败"
+other = "Change password failed"
 
 [err-password-hash-failed]
-other = "密码加密失败"
+other = "Password hash failed"
 
 [err-captcha-verify-failed]
-other = "验证码校验失败"
+other = "Captcha verification failed"
 
 [err-wechat-mp-not-bound]
-other = "未绑定微信公众号"
+other = "WeChat official account is not bound"
 
 [err-license-invalid]
-other = "License 无效"
+other = "License is invalid"
 
 [err-license-missing]
-other = "未导入 License"
+other = "License has not been imported"
 
 [err-license-expired]
-other = "License 已过期"
+other = "License has expired"
 
 [err-license-not-ready]
-other = "License 尚未生效"
+other = "License is not active yet"
 
 [err-license-machine-mismatch]
-other = "License 机器码不匹配"
+other = "License machine code does not match"

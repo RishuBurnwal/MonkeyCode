@@ -38,14 +38,10 @@ func NewTeamMCPHandler(i *do.Injector) (*TeamMCPHandler, error) {
 	return h, nil
 }
 
-// ListUpstreams 获取团队 MCP Upstream 列表
 //
-//	@Summary	获取团队 MCP Upstream 列表
-//	@Tags		【Team 管理员】MCP 配置
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
-//	@Success	200	{object}	web.Resp{data=domain.ListTeamMCPUpstreamsResp}	"成功"
 //	@Router		/api/v1/teams/mcp/upstreams [get]
 func (h *TeamMCPHandler) ListUpstreams(c *web.Context) error {
 	resp, err := h.usecase.ListUpstreams(c.Request().Context(), middleware.GetTeamUser(c))
@@ -55,15 +51,10 @@ func (h *TeamMCPHandler) ListUpstreams(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// CreateUpstream 创建团队 MCP Upstream
 //
-//	@Summary	创建团队 MCP Upstream
-//	@Tags		【Team 管理员】MCP 配置
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
-//	@Param		req	body		domain.CreateTeamMCPUpstreamReq			true	"请求参数"
-//	@Success	200	{object}	web.Resp{data=domain.TeamMCPUpstream}	"成功"
 //	@Router		/api/v1/teams/mcp/upstreams [post]
 func (h *TeamMCPHandler) CreateUpstream(c *web.Context, req domain.CreateTeamMCPUpstreamReq) error {
 	resp, err := h.usecase.CreateUpstream(c.Request().Context(), middleware.GetTeamUser(c), req)
@@ -73,16 +64,11 @@ func (h *TeamMCPHandler) CreateUpstream(c *web.Context, req domain.CreateTeamMCP
 	return c.Success(resp)
 }
 
-// UpdateUpstream 更新团队 MCP Upstream
 //
-//	@Summary	更新团队 MCP Upstream
-//	@Tags		【Team 管理员】MCP 配置
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
 //	@Param		upstream_id	path		string									true	"MCP Upstream ID"
-//	@Param		req			body		domain.UpdateTeamMCPUpstreamReq			true	"请求参数"
-//	@Success	200			{object}	web.Resp{data=domain.TeamMCPUpstream}	"成功"
 //	@Router		/api/v1/teams/mcp/upstreams/{upstream_id} [put]
 func (h *TeamMCPHandler) UpdateUpstream(c *web.Context, req domain.UpdateTeamMCPUpstreamReq) error {
 	resp, err := h.usecase.UpdateUpstream(c.Request().Context(), middleware.GetTeamUser(c), req)
@@ -92,15 +78,11 @@ func (h *TeamMCPHandler) UpdateUpstream(c *web.Context, req domain.UpdateTeamMCP
 	return c.Success(resp)
 }
 
-// DeleteUpstream 删除团队 MCP Upstream
 //
-//	@Summary	删除团队 MCP Upstream
-//	@Tags		【Team 管理员】MCP 配置
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
 //	@Param		upstream_id	path		string		true	"MCP Upstream ID"
-//	@Success	200			{object}	web.Resp{}	"成功"
 //	@Router		/api/v1/teams/mcp/upstreams/{upstream_id} [delete]
 func (h *TeamMCPHandler) DeleteUpstream(c *web.Context, req domain.DeleteTeamMCPUpstreamReq) error {
 	if err := h.usecase.DeleteUpstream(c.Request().Context(), middleware.GetTeamUser(c), req); err != nil {
@@ -109,15 +91,11 @@ func (h *TeamMCPHandler) DeleteUpstream(c *web.Context, req domain.DeleteTeamMCP
 	return c.Success(nil)
 }
 
-// SyncUpstream 同步团队 MCP Upstream
 //
-//	@Summary	同步团队 MCP Upstream
-//	@Tags		【Team 管理员】MCP 配置
 //	@Accept		json
 //	@Produce	json
 //	@Security	MonkeyCodeAITeamAuth
 //	@Param		upstream_id	path		string		true	"MCP Upstream ID"
-//	@Success	200			{object}	web.Resp{}	"成功"
 //	@Router		/api/v1/teams/mcp/upstreams/{upstream_id}/sync [post]
 func (h *TeamMCPHandler) SyncUpstream(c *web.Context, req domain.SyncTeamMCPUpstreamReq) error {
 	if err := h.usecase.SyncUpstream(c.Request().Context(), middleware.GetTeamUser(c), req); err != nil {

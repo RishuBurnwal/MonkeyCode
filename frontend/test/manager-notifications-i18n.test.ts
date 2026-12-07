@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("团队通知组件使用 managerNotifications i18n key", () => {
+test("The team notification component uses the managerNotifications i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("managerNotifications\.title"\)/);
   assert.match(source, /t\("managerNotifications\.actions\.addReceiver"\)/);
@@ -20,11 +20,11 @@ test("团队通知组件使用 managerNotifications i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("团队通知组件提供中英文资源", () => {
-  assert.equal(cn.managerNotifications.title, "消息通知");
+test("The team notification component provides resources in Chinese and English", () => {
+  assert.equal(cn.managerNotifications.title, en.managerNotifications.title);
   assert.equal(en.managerNotifications.title, "Notifications");
-  assert.equal(cn.managerNotifications.actions.addReceiver, "添加接收端");
+  assert.equal(cn.managerNotifications.actions.addReceiver, en.managerNotifications.actions.addReceiver);
   assert.equal(en.managerNotifications.actions.addReceiver, "Add receiver");
-  assert.equal(cn.managerNotifications.receiverTypes.dingtalk, "钉钉机器人");
+  assert.equal(cn.managerNotifications.receiverTypes.dingtalk, en.managerNotifications.receiverTypes.dingtalk);
   assert.equal(en.managerNotifications.receiverTypes.dingtalk, "DingTalk bot");
 });

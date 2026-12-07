@@ -11,9 +11,8 @@ const docsLink = "https://monkeycode.docs.baizhi.cloud/";
 const githubLink = "https://github.com/chaitin/MonkeyCode";
 
 const Header = () => {
-  const { auth, serverConfig } = useAppRuntime();
+  const { auth } = useAppRuntime();
   const isLoggedIn = auth.status === "authenticated";
-  const isGlobalRegion = serverConfig?.region === "global";
   const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const location = useLocation();
@@ -21,8 +20,6 @@ const Header = () => {
   const isLegalPage = location.pathname === "/privacy-policy" || location.pathname === "/user-agreement";
   const isTerminalPage = isWelcomePage || isLegalPage;
   const isPixelPage = isWelcomePage;
-  const inviterId = typeof window !== "undefined" ? localStorage.getItem('ic') || '' : '';
-  const signUpLink = "/api/v1/users/login?redirect=&inviter_id=" + inviterId;
   const navItems = isLegalPage
     ? [
         { labelKey: "welcomeShell.nav.privacyPolicy", to: "/privacy-policy" },
@@ -117,20 +114,11 @@ const Header = () => {
                     ) : null}
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
-                    {!isGlobalRegion && !isLoggedIn && (
-                      <Button
-                        variant="ghost"
-                        className="h-11 rounded-xl border border-[#243329] bg-[#111814] text-[#c9d6cc] hover:bg-[#162019] hover:text-[#e8efe9]"
-                        asChild
-                      >
-                        <a href={signUpLink}>{t("welcomeShell.actions.signUp")}</a>
-                      </Button>
-                    )}
                     <Button
                       className="h-11 rounded-xl border border-[#7cf29c]/30 bg-[#7cf29c] text-[#08110a] hover:bg-[#93f7ae]"
                       asChild
                     >
-                      <Link to={isLoggedIn ? "/console" : "/login"}>
+                      <Link to="/console">
                         {isLoggedIn ? t("welcomeShell.actions.console") : t("welcomeShell.actions.start")}
                       </Link>
                     </Button>
@@ -197,21 +185,11 @@ const Header = () => {
           </nav>
 
           <div className="ml-auto hidden items-center gap-3 md:flex">
-            {!isGlobalRegion && !isLoggedIn && (
-              <Button
-                variant="ghost"
-                className="rounded-full border border-[#243329] bg-[#111814] px-5 text-[#c9d6cc] hover:bg-[#162019] hover:text-[#e8efe9]"
-                asChild
-              >
-                <a href={signUpLink}>{t("welcomeShell.actions.signUp")}</a>
-              </Button>
-            )}
-
             <Button
               className="rounded-full border border-[#7cf29c]/30 bg-[#7cf29c] px-5 text-[#08110a] shadow-[0_0_24px_rgba(124,242,156,0.24)] hover:bg-[#93f7ae]"
               asChild
             >
-              <Link to={isLoggedIn ? "/console" : "/login"}>
+              <Link to="/console">
                 {isLoggedIn ? t("welcomeShell.actions.console") : t("welcomeShell.actions.start")}
               </Link>
             </Button>
@@ -290,16 +268,9 @@ const Header = () => {
           </Button>
         </div>
         <div className="flex flex-row items-center gap-2 sm:gap-3">
-          {isLoggedIn ? (
-            <Button className={cn(isPixelPage && "pixel-button border-slate-900")} asChild><Link to="/console">{t("welcomeShell.actions.console")}</Link></Button>
-          ) : (
-            <>
-              {!isGlobalRegion && (
-                <Button variant="ghost" className={cn("hidden sm:inline-flex", isPixelPage && "pixel-button border-slate-900 bg-white text-slate-900 hover:bg-amber-50")} asChild><a href={signUpLink}>{t("welcomeShell.actions.signUp")}</a></Button>
-              )}
-              <Button className={cn(isPixelPage && "pixel-button border-slate-900")} asChild><Link to="/login">{t("welcomeShell.actions.start")}</Link></Button>
-            </>
-          )}
+          <Button className={cn(isPixelPage && "pixel-button border-slate-900")} asChild>
+            <Link to="/console">{isLoggedIn ? t("welcomeShell.actions.console") : t("welcomeShell.actions.start")}</Link>
+          </Button>
         </div>
       </div>
     </header>

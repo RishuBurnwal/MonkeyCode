@@ -99,12 +99,12 @@ class AlipayAuthModule(reactContext: ReactApplicationContext) : ReactContextBase
   fun authorize(authInfo: String, promise: Promise) {
     val cleanAuthInfo = authInfo.trim()
     if (cleanAuthInfo.isEmpty()) {
-      promise.reject("E_ALIPAY_AUTH_INFO", "缺少支付宝授权参数")
+      promise.reject("E_ALIPAY_AUTH_INFO", "Alipay authorization parameters are missing")
       return
     }
     val activity = reactApplicationContext.currentActivity
     if (activity == null) {
-      promise.reject("E_NO_ACTIVITY", "当前没有可用的 Activity")
+      promise.reject("E_NO_ACTIVITY", "There are currently no activities available")
       return
     }
 
@@ -113,7 +113,7 @@ class AlipayAuthModule(reactContext: ReactApplicationContext) : ReactContextBase
         val result = AuthTask(activity).authV2(cleanAuthInfo, true)
         resolveResult(result, promise)
       } catch (e: Exception) {
-        promise.reject("E_ALIPAY_AUTH", e.message ?: "支付宝授权失败", e)
+        promise.reject("E_ALIPAY_AUTH", e.message ?: "Alipay authorization failed", e)
       }
     }
   }
@@ -126,11 +126,11 @@ class AlipayAuthModule(reactContext: ReactApplicationContext) : ReactContextBase
     val resultCode = queryValue(payload, "result_code")
 
     if (status == "6001") {
-      promise.reject("E_ALIPAY_CANCELLED", memo.ifBlank { "已取消支付宝授权" })
+      promise.reject("E_ALIPAY_CANCELLED", memo.ifBlank { "Alipay authorization has been canceled" })
       return
     }
     if (status != "9000" || code.isBlank() || (resultCode.isNotBlank() && resultCode != "200")) {
-      promise.reject("E_ALIPAY_AUTH", memo.ifBlank { "支付宝授权失败（${'$'}status）" })
+      promise.reject("E_ALIPAY_AUTH", memo.ifBlank { "Alipay authorization failed (${'$'}status)" })
       return
     }
 
@@ -206,16 +206,16 @@ class AlipayAuth: NSObject {
     let cleanAuthInfo = authInfo.trimmingCharacters(in: .whitespacesAndNewlines)
     let cleanScheme = scheme.trimmingCharacters(in: .whitespacesAndNewlines)
     if cleanAuthInfo.isEmpty {
-      reject("E_ALIPAY_AUTH_INFO", "缺少支付宝授权参数", nil)
+      reject("E_ALIPAY_AUTH_INFO", "Alipay authorization parameters are missing", nil)
       return
     }
     if cleanScheme.isEmpty {
-      reject("E_ALIPAY_SCHEME", "缺少支付宝回调 Scheme", nil)
+      reject("E_ALIPAY_SCHEME", "Missing Alipay callback Scheme", nil)
       return
     }
 
     DispatchQueue.main.async {
-      Self.pendingReject?("E_ALIPAY_CANCELLED", "新的支付宝授权已开始", nil)
+      Self.pendingReject?("E_ALIPAY_CANCELLED", "New Alipay authorization has started", nil)
       Self.pendingResolve = resolve
       Self.pendingReject = reject
       Self.pendingResult = nil
@@ -273,11 +273,11 @@ class AlipayAuth: NSObject {
     let userId = items.first(where: { $0.name == "user_id" })?.value ?? ""
 
     if status == "6001" {
-      reject("E_ALIPAY_CANCELLED", memo.isEmpty ? "已取消支付宝授权" : memo, nil)
+      reject("E_ALIPAY_CANCELLED", memo.isEmpty ? "Alipay authorization has been canceled" : memo, nil)
       return
     }
     if status != "9000" || code.isEmpty || (!resultCode.isEmpty && resultCode != "200") {
-      reject("E_ALIPAY_AUTH", memo.isEmpty ? "支付宝授权失败（\\(status)）" : memo, nil)
+      reject("E_ALIPAY_AUTH", memo.isEmpty ? "Alipay authorization failed (\\(status))" : memo, nil)
       return
     }
     resolve([

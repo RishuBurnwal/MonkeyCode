@@ -29,7 +29,7 @@ var (
 	errNoConversation = errors.New("no conversation history found")
 )
 
-// TaskSummaryService 任务摘要生成服务
+// TaskSummaryService generates task summaries.
 type TaskSummaryService struct {
 	cfg                *config.Config
 	db                 *db.Client
@@ -38,7 +38,7 @@ type TaskSummaryService struct {
 	logger             *slog.Logger
 	conversationReader ConversationReader
 
-	// 生命周期管理
+	// Lifecycle management.
 	cancel context.CancelFunc
 	wg     sync.WaitGroup
 }
@@ -60,7 +60,7 @@ func newTasklogConversationReader(gateway tasklogGateway, logger *slog.Logger) *
 	return &tasklogConversationReader{gateway: gateway, logger: logger}
 }
 
-// NewTaskSummaryService 创建任务摘要生成服务
+// NewTaskSummaryService creates the task summary service.
 func NewTaskSummaryService(i *do.Injector) (*TaskSummaryService, error) {
 	cfg := do.MustInvoke[*config.Config](i)
 	d := do.MustInvoke[*db.Client](i)
@@ -69,7 +69,7 @@ func NewTaskSummaryService(i *do.Injector) (*TaskSummaryService, error) {
 	l := do.MustInvoke[*slog.Logger](i)
 	logger := l.With("module", "TaskSummaryService")
 
-	// 使用 task_summary 自己的 LLM 配置，不依赖全局 LLM Client
+	// Use task_summary's own LLM config instead of the global LLM client.
 	llmClient := llm.NewClient(llm.Config{
 		BaseURL:       cfg.TaskSummary.BaseURL,
 		APIKey:        cfg.TaskSummary.ApiKey,
@@ -86,13 +86,13 @@ func NewTaskSummaryService(i *do.Injector) (*TaskSummaryService, error) {
 		conversationReader: newTasklogConversationReader(tlg, logger),
 	}
 
-	// 启动消费者
+	// Start the consumer.
 	s.Start(context.Background())
 
 	return s, nil
 }
 
-// Start 启动消费者（由 server 启动流程调用）
+// Start starts the consumer (called by the server startup flow).
 func (s *TaskSummaryService) Start(ctx context.Context) {
 	if !s.cfg.TaskSummary.Enabled {
 		s.logger.Info("task summary service is disabled")
@@ -108,7 +108,7 @@ func (s *TaskSummaryService) Start(ctx context.Context) {
 	s.startConsumer(ctx)
 }
 
-// Close 优雅关闭消费者
+// Close shuts the consumer down gracefully.
 func (s *TaskSummaryService) Close() {
 	if s.cancel != nil {
 		s.logger.Info("task summary service is stopping")
@@ -118,7 +118,7 @@ func (s *TaskSummaryService) Close() {
 	}
 }
 
-// EnqueueSummary 将任务加入摘要生成队列
+// EnqueueSummary adds a task to the summary generation queue.
 func (s *TaskSummaryService) EnqueueSummary(ctx context.Context, taskID string, createdAt time.Time) error {
 	if !s.cfg.TaskSummary.Enabled {
 		s.logger.DebugContext(ctx, "task summary is disabled, skip enqueue", "task_id", taskID)
@@ -145,7 +145,7 @@ func (s *TaskSummaryService) EnqueueSummary(ctx context.Context, taskID string, 
 	return nil
 }
 
-// GenerateSummaryNow 立即生成任务摘要（用于手动触发），返回生成的摘要
+// GenerateSummaryNow generates a task summary immediately (manual trigger) and returns it.
 func (s *TaskSummaryService) GenerateSummaryNow(ctx context.Context, taskID string) (string, error) {
 	logger := s.logger.With("task_id", taskID)
 
@@ -186,7 +186,7 @@ func (s *TaskSummaryService) GenerateSummaryNow(ctx context.Context, taskID stri
 	return summary, nil
 }
 
-// startConsumer 启动消费者
+// startConsumer starts the consumer.
 func (s *TaskSummaryService) startConsumer(ctx context.Context) {
 	maxWorkers := s.cfg.TaskSummary.MaxWorkers
 	if maxWorkers <= 0 {
@@ -200,7 +200,7 @@ func (s *TaskSummaryService) startConsumer(ctx context.Context) {
 	}
 }
 
-// runWorker 运行单个消费者 worker
+// runWorker runs a single consumer worker.
 func (s *TaskSummaryService) runWorker(ctx context.Context, workerID int) {
 	defer s.wg.Done()
 
@@ -222,7 +222,7 @@ func (s *TaskSummaryService) runWorker(ctx context.Context, workerID int) {
 	}
 }
 
-// handleJob 处理摘要生成任务
+// handleJob handles a summary generation job.
 func (s *TaskSummaryService) handleJob(ctx context.Context, job *delayqueue.Job[*delayqueue.TaskSummaryPayload]) error {
 	if job == nil || job.Payload == nil {
 		return nil
@@ -236,7 +236,7 @@ func (s *TaskSummaryService) handleJob(ctx context.Context, job *delayqueue.Job[
 	taskUUID, err := uuid.Parse(taskID)
 	if err != nil {
 		logger.ErrorContext(ctx, "invalid task id", "error", err)
-		return nil // 不重试
+		return nil // Do not retry.
 	}
 
 	t, err := s.db.Task.Query().Where(task.ID(taskUUID)).Only(ctx)
@@ -472,7 +472,7 @@ func normalizeSummaryLogStore(store *consts.LogStore) consts.LogStore {
 	return *store
 }
 
-// generateSummary 调用 LLM 生成摘要
+// generateSummary calls the LLM to generate a summary.
 func (s *TaskSummaryService) generateSummary(ctx context.Context, conversation []llm.Message) (string, error) {
 	maxChars := s.cfg.TaskSummary.MaxChars
 	if maxChars <= 0 {
@@ -482,24 +482,24 @@ func (s *TaskSummaryService) generateSummary(ctx context.Context, conversation [
 		return summary, nil
 	}
 
-	systemPrompt := `你是一个对话标题生成器，专门为用户与 AI 助手的对话生成简短、具体的标题。你只输出标题本身，不做任何解释。`
+	systemPrompt := `You generate short, specific titles for conversations between a user and an AI assistant. Output only the title itself, with no explanation.`
 
-	userPrompt := fmt.Sprintf(`请根据以上对话，总结用户的核心意图，生成一个简短标题。
+	userPrompt := fmt.Sprintf(`Summarize the user's core intent from the conversation above and produce a short title.
 
-要求：
-- 使用与用户最近一条实质输入相同的语言生成标题（用户用英文就输出英文标题，用中文就输出中文标题，其他语言同理），不要统一翻译成中文
-- 不超过%d字
-- 不要标点结尾
-- 只输出标题，不要解释
-- 只根据用户的实质需求生成标题，不要根据示例、助手回复或运行状态编造需求
-- 如果早期输入为空泛或无意义，但后续用户消息补充了明确需求，以后续明确需求为准
-- 重点关注用户想要完成什么目标，而不是 AI 问了什么问题
-- 标题要具体，让人一看就知道用户想做什么
-  - 如果是开发任务：说明做的是什么应用/功能（如"开发五子棋游戏"、"Build a Gomoku game"）
-  - 如果是问问题：说明问的是什么问题（如"React Hooks 如何管理状态"、"How React Hooks manage state"）
-  - 如果是修 bug：说明修的是什么问题（如"修复用户登录失败问题"、"Fix user login failure"）
-- 当标题为中文时，中英文之间要加空格（如"修复 React 组件的 bug"而不是"修复React组件的bug"）
-- 如果对话无实质内容，就用最近一条用户输入作为标题`, maxChars)
+Requirements:
+- Generate the title in the same language as the user's most recent substantive input (English input -> English title, Chinese input -> Chinese title, and so on); do not normalize everything to one language
+- At most %d characters
+- No trailing punctuation
+- Output only the title; no explanation
+- Base the title only on the user's actual request, not on examples, assistant replies, or run status
+- If early input was vague or meaningless but later user messages add a clear request, use the later clear request
+- Focus on what the user wants to accomplish, not on what the AI asked
+- Make the title specific enough that the goal is obvious at a glance
+  - Development task: name the app/feature (e.g. "Build a Gomoku game")
+  - Question: state the question (e.g. "How React Hooks manage state")
+  - Bug fix: state the bug (e.g. "Fix user login failure")
+- When a title mixes CJK and Latin text, put a space between them.
+- If the conversation has no substantive content, use the most recent user input as the title`, maxChars)
 
 	messages := []llm.Message{
 		{Role: "system", Content: systemPrompt},
@@ -542,9 +542,9 @@ func fallbackSummaryFromConversation(conversation []llm.Message, maxChars int) (
 
 func isLowInformationInput(input string) bool {
 	normalized := strings.ToLower(strings.TrimSpace(input))
-	normalized = strings.Trim(normalized, " \t\r\n.!?。！？~～,，")
+	normalized = strings.Trim(normalized, " \t\r\n.!?~,")
 	switch normalized {
-	case "hi", "hello", "hey", "你好", "您好", "嗨", "哈喽", "hello there", "ok", "okay", "嗯", "嗯嗯", "额":
+	case "hi", "hello", "hey", "hi there", "hey there", "greetings", "hello there", "ok", "okay", "yeah", "yep", "hmm":
 		return true
 	}
 	for _, r := range normalized {

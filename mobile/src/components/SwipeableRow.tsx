@@ -1,7 +1,4 @@
 /**
- * 左滑显示操作按钮的行 —— 用核心 PanResponder + Animated 实现，
- * 不依赖 react-native-gesture-handler（避免 GestureHandlerRootView 在新架构 Android 上吞掉点击的坑）。
- * 操作按钮只在拖动/展开时渲染，避免静止时从卡片圆角缝隙透出底色。
  */
 import React, { useRef, useState } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -26,7 +23,7 @@ export function SwipeableRow({ children, actions, radius = R.card }: { children:
   const openRef = useRef(false);
   const shownRef = useRef(false);
   const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(false); // 是否渲染操作区（拖动/展开时）
+  const [shown, setShown] = useState(false);
 
   const reveal = (v: boolean) => {
     if (shownRef.current !== v) { shownRef.current = v; setShown(v); }
@@ -45,8 +42,6 @@ export function SwipeableRow({ children, actions, radius = R.card }: { children:
     PanResponder.create({
       onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 10 && Math.abs(g.dx) > Math.abs(g.dy) * 1.4,
-      // iOS 关键：接管后拒绝把手势让给外层 FlatList 的原生滚动。默认会让出（返回 true），
-      // 于是「接管→被终止回弹→再接管」死循环，表现为横滑疯狂抖动、根本滑不开（Android 仲裁不同，无此问题）。
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: () => reveal(true),
       onPanResponderMove: (_, g) => {
@@ -66,7 +61,6 @@ export function SwipeableRow({ children, actions, radius = R.card }: { children:
 
   return (
     <View style={{ position: 'relative' }}>
-      {/* 操作按钮（仅拖动/展开时渲染，靠右；卡片左滑后露出） */}
       {shown ? (
         <View style={{ position: 'absolute', right: 0, top: 0, bottom: 0, flexDirection: 'row', borderTopRightRadius: radius, borderBottomRightRadius: radius, overflow: 'hidden' }}>
           {actions.map((a) => {
@@ -80,7 +74,6 @@ export function SwipeableRow({ children, actions, radius = R.card }: { children:
           })}
         </View>
       ) : null}
-      {/* 前景卡片 */}
       <Animated.View style={{ transform: [{ translateX: tx }] }} {...pan.panHandlers}>
         {children}
         {open ? <Pressable onPress={close} style={StyleSheet.absoluteFill} /> : null}

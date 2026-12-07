@@ -39,7 +39,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/ws"
 )
 
-// RegisterInfra 注册基础设施依赖
 func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 	// Logger
 	do.Provide(i, func(i *do.Injector) (*slog.Logger, error) {
@@ -113,7 +112,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		return taskflow.NewClient(taskflow.WithDebug(cfg.Debug), taskflow.WithLogger(l)), nil
 	})
 
-	// Tasker（任务状态机）
 	do.Provide(i, func(i *do.Injector) (*tasker.Tasker[*domain.TaskSession], error) {
 		r := do.MustInvoke[*redis.Client](i)
 		l := do.MustInvoke[*slog.Logger](i)
@@ -188,7 +186,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		return delayqueue.NewVMRecycleQueue(r, l), nil
 	})
 
-	// VM Expire Queue（手动创建的 VM 过期队列）
 	do.Provide(i, func(i *do.Injector) (*delayqueue.VMExpireQueue, error) {
 		r := do.MustInvoke[*redis.Client](i)
 		l := do.MustInvoke[*slog.Logger](i)
@@ -199,7 +196,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 	do.Provide(i, vmrecycle.NewAnalyzer)
 	do.Provide(i, vmrecycle.NewDeadlineRepairer)
 
-	// Channel Registry（通知渠道）
 	do.Provide(i, func(i *do.Injector) (*msgpush.WechatClient, error) {
 		cfg := do.MustInvoke[*config.Config](i)
 		l := do.MustInvoke[*slog.Logger](i)
@@ -218,12 +214,10 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		), nil
 	})
 
-	// Template Registry（通知模板）
 	do.Provide(i, func(i *do.Injector) (*template.Registry, error) {
 		return template.NewDefaultRegistry(), nil
 	})
 
-	// Dispatcher（通知分发器）
 	do.Provide(i, func(i *do.Injector) (*dispatcher.Dispatcher, error) {
 		return dispatcher.NewDispatcher(i, nil), nil
 	})
@@ -238,7 +232,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		return ws.NewControlConn(), nil
 	})
 
-	// NLS 语音识别（可选，配置为空时不注册）—— 仅供一段录音 POST 接口使用
 	do.Provide(i, func(i *do.Injector) (*nls.NLS, error) {
 		cfg := do.MustInvoke[*config.Config](i)
 		if cfg.NLS.AppKey == "" || cfg.NLS.AkID == "" || cfg.NLS.AkKey == "" {
@@ -249,8 +242,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		return nls.NewNLS(cfg, l, r), nil
 	})
 
-	// 豆包流式 ASR（可选，配置为空时不注册）—— 流式 WS 接口使用
-	// 通过 asr.Transcriber interface 暴露,handler 不依赖具体厂商。
 	do.Provide(i, func(i *do.Injector) (asr.Transcriber, error) {
 		cfg := do.MustInvoke[*config.Config](i)
 		l := do.MustInvoke[*slog.Logger](i)
@@ -261,7 +252,6 @@ func RegisterInfra(i *do.Injector, w ...*web.Web) error {
 		return d, nil
 	})
 
-	// 任务生命周期管理
 	do.Provide(i, func(i *do.Injector) (*lifecycle.Manager[uuid.UUID, consts.TaskStatus, lifecycle.TaskMetadata], error) {
 		r := do.MustInvoke[*redis.Client](i)
 		l := do.MustInvoke[*slog.Logger](i)

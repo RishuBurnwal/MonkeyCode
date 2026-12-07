@@ -15,7 +15,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("设置 MCP 页面使用 consoleSettings mcp i18n key", () => {
+test("Set the MCP page using consoleSettings mcp i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleSettings\.mcp\./);
@@ -26,11 +26,11 @@ test("设置 MCP 页面使用 consoleSettings mcp i18n key", () => {
   assert.match(sourceFiles.addMcpServerDialog, /t\("consoleSettings\.mcp\.dialog\.addTitle"\)/);
 });
 
-test("设置 MCP 页面提供中英文资源", () => {
-  assert.equal(cn.consoleSettings.mcp.title, "MCP 与工具");
+test("The Setup MCP page provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleSettings.mcp.title, en.consoleSettings.mcp.title);
   assert.equal(en.consoleSettings.mcp.title, "MCP and tools");
-  assert.equal(cn.consoleSettings.mcp.actions.add, "添加");
+  assert.equal(cn.consoleSettings.mcp.actions.add, en.consoleSettings.mcp.actions.add);
   assert.equal(en.consoleSettings.mcp.actions.add, "Add");
-  assert.equal(cn.consoleSettings.mcp.delete.description, "确定要删除 MCP 服务器 \"{{name}}\" 吗？此操作不可撤销。");
+  assert.equal(cn.consoleSettings.mcp.delete.description, en.consoleSettings.mcp.delete.description);
   assert.equal(en.consoleSettings.mcp.delete.description, "Delete MCP server \"{{name}}\"? This action cannot be undone.");
 });

@@ -1,7 +1,7 @@
 /**
- * 设计令牌 —— 对齐「MonkeyCode 移动端」设计稿。
- * 浅色为默认主题，深色为变体；主题模式（跟随系统/浅色/深色）与点缀色可由用户选择并持久化。
- * 用法：const t = useTheme(); 内联样式里用 t.bg2 / t.ac 等；偏好用 useThemePrefs()。
+ * Design tokens, aligned with the MonkeyCode mobile design spec.
+ * Light is the default theme and dark is a variant; the theme mode (system/light/dark) and accent color are user-selectable and persisted.
+ * Usage: const t = useTheme(); use t.bg2 / t.ac etc. in inline styles; use useThemePrefs() for preferences.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -28,24 +28,24 @@ export interface Theme {
   red: string; redGhost: string;
   termBg: string; termTx: string; termAcc: string;
   glassBg: string; glassBrd: string; glassHi: string; glassVeil: string;
-  glassSolid: string; // 近不透明底色：Android 上 expo-blur 模糊很弱，用它替代毛玻璃保证可读性
+  glassSolid: string; // Nearly opaque background: expo-blur is weak on Android, so use this instead of glass to keep text readable.
   glassTint: 'light' | 'dark';
   shCard: ShadowStyle; shLift: ShadowStyle;
 }
 
-/** rgba 透明度辅助 */
+/** rgba opacity helper */
 export function hexA(hex: string, a: number): string {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 }
 
-// ── 点缀色（对齐设计稿 ACCENTS）──────────────────────────────────────────────
+// ── Accent colors (aligned with the design spec ACCENTS) ───────────────────────────────
 export interface AccentDef { label: string; fill: string; ac2: string; ink: string; txL: string; txD: string }
 export const ACCENTS = {
-  '清新绿': { label: '清新绿', fill: '#16b364', ac2: '#0f9a54', ink: '#ffffff', txL: '#0b8f4d', txD: '#46e08a' },
-  '天空蓝': { label: '天空蓝', fill: '#3d83f5', ac2: '#2f6fe0', ink: '#ffffff', txL: '#2767d6', txD: '#74a6ff' },
-  '葡萄紫': { label: '葡萄紫', fill: '#8b6cf0', ac2: '#7857e6', ink: '#ffffff', txL: '#6b46e0', txD: '#b39bff' },
-  '蜜橘橙': { label: '蜜橘橙', fill: '#f29a35', ac2: '#e0851c', ink: '#ffffff', txL: '#b06f12', txD: '#f3bf5f' },
+  'Fresh green': { label: 'Fresh green', fill: '#16b364', ac2: '#0f9a54', ink: '#ffffff', txL: '#0b8f4d', txD: '#46e08a' },
+  'Sky blue': { label: 'Sky blue', fill: '#3d83f5', ac2: '#2f6fe0', ink: '#ffffff', txL: '#2767d6', txD: '#74a6ff' },
+  'Grape purple': { label: 'Grape purple', fill: '#8b6cf0', ac2: '#7857e6', ink: '#ffffff', txL: '#6b46e0', txD: '#b39bff' },
+  'Tangerine orange': { label: 'Tangerine orange', fill: '#f29a35', ac2: '#e0851c', ink: '#ffffff', txL: '#b06f12', txD: '#f3bf5f' },
 } as const satisfies Record<string, AccentDef>;
 export type AccentKey = keyof typeof ACCENTS;
 export const ACCENT_KEYS = Object.keys(ACCENTS) as AccentKey[];
@@ -89,7 +89,7 @@ const darkBase = {
 };
 
 function makeTheme(dark: boolean, accentKey: AccentKey): Theme {
-  const a = ACCENTS[accentKey] ?? ACCENTS['清新绿'];
+  const a = ACCENTS[accentKey] ?? ACCENTS['Fresh green'];
   const accent = {
     ac: a.fill, ac2: a.ac2, acInk: a.ink,
     acTx: dark ? a.txD : a.txL,
@@ -99,8 +99,8 @@ function makeTheme(dark: boolean, accentKey: AccentKey): Theme {
   return dark ? { dark: true, ...darkBase, ...accent } : { dark: false, ...lightBase, ...accent };
 }
 
-export const lightTheme = makeTheme(false, '清新绿');
-export const darkTheme = makeTheme(true, '清新绿');
+export const lightTheme = makeTheme(false, 'Fresh green');
+export const darkTheme = makeTheme(true, 'Fresh green');
 
 export const radius = { card: 24, lg: 16, md: 13, sm: 11, pill: 99, full: 999 } as const;
 export const spacing = { xs: 4, sm: 8, md: 12, pad: 20, gap: 14, lg: 16, xl: 24, xxl: 32 } as const;
@@ -114,7 +114,7 @@ export interface ThemePrefs {
   setMode: (m: ThemeMode) => void;
   setAccent: (a: AccentKey) => void;
 }
-const PrefsContext = createContext<ThemePrefs>({ mode: 'system', accent: '清新绿', setMode: () => {}, setAccent: () => {} });
+const PrefsContext = createContext<ThemePrefs>({ mode: 'system', accent: 'Fresh green', setMode: () => {}, setAccent: () => {} });
 
 const STORE_MODE = 'mc.themeMode';
 const STORE_ACCENT = 'mc.accent';
@@ -122,7 +122,7 @@ const STORE_ACCENT = 'mc.accent';
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const sys = useColorScheme();
   const [mode, setModeState] = useState<ThemeMode>('system');
-  const [accent, setAccentState] = useState<AccentKey>('清新绿');
+  const [accent, setAccentState] = useState<AccentKey>('Fresh green');
 
   useEffect(() => {
     (async () => {
@@ -149,22 +149,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export const useTheme = () => useContext(ThemeContext);
 export const useThemePrefs = () => useContext(PrefsContext);
 
-// ── 任务状态 → 展示（对齐设计稿 STATUS：运行中 / 已完成 / 已失败）──
+// ── Task status → display (aligned with the design spec STATUS: running / done / failed) ──
 export type StatusTone = 'green' | 'muted' | 'red';
 export interface StatusInfo { label: string; tone: StatusTone; icon: string; dot: ColorValue; labelColor: ColorValue; running: boolean }
 
 export function statusInfo(status: string | undefined, t: Theme): StatusInfo {
   switch (status) {
     case 'pending':
-      return { label: '正在启动', tone: 'green', icon: 'spinner', dot: t.ac, labelColor: t.acTx, running: true };
+      return { label: 'Starting', tone: 'green', icon: 'spinner', dot: t.ac, labelColor: t.acTx, running: true };
     case 'processing':
-      return { label: '运行中', tone: 'green', icon: 'spinner', dot: t.ac, labelColor: t.acTx, running: true };
+      return { label: 'Running', tone: 'green', icon: 'spinner', dot: t.ac, labelColor: t.acTx, running: true };
     case 'error':
-      return { label: '已失败', tone: 'red', icon: 'alert', dot: t.red, labelColor: t.red, running: false };
+      return { label: 'Failed', tone: 'red', icon: 'alert', dot: t.red, labelColor: t.red, running: false };
     case 'finished':
-      return { label: '已完成', tone: 'muted', icon: 'checkCircle', dot: t.tx3, labelColor: t.tx3, running: false };
+      return { label: 'Completed', tone: 'muted', icon: 'checkCircle', dot: t.tx3, labelColor: t.tx3, running: false };
     default:
-      return { label: status ?? '未知', tone: 'muted', icon: 'dot', dot: t.tx3, labelColor: t.tx3, running: false };
+      return { label: status ?? 'Unknown', tone: 'muted', icon: 'dot', dot: t.tx3, labelColor: t.tx3, running: false };
   }
 }
 

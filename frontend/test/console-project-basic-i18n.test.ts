@@ -20,7 +20,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("项目基础组件使用 consoleProject i18n key", () => {
+test("Project base components use consoleProject i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -35,11 +35,11 @@ test("项目基础组件使用 consoleProject i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("项目基础组件提供中英文资源", () => {
-  assert.equal(cn.consoleProject.create.title, "创建项目");
+test("Project basic components provide Chinese and English resources", () => {
+  assert.equal(cn.consoleProject.create.title, en.consoleProject.create.title);
   assert.equal(en.consoleProject.create.title, "Create project");
-  assert.equal(cn.consoleProject.info.startAi, "启动 AI");
+  assert.equal(cn.consoleProject.info.startAi, en.consoleProject.info.startAi);
   assert.equal(en.consoleProject.info.startAi, "Start AI");
-  assert.equal(cn.consoleProject.delete.description, "确定要删除项目 \"{{name}}\" 吗？此操作不可撤销，项目内的所有数据都将被删除。");
+  assert.equal(cn.consoleProject.delete.description, en.consoleProject.delete.description);
   assert.equal(en.consoleProject.delete.description, "Delete project \"{{name}}\"? This action cannot be undone and all data in the project will be deleted.");
 });

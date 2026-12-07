@@ -18,7 +18,6 @@ const (
 	TeamUserContextKey = "team_user"
 )
 
-// GetUser 从上下文中获取用户信息
 func GetUser(ctx echo.Context) *domain.User {
 	user, ok := ctx.Get(UserContextKey).(*domain.User)
 	if !ok {
@@ -27,12 +26,10 @@ func GetUser(ctx echo.Context) *domain.User {
 	return user
 }
 
-// SetUser 设置用户信息到上下文
 func SetUser(ctx echo.Context, user *domain.User) {
 	ctx.Set(UserContextKey, user)
 }
 
-// GetTeamUser 从上下文中获取团队用户信息
 func GetTeamUser(ctx echo.Context) *domain.TeamUser {
 	user, ok := ctx.Get(TeamUserContextKey).(*domain.TeamUser)
 	if !ok {
@@ -41,12 +38,10 @@ func GetTeamUser(ctx echo.Context) *domain.TeamUser {
 	return user
 }
 
-// SetTeamUser 设置团队用户信息到上下文
 func SetTeamUser(ctx echo.Context, user *domain.TeamUser) {
 	ctx.Set(TeamUserContextKey, user)
 }
 
-// TeamAdminAuth 团队管理员权限中间件，必须在 TeamAuth 之后使用
 func TeamAdminAuth(isAdmin func(ctx context.Context, teamID, userID uuid.UUID) bool) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
@@ -64,14 +59,12 @@ func TeamAdminAuth(isAdmin func(ctx context.Context, teamID, userID uuid.UUID) b
 	}
 }
 
-// AuthMiddleware 认证中间件管理器
 type AuthMiddleware struct {
 	Session *session.Session
 	usecase domain.UserUsecase
 	logger  *slog.Logger
 }
 
-// NewAuthMiddleware 创建认证中间件管理器
 func NewAuthMiddleware(
 	sess *session.Session,
 	usecase domain.UserUsecase,
@@ -84,7 +77,6 @@ func NewAuthMiddleware(
 	}
 }
 
-// Auth 强制要求认证
 func (a *AuthMiddleware) Auth() echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
@@ -107,7 +99,6 @@ func (a *AuthMiddleware) Auth() echo.MiddlewareFunc {
 	}
 }
 
-// Check 检查用户是否已认证（不强制要求认证）
 func (a *AuthMiddleware) Check() echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
@@ -130,7 +121,6 @@ func (a *AuthMiddleware) Check() echo.MiddlewareFunc {
 	}
 }
 
-// TeamAuth 团队认证中间件
 func (a *AuthMiddleware) TeamAuth() echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
@@ -159,7 +149,6 @@ func (a *AuthMiddleware) TeamAuth() echo.MiddlewareFunc {
 	}
 }
 
-// TeamAuthCheck 团队认证中间件（不强制）
 func (a *AuthMiddleware) TeamAuthCheck() echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {

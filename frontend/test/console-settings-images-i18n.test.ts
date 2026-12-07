@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("设置镜像页面使用 consoleSettings i18n key", () => {
+test("Set the mirror page using consoleSettings i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleSettings\.images\./);
@@ -28,11 +28,11 @@ test("设置镜像页面使用 consoleSettings i18n key", () => {
   assert.match(sourceFiles.images, /t\("consoleSettings\.images\.title"\)/);
 });
 
-test("设置镜像页面提供中英文资源", () => {
-  assert.equal(cn.consoleSettings.images.title, "系统镜像");
+test("The mirror setting page provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleSettings.images.title, en.consoleSettings.images.title);
   assert.equal(en.consoleSettings.images.title, "System images");
-  assert.equal(cn.consoleSettings.images.add.title, "绑定系统镜像");
+  assert.equal(cn.consoleSettings.images.add.title, en.consoleSettings.images.add.title);
   assert.equal(en.consoleSettings.images.add.title, "Bind system image");
-  assert.equal(cn.consoleSettings.images.delete.description, "确定要移除镜像 \"{{name}}\" 吗？此操作不可撤销。");
+  assert.equal(cn.consoleSettings.images.delete.description, en.consoleSettings.images.delete.description);
   assert.equal(en.consoleSettings.images.delete.description, "Remove image \"{{name}}\"? This action cannot be undone.");
 });

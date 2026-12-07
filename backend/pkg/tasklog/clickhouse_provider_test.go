@@ -292,7 +292,6 @@ func TestClickHouseProviderQueryUserInputsBackwardCursor(t *testing.T) {
 	taskID := uuid.MustParse("11111111-1111-1111-1111-111111111111")
 	now := time.Unix(1_710_000_010, 0).UTC()
 	cursorTS := now.Add(2 * time.Second)
-	// limit=1 实际查 2 条探测 has_more
 	rows := sqlmock.NewRows([]string{"ts", "data", "turn_seq"}).
 		AddRow(now.Add(time.Second), `{"content":"eW8=","attachments":[]}`, uint32(3)).
 		AddRow(now, `{"content":"aGk=","attachments":[]}`, uint32(1))

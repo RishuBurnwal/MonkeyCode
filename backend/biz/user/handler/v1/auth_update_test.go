@@ -31,7 +31,7 @@ func TestUpdateUserRoute(t *testing.T) {
 
 	body := &strings.Builder{}
 	mw := multipart.NewWriter(body)
-	if err := mw.WriteField("name", "新昵称"); err != nil {
+	if err := mw.WriteField("name", "new nickname"); err != nil {
 		t.Fatal(err)
 	}
 	if err := mw.WriteField("avatar_url", "https://example.com/avatar.png"); err != nil {
@@ -62,7 +62,7 @@ func TestUpdateUserRoute(t *testing.T) {
 	if resp.Code != 0 {
 		t.Fatalf("code = %d", resp.Code)
 	}
-	if resp.Data.User == nil || resp.Data.User.Name != "新昵称" || resp.Data.User.AvatarURL != "https://example.com/avatar.png" {
+	if resp.Data.User == nil || resp.Data.User.Name != "new nickname" || resp.Data.User.AvatarURL != "https://example.com/avatar.png" {
 		t.Fatalf("data = %#v", resp.Data)
 	}
 }

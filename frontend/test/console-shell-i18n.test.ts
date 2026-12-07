@@ -18,7 +18,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("用户控制台外壳和基础导航使用 consoleShell i18n key", () => {
+test("User console shell and basic navigation use consoleShell i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
     assert.match(source, /consoleShell\./);
@@ -42,27 +42,27 @@ test("用户控制台外壳和基础导航使用 consoleShell i18n key", () => {
   assert.match(sourceFiles.communityDialog, /t\("consoleShell\.community\.dialogTitle"\)/);
 });
 
-test("用户控制台侧边栏社区入口仅在国内在线版展示", () => {
+test("The community entrance in the sidebar of the user console is only displayed in the domestic online version.", () => {
   assert.match(sourceFiles.userSidebar, /const isCnRegion = serverConfig\?\.region === "cn"/);
   assert.match(sourceFiles.userSidebar, /IS_ONLINE_EDITION && isCnRegion && \(/);
   assert.match(sourceFiles.userSidebar, /<NavCommunity/);
 });
 
-test("用户控制台外壳提供中英文资源", () => {
-  assert.equal(cn.consoleShell.breadcrumbs.dashboard, "仪表盘");
+test("The user console shell provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleShell.breadcrumbs.dashboard, en.consoleShell.breadcrumbs.dashboard);
   assert.equal(en.consoleShell.breadcrumbs.dashboard, "Dashboard");
-  assert.equal(cn.consoleShell.sidebar.brandSubtitle, "长亭百智云");
+  assert.equal(cn.consoleShell.sidebar.brandSubtitle, en.consoleShell.sidebar.brandSubtitle);
   assert.equal(en.consoleShell.sidebar.brandSubtitle, "Chaitin Baizhi Cloud");
   assert.equal(cn.consoleShell.sidebar.globalBrandSubtitle, "CyberServal");
   assert.equal(en.consoleShell.sidebar.globalBrandSubtitle, "CyberServal");
-  assert.equal(cn.consoleShell.sidebar.consultPurchase, "咨询采购");
+  assert.equal(cn.consoleShell.sidebar.consultPurchase, en.consoleShell.sidebar.consultPurchase);
   assert.equal(en.consoleShell.sidebar.consultPurchase, "Contact sales");
-  assert.equal(cn.consoleShell.sidebar.currentVersion, "当前版本");
+  assert.equal(cn.consoleShell.sidebar.currentVersion, en.consoleShell.sidebar.currentVersion);
   assert.equal(en.consoleShell.sidebar.currentVersion, "Current version");
-  assert.equal(cn.consoleShell.sidebar.update, "更新");
+  assert.equal(cn.consoleShell.sidebar.update, en.consoleShell.sidebar.update);
   assert.equal(en.consoleShell.sidebar.update, "Update");
-  assert.equal(cn.consoleShell.sidebar.settings, "配置");
+  assert.equal(cn.consoleShell.sidebar.settings, en.consoleShell.sidebar.settings);
   assert.equal(en.consoleShell.sidebar.settings, "Settings");
-  assert.equal(cn.consoleShell.community.dialogTitle, "扫码加入技术交流群");
+  assert.equal(cn.consoleShell.community.dialogTitle, en.consoleShell.community.dialogTitle);
   assert.equal(en.consoleShell.community.dialogTitle, "Scan to join the developer community");
 });

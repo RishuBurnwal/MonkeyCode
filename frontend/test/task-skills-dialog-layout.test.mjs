@@ -17,17 +17,17 @@ const skillSelector = readSource(
 function extractClassTokens(source, pattern) {
   const match = source.match(pattern);
 
-  assert.ok(match, `未找到布局元素：${pattern}`);
+  assert.ok(match, `Layout element not found: ${pattern}`);
   return new Set(match[1].split(/\s+/));
 }
 
 function assertHasClasses(classTokens, expectedClasses) {
   for (const expectedClass of expectedClasses) {
-    assert.ok(classTokens.has(expectedClass), `缺少布局类：${expectedClass}`);
+    assert.ok(classTokens.has(expectedClass), `Missing layout class: ${expectedClass}`);
   }
 }
 
-test("任务技能弹窗限制 Grid 子项宽度", () => {
+test("Task skill pop-up window limits grid sub-item width", () => {
   const dialogBodyClasses = extractClassTokens(
     updateDialog,
     /<div className="([^"]+)">\s*<TaskSkillPickerBody/,
@@ -37,7 +37,7 @@ test("任务技能弹窗限制 Grid 子项宽度", () => {
   assert.equal(dialogBodyClasses.has("overflow-hidden"), false);
 });
 
-test("任务技能标签栏在弹窗宽度内横向滚动", () => {
+test("The task skill label bar scrolls horizontally within the width of the pop-up window", () => {
   const pickerClasses = extractClassTokens(
     skillSelector,
     /<Tabs[\s\S]*?className=\{cn\("([^"]+)", className\)\}/,

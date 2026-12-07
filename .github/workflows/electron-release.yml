@@ -1,9 +1,4 @@
-# 打 tag（移动端用日期序号 v<YYMMDD><NN>，如 v26060901）后自动构建 Windows / macOS 桌面与 Android/iOS 客户端，并发布到 GitHub Release。
-# 桌面 electron-builder 需 semver，会把日期 tag 转成 20YY.MMDD.NN（如 2026.609.1）；移动端 versionName/Code 直接用 26060901。
-# 手动运行 workflow 仅上传 Actions Artifact，不创建 Release（便于试打）。
-# Android 为 Expo 客户端（mobile/）的 release APK，需在仓库 Secrets 配置签名密钥：
 #   ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD / ANDROID_STORE_PASSWORD
-# iOS 为 Expo 客户端（mobile/）的 release IPA（xcodebuild archive+export），需在 Secrets 配置：
 #   IOS_CERTIFICATE_BASE64 / IOS_CERTIFICATE_PASSWORD / IOS_PROVISIONING_PROFILE_BASE64 / IOS_TEAM_ID
 
 name: Client Release
@@ -14,7 +9,6 @@ on:
       - "v*"
   workflow_dispatch:
 
-# 仅写 contents 会把其余权限置为 none，会导致 download-artifact 找不到同 run 上传的产物
 permissions:
   contents: write
   actions: write
@@ -61,8 +55,6 @@ jobs:
         run: |
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             RAW="${GITHUB_REF_NAME#v}"
-            # electron-builder 要求严格 semver；移动端日期 tag v<YYMMDD><NN> → 20YY.MMDD.NN
-            # （如 v26060901 → 2026.609.1；各段 ≤65535 兼容 Windows 版本号，且随 tag 单调递增）
             if [[ "$RAW" =~ ^[0-9]{8}$ ]]; then
               V="20${RAW:0:2}.$((10#${RAW:2:4})).$((10#${RAW:6:2}))"
             elif [[ "$RAW" =~ ^[0-9]+\.[0-9]+$ ]]; then
@@ -75,13 +67,11 @@ jobs:
           fi
           node -e "const fs=require('fs');const p='package.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');" "$V"
 
-      # windows-latest 默认 run 用 pwsh；pnpm/electron-builder 在 Git Bash 下 cwd 更可靠
       - name: Install dependencies
         working-directory: desktop
         shell: bash
         run: pnpm install --frozen-lockfile
 
-      # 用 bash + pnpm exec，避免 pwsh 下子进程 cwd/退出码异常；ci-win.json 显式 directories.output
       - name: Build Windows (NSIS installer)
         working-directory: desktop
         shell: bash
@@ -92,7 +82,7 @@ jobs:
           test -f electron/main.cjs
           pnpm exec electron-builder --win nsis --x64 --publish never -c electron-builder.ci-win.json
           if [[ ! -d release ]]; then
-            echo "electron-builder 已结束但 ./release 不存在，当前目录："
+            echo "electron-builder finished but ./release does not exist; current directory:"
             ls -la
             exit 1
           fi
@@ -140,8 +130,6 @@ jobs:
         run: |
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             RAW="${GITHUB_REF_NAME#v}"
-            # electron-builder 要求严格 semver；移动端日期 tag v<YYMMDD><NN> → 20YY.MMDD.NN
-            # （如 v26060901 → 2026.609.1；各段 ≤65535 兼容 Windows 版本号，且随 tag 单调递增）
             if [[ "$RAW" =~ ^[0-9]{8}$ ]]; then
               V="20${RAW:0:2}.$((10#${RAW:2:4})).$((10#${RAW:6:2}))"
             elif [[ "$RAW" =~ ^[0-9]+\.[0-9]+$ ]]; then
@@ -158,7 +146,6 @@ jobs:
         working-directory: desktop
         run: pnpm install --frozen-lockfile
 
-      # 目标格式（dmg / zip）取自 package.json 的 build.mac.target
       - name: Build macOS (arm64 + x64)
         working-directory: desktop
         run: |
@@ -199,8 +186,6 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      # 缓存 Gradle 发行版 + 依赖 + 构建缓存（android/ 由 prebuild 生成、不在仓库里，
-      # 所以不用 setup-java 的 cache:gradle——它靠 hash 仓库里的 gradle 文件，这里 hash 不到）
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Set versions (from tag, e.g. v26060901)
@@ -209,12 +194,10 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            V="${GITHUB_REF_NAME#v}"            # 你打的 tag 形如 v<YYMMDD><2位序号>，自己保证唯一递增
+            V="${GITHUB_REF_NAME#v}"
           else
-            V="${{ github.run_number }}"        # 非 tag 的手动试打：用 run_number
+            V="${{ github.run_number }}"
           fi
-          # versionName 与 versionCode 都取 V → 装机版本可直接对应到 tag / CI run。
-          # versionCode 必须是整数且 < 2,100,000,000；YYMMDDNN（如 26060901）恒满足，每天最多 99 次。
           node -e "const fs=require('fs');const p='app.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.expo.version=String(process.argv[1]);j.expo.android=j.expo.android||{};j.expo.android.versionCode=Number(process.argv[1]);fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');" "$V"
 
       - name: Install mobile deps
@@ -237,8 +220,6 @@ jobs:
           KS="$RUNNER_TEMP/release.jks"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KS"
           chmod +x gradlew
-          # 用 AGP 注入签名（无需改 build.gradle）：release APK 直接用 keystore 签名。
-          # 只编真机 ABI（arm64 + armv7）：x86/x86_64 仅模拟器需要，少编一半 C++（新架构下这是大头）
           ./gradlew assembleRelease --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx4096m \
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             -Pandroid.injected.signing.store.file="$KS" \
@@ -259,22 +240,12 @@ jobs:
           path: mobile/release-apk/*.apk
           if-no-files-found: error
 
-  # iOS（Expo）：用 xcodebuild archive+export，复用与原 CI 相同的签名 Secrets：
   #   IOS_CERTIFICATE_BASE64 / IOS_CERTIFICATE_PASSWORD / IOS_PROVISIONING_PROFILE_BASE64 / IOS_TEAM_ID
-  # 证书的 bundleId 必须是 com.chaitin.baizhi.monkeycode；导出方式默认 app-store（上 TestFlight/商店），
-  # 想直接装真机改成 ad-hoc。
-  # 注意：不要设 RCT_USE_PREBUILT_RNCORE=1。它强制用预编译 React.framework（依赖 ReactNativeDependencies.framework），
-  # 与 app.json 的 ios.buildReactNativeFromSource=true 冲突 → ReactNativeDependencies.framework 没被嵌入 .app，
-  # 真机一启动就 dyld 崩溃（Library not loaded: @rpath/ReactNativeDependencies.framework/...）。
-  # 保持从源码编译（app.json 已配 buildReactNativeFromSource=true），是 RN 官方对该实验特性的建议，能正常过 TestFlight。
   mobile-ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      # 预编译 RN / ExpoModulesJSI 的 SwiftPM 依赖要求 swift-tools 6.2（Xcode 26）；runner 默认 Xcode 可能只有
-      # Swift 6.1，导致 "Build ExpoModulesJSI xcframework" 报 'using Swift tools version 6.2.0 but installed is 6.1.0'。
-      # 选最新 stable Xcode。若日志里 swift --version 仍是 6.1，说明该 runner 镜像没装 Xcode26，需换更新的 runs-on。
       - name: Select latest stable Xcode (need Swift 6.2 / Xcode 26)
         uses: maxim-lobanov/setup-xcode@v1
         with:
@@ -299,7 +270,6 @@ jobs:
           else
             V="${{ github.run_number }}"
           fi
-          # CFBundleShortVersionString(version) 与 CFBundleVersion(build) 都取 V → 可对应 tag / CI run。
           node -e "const fs=require('fs');const p='app.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.expo.version=String(process.argv[1]);j.expo.ios=j.expo.ios||{};j.expo.ios.buildNumber=String(process.argv[1]);fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');" "$V"
           echo "MOBILE_RELEASE_VERSION=$V" >> "$GITHUB_ENV"
 
@@ -366,7 +336,6 @@ jobs:
           PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print UUID" "$RUNNER_TEMP/profile.plist")
           PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print Name" "$RUNNER_TEMP/profile.plist")
           cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
-          # 取出导入证书的签名标识名（如 "Apple Distribution: …"），用于强制手动签名，避免回退到 "iOS Development"
           SIGNING_IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" | sed -n 's/.*"\(.*\)".*/\1/p' | head -1)
           : "${SIGNING_IDENTITY:?No code-signing identity found in imported certificate}"
           echo "IOS_KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
@@ -473,10 +442,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # iOS 上传 TestFlight（App Store Connect）。仅 tag 发布时跑（workflow_dispatch 试打不传，避免污染 TestFlight）。
-  # 不自动提审——上传后 build 进入 App Store Connect，TestFlight 即可内测；要上架就在网页「App Store」里选这个
-  # 已上传的 build 提交审核，无需重传 IPA。需配 Secrets：
-  #   APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID / APP_STORE_CONNECT_PRIVATE_KEY_BASE64（.p8 的 base64）
   ios-testflight:
     needs: [mobile-ios]
     if: startsWith(github.ref, 'refs/tags/v')
@@ -499,7 +464,6 @@ jobs:
           : "${ASC_KEY_ID:?Missing APP_STORE_CONNECT_KEY_ID}"
           : "${ASC_ISSUER_ID:?Missing APP_STORE_CONNECT_ISSUER_ID}"
           : "${ASC_PRIVATE_KEY_BASE64:?Missing APP_STORE_CONNECT_PRIVATE_KEY_BASE64}"
-          # altool 约定：API key(.p8) 须放在 ~/.appstoreconnect/private_keys 且命名 AuthKey_<KEY_ID>.p8
           KEY_DIR="$HOME/.appstoreconnect/private_keys"
           mkdir -p "$KEY_DIR"
           KEY_FILE="$KEY_DIR/AuthKey_${ASC_KEY_ID}.p8"
@@ -508,5 +472,4 @@ jobs:
           IPA="$(find ipa -name '*.ipa' | head -1)"
           test -n "$IPA"
           echo "Uploading $(basename "$IPA") to App Store Connect / TestFlight..."
-          # altool --upload-app 仍可用；若某天被移除可改用 xcrun iTMSTransporter / Transporter.app
           xcrun altool --upload-app -t ios -f "$IPA" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"

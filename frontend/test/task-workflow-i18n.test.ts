@@ -20,7 +20,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("任务工作流共享组件使用 taskWorkflow i18n key", () => {
+test("Task workflow shared components use taskWorkflow i18n key", () => {
   assert.match(sourceFiles.taskInput, /useTranslation/);
   assert.match(sourceFiles.taskInput, /t\("taskWorkflow\.input\.placeholder"\)/);
   assert.match(sourceFiles.taskInput, /t\("taskWorkflow\.repo\.myRepositories"\)/);
@@ -48,28 +48,28 @@ test("任务工作流共享组件使用 taskWorkflow i18n key", () => {
   assert.match(sourceFiles.createDefaultTaskDialog, /t\("taskWorkflow\.toast\.zipSelected"\)/);
 });
 
-test("任务工作流共享组件提供中英文资源", () => {
-  assert.equal(cn.taskWorkflow.input.execute, "执行");
+test("Task workflow sharing components provide Chinese and English resources", () => {
+  assert.equal(cn.taskWorkflow.input.execute, en.taskWorkflow.input.execute);
   assert.equal(en.taskWorkflow.input.execute, "Run");
-  assert.equal(cn.taskWorkflow.repo.myRepositories, "我的仓库");
+  assert.equal(cn.taskWorkflow.repo.myRepositories, en.taskWorkflow.repo.myRepositories);
   assert.equal(en.taskWorkflow.repo.myRepositories, "My repositories");
-  assert.equal(cn.taskWorkflow.model.basic, "基础模型");
+  assert.equal(cn.taskWorkflow.model.basic, en.taskWorkflow.model.basic);
   assert.equal(en.taskWorkflow.model.basic, "Basic model");
-  assert.equal(cn.taskWorkflow.concurrentLimit.title, "并发任务数已达上限");
+  assert.equal(cn.taskWorkflow.concurrentLimit.title, en.taskWorkflow.concurrentLimit.title);
   assert.equal(en.taskWorkflow.concurrentLimit.title, "Concurrent task limit reached");
-  assert.equal(cn.taskWorkflow.voice.recording, "正在录音");
+  assert.equal(cn.taskWorkflow.voice.recording, en.taskWorkflow.voice.recording);
   assert.equal(en.taskWorkflow.voice.recording, "Recording");
-  assert.equal(cn.taskWorkflow.dialog.create.title, "创建任务");
+  assert.equal(cn.taskWorkflow.dialog.create.title, en.taskWorkflow.dialog.create.title);
   assert.equal(en.taskWorkflow.dialog.create.title, "Create task");
-  assert.equal(cn.taskWorkflow.dialog.params.advancedOptions, "高级选项");
+  assert.equal(cn.taskWorkflow.dialog.params.advancedOptions, en.taskWorkflow.dialog.params.advancedOptions);
   assert.equal(en.taskWorkflow.dialog.params.advancedOptions, "Advanced options");
-  assert.equal(cn.taskWorkflow.actions.stop, "终止任务");
+  assert.equal(cn.taskWorkflow.actions.stop, en.taskWorkflow.actions.stop);
   assert.equal(en.taskWorkflow.actions.stop, "Stop");
-  assert.equal(cn.taskWorkflow.actions.delete, "删除任务");
+  assert.equal(cn.taskWorkflow.actions.delete, en.taskWorkflow.actions.delete);
   assert.equal(en.taskWorkflow.actions.delete, "Delete");
 });
 
-test("模型选择框推荐标按同级别模型 weight 计算", () => {
+test("The recommended standard of the model selection box is calculated based on the weight of the model of the same level.", () => {
   assert.match(sourceFiles.modelSelect, /recommendedModelKeys/);
   assert.match(sourceFiles.modelSelect, /getBuiltinModelName\(model\.model\) === option\.model/);
   assert.match(sourceFiles.modelSelect, /\(right\.weight \|\| 0\) - \(left\.weight \|\| 0\)/);

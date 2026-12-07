@@ -1,5 +1,4 @@
 /**
- * 描边图标集 —— 1:1 移植设计稿 icons.jsx 的 SVG path（默认 1.7px 描边，currentColor）。
  */
 import React from 'react';
 import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native';
@@ -81,14 +80,12 @@ export const Icons: Record<string, IconFn> = {
   phone: (p) => <Ic {...p}><Rect x={6.5} y={2.5} width={11} height={19} rx={3} /><Path d="M10.5 18h3" /></Ic>,
   douyin: (p) => <Ic {...p}><Path d="M13 3v10.5a3.5 3.5 0 1 1-3-3.46" /><Path d="M13 3c.5 2.5 2 4 4.5 4.3" /></Ic>,
   githubLine: (p) => <Ic {...p}><Path d="M9 19c-4 1.2-4-2.1-5.5-2.5M15 21v-3.2c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.2a11.6 11.6 0 0 0-6 0C6.3 1.3 5.3 1.6 5.3 1.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.9 8c0 4.6 2.7 5.7 5.5 6-.4.4-.5.9-.5 1.6V21" /></Ic>,
-  // 品牌标识（实心，currentColor）
-  // Google Material Icons: smartphone（Apache-2.0）。
+  // Google Material Icons: smartphone (Apache-2.0).
   phoneDevice: ({ size = 22, color = '#000', style }) => (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={style}>
       <Path d="M17 1.01 7 1C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99ZM17 19H7V5h10v14Z" />
     </Svg>
   ),
-  // 抖音与 TikTok 共用的标准实心音符轮廓；青/红偏移保留抖音品牌的双色效果。
   douyinBrand: ({ size = 22, style }) => (
     <Svg width={size} height={size} viewBox="-1 -1 26 26" style={style}>
       <Path transform="translate(-0.38 -0.22)" fill="#25F4EE" d={DOUYIN_MARK_PATH} />
@@ -96,7 +93,6 @@ export const Icons: Record<string, IconFn> = {
       <Path fill="#111111" d={DOUYIN_MARK_PATH} />
     </Svg>
   ),
-  // 支付宝标准品牌标识，品牌蓝 #1677FF。
   alipayBrand: ({ size = 22, style }) => (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="#1677FF" style={style}>
       <Path d="M19.695 15.07c3.426 1.158 4.203 1.22 4.203 1.22V3.846C23.898 1.722 22.193 0 20.088 0H3.915C1.808 0 .102 1.722.102 3.846v16.31C.102 22.28 1.808 24 3.915 24h16.173c2.105 0 3.81-1.722 3.81-3.845v-.157s-6.19-2.602-9.315-4.119c-2.096 2.602-4.8 4.181-7.607 4.181-4.75 0-6.361-4.19-4.112-6.949.49-.602 1.324-1.175 2.617-1.497 2.025-.502 5.247.313 8.266 1.317a16.796 16.796 0 0 0 1.341-3.302H5.781v-.952h4.799V6.975H4.77v-.953h5.81V3.591s0-.409.411-.409h2.347v2.84h5.744v.951h-5.744v1.704h4.69a19.453 19.453 0 0 1-1.986 5.06c1.424.52 2.702 1.011 3.654 1.333m-13.81-2.032c-.596.06-1.71.325-2.321.869-1.83 1.608-.735 4.55 2.968 4.55 2.151 0 4.301-1.388 5.99-3.61-2.403-1.182-4.438-2.028-6.637-1.809" />
@@ -108,7 +104,6 @@ export const Icons: Record<string, IconFn> = {
     </Svg>
   ),
   github: ({ size = 22, color = '#000', style }) => (
-    // GitHub Brand Toolkit 2026 Invertocat，替换已废弃的 2015–2025 版本。
     <Svg width={size} height={size} viewBox="0 0 98 96" fill={color} style={style}>
       <Path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252V91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 0 48.9043 0C21.8203 0 0 22.1074 0 49.1914C0 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008V83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z" />
     </Svg>
@@ -130,7 +125,6 @@ export const Icons: Record<string, IconFn> = {
   ),
 };
 
-/** provider/platform -> 图标 key */
 export function providerIcon(platform?: string): string {
   const p = (platform || '').toLowerCase();
   if (p === 'github') return 'github';
@@ -140,7 +134,6 @@ export function providerIcon(platform?: string): string {
   return 'git';
 }
 
-/** 从仓库 URL 推断 provider 图标 key（任务无 platform 字段时用） */
 export function providerIconForUrl(url?: string): string {
   const u = (url || '').toLowerCase();
   if (u.includes('gitlab')) return 'gitlab';
@@ -150,7 +143,6 @@ export function providerIconForUrl(url?: string): string {
   return 'git';
 }
 
-/** 旋转动画图标（用于 spinner / running 状态）。 */
 export function Spinner({ size = 16, color = '#000', sw = 2.2, style }: IconProps) {
   const rot = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {

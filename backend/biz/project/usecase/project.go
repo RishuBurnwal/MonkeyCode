@@ -29,10 +29,8 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/netguard"
 )
 
-// repoTokenCacheTTL 仓库 token 缓存过期时间
 const repoTokenCacheTTL = 3600 * time.Second
 
-// ProjectUsecase 项目业务逻辑层
 type ProjectUsecase struct {
 	repo            domain.ProjectRepo
 	gitidentityRepo domain.GitIdentityRepo
@@ -49,7 +47,6 @@ type ProjectUsecase struct {
 	guard           *netguard.Guard
 }
 
-// NewProjectUsecase 创建项目业务逻辑层实例
 func NewProjectUsecase(i *do.Injector) (domain.ProjectUsecase, error) {
 	cfg := do.MustInvoke[*config.Config](i)
 	logger := do.MustInvoke[*slog.Logger](i)
@@ -80,7 +77,6 @@ func NewProjectUsecase(i *do.Injector) (domain.ProjectUsecase, error) {
 	}, nil
 }
 
-// getGitlabClientByBaseURL 返回匹配的 GitLab 客户端
 func (u *ProjectUsecase) getGitlabClientByBaseURL(baseURL string) *gitlab.Gitlab {
 	baseURL = strings.TrimSuffix(baseURL, "/")
 	if u.glDomestic != nil && strings.TrimSuffix(u.cfg.GetGitlabBaseURL("domestic"), "/") == baseURL {
@@ -92,7 +88,6 @@ func (u *ProjectUsecase) getGitlabClientByBaseURL(baseURL string) *gitlab.Gitlab
 	return gitlab.NewGitlabForBaseURL(baseURL, u.logger)
 }
 
-// Get 获取项目
 func (u *ProjectUsecase) Get(ctx context.Context, uid, id uuid.UUID) (*domain.Project, error) {
 	p, err := u.repo.Get(ctx, uid, id)
 	if err != nil {
@@ -101,7 +96,6 @@ func (u *ProjectUsecase) Get(ctx context.Context, uid, id uuid.UUID) (*domain.Pr
 	return cvt.From(p, &domain.Project{}), nil
 }
 
-// List 列出用户的所有项目
 func (u *ProjectUsecase) List(ctx context.Context, uid uuid.UUID, cursor domain.CursorReq) (*domain.ListProjectResp, error) {
 	ps, cur, err := u.repo.List(ctx, uid, cursor)
 	if err != nil {
@@ -115,7 +109,6 @@ func (u *ProjectUsecase) List(ctx context.Context, uid uuid.UUID, cursor domain.
 	}, nil
 }
 
-// Create 创建项目
 func (u *ProjectUsecase) Create(ctx context.Context, uid uuid.UUID, req *domain.CreateProjectReq) (*domain.Project, error) {
 	p, err := u.repo.Create(ctx, uid, req)
 	if err != nil {
@@ -125,7 +118,6 @@ func (u *ProjectUsecase) Create(ctx context.Context, uid uuid.UUID, req *domain.
 	return cvt.From(p, &domain.Project{}), nil
 }
 
-// Update 更新项目
 func (u *ProjectUsecase) Update(ctx context.Context, user *domain.User, req *domain.UpdateProjectReq) (*domain.Project, error) {
 	p, err := u.repo.Update(ctx, user, req)
 	if err != nil {
@@ -134,12 +126,10 @@ func (u *ProjectUsecase) Update(ctx context.Context, user *domain.User, req *dom
 	return cvt.From(p, &domain.Project{}), nil
 }
 
-// Delete 删除项目
 func (u *ProjectUsecase) Delete(ctx context.Context, uid, id uuid.UUID) error {
 	return u.repo.Delete(ctx, uid, id)
 }
 
-// ListIssues 列出项目问题
 func (u *ProjectUsecase) ListIssues(ctx context.Context, uid uuid.UUID, req *domain.ListIssuesReq) (*domain.ListIssuesResp, error) {
 	issues, cur, err := u.repo.ListIssues(ctx, uid, req)
 	if err != nil {
@@ -153,7 +143,6 @@ func (u *ProjectUsecase) ListIssues(ctx context.Context, uid uuid.UUID, req *dom
 	}, nil
 }
 
-// CreateIssue 创建问题
 func (u *ProjectUsecase) CreateIssue(ctx context.Context, uid uuid.UUID, req *domain.CreateIssueReq) (*domain.ProjectIssue, error) {
 	issue, err := u.repo.CreateIssue(ctx, uid, req)
 	if err != nil {
@@ -162,7 +151,6 @@ func (u *ProjectUsecase) CreateIssue(ctx context.Context, uid uuid.UUID, req *do
 	return cvt.From(issue, &domain.ProjectIssue{}), nil
 }
 
-// UpdateIssue 更新问题
 func (u *ProjectUsecase) UpdateIssue(ctx context.Context, uid uuid.UUID, req *domain.UpdateIssueReq) (*domain.ProjectIssue, error) {
 	issue, err := u.repo.UpdateIssue(ctx, uid, req)
 	if err != nil {
@@ -171,12 +159,10 @@ func (u *ProjectUsecase) UpdateIssue(ctx context.Context, uid uuid.UUID, req *do
 	return cvt.From(issue, &domain.ProjectIssue{}), nil
 }
 
-// DeleteIssue 删除问题
 func (u *ProjectUsecase) DeleteIssue(ctx context.Context, uid uuid.UUID, req *domain.DeleteIssueReq) error {
 	return u.repo.DeleteIssue(ctx, uid, req)
 }
 
-// UpdateIssueDoc 更新问题文档
 func (u *ProjectUsecase) UpdateIssueDoc(ctx context.Context, req *domain.UpdateIssueDocReq) (*domain.ProjectIssue, error) {
 	issue, err := u.repo.UpdateIssueDoc(ctx, req)
 	if err != nil {
@@ -185,7 +171,6 @@ func (u *ProjectUsecase) UpdateIssueDoc(ctx context.Context, req *domain.UpdateI
 	return cvt.From(issue, &domain.ProjectIssue{}), nil
 }
 
-// ListCollaborators 列出项目协作者
 func (u *ProjectUsecase) ListCollaborators(ctx context.Context, uid uuid.UUID, req *domain.ListCollaboratorsReq) (*domain.ListCollaboratorsResp, error) {
 	collaborators, err := u.repo.ListCollaborators(ctx, uid, req)
 	if err != nil {
@@ -198,7 +183,6 @@ func (u *ProjectUsecase) ListCollaborators(ctx context.Context, uid uuid.UUID, r
 	}, nil
 }
 
-// ListIssueComments 列出问题评论
 func (u *ProjectUsecase) ListIssueComments(ctx context.Context, uid uuid.UUID, req *domain.ListIssueCommentsReq) (*domain.ListIssueCommentsResp, error) {
 	if req.Limit <= 0 {
 		req.Limit = 100
@@ -237,7 +221,6 @@ func (u *ProjectUsecase) ListIssueComments(ctx context.Context, uid uuid.UUID, r
 	}, nil
 }
 
-// CreateIssueComment 创建问题评论
 func (u *ProjectUsecase) CreateIssueComment(ctx context.Context, uid uuid.UUID, req *domain.CreateIssueCommentReq) (*domain.ProjectIssueComment, error) {
 	comment, err := u.repo.CreateIssueComment(ctx, uid, req)
 	if err != nil {
@@ -246,7 +229,6 @@ func (u *ProjectUsecase) CreateIssueComment(ctx context.Context, uid uuid.UUID, 
 	return cvt.From(comment, &domain.ProjectIssueComment{}), nil
 }
 
-// GetProjectIDByTask 根据 task_id 获取项目
 func (u *ProjectUsecase) GetProjectIDByTask(ctx context.Context, taskID string) (*domain.Project, error) {
 	p, err := u.repo.GetProjectIDByTask(ctx, taskID)
 	if err != nil {
@@ -255,7 +237,6 @@ func (u *ProjectUsecase) GetProjectIDByTask(ctx context.Context, taskID string) 
 	return cvt.From(p, &domain.Project{}), nil
 }
 
-// GetIssueByTaskID 根据 task_id 获取 issue
 func (u *ProjectUsecase) GetIssueByTaskID(ctx context.Context, taskID string) (*domain.ProjectIssue, error) {
 	issue, err := u.repo.GetIssueByTaskID(ctx, taskID)
 	if err != nil {
@@ -265,7 +246,6 @@ func (u *ProjectUsecase) GetIssueByTaskID(ctx context.Context, taskID string) (*
 	return cvt.From(issue, &domain.ProjectIssue{}), nil
 }
 
-// ClientContext 客户端上下文
 type ClientContext struct {
 	Owner         string
 	Repo          string
@@ -275,7 +255,6 @@ type ClientContext struct {
 	IsOAuth       bool
 }
 
-// getClient 获取平台客户端和上下文
 func (u *ProjectUsecase) getClient(ctx context.Context, p *db.Project) (domain.GitClienter, *ClientContext, error) {
 	gi := p.Edges.GitIdentity
 	if gi == nil {
@@ -361,7 +340,6 @@ func (u *ProjectUsecase) getClient(ctx context.Context, p *db.Project) (domain.G
 	}
 }
 
-// getRepoToken 获取平台 token
 func (u *ProjectUsecase) getRepoToken(p *db.Project) (string, error) {
 	gi := p.Edges.GitIdentity
 	if gi == nil {
@@ -370,7 +348,6 @@ func (u *ProjectUsecase) getRepoToken(p *db.Project) (string, error) {
 	return gi.AccessToken, nil
 }
 
-// GetProjectTree 获取项目仓库树
 func (u *ProjectUsecase) GetProjectTree(ctx context.Context, uid uuid.UUID, req *domain.GetProjectTreeReq) (domain.ProjectTree, error) {
 	p, err := u.repo.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -398,7 +375,6 @@ func (u *ProjectUsecase) GetProjectTree(ctx context.Context, uid uuid.UUID, req 
 	}), nil
 }
 
-// GetProjectBlob 获取项目文件内容
 func (u *ProjectUsecase) GetProjectBlob(ctx context.Context, uid uuid.UUID, req *domain.GetProjectBlobReq) (*domain.ProjectBlob, error) {
 	p, err := u.repo.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -424,7 +400,6 @@ func (u *ProjectUsecase) GetProjectBlob(ctx context.Context, uid uuid.UUID, req 
 	return &domain.ProjectBlob{Content: resp.Content, IsBinary: resp.IsBinary, Sha: resp.Sha, Size: resp.Size}, nil
 }
 
-// commitEntryToDomain 将平台 commit entry 转为 domain
 func commitEntryToDomain(sha, message, treeSha string, parentShas []string, author, committer *domain.CommitUserAdapter) *domain.ProjectCommitEntry {
 	entry := &domain.ProjectCommitEntry{
 		Commit: &domain.ProjectCommit{
@@ -443,7 +418,6 @@ func commitEntryToDomain(sha, message, treeSha string, parentShas []string, auth
 	return entry
 }
 
-// GetProjectLogs 获取项目仓库日志
 func (u *ProjectUsecase) GetProjectLogs(ctx context.Context, uid uuid.UUID, req *domain.GetProjectLogsReq) (*domain.ProjectLogs, error) {
 	p, err := u.repo.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -486,7 +460,6 @@ func logsToProjectLogs(resp *domain.GetGitLogsResp) *domain.ProjectLogs {
 	}
 }
 
-// GetProjectArchive 获取项目仓库压缩包
 func (u *ProjectUsecase) GetProjectArchive(ctx context.Context, uid uuid.UUID, req *domain.GetProjectArchiveReq) (*domain.GetProjectArchiveResp, error) {
 	p, err := u.repo.Get(ctx, uid, req.ID)
 	if err != nil {
@@ -511,12 +484,10 @@ func (u *ProjectUsecase) GetProjectArchive(ctx context.Context, uid uuid.UUID, r
 	return &domain.GetProjectArchiveResp{ContentLength: resp.ContentLength, ContentType: resp.ContentType, Reader: resp.Reader}, nil
 }
 
-// GetRepoToken 根据 platform 统一获取仓库 token
 func (u *ProjectUsecase) GetRepoToken(ctx context.Context, userID, projectID, gitIdentityID uuid.UUID, platform consts.GitPlatform) (string, error) {
 	if u.tokenProvider != nil {
 		return u.tokenProvider.GetToken(ctx, gitIdentityID)
 	}
-	// fallback: 直接读 DB
 	gi, err := u.gitidentityRepo.Get(ctx, gitIdentityID)
 	if err != nil {
 		if db.IsNotFound(err) {

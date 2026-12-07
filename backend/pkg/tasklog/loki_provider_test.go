@@ -40,8 +40,6 @@ func TestLokiProviderQueryTurnsInclusiveUnsupported(t *testing.T) {
 func TestLokiProviderQueryTurnsInclusiveWithoutCursorIsNoop(t *testing.T) {
 	provider := tasklog.NewLokiProvider(nil)
 
-	// 无 cursor 时 inclusive 是 no-op，不应被方向检查拒绝；
-	// nil client 下走到 ErrProviderUnavailable 即说明通过了方向检查。
 	_, err := provider.QueryTurns(context.Background(), uuid.New(), time.Now(), tasklog.QueryTurnsOpts{
 		Limit:     2,
 		Inclusive: true,

@@ -12,13 +12,11 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/middleware"
 )
 
-// GitBotHandler GitBot 处理器
 type GitBotHandler struct {
 	usecase domain.GitBotUsecase
 	logger  *slog.Logger
 }
 
-// NewGitBotHandler 创建 GitBot 处理器
 func NewGitBotHandler(i *do.Injector) (*GitBotHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	auth := do.MustInvoke[*middleware.AuthMiddleware](i)
@@ -41,17 +39,10 @@ func NewGitBotHandler(i *do.Injector) (*GitBotHandler, error) {
 	return h, nil
 }
 
-// List 获取用户的 GitBot 列表
 //
-//	@Summary		Git Bot 列表
-//	@Description	Git Bot 列表
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Success		200	{object}	web.Resp{data=domain.ListGitBotResp}	"成功"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		500	{object}	web.Resp								"服务器错误"
 //	@Router			/api/v1/users/git-bots [get]
 func (h *GitBotHandler) List(c *web.Context) error {
 	user := middleware.GetUser(c)
@@ -62,18 +53,10 @@ func (h *GitBotHandler) List(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// Create 创建 GitBot
 //
-//	@Summary		创建 Git Bot
-//	@Description	创建 Git Bot
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.CreateGitBotReq			true	"参数"
-//	@Success		200	{object}	web.Resp{data=domain.GitBot}	"成功"
-//	@Failure		401	{object}	web.Resp						"未授权"
-//	@Failure		500	{object}	web.Resp						"服务器错误"
 //	@Router			/api/v1/users/git-bots [post]
 func (h *GitBotHandler) Create(c *web.Context, req domain.CreateGitBotReq) error {
 	user := middleware.GetUser(c)
@@ -84,18 +67,10 @@ func (h *GitBotHandler) Create(c *web.Context, req domain.CreateGitBotReq) error
 	return c.Success(resp)
 }
 
-// Update 更新 GitBot
 //
-//	@Summary		更新 Git Bot
-//	@Description	更新 Git Bot
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.UpdateGitBotReq	true	"参数"
-//	@Success		200	{object}	web.Resp{}				"成功"
-//	@Failure		401	{object}	web.Resp				"未授权"
-//	@Failure		500	{object}	web.Resp				"服务器错误"
 //	@Router			/api/v1/users/git-bots [put]
 func (h *GitBotHandler) Update(c *web.Context, req domain.UpdateGitBotReq) error {
 	user := middleware.GetUser(c)
@@ -106,18 +81,11 @@ func (h *GitBotHandler) Update(c *web.Context, req domain.UpdateGitBotReq) error
 	return c.Success(resp)
 }
 
-// Delete 删除 GitBot
 //
-//	@Summary		删除 Git Bot
-//	@Description	删除 Git Bot
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
 //	@Param			id	path		string		true	"ID"
-//	@Success		200	{object}	web.Resp{}	"成功"
-//	@Failure		401	{object}	web.Resp	"未授权"
-//	@Failure		500	{object}	web.Resp	"服务器错误"
 //	@Router			/api/v1/users/git-bots/{id} [delete]
 func (h *GitBotHandler) Delete(c *web.Context, req domain.IDReq[uuid.UUID]) error {
 	user := middleware.GetUser(c)
@@ -127,18 +95,10 @@ func (h *GitBotHandler) Delete(c *web.Context, req domain.IDReq[uuid.UUID]) erro
 	return c.Success(nil)
 }
 
-// ListTask 获取 GitBot 任务列表
 //
-//	@Summary		Git Bot 任务列表
-//	@Description	Git Bot 任务列表，支持分页
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	query		domain.ListGitBotTaskReq					true	"分页参数，可选 id 指定 Git Bot"
-//	@Success		200	{object}	web.Resp{data=domain.ListGitBotTaskResp}	"成功"
-//	@Failure		401	{object}	web.Resp									"未授权"
-//	@Failure		500	{object}	web.Resp									"服务器错误"
 //	@Router			/api/v1/users/git-bots/tasks [get]
 func (h *GitBotHandler) ListTask(c *web.Context, req domain.ListGitBotTaskReq) error {
 	user := middleware.GetUser(c)
@@ -155,18 +115,10 @@ func (h *GitBotHandler) ListTask(c *web.Context, req domain.ListGitBotTaskReq) e
 	return c.Success(resp)
 }
 
-// ShareBot 共享 GitBot
 //
-//	@Summary		分享 Git Bot
-//	@Description	分享 Git Bot
-//	@Tags			【用户】Git Bot
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.ShareGitBotReq	true	"参数"
-//	@Success		200	{object}	web.Resp{}				"成功"
-//	@Failure		401	{object}	web.Resp				"未授权"
-//	@Failure		500	{object}	web.Resp				"服务器错误"
 //	@Router			/api/v1/users/git-bots/share [post]
 func (h *GitBotHandler) ShareBot(c *web.Context, req domain.ShareGitBotReq) error {
 	user := middleware.GetUser(c)

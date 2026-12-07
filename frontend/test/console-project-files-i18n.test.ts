@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("项目启动任务和文件树组件使用 consoleProject i18n key", () => {
+test("Project startup tasks and file tree components use the consoleProject i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -28,11 +28,11 @@ test("项目启动任务和文件树组件使用 consoleProject i18n key", () =>
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("项目启动任务和文件树组件提供中英文资源", () => {
-  assert.equal(cn.consoleProject.startTask.title, "启动 AI 任务");
+test("Project startup tasks and file tree components provide Chinese and English resources", () => {
+  assert.equal(cn.consoleProject.startTask.title, en.consoleProject.startTask.title);
   assert.equal(en.consoleProject.startTask.title, "Start AI task");
-  assert.equal(cn.consoleProject.startTask.advancedOptions, "高级选项");
+  assert.equal(cn.consoleProject.startTask.advancedOptions, en.consoleProject.startTask.advancedOptions);
   assert.equal(en.consoleProject.startTask.advancedOptions, "Advanced options");
-  assert.equal(cn.consoleProject.files.title, "项目文件");
+  assert.equal(cn.consoleProject.files.title, en.consoleProject.files.title);
   assert.equal(en.consoleProject.files.title, "Project files");
 });

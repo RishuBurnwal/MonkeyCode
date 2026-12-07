@@ -1,4 +1,4 @@
-import i18n from "@/i18n"
+import i18n from "i18next"
 
 export interface ParsedSkillMarkdown {
   name: string
@@ -16,7 +16,7 @@ export function normalizeSkillTags(value: unknown): string[] {
   const rawTags = Array.isArray(value)
     ? value
     : typeof value === "string"
-      ? value.split(/[,，;\n]/)
+      ? value.split(/[,;\n]/)
       : []
 
   const seen = new Set<string>()

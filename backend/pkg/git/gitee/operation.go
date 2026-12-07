@@ -17,7 +17,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// giteeAuthOpts 根据 isOAuth 返回认证相关的请求选项和 query 参数
 func giteeAuthOpts(token string, isOAuth bool, query map[string]string) []request.Opt {
 	if isOAuth {
 		query["access_token"] = token
@@ -26,7 +25,6 @@ func giteeAuthOpts(token string, isOAuth bool, query map[string]string) []reques
 	return []request.Opt{request.WithHeader(request.Header{"Authorization": "token " + token})}
 }
 
-// GetRepoDescription 获取仓库描述
 func (g *Gitee) GetRepoDescription(ctx context.Context, token, repoURL string, isOAuth bool) (string, error) {
 	owner, repo, err := parseGiteeRepoPath(repoURL)
 	if err != nil {
@@ -44,7 +42,6 @@ func (g *Gitee) GetRepoDescription(ctx context.Context, token, repoURL string, i
 	return repoInfo.Description, nil
 }
 
-// GetRepoTree 获取仓库文件树
 func (g *Gitee) GetRepoTree(ctx context.Context, token, owner, repo, ref, treePath string, recursive, isOAuth bool) (*GetRepoTreeResp, error) {
 	if ref == "" {
 		ref = "master"
@@ -111,7 +108,6 @@ func (g *Gitee) GetRepoTree(ctx context.Context, token, owner, repo, ref, treePa
 	}, nil
 }
 
-// GetBlob 获取单文件内容
 func (g *Gitee) GetBlob(ctx context.Context, token, owner, repo, ref, path string, isOAuth bool) (*GetBlobResp, error) {
 	client := g.newRequestClientForToken(token)
 	parts := strings.Split(strings.Trim(path, "/"), "/")
@@ -157,7 +153,6 @@ func (g *Gitee) GetBlob(ctx context.Context, token, owner, repo, ref, path strin
 	}, nil
 }
 
-// GetGitLogs 获取提交历史
 func (g *Gitee) GetGitLogs(ctx context.Context, token, owner, repo, ref, path string, limit, offset int, isOAuth bool) (*GetGitLogsResp, error) {
 	client := g.newRequestClientForToken(token)
 	if limit <= 0 {
@@ -250,7 +245,6 @@ func (g *Gitee) GetGitLogs(ctx context.Context, token, owner, repo, ref, path st
 	}, nil
 }
 
-// GetRepoArchive 获取仓库压缩包
 func (g *Gitee) GetRepoArchive(ctx context.Context, token, owner, repo, ref string, isOAuth bool) (*GetRepoArchiveResp, error) {
 	if ref == "" {
 		ref = "master"
@@ -284,7 +278,6 @@ func (g *Gitee) GetRepoArchive(ctx context.Context, token, owner, repo, ref stri
 	}, nil
 }
 
-// ListBranches 获取 Gitee 仓库分支列表
 func ListBranches(ctx context.Context, token, owner, repo string, page, perPage int, isOAuth bool) ([]*BranchInfo, error) {
 	client := &http.Client{Timeout: 30 * time.Second}
 	apiURL := fmt.Sprintf("https://gitee.com/api/v5/repos/%s/%s/branches?page=%d&per_page=%d",
@@ -372,14 +365,10 @@ func isBinaryContent(content []byte) bool {
 	return bytes.Contains(check, []byte{0})
 }
 
-// UserInfo 实现 GitPlatformClient 接口
 func (g *Gitee) UserInfo(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	return g.GetUserInfoByPAT(ctx, token)
 }
 
-// Repositories 实现 GitPlatformClient 接口。
-// opts.Page>0 时做服务端分页：拉全量后按 keyword 过滤再切片（与 GitHub 行为一致）；
-// opts.Page==0 时返回全量，PageInfo 为 nil。
 func (g *Gitee) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
 	all, err := g.listAllRepositories(opts.Token)
 	if err != nil {
@@ -391,20 +380,16 @@ func (g *Gitee) Repositories(ctx context.Context, opts *domain.RepositoryOptions
 	return &domain.RepositoryPage{Repositories: all}, nil
 }
 
-// listAllRepositories 循环翻页拉取全部仓库。
-// 修复此前只取第 1 页（per_page=100）导致仓库数 >100 时被静默截断的问题。
 func (g *Gitee) listAllRepositories(token string) ([]domain.AuthRepository, error) {
 	return collectAllRepos(func(page, perPage int) ([]*Repository, error) {
 		return g.ListUserReposByToken(g.baseURL, token, page, perPage)
 	})
 }
 
-// collectAllRepos 循环翻页累积全部仓库，直到某页不足 perPage 或触达安全上限。
-// 抽成纯函数（fetchPage 可注入）以便单测翻页/截断/上限逻辑。
 func collectAllRepos(fetchPage func(page, perPage int) ([]*Repository, error)) ([]domain.AuthRepository, error) {
 	const perPage = 100
 	var all []domain.AuthRepository
-	for page := 1; page <= 50; page++ { // 安全上限 50 页 = 5000 个仓库
+	for page := 1; page <= 50; page++ {
 		repos, err := fetchPage(page, perPage)
 		if err != nil {
 			return nil, err
@@ -419,7 +404,6 @@ func collectAllRepos(fetchPage func(page, perPage int) ([]*Repository, error)) (
 	return all, nil
 }
 
-// Tree 实现 GitPlatformClient 接口
 func (g *Gitee) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	resp, err := g.GetRepoTree(ctx, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Recursive, opts.IsOAuth)
 	if err != nil {
@@ -432,7 +416,6 @@ func (g *Gitee) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.Get
 	return &domain.GetRepoTreeResp{Entries: entries, SHA: resp.SHA}, nil
 }
 
-// Blob 实现 GitPlatformClient 接口
 func (g *Gitee) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	resp, err := g.GetBlob(ctx, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.IsOAuth)
 	if err != nil {
@@ -441,7 +424,6 @@ func (g *Gitee) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.Get
 	return &domain.GetBlobResp{Content: resp.Content, IsBinary: resp.IsBinary, Sha: resp.Sha, Size: resp.Size}, nil
 }
 
-// Logs 实现 GitPlatformClient 接口
 func (g *Gitee) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
 	resp, err := g.GetGitLogs(ctx, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.Path, opts.Limit, opts.Offset, opts.IsOAuth)
 	if err != nil {
@@ -463,7 +445,6 @@ func (g *Gitee) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.Get
 	return &domain.GetGitLogsResp{Count: resp.Count, Entries: entries}, nil
 }
 
-// Archive 实现 GitPlatformClient 接口
 func (g *Gitee) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	resp, err := g.GetRepoArchive(ctx, opts.Token, opts.Owner, opts.Repo, opts.Ref, opts.IsOAuth)
 	if err != nil {
@@ -472,7 +453,6 @@ func (g *Gitee) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*doma
 	return &domain.GetRepoArchiveResp{ContentLength: resp.ContentLength, ContentType: resp.ContentType, Reader: resp.Reader}, nil
 }
 
-// Branches 实现 GitPlatformClient 接口
 func (g *Gitee) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
 	resp, err := ListBranches(ctx, opts.Token, opts.Owner, opts.Repo, opts.Page, opts.PerPage, opts.IsOAuth)
 	if err != nil {
@@ -485,7 +465,6 @@ func (g *Gitee) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*
 	return result, nil
 }
 
-// DeleteWebhook 实现 GitPlatformClient 接口
 func (g *Gitee) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	owner, repo, err := parseGiteeRepoPath(opts.RepoURL)
 	if err != nil {
@@ -494,7 +473,6 @@ func (g *Gitee) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) 
 
 	client := &http.Client{Timeout: 30 * time.Second}
 
-	// 分页查找匹配的 webhook
 	for page := 1; ; page++ {
 		apiURL := fmt.Sprintf("https://gitee.com/api/v5/repos/%s/%s/hooks?page=%d&per_page=100",
 			url.PathEscape(owner), url.PathEscape(repo), page)
@@ -557,7 +535,6 @@ func (g *Gitee) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) 
 	return nil
 }
 
-// CreateWebhook 实现 GitPlatformClient 接口
 func (g *Gitee) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	owner, repo, err := parseGiteeRepoPath(opts.RepoURL)
 	if err != nil {

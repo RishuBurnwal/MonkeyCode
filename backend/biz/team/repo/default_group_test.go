@@ -55,7 +55,7 @@ func TestTeamImageCreateKeepsExplicitGroup(t *testing.T) {
 	teamID := createTeamRepoTestTeam(t, client)
 	userID := createTeamRepoTestUser(t, client)
 	defaultGroup := createTeamRepoDefaultGroup(t, client, teamID)
-	customGroup := createTeamRepoGroup(t, client, teamID, "自定义分组")
+	customGroup := createTeamRepoGroup(t, client, teamID, "Custom grouping")
 	repo := &teamImageRepo{
 		db:     client,
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
@@ -116,7 +116,7 @@ func TestTeamModelCreateKeepsExplicitGroup(t *testing.T) {
 	teamID := createTeamRepoTestTeam(t, client)
 	userID := createTeamRepoTestUser(t, client)
 	defaultGroup := createTeamRepoDefaultGroup(t, client, teamID)
-	customGroup := createTeamRepoGroup(t, client, teamID, "模型分组")
+	customGroup := createTeamRepoGroup(t, client, teamID, "Model grouping")
 	repo := &teamModelRepo{
 		db:     client,
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),

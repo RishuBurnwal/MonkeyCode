@@ -29,7 +29,6 @@ type ObjectStore interface {
 	PresignGet(ctx context.Context, key string, expires time.Duration) (string, error)
 	// PutFile writes a zip artifact under {prefix}/{basename(filename)}. Used
 	// by the team-admin bare-repo upload flow (biz/team/usecase) so a single
-	// abstraction owns all skill/plugin OSS writes,无 oss SDK 直接耦合。
 	PutFile(ctx context.Context, prefix, filename string, body io.Reader) error
 }
 
@@ -49,7 +48,6 @@ type ResolverInterface interface {
 	// Scoped variants for the three-tier picker / dispatch path. Apply
 	// ScopeFilter at the SQL layer and name-based override (user > team >
 	// global) at the projection step. Enabled=false rows are excluded
-	// (dispatch should never carry disabled skills/plugins,即使 force_delivery)。
 	SkillRefsScoped(ctx context.Context, sel SkillSelection) ([]SkillRef, error)
 	PluginRefsScoped(ctx context.Context, sel SkillSelection) ([]PluginRef, error)
 }

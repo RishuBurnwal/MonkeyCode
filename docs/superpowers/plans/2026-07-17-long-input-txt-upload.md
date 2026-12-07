@@ -1,95 +1,70 @@
-# 对话超长文本转 TXT 附件 Implementation Plan
+# Convert long conversation text to TXT attachment Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 在任务详情对话输入框中检测超过 10000 字的文本，经用户确认后将完整内容上传为 TXT 附件，并保留补充说明后发送的现有规则。
+**Goal:** Detect text exceeding 10,000 words in the task details dialog input box, upload the complete content as a TXT attachment after user confirmation, and retain the existing rules sent after supplementary explanations.**Architecture:** `task-long-content.ts` provides independently testable out-of-bounds judgment, time naming and UTF-8 file creation functions, `task-long-content-dialog.tsx` is responsible for the confirmation interface, and `chat-inputbox.tsx` only arranges pending prompts, cancel suppression, asynchronous upload and attachment status. The upload continues by calling `uploadTaskFile()`, and the backend interface and non-empty text validation remain as they are.
 
-**Architecture:** `task-long-content.ts` 提供可独立测试的越界判断、时间命名和 UTF-8 文件创建函数，`task-long-content-dialog.tsx` 负责确认界面，`chat-inputbox.tsx` 只编排待提示、取消抑制、异步上传和附件状态。上传继续调用 `uploadTaskFile()`，后端接口和非空文本校验保持现状。
+**Tech Stack:** React 19, TypeScript 5.9, Tailwind CSS 4, i18next, Node.js Test Runner, Vite 7
 
-**Tech Stack:** React 19、TypeScript 5.9、Tailwind CSS 4、i18next、Node.js Test Runner、Vite 7
+## Global Constraints- The first issue only covers the task details dialog input box `TaskChatInputBox`.
+- The upper limit of characters remains `MAX_TASK_CONTENT_LENGTH = 10000`, and the length calculation follows JavaScript `string.length`.
+- TXT file names are fixed to use `long-input-YYYYMMDD-HHmmss.txt` UTC time format.
+- TXT MIME type uses `text/plain;charset=utf-8`.
+- The user needs to add non-empty description text before sending, and the front-end and back-end message verification remains as it is.
+- Continue to use up to 3 attachments and 2MB per file limit.
+- Keep the input content intact when canceling, uploading fails, attachment is full and file is too large.
+- Record the prompt status during task execution, and use the latest complete text pop-up window after returning to idle time.- Maintain existing file selection, file pasting, drag-and-drop upload, artboard attachment, queue sending, and draft resume behaviors.
+- New interface copy must provide both Simplified Chinese and English resources.
+- Each functional task follows TDD and uses independent Chinese submission.---
 
-## Global Constraints
-
-- 首期仅覆盖任务详情对话输入框 `TaskChatInputBox`。
-- 字符上限保持 `MAX_TASK_CONTENT_LENGTH = 10000`，长度计算沿用 JavaScript `string.length`。
-- TXT 文件名固定使用 `long-input-YYYYMMDD-HHmmss.txt` UTC 时间格式。
-- TXT MIME 类型使用 `text/plain;charset=utf-8`。
-- 用户需要补充非空说明文字后才能发送，前后端消息校验保持现状。
-- 继续使用最多 3 个附件和单文件 2MB 限制。
-- 取消、上传失败、附件已满和文件过大时完整保留输入内容。
-- 任务执行期间记录待提示状态，恢复空闲后使用最新完整文本弹窗。
-- 保持现有文件选择、文件粘贴、拖拽上传、画板附件、队列发送和草稿恢复行为。
-- 新增界面文案必须同时提供简体中文和英文资源。
-- 每个功能任务遵循 TDD，并使用独立中文提交。
-
----
-
-### Task 1: 超长文本纯函数
+### Task 1: Very long text pure function
 
 **Files:**
 - Create: `frontend/src/components/console/task/task-long-content.ts`
 - Create: `frontend/test/task-long-content.test.ts`
 
 **Interfaces:**
-- Consumes: `previousLength: number`、`nextLength: number`、`maxLength: number`、`Date`、完整文本和目标文件名。
-- Produces: `hasCrossedTaskContentLimit(previousLength, nextLength, maxLength): boolean`。
-- Produces: `createLongContentFileName(date: Date): string`。
-- Produces: `createLongContentTextFile(content: string, filename: string, lastModified?: number): File`。
+- Consumes: `previousLength: number`, `nextLength: number`, `maxLength: number`, `Date`, complete text and target file name.
+- Produces: `hasCrossedTaskContentLimit(previousLength, nextLength, maxLength): boolean`.
+- Produces: `createLongContentFileName(date: Date): string`.
+- Produces: `createLongContentTextFile(content: string, filename: string, lastModified?: number): File`.
 
-- [ ] **Step 1: 编写失败的纯函数测试**
+- [ ] **Step 1: Write a failing pure function test**
 
-创建 `frontend/test/task-long-content.test.ts`：
-
-```ts
+Create `frontend/test/task-long-content.test.ts`:```ts
 import assert from "node:assert/strict"
-import test from "node:test"
-
-import {
+import test from "node:test"import {
   createLongContentFileName,
   createLongContentTextFile,
   hasCrossedTaskContentLimit,
 } from "../src/components/console/task/task-long-content.ts"
 
-test("仅在内容首次跨越字符上限时触发", () => {
+test("Only triggered when the content crosses the upper character limit for the first time", () => {
   assert.equal(hasCrossedTaskContentLimit(9999, 10000, 10000), false)
   assert.equal(hasCrossedTaskContentLimit(10000, 10001, 10000), true)
   assert.equal(hasCrossedTaskContentLimit(10001, 10002, 10000), false)
   assert.equal(hasCrossedTaskContentLimit(10001, 10000, 10000), false)
 })
 
-test("使用 UTC 时间生成稳定的 TXT 文件名", () => {
+test("Generate stable TXT file name using UTC time", () => {
   const date = new Date("2026-07-17T15:30:45.123Z")
   assert.equal(createLongContentFileName(date), "long-input-20260717-153045.txt")
-})
-
-test("创建保留中文 Emoji 和换行的 UTF-8 TXT 文件", async () => {
-  const content = "需求说明\n你好，MonkeyCode。\nEmoji: 🚀"
-  const file = createLongContentTextFile(content, "long-input-20260717-153045.txt", 123)
-
-  assert.equal(file.name, "long-input-20260717-153045.txt")
+})test("Create a UTF-8 TXT file that preserves Chinese Emoji and line breaks", async () => {
+  const content = "Requirement description\nHello, MonkeyCode.\nEmoji: 🚀"
+  const file = createLongContentTextFile(content, "long-input-20260717-153045.txt", 123) assert.equal(file.name, "long-input-20260717-153045.txt")
   assert.equal(file.type, "text/plain;charset=utf-8")
   assert.equal(file.lastModified, 123)
   assert.equal(await file.text(), content)
   assert.equal(file.size, new TextEncoder().encode(content).byteLength)
 })
-```
+```- [ ] **Step 2: Run the test and confirm failure**
 
-- [ ] **Step 2: 运行测试并确认失败**
-
-Run:
-
-```bash
+Run:```bash
 cd frontend
 tsx --test test/task-long-content.test.ts
-```
+```Expected: FAIL, indicating that `task-long-content.ts` cannot be parsed.
 
-Expected: FAIL，提示无法解析 `task-long-content.ts`。
-
-- [ ] **Step 3: 实现最小纯函数模块**
-
-创建 `frontend/src/components/console/task/task-long-content.ts`：
-
-```ts
+- [ ] **Step 3: Implement the minimal pure function module**Create `frontend/src/components/console/task/task-long-content.ts`:```ts
 export const hasCrossedTaskContentLimit = (
   previousLength: number,
   nextLength: number,
@@ -111,52 +86,30 @@ export const createLongContentTextFile = (
   type: "text/plain;charset=utf-8",
   lastModified,
 })
-```
+```- [ ] **Step 4: Run the special test and confirm it passes**
 
-- [ ] **Step 4: 运行专项测试并确认通过**
-
-Run:
-
-```bash
+Run:```bash
 cd frontend
 tsx --test test/task-long-content.test.ts
-```
+```Expected: PASS in all 3 tests.- [ ] **Step 5: Check and submit pure functions**
 
-Expected: 3 项测试全部 PASS。
-
-- [ ] **Step 5: 检查并提交纯函数**
-
-Run:
-
-```bash
+Run:```bash
 git diff --check
 git add frontend/src/components/console/task/task-long-content.ts frontend/test/task-long-content.test.ts
-git commit -m "增加超长文本文件转换工具"
-```
+git commit -m "Add ultra-long text file conversion tool"
+```Expected: Submissions contain only pure functions and real file content tests.
 
-Expected: 提交仅包含纯函数与真实文件内容测试。
-
----
-
-### Task 2: 转换确认弹窗与本地化
-
-**Files:**
+---### Task 2: Conversion confirmation pop-up window and localization**Files:**
 - Create: `frontend/src/components/console/task/task-long-content-dialog.tsx`
 - Create: `frontend/test/task-long-content-dialog.test.ts`
 - Modify: `frontend/src/i18n/resources/cn.ts:4040-4084`
 - Modify: `frontend/src/i18n/resources/en.ts:4040-4084`
-- Modify: `frontend/test/task-detail-i18n.test.ts:27-83`
+- Modify: `frontend/test/task-detail-i18n.test.ts:27-83`**Interfaces:**
+- Consumes: `open: boolean`, `characterCount: number`, `filename: string`, `converting: boolean`, `onOpenChange(open: boolean): void`, `onConfirm(): void | Promise<void>`.
+- Produces: `TaskLongContentDialog`, remains open during upload and locks all operations.
+- Produces: `taskDetail.chat.longContent.*` Chinese and English resources.
 
-**Interfaces:**
-- Consumes: `open: boolean`、`characterCount: number`、`filename: string`、`converting: boolean`、`onOpenChange(open: boolean): void`、`onConfirm(): void | Promise<void>`。
-- Produces: `TaskLongContentDialog`，上传期间保持打开并锁定所有操作。
-- Produces: `taskDetail.chat.longContent.*` 中英文资源。
-
-- [ ] **Step 1: 编写失败的弹窗与 i18n 契约测试**
-
-创建 `frontend/test/task-long-content-dialog.test.ts`：
-
-```ts
+- [ ] **Step 1: Write failed pop-up window and i18n contract test**Create `frontend/test/task-long-content-dialog.test.ts`:```ts
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
@@ -167,9 +120,7 @@ import en from "../src/i18n/resources/en.ts"
 const source = readFileSync(
   new URL("../src/components/console/task/task-long-content-dialog.tsx", import.meta.url),
   "utf8",
-)
-
-test("转换弹窗展示文件信息并在上传期间锁定操作", () => {
+)test("Convert pop-up window to display file information and lock operation during upload", () => {
   assert.match(source, /export function TaskLongContentDialog/)
   assert.match(source, /characterCount/)
   assert.match(source, /filename/)
@@ -177,59 +128,36 @@ test("转换弹窗展示文件信息并在上传期间锁定操作", () => {
   assert.match(source, /disabled=\{converting\}/)
   assert.match(source, /if \(converting\) return/)
   assert.match(source, /void onConfirm\(\)/)
-})
-
-test("转换弹窗提供中英文资源", () => {
-  assert.equal(cn.taskDetail.chat.longContent.title, "内容超出长度限制")
-  assert.equal(cn.taskDetail.chat.longContent.convert, "转为 TXT 附件")
-  assert.equal(cn.taskDetail.chat.longContent.converting, "正在转换并上传...")
-  assert.equal(cn.taskDetail.chat.longContent.addDescription, "TXT 附件已生成，请补充说明后发送")
+})test("Convert the pop-up window to provide Chinese and English resources", () => {
+  assert.equal(cn.taskDetail.chat.longContent.title, "Content exceeds length limit")
+  assert.equal(cn.taskDetail.chat.longContent.convert, "Convert to TXT attachment")
+  assert.equal(cn.taskDetail.chat.longContent.converting, "Converting and uploading...")assert.equal(cn.taskDetail.chat.longContent.addDescription, "TXT attachment has been generated, please add explanation before sending")
   assert.equal(en.taskDetail.chat.longContent.title, "Content exceeds the length limit")
   assert.equal(en.taskDetail.chat.longContent.convert, "Convert to TXT attachment")
   assert.equal(en.taskDetail.chat.longContent.converting, "Converting and uploading...")
   assert.equal(en.taskDetail.chat.longContent.addDescription, "TXT attachment created. Add a message before sending.")
 })
-```
-
-在 `frontend/test/task-detail-i18n.test.ts` 的资源测试中增加：
-
-```ts
-assert.equal(cn.taskDetail.chat.longContent.manualConvert, "转为 TXT")
+```Added in resource test of `frontend/test/task-detail-i18n.test.ts`:```ts
+assert.equal(cn.taskDetail.chat.longContent.manualConvert, "Convert to TXT")
 assert.equal(en.taskDetail.chat.longContent.manualConvert, "Convert to TXT")
-```
-
-- [ ] **Step 2: 运行测试并确认失败**
-
-Run:
-
-```bash
+```- [ ] **Step 2: Run the test and confirm failure**Run:```bash
 cd frontend
 tsx --test test/task-long-content-dialog.test.ts test/task-detail-i18n.test.ts
-```
+```Expected: FAIL, prompting that the pop-up module or `longContent` resource is missing.
 
-Expected: FAIL，提示弹窗模块或 `longContent` 资源缺失。
-
-- [ ] **Step 3: 增加中英文资源**
-
-在 `cn.ts` 的 `taskDetail.chat` 中增加：
-
-```ts
+- [ ] **Step 3: Add Chinese and English resources**Added in `taskDetail.chat` of `cn.ts`:```ts
 longContent: {
-  title: "内容超出长度限制",
-  description: "当前内容共 {{count}} 字，可转为 TXT 附件后继续补充说明。",
-  filename: "文件名：{{filename}}",
-  fileLimit: "单个附件最大 {{size}}",
-  convert: "转为 TXT 附件",
-  manualConvert: "转为 TXT",
-  converting: "正在转换并上传...",
-  convertFailed: "TXT 附件生成失败，请重试",
-  addDescription: "TXT 附件已生成，请补充说明后发送",
+  title: "Content exceeds length limit",
+  description: "The current content contains a total of {{count}} words, which can be converted into a TXT attachment and continued with additional explanations.",
+  filename: "File name: {{filename}}",
+  fileLimit: "The maximum size of a single attachment is {{size}}",
+  convert: "Convert to TXT attachment",
+  manualConvert: "Convert to TXT",
+  converting: "Converting and uploading...",
+  convertFailed: "TXT attachment generation failed, please try again",
+  addDescription: "The TXT attachment has been generated, please add a description before sending",
 },
-```
-
-在 `en.ts` 的 `taskDetail.chat` 中增加：
-
-```ts
+```Added in `taskDetail.chat` of `en.ts`:```ts
 longContent: {
   title: "Content exceeds the length limit",
   description: "This content contains {{count}} characters. Convert it to a TXT attachment, then add a message.",
@@ -237,17 +165,9 @@ longContent: {
   fileLimit: "Maximum attachment size: {{size}}",
   convert: "Convert to TXT attachment",
   manualConvert: "Convert to TXT",
-  converting: "Converting and uploading...",
-  convertFailed: "Failed to create the TXT attachment. Please retry.",
-  addDescription: "TXT attachment created. Add a message before sending.",
+  converting: "Converting and uploading...",convertFailed: "Failed to create the TXT attachment. Please retry.", addDescription: "TXT attachment created. Add a message before sending.",
 },
-```
-
-- [ ] **Step 4: 实现确认弹窗**
-
-创建 `frontend/src/components/console/task/task-long-content-dialog.tsx`：
-
-```tsx
+```- [ ] **Step 4: Implement confirmation pop-up window**Create `frontend/src/components/console/task/task-long-content-dialog.tsx`:```tsx
 import { useTranslation } from "react-i18next"
 
 import {
@@ -278,9 +198,7 @@ export function TaskLongContentDialog({
   onOpenChange,
   onConfirm,
 }: TaskLongContentDialogProps) {
-  const { t } = useTranslation()
-
-  return (
+  const { t } = useTranslation()return (
     <AlertDialog
       open={open}
       onOpenChange={(nextOpen) => {
@@ -301,8 +219,7 @@ export function TaskLongContentDialog({
             {t("taskDetail.chat.longContent.fileLimit", { size: MAX_TASK_UPLOAD_FILE_SIZE_LABEL })}
           </div>
         </div>
-        <AlertDialogFooter>
-          <Button
+        <AlertDialogFooter><Button
             type="button"
             variant="outline"
             autoFocus
@@ -317,7 +234,7 @@ export function TaskLongContentDialog({
             onClick={() => void onConfirm()}
           >
             {converting
-              ? t("taskDetail.chat.longContent.converting")
+              ?t("taskDetail.chat.longContent.converting")
               : t("taskDetail.chat.longContent.convert")}
           </Button>
         </AlertDialogFooter>
@@ -325,50 +242,24 @@ export function TaskLongContentDialog({
     </AlertDialog>
   )
 }
-```
-
-- [ ] **Step 5: 运行弹窗与 i18n 测试**
-
-Run:
-
-```bash
+```- [ ] **Step 5: Run pop-up window and i18n test**Run:```bash
 cd frontend
 tsx --test test/task-long-content-dialog.test.ts test/task-detail-i18n.test.ts
-```
-
-Expected: 所有测试 PASS。
-
-- [ ] **Step 6: 检查并提交弹窗任务**
-
-Run:
-
-```bash
+```Expected: All tests PASS.- [ ] **Step 6: Check and submit pop-up tasks**Run:```bash
 git diff --check
 git add frontend/src/components/console/task/task-long-content-dialog.tsx frontend/src/i18n/resources/cn.ts frontend/src/i18n/resources/en.ts frontend/test/task-long-content-dialog.test.ts frontend/test/task-detail-i18n.test.ts
-git commit -m "增加超长文本转换确认弹窗"
-```
+git commit -m "Add super long text conversion confirmation pop-up window"
+```Expected: The submission includes pop-up windows, Chinese and English resources and corresponding tests.
 
-Expected: 提交包含弹窗、中英文资源和对应测试。
-
----
-
-### Task 3: 对话输入框转换编排
-
-**Files:**
+---### Task 3: Dialog input box conversion arrangement**Files:**
 - Modify: `frontend/src/components/console/task/chat-inputbox.tsx:1-1159`
-- Create: `frontend/test/task-long-content-integration.test.ts`
+- Create: `frontend/test/task-long-content-integration.test.ts`**Interfaces:**
+- Consumes: Task 1’s `hasCrossedTaskContentLimit()`, `createLongContentFileName()`, `createLongContentTextFile()`.
+- Consumes: Task 2 of `TaskLongContentDialog`.
+- Consumes: `uploadTaskFile(file: File): Promise<TaskUploadedFile>`, `TaskUploadFileTooLargeError` and existing `handleUploaded()`.
+- Produces: Complete interaction of automatic prompt for first boundary crossing, delayed prompt during execution, cancellation of suppression, manual reopening, successful clearing, and failed retention.
 
-**Interfaces:**
-- Consumes: Task 1 的 `hasCrossedTaskContentLimit()`、`createLongContentFileName()`、`createLongContentTextFile()`。
-- Consumes: Task 2 的 `TaskLongContentDialog`。
-- Consumes: `uploadTaskFile(file: File): Promise<TaskUploadedFile>`、`TaskUploadFileTooLargeError` 和现有 `handleUploaded()`。
-- Produces: 首次越界自动提示、执行中延迟提示、取消抑制、手动重开、成功清空、失败保留的完整交互。
-
-- [ ] **Step 1: 编写失败的输入框集成契约测试**
-
-创建 `frontend/test/task-long-content-integration.test.ts`：
-
-```ts
+- [ ] **Step 1: Write a failed input box integration contract test**Create `frontend/test/task-long-content-integration.test.ts`:```ts
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
@@ -376,51 +267,32 @@ import test from "node:test"
 const source = readFileSync(
   new URL("../src/components/console/task/chat-inputbox.tsx", import.meta.url),
   "utf8",
-)
-
-test("输入框编排超长文本转换状态", () => {
+)test("Input box layout long text conversion status", () => {
   assert.match(source, /hasCrossedTaskContentLimit\(content\.length, nextContent\.length, MAX_TASK_CONTENT_LENGTH\)/)
   assert.match(source, /setLongContentPromptPending\(true\)/)
   assert.match(source, /if \(contentLength <= MAX_TASK_CONTENT_LENGTH\)/)
   assert.match(source, /if \(!longContentPromptPending \|\| isComposing \|\| !canUseIdleControls\)/)
   assert.match(source, /openLongContentDialog\(\)/)
   assert.match(source, /setLongContentPromptSuppressed\(true\)/)
-})
-
-test("确认转换复用上传链路并保护失败原文", () => {
+})test("Confirm the conversion of multiplexed upload links and protect the failed original text", () => {
   assert.match(source, /createLongContentTextFile\(longContentDraft\.content, longContentDraft\.filename\)/)
   assert.match(source, /await uploadTaskFile\(file\)/)
-  assert.match(source, /handleUploaded\(uploadedFile\)/)
-  assert.match(source, /removeTaskInputDraft\(taskId\)/)
+  assert.match(source, /handleUploaded\(uploadedFile\)/)assert.match(source, /removeTaskInputDraft\(taskId\)/)
   assert.match(source, /setContent\(''\)/)
   assert.match(source, /error instanceof TaskUploadFileTooLargeError/)
   assert.match(source, /taskDetail\.chat\.longContent\.convertFailed/)
-})
-
-test("超限提示提供手动转换入口并渲染确认弹窗", () => {
+})test("Over limit prompt provides manual conversion entry and renders confirmation pop-up window", () => {
   assert.match(source, /taskDetail\.chat\.longContent\.manualConvert/)
   assert.match(source, /<TaskLongContentDialog/)
   assert.match(source, /characterCount=\{longContentDraft\?\.content\.length \?\? contentLength\}/)
   assert.match(source, /converting=\{longContentConverting\}/)
 })
-```
-
-- [ ] **Step 2: 运行测试并确认失败**
-
-Run:
-
-```bash
+```- [ ] **Step 2: Run the test and confirm failure**Run:```bash
 cd frontend
 tsx --test test/task-long-content-integration.test.ts
-```
+```Expected: 3 tests FAIL, indicating that the conversion status, upload call and pop-up window rendering are missing.
 
-Expected: 3 项测试 FAIL，提示转换状态、上传调用和弹窗渲染缺失。
-
-- [ ] **Step 3: 增加导入、状态和任务保护引用**
-
-在 `chat-inputbox.tsx` 导入：
-
-```ts
+- [ ] **Step 3: Add import, status and task protection references**Import in `chat-inputbox.tsx`:```ts
 import { IconCommand, IconDots, IconFileText, IconLoader, IconPalette, IconReload, IconTrash, IconSend, IconSparkles, IconTerminal2, IconUpload } from "@tabler/icons-react"
 import {
   isCompressibleImageFile,
@@ -438,39 +310,20 @@ import {
   hasCrossedTaskContentLimit,
 } from "./task-long-content"
 import { TaskLongContentDialog } from "./task-long-content-dialog"
-```
-
-在 `QueuedTaskInput` 后增加：
-
-```ts
+```After `QueuedTaskInput` add:```ts
 interface LongContentConversionDraft {
   content: string
   filename: string
 }
-```
-
-在组件状态区增加：
-
-```ts
-const [longContentDraft, setLongContentDraft] = useState<LongContentConversionDraft | null>(null)
+```Add: in the component status area:```tsconst [longContentDraft, setLongContentDraft] = useState<LongContentConversionDraft | null>(null)
 const [longContentConverting, setLongContentConverting] = useState(false)
 const [longContentPromptPending, setLongContentPromptPending] = useState(false)
 const [longContentPromptSuppressed, setLongContentPromptSuppressed] = useState(false)
 const currentTaskIdRef = useRef(taskId)
-```
-
-将输入锁更新为：
-
-```ts
+```Update the input lock to:```ts
 const inputLocked = autoSendingQueuedInput || longContentConverting
 const contentLength = content.length
-```
-
-同时删除组件后半段原有的 `const contentLength = content.length`，确保自动提示 effect 的依赖在调用前完成初始化。
-
-在 mounted effect 后同步当前任务：
-
-```ts
+```At the same time, delete the original `const contentLength = content.length` in the second half of the component to ensure that the dependencies of the automatic prompt effect are initialized before calling.Synchronize the current task after mounted effect:```ts
 React.useEffect(() => {
   currentTaskIdRef.current = taskId
   setLongContentDraft(null)
@@ -478,13 +331,9 @@ React.useEffect(() => {
   setLongContentPromptPending(false)
   setLongContentPromptSuppressed(false)
 }, [taskId])
-```
+```- [ ] **Step 4: Implement pop-up window opening, cancellation and automatic delay prompt**
 
-- [ ] **Step 4: 实现弹窗打开、取消和自动延迟提示**
-
-在 `handleUploaded()` 后增加：
-
-```ts
+After `handleUploaded()` add:```ts
 const openLongContentDialog = React.useCallback(() => {
   if (content.length <= MAX_TASK_CONTENT_LENGTH) return
 
@@ -498,9 +347,7 @@ const openLongContentDialog = React.useCallback(() => {
     content,
     filename: createLongContentFileName(new Date()),
   })
-}, [content, t, uploadedFiles.length])
-
-const handleLongContentDialogOpenChange = (open: boolean) => {
+}, [content, t, uploadedFiles.length])const handleLongContentDialogOpenChange = (open: boolean) => {
   if (open || longContentConverting) return
   setLongContentDraft(null)
   setLongContentPromptSuppressed(true)
@@ -520,16 +367,10 @@ React.useEffect(() => {
 
   if (!longContentPromptPending || isComposing || !canUseIdleControls) {
     return
-  }
-
-  setLongContentPromptPending(false)
+  }setLongContentPromptPending(false)
   openLongContentDialog()
 }, [canUseIdleControls, contentLength, isComposing, longContentPromptPending, openLongContentDialog])
-```
-
-将 `handleContentChange()` 更新为：
-
-```ts
+```Update `handleContentChange()` to:```ts
 const handleContentChange = (nextContent: string) => {
   if (
     selectedQuickInputRef.current
@@ -547,15 +388,9 @@ const handleContentChange = (nextContent: string) => {
 
   setContent(nextContent)
 }
-```
+```Expected: Both normal input and paste go through the same controlled `onChange`; pending remains true during execution, and the effect uses the latest `content` to create a snapshot after idle.- [ ] **Step 5: Implement asynchronous conversion and upload**
 
-Expected: 普通输入和粘贴都经过同一受控 `onChange`；执行期间 pending 保持为 true，空闲后 effect 使用最新 `content` 创建快照。
-
-- [ ] **Step 5: 实现异步转换与上传**
-
-在长文本处理函数区域增加：
-
-```ts
+Add in the long text processing function area:```ts
 const handleConfirmLongContentConversion = async () => {
   if (!longContentDraft || longContentConverting) return
 
@@ -567,9 +402,7 @@ const handleConfirmLongContentConversion = async () => {
 
     if (!mountedRef.current || currentTaskIdRef.current !== conversionTaskId) {
       return
-    }
-
-    handleUploaded(uploadedFile)
+    }handleUploaded(uploadedFile)
     removeTaskInputDraft(taskId)
     setContent('')
     setLongContentDraft(null)
@@ -579,9 +412,7 @@ const handleConfirmLongContentConversion = async () => {
   } catch (error) {
     if (!mountedRef.current || currentTaskIdRef.current !== conversionTaskId) {
       return
-    }
-
-    const message = error instanceof TaskUploadFileTooLargeError
+    }const message = error instanceof TaskUploadFileTooLargeError
       ? t("taskDetail.chat.toast.fileTooLarge", { size: MAX_TASK_UPLOAD_FILE_SIZE_LABEL })
       : t("taskDetail.chat.longContent.convertFailed")
     toast.error(message)
@@ -592,15 +423,9 @@ const handleConfirmLongContentConversion = async () => {
     }
   }
 }
-```
+```Expected: Successful paths reuse attachment appending and focus restoration through `handleUploaded()`; all failed paths retain `content`, drafts, and existing attachments.
 
-Expected: 成功路径通过 `handleUploaded()` 复用附件追加和焦点恢复；所有失败路径保留 `content`、草稿和已有附件。
-
-- [ ] **Step 6: 增加超限操作和确认弹窗**
-
-将超限提示改为：
-
-```tsx
+- [ ] **Step 6: Add over-limit operation and confirmation pop-up window**Change the over limit prompt to:```tsx
 {contentTooLong && (
   <div className="mt-1 flex items-center justify-between gap-2 px-1 text-xs text-destructive">
     <span>
@@ -622,49 +447,26 @@ Expected: 成功路径通过 `handleUploaded()` 复用附件追加和焦点恢�
     </Button>
   </div>
 )}
-```
-
-在 `TaskFileUploadDialog` 前增加：
-
-```tsx
+```Add before `TaskFileUploadDialog`:```tsx
 <TaskLongContentDialog
   open={!!longContentDraft}
-  characterCount={longContentDraft?.content.length ?? contentLength}
-  filename={longContentDraft?.filename ?? ""}
+  characterCount={longContentDraft?.content.length ?? contentLength}filename={longContentDraft?.filename ?? ""}
   converting={longContentConverting}
   onOpenChange={handleLongContentDialogOpenChange}
   onConfirm={handleConfirmLongContentConversion}
 />
-```
-
-- [ ] **Step 7: 运行专项与现有附件回归测试**
-
-Run:
-
-```bash
+```- [ ] **Step 7: Run regression tests for ad hoc and existing attachments**Run:```bash
 cd frontend
 tsx --test test/task-long-content.test.ts test/task-long-content-dialog.test.ts test/task-long-content-integration.test.ts test/task-detail-i18n.test.ts test/task-image-compression.test.ts
-```
-
-Expected: 所有测试 PASS。
-
-- [ ] **Step 8: 检查并提交输入框编排**
-
-Run:
-
-```bash
+```Expected: All tests PASS.- [ ] **Step 8: Check and submit input box layout**Run:```bash
 git diff --check
 git add frontend/src/components/console/task/chat-inputbox.tsx frontend/test/task-long-content-integration.test.ts
-git commit -m "实现超长文本转附件流程"
-```
-
-Expected: 提交包含输入框状态编排与集成契约测试。
+git commit -m "Realize the process of converting super long text to attachments"
+```Expected: The submission includes input box state layout and integration contract testing.
 
 ---
 
-### Task 4: 完整验证与 SaaS 人工验收
-
-**Files:**
+### Task 4: Complete verification and SaaS manual acceptance**Files:**
 - Verify: `frontend/src/components/console/task/task-long-content.ts`
 - Verify: `frontend/src/components/console/task/task-long-content-dialog.tsx`
 - Verify: `frontend/src/components/console/task/chat-inputbox.tsx`
@@ -672,81 +474,50 @@ Expected: 提交包含输入框状态编排与集成契约测试。
 - Verify: `frontend/src/i18n/resources/en.ts`
 
 **Interfaces:**
-- Consumes: Task 1-3 形成的完整超长文本转换流程。
-- Produces: 可供 PR 评审的自动验证、SaaS 交互验收和干净分支状态。
-
-- [ ] **Step 1: 运行全部相关专项测试**
-
-Run:
-
-```bash
+- Consumes: A complete long text conversion process formed by Task 1-3.
+- Produces: Automated validation, SaaS interactive acceptance and clean branch status for PR review.- [ ] **Step 1: Run all relevant special tests**Run:```bash
 cd frontend
 tsx --test test/task-long-content.test.ts test/task-long-content-dialog.test.ts test/task-long-content-integration.test.ts test/task-detail-i18n.test.ts test/task-image-compression.test.ts
-```
+```Expected: All tests PASS.
 
-Expected: 所有测试 PASS。
+- [ ] **Step 2: Run front-end static check**
 
-- [ ] **Step 2: 运行前端静态检查**
-
-Run:
-
-```bash
+Run:```bash
 cd frontend
-pnpm lint
-```
+pnpmlint
+```Expected: ESLint exit code is 0.
 
-Expected: ESLint 退出码为 0。
+- [ ] **Step 3: Run the online mode build**
 
-- [ ] **Step 3: 运行在线模式构建**
-
-Run:
-
-```bash
+Run:```bash
 cd frontend
 pnpm run build:online
-```
+```Expected: TypeScript and Vite built successfully with exit code 0.
 
-Expected: TypeScript 和 Vite 构建成功，退出码为 0。
+- [ ] **Step 4: Start the frontend preview that connects to the SaaS backend**
 
-- [ ] **Step 4: 启动连接 SaaS 后端的前端预览**
-
-使用 `deploy-website` skill 和 background terminal 启动：
-
-```bash
+Start using `deploy-website` skill and background terminal:```bash
 cd frontend
 TARGET=https://monkeycode-ai.com pnpm run dev:online
-```
+```Expected: Vite starts on port `11180`, platform preview address returns HTTP 200, `/api` and WebSocket requests connect to the SaaS backend.- [ ] **Step 5: Complete manual interaction acceptance**
 
-Expected: Vite 在端口 `11180` 启动，平台预览地址返回 HTTP 200，`/api` 和 WebSocket 请求连接 SaaS 后端。
+Check item by item:1. Maintain normal sending capability when inputting 10,000 words.
+2. When entering the 10001st word, the conversion confirmation pop-up window will automatically open.
+3. When pasting more than 10,000 words at a time, a confirmation pop-up window will automatically open and the number of characters in the full text will be correct.
+4. The pop-up window remains stable during the Chinese IME combination input and is triggered after the combination is completed.
+5. After canceling, the original text will be retained completely, and the pop-up window will not be repeated if you continue typing.
+6. Click "Convert to TXT" to reopen the pop-up window.
+7. After confirmation, the time-named TXT attachment is displayed, the input box is cleared and the focus is restored.
+8. The send button remains disabled only when converting attachments. You can send after filling in the description.9. After deleting the converted attachment, you can continue to input and upload normally.
+10. When there are 3 attachments, the original text will be retained and the quantity limit will be prompted.
+11. Text that exceeds 2MB will retain the original text and prompt that the file is too large.
+12. After the simulated upload fails, the original text and existing attachments remain intact and retry is allowed.
+13. Paste very long text while the Agent is executing, and use the latest full-text pop-up window after returning to idle mode.
+14. Ordinary file selection, file pasting, drag and drop upload, artboard attachment and queue sending remain normal.
+15. The Chinese and English interface copywriting is complete, and the pop-up keyboard focus sequence is correct.- [ ] **Step 6: Summarize branch status**
 
-- [ ] **Step 5: 完成人工交互验收**
-
-逐项检查：
-
-1. 输入 10000 字时保持正常发送能力。
-2. 输入第 10001 字时自动打开转换确认弹窗。
-3. 一次粘贴超过 10000 字时自动打开确认弹窗，全文字符数正确。
-4. 中文 IME 组合输入期间弹窗保持稳定，组合结束后触发。
-5. 取消后原文完整保留，继续输入不会重复弹窗。
-6. 点击“转为 TXT”可重新打开弹窗。
-7. 确认后显示时间命名的 TXT 附件，输入框清空并恢复焦点。
-8. 仅有转换附件时发送按钮保持禁用，填写说明后可发送。
-9. 删除转换附件后可继续正常输入和上传。
-10. 已有 3 个附件时保留原文并提示数量限制。
-11. 超过 2MB 的文本保留原文并提示文件过大。
-12. 模拟上传失败后原文和已有附件保持完整，允许重试。
-13. Agent 执行中粘贴超长文本，恢复空闲后使用最新全文弹窗。
-14. 普通文件选择、文件粘贴、拖拽上传、画板附件和队列发送保持正常。
-15. 中文和英文界面文案完整，弹窗键盘焦点顺序正确。
-
-- [ ] **Step 6: 汇总分支状态**
-
-Run:
-
-```bash
+Run:```bash
 git diff --check
 git status --short --branch
 git log --oneline -5
-```
-
-Expected: 工作区仅保留既有 `.monkeycode/` 未跟踪目录；分支包含设计、纯函数、弹窗和输入框编排的独立中文提交。
+```Expected: The workspace only retains the existing `.monkeycode/` untracked directory; the branch contains independent Chinese submissions for design, pure functions, pop-up windows and input box layout.

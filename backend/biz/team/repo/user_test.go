@@ -72,7 +72,7 @@ func TestInitTeamCreatesConfiguredImage(t *testing.T) {
 		t.Fatal("team image relation was not created")
 	}
 	group, err := client.TeamGroup.Query().
-		Where(teamgroup.TeamIDEQ(member.TeamID), teamgroup.NameEQ("默认分组")).
+		Where(teamgroup.TeamIDEQ(member.TeamID), teamgroup.NameEQ("Default grouping")).
 		First(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -95,7 +95,7 @@ func TestInitTeamCreatesConfiguredImage(t *testing.T) {
 	} else if count != 1 {
 		t.Fatalf("image count = %d, want 1", count)
 	}
-	if count, err := client.TeamGroup.Query().Where(teamgroup.TeamIDEQ(member.TeamID), teamgroup.NameEQ("默认分组")).Count(ctx); err != nil {
+	if count, err := client.TeamGroup.Query().Where(teamgroup.TeamIDEQ(member.TeamID), teamgroup.NameEQ("Default grouping")).Count(ctx); err != nil {
 		t.Fatal(err)
 	} else if count != 1 {
 		t.Fatalf("default group count = %d, want 1", count)

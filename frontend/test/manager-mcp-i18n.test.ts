@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("MCP 管理页面使用 managerMcp i18n key", () => {
+test("MCP management page uses managerMcp i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -29,11 +29,11 @@ test("MCP 管理页面使用 managerMcp i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("MCP 管理页面提供中英文资源", () => {
-  assert.equal(cn.managerMcp.description, "管理团队 MCP 服务器和可使用分组，同步后团队成员可按授权分组使用工具。");
+test("The MCP management page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerMcp.description, en.managerMcp.description);
   assert.equal(en.managerMcp.description, "Manage team MCP servers and allowed groups. After sync, team members can use tools according to group authorization.");
-  assert.equal(cn.managerMcp.actions.add, "添加 MCP");
+  assert.equal(cn.managerMcp.actions.add, en.managerMcp.actions.add);
   assert.equal(en.managerMcp.actions.add, "Add MCP");
-  assert.equal(cn.managerMcp.dialog.addTitle, "添加团队 MCP 服务器");
+  assert.equal(cn.managerMcp.dialog.addTitle, en.managerMcp.dialog.addTitle);
   assert.equal(en.managerMcp.dialog.addTitle, "Add team MCP server");
 });

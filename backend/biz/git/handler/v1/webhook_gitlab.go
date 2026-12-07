@@ -21,7 +21,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GitlabWebhookHandler GitLab Webhook 处理器
 type GitlabWebhookHandler struct {
 	cfg            *config.Config
 	logger         *slog.Logger
@@ -30,7 +29,6 @@ type GitlabWebhookHandler struct {
 	gitTaskUsecase domain.GitTaskUsecase
 }
 
-// NewGitlabWebhookHandler 创建 GitLab Webhook 处理器
 func NewGitlabWebhookHandler(i *do.Injector) (*GitlabWebhookHandler, error) {
 	h := &GitlabWebhookHandler{
 		cfg:            do.MustInvoke[*config.Config](i),
@@ -46,7 +44,6 @@ func NewGitlabWebhookHandler(i *do.Injector) (*GitlabWebhookHandler, error) {
 	return h, nil
 }
 
-// Webhook 处理 GitLab Webhook 请求
 func (h *GitlabWebhookHandler) Webhook(c *web.Context) error {
 	ctx := c.Request().Context()
 	id, err := uuid.Parse(c.Param("id"))
@@ -59,7 +56,6 @@ func (h *GitlabWebhookHandler) Webhook(c *web.Context) error {
 		return c.String(http.StatusNotFound, "bot not found")
 	}
 
-	// GitLab 使用 X-Gitlab-Token 验证
 	token := c.Request().Header.Get("X-Gitlab-Token")
 	if bot.SecretToken != "" && token != bot.SecretToken {
 		return c.String(http.StatusUnauthorized, "invalid token")

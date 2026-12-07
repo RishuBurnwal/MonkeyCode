@@ -1,0 +1,81 @@
+{
+  "module": "github.com/chaitin/MonkeyCode/backend",
+  "ext_counts": {
+    ".go": 905,
+    ".tsx": 286,
+    ".svg": 164,
+    ".ts": 160,
+    ".json": 69,
+    ".sql": 54,
+    ".png": 50,
+    ".md": 34,
+    ".woff2": 16,
+    "": 14,
+    ".tmpl": 10,
+    ".js": 9,
+    ".mjs": 6,
+    ".yml": 5,
+    ".css": 5,
+    ".cjs": 4,
+    ".py": 3,
+    ".yaml": 3,
+    ".html": 2,
+    ".toml": 2
+  },
+  "loc": {
+    ".py": 800,
+    ".go": 380950,
+    ".js": 1416,
+    ".ts": 23729,
+    ".tsx": 61781,
+    ".mjs": 358,
+    ".cjs": 164
+  },
+  "todo_count": 1,
+  "todos": [
+    ".tmp-audit-fingerprint.py:53: if re.search(r\"\\b(TODO|FIXME|HACK|XXX)\\b\", line):"
+  ],
+  "frontend_scripts": {
+    "dev": "vite",
+    "dev:online": "vite --mode online",
+    "dev:offline": "vite --mode offline",
+    "build": "tsc -b && vite build --mode online",
+    "build:online": "tsc -b && vite build --mode online",
+    "build:offline": "tsc -b && vite build --mode offline",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "api": "sta --path ${SWAGGER} --output src/api"
+  },
+  "mobile_scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "test": "jest"
+  },
+  "desktop_scripts": {
+    "postinstall": "node scripts/postinstall.cjs",
+    "electron:build:dist": "cross-env ELECTRON=true pnpm --dir ../frontend run build:online",
+    "electron:sync-web": "node scripts/sync-web-dist.mjs",
+    "electron:dev": "concurrently -k \"pnpm --dir ../frontend dev:online\" \"wait-on http://localhost:11180 && electron .\"",
+    "electron:pack": "electron-builder --mac --publish never",
+    "electron:pack:dir": "electron-builder --mac dir --publish never",
+    "electron:pack:with-dist": "pnpm electron:build:dist && pnpm electron:sync-web && electron-builder --mac -c electron-builder.full.json --publish never",
+    "electron:pack:win": "node scripts/pack-win.mjs",
+    "electron:pack:win:portable": "node scripts/pack-win.mjs -- --win portable --x64 --publish never",
+    "electron:pack:win:nsis": "node scripts/pack-win.mjs -- --win nsis --x64 --publish never",
+    "electron:pack:win:dir": "node scripts/pack-win.mjs -- --win dir --x64 --publish never",
+    "electron:sync-icon": "node scripts/sync-icon.cjs",
+    "electron:ci:win": "electron-builder --win portable --x64 --publish never",
+    "electron:ci:win:native": "electron-builder --win portable --x64 --publish never -c electron-builder.ci-win.json",
+    "electron:ci:mac": "electron-builder --mac --arm64 --x64 --publish never"
+  },
+  "top_level": [
+    "backend",
+    "desktop",
+    "docs",
+    "frontend",
+    "mobile"
+  ]
+}

@@ -15,7 +15,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/cvt"
 )
 
-// GitBotUsecase GitBot 业务逻辑
 type GitBotUsecase struct {
 	cfg           *config.Config
 	repo          domain.GitBotRepo
@@ -23,7 +22,6 @@ type GitBotUsecase struct {
 	tokenProvider *TokenProvider
 }
 
-// NewGitBotUsecase 创建 GitBot 业务逻辑
 func NewGitBotUsecase(i *do.Injector) (domain.GitBotUsecase, error) {
 	return &GitBotUsecase{
 		cfg:           do.MustInvoke[*config.Config](i),
@@ -33,7 +31,6 @@ func NewGitBotUsecase(i *do.Injector) (domain.GitBotUsecase, error) {
 	}, nil
 }
 
-// GetByID 通过 ID 获取 GitBot
 func (u *GitBotUsecase) GetByID(ctx context.Context, id uuid.UUID) (*domain.GitBot, error) {
 	bot, err := u.repo.GetByID(ctx, id)
 	if err != nil {
@@ -62,12 +59,10 @@ func (u *GitBotUsecase) GetByID(ctx context.Context, id uuid.UUID) (*domain.GitB
 	return dbot, nil
 }
 
-// GetInstallationID 获取 installation_id
 func (u *GitBotUsecase) GetInstallationID(ctx context.Context, botID uuid.UUID) (int64, error) {
 	return u.repo.GetInstallationID(ctx, botID)
 }
 
-// GetAccessToken 获取 access_token
 func (u *GitBotUsecase) GetAccessToken(ctx context.Context, botID uuid.UUID) (string, error) {
 	identityID, err := u.repo.GetGitIdentityID(ctx, botID)
 	if err != nil {
@@ -83,11 +78,9 @@ func (u *GitBotUsecase) GetAccessToken(ctx context.Context, botID uuid.UUID) (st
 		}
 		return bot.Token, nil
 	}
-	// TODO: 从 GitIdentity 获取动态 token
 	return "", fmt.Errorf("not implemented")
 }
 
-// List 获取用户的 GitBot 列表
 func (u *GitBotUsecase) List(ctx context.Context, uid uuid.UUID) (*domain.ListGitBotResp, error) {
 	bots, err := u.repo.List(ctx, uid)
 	if err != nil {
@@ -102,7 +95,6 @@ func (u *GitBotUsecase) List(ctx context.Context, uid uuid.UUID) (*domain.ListGi
 	}, nil
 }
 
-// Create 创建 GitBot
 func (u *GitBotUsecase) Create(ctx context.Context, uid uuid.UUID, req domain.CreateGitBotReq) (*domain.GitBot, error) {
 	bot, err := u.repo.Create(ctx, uid, req)
 	if err != nil {
@@ -113,7 +105,6 @@ func (u *GitBotUsecase) Create(ctx context.Context, uid uuid.UUID, req domain.Cr
 	}), nil
 }
 
-// Update 更新 GitBot
 func (u *GitBotUsecase) Update(ctx context.Context, uid uuid.UUID, req domain.UpdateGitBotReq) (*domain.GitBot, error) {
 	bot, err := u.repo.Update(ctx, uid, req)
 	if err != nil {
@@ -124,12 +115,10 @@ func (u *GitBotUsecase) Update(ctx context.Context, uid uuid.UUID, req domain.Up
 	}), nil
 }
 
-// Delete 删除 GitBot
 func (u *GitBotUsecase) Delete(ctx context.Context, uid, id uuid.UUID) error {
 	return u.repo.Delete(ctx, uid, id)
 }
 
-// ListTask 获取 GitBot 任务列表
 func (u *GitBotUsecase) ListTask(ctx context.Context, uid uuid.UUID, req domain.ListGitBotTaskReq) (*domain.ListGitBotTaskResp, error) {
 	tasks, pageInfo, err := u.repo.ListTask(ctx, uid, req)
 	if err != nil {
@@ -145,7 +134,6 @@ func (u *GitBotUsecase) ListTask(ctx context.Context, uid uuid.UUID, req domain.
 	}, nil
 }
 
-// ShareBot 共享 GitBot
 func (u *GitBotUsecase) ShareBot(ctx context.Context, uid uuid.UUID, req domain.ShareGitBotReq) error {
 	return u.repo.ShareBot(ctx, uid, req)
 }

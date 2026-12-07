@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
       allowedHosts: ['.monkeycode-ai.online'],
       proxy: {
         '/api': {
-          target: env.TARGET,
+          target: env.TARGET || 'http://localhost:8888',
           changeOrigin: true,
           secure: false,
           ws: true,

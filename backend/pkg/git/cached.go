@@ -21,7 +21,6 @@ func NewCachedGitClient(inner domain.GitClienter, c *gocache.Cache, cacheKey str
 }
 
 func (c *CachedGitClient) Repositories(ctx context.Context, opts *domain.RepositoryOptions) (*domain.RepositoryPage, error) {
-	// 全量列表用 cacheKey；分页结果按 keyword/page/size 分别缓存。
 	key := c.cacheKey
 	if opts.Page > 0 {
 		key = fmt.Sprintf("%s:page:%s:%d:%d", c.cacheKey, opts.Keyword, opts.Page, opts.Size)

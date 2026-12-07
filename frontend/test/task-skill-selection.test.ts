@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { filterSelectableSkillIds } from "../src/components/console/task/task-skill-selection.ts";
 
-test("默认选中技能只保留当前技能列表中存在的 id", () => {
+test("By default, the selected skill only retains the IDs that exist in the current skill list.", () => {
   assert.deepEqual(
     filterSelectableSkillIds(["missing-a", "skill-a", "missing-b"], [
       { id: "skill-a" },
@@ -13,7 +13,7 @@ test("默认选中技能只保留当前技能列表中存在的 id", () => {
   );
 });
 
-test("过滤选中技能时忽略没有 id 的技能项", () => {
+test("Ignore skill items without ID when filtering selected skills", () => {
   assert.deepEqual(
     filterSelectableSkillIds(["skill-a", "skill-b"], [
       { id: "" },

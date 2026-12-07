@@ -25,7 +25,7 @@ func TestTeamOIDCConfigSchemaPersistsDefaults(t *testing.T) {
 	teamID := uuid.New()
 	_, err := client.Team.Create().
 		SetID(teamID).
-		SetName("研发团队").
+		SetName("R&D team").
 		SetMemberLimit(10).
 		Save(ctx)
 	if err != nil {
@@ -36,7 +36,7 @@ func TestTeamOIDCConfigSchemaPersistsDefaults(t *testing.T) {
 		SetID(uuid.New()).
 		SetTeamID(teamID).
 		SetEnabled(true).
-		SetDisplayName("公司账号登录").
+		SetDisplayName("Company account login").
 		SetIssuer("https://id.example.com").
 		SetClientID("monkeycode").
 		SetClientSecretCiphertext("secret").
@@ -71,7 +71,7 @@ func TestTeamOIDCRepoBindOIDCIdentitySkipsCreateWhenIdentityExists(t *testing.T)
 		Issuer:    "https://id.example.com",
 		Subject:   "sub-1",
 		Email:     "new@example.com",
-		Name:      "新成员",
+		Name:      "new member",
 		AvatarURL: "https://id.example.com/avatar.png",
 	}
 	identityID := oidc.IdentityID(external.Issuer, external.Subject)
@@ -105,7 +105,7 @@ func TestTeamOIDCRepoBindOIDCIdentityCreatesAfterExplicitLookup(t *testing.T) {
 		Issuer:    "https://id.example.com",
 		Subject:   "sub-1",
 		Email:     "new@example.com",
-		Name:      "新成员",
+		Name:      "new member",
 		AvatarURL: "https://id.example.com/avatar.png",
 	}
 	identityID := oidc.IdentityID(external.Issuer, external.Subject)
@@ -144,9 +144,9 @@ func TestTeamOIDCRepoGetDefaultEnabledConfigReturnsEarliestTeam(t *testing.T) {
 		name      string
 		createdAt time.Time
 	}{
-		{disabledTeamID, "未启用团队", early.Add(-time.Hour)},
-		{enabledLateTeamID, "后创建团队", late},
-		{enabledEarlyTeamID, "先创建团队", early},
+		{disabledTeamID, "Teams not enabled", early.Add(-time.Hour)},
+		{enabledLateTeamID, "Create a team later", late},
+		{enabledEarlyTeamID, "Create a team first", early},
 	} {
 		_, err := client.Team.Create().
 			SetID(tc.id).
@@ -164,9 +164,9 @@ func TestTeamOIDCRepoGetDefaultEnabledConfigReturnsEarliestTeam(t *testing.T) {
 		enabled     bool
 		displayName string
 	}{
-		{disabledTeamID, false, "未启用企业登录"},
-		{enabledLateTeamID, true, "后创建企业登录"},
-		{enabledEarlyTeamID, true, "默认企业登录"},
+		{disabledTeamID, false, "Corporate login not enabled"},
+		{enabledLateTeamID, true, "Then create a corporate login"},
+		{enabledEarlyTeamID, true, "Default enterprise login"},
 	} {
 		_, err := client.TeamOIDCConfig.Create().
 			SetID(uuid.New()).
@@ -188,7 +188,7 @@ func TestTeamOIDCRepoGetDefaultEnabledConfigReturnsEarliestTeam(t *testing.T) {
 	if cfg.TeamID != enabledEarlyTeamID {
 		t.Fatalf("team id = %s, want %s", cfg.TeamID, enabledEarlyTeamID)
 	}
-	if cfg.DisplayName != "默认企业登录" {
+	if cfg.DisplayName != "Default enterprise login" {
 		t.Fatalf("display name = %q", cfg.DisplayName)
 	}
 }

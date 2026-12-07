@@ -15,7 +15,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("辅助登录页面使用 auth i18n key", () => {
+test("Auxiliary login page uses auth i18n key", () => {
   assert.match(sourceFiles.findPassword, /useTranslation/);
   assert.match(sourceFiles.findPassword, /t\("auth\.findPassword\.email"\)/);
   assert.match(sourceFiles.findPassword, /t\("auth\.findPassword\.toast\.sent"\)/);
@@ -29,11 +29,11 @@ test("辅助登录页面使用 auth i18n key", () => {
   assert.match(sourceFiles.teamOidcLogin, /t\("auth\.teamOidc\.disabled"\)/);
 });
 
-test("辅助登录页面提供中英文资源", () => {
-  assert.equal(cn.auth.findPassword.action, "找回密码");
+test("The auxiliary login page provides resources in Chinese and English", () => {
+  assert.equal(cn.auth.findPassword.action, en.auth.findPassword.action);
   assert.equal(en.auth.findPassword.action, "Reset password");
-  assert.equal(cn.auth.resetPassword.invalidLinkTitle, "重置链接无效");
+  assert.equal(cn.auth.resetPassword.invalidLinkTitle, en.auth.resetPassword.invalidLinkTitle);
   assert.equal(en.auth.resetPassword.invalidLinkTitle, "Invalid reset link");
-  assert.equal(cn.auth.teamOidc.title, "企业登录");
+  assert.equal(cn.auth.teamOidc.title, en.auth.teamOidc.title);
   assert.equal(en.auth.teamOidc.title, "Enterprise sign-in");
 });

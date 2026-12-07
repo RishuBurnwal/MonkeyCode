@@ -20,8 +20,8 @@ test("edit host dialog uses managerHosts i18n keys", () => {
 });
 
 test("edit host dialog provides Chinese and English resources", () => {
-  assert.equal(cn.managerHosts.edit.title, "修改宿主机");
+  assert.equal(cn.managerHosts.edit.title, en.managerHosts.edit.title);
   assert.equal(en.managerHosts.edit.title, "Edit host");
-  assert.equal(cn.managerHosts.groups.select, "请选择分组");
+  assert.equal(cn.managerHosts.groups.select, en.managerHosts.groups.select);
   assert.equal(en.managerHosts.groups.select, "Select groups");
 });

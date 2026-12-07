@@ -6,7 +6,7 @@ import { MAX_TASK_CONTENT_LENGTH } from "@/components/console/task/task-content-
 // out of access logs. The tasks page decodes it and pre-fills the task input.
 //
 // The decoded prompt is persisted to sessionStorage the moment it is seen,
-// because the 401 login redirect (window.location.href = '/login') discards
+// because the 401 redirect (window.location.href = '/') discards
 // the current URL: sessionStorage survives the login round trip in the same
 // tab, so the pre-fill works whether or not the user was signed in when the
 // link opened. The fragment itself is stripped immediately — it has no

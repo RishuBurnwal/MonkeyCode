@@ -40,7 +40,6 @@ import (
 
 const defaultCreateReqTTL = 10 * time.Minute
 
-// TaskUsecase 任务业务逻辑实现
 type TaskUsecase struct {
 	cfg                   *config.Config
 	repo                  domain.TaskRepo
@@ -66,7 +65,6 @@ type TaskUsecase struct {
 	objectStore           agentresource.ObjectStore
 }
 
-// NewTaskUsecase 创建任务业务逻辑实例
 func NewTaskUsecase(i *do.Injector) (domain.TaskUsecase, error) {
 	u := &TaskUsecase{
 		cfg:                   do.MustInvoke[*config.Config](i),
@@ -86,8 +84,8 @@ func NewTaskUsecase(i *do.Injector) (domain.TaskUsecase, error) {
 		idleRefresher:         do.MustInvoke[vmidle.VMIdleRefresher](i),
 		dbClient:              do.MustInvoke[*db.Client](i),
 	}
-	// agentresource.ResolverInterface 注入失败时降级为 nil — getCodingConfigs
-	// 内部 nil-check，跳过 rule/skill/plugin 注入，并打 warn 日志。
+	// If agentresource.ResolverInterface injection fails, fall back to nil — getCodingConfigs
+	// does an internal nil-check, skips rule/skill/plugin injection, and logs a warning.
 	if r, err := do.Invoke[agentresource.ResolverInterface](i); err == nil {
 		u.resolver = r
 	}
@@ -96,7 +94,6 @@ func NewTaskUsecase(i *do.Injector) (domain.TaskUsecase, error) {
 		u.objectStore = store
 	}
 
-	// 可选注入 TaskHook
 	if hook, err := do.Invoke[domain.TaskHook](i); err == nil {
 		u.taskHook = hook
 	}
@@ -105,12 +102,10 @@ func NewTaskUsecase(i *do.Injector) (domain.TaskUsecase, error) {
 		u.teamPolicyRepo = repo
 	}
 
-	// 可选注入 PrivilegeChecker
 	if pc, err := do.Invoke[domain.PrivilegeChecker](i); err == nil {
 		u.privilegeChecker = pc
 	}
 
-	// 可选注入 ModelHook
 	if hook, err := do.Invoke[domain.ModelHook](i); err == nil {
 		u.modelHook = hook
 	}
@@ -118,7 +113,6 @@ func NewTaskUsecase(i *do.Injector) (domain.TaskUsecase, error) {
 	return u, nil
 }
 
-// isPrivileged 检查用户是否为特权用户（仅在注入 PrivilegeChecker 时生效）
 func (a *TaskUsecase) isPrivileged(ctx context.Context, uid uuid.UUID) bool {
 	if a.privilegeChecker == nil {
 		return false
@@ -162,7 +156,6 @@ func (a *TaskUsecase) AutoApprove(ctx context.Context, _ *domain.User, id uuid.U
 	})
 }
 
-// SwitchModel 切换运行中任务使用的模型
 func (a *TaskUsecase) SwitchModel(ctx context.Context, user *domain.User, taskID uuid.UUID, req domain.SwitchTaskModelReq) (*domain.SwitchTaskModelResp, error) {
 	t, owner, err := a.Info(ctx, user, taskID)
 	if err != nil {
@@ -366,7 +359,6 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
 	return a.repo.Stop(ctx, user, id, func(t *db.Task) error {
 		tk := cvt.From(t, &domain.Task{})
 
-		// 通过 lifecycle 回收 VM
 		if vm := tk.VirtualMachine; vm != nil {
 			if err := a.vmLifecycle.Transition(ctx, vm.ID, lifecycle.VMStateRecycled, lifecycle.VMMetadata{
 				VMID:   vm.ID,
@@ -445,21 +437,17 @@ func (a *TaskUsecase) Continue(ctx context.Context, user *domain.User, id uuid.U
 		a.logger.WarnContext(ctx, "failed to refresh vm idle timers on user input", "task_id", id, "vm_id", tk.VirtualMachine.ID, "error", err)
 	}
 
-	// 缓存最近一次 user-input，供通知推送使用
 	a.redis.Set(ctx, fmt.Sprintf("mcai:task:%s:last_input", id.String()), string(req.Content), 24*time.Hour)
 
 	return nil
 }
 
-// IncrUserInputCount 记录用户输入次数到 Redis Hash，并按天计数
 func (a *TaskUsecase) IncrUserInputCount(ctx context.Context, userID, taskID uuid.UUID) error {
-	// 按 task 维度计数（总量，不设过期）
 	key := fmt.Sprintf("mcai:user:%s:input_count", userID.String())
 	if err := a.redis.HIncrBy(ctx, key, taskID.String(), 1).Err(); err != nil {
 		return err
 	}
 
-	// 按天计数（用于时间范围统计，90 天过期）
 	dailyKey := fmt.Sprintf("mcai:user:%s:input_daily:%s", userID.String(), time.Now().Format("2006-01-02"))
 	pipe := a.redis.Pipeline()
 	pipe.Incr(ctx, dailyKey)
@@ -488,7 +476,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 		return nil, errcode.ErrHostOffline
 	}
 
-	// 模型访问校验（仅在注入 ModelHook 时生效）
 	if a.modelHook != nil {
 		if err := a.modelHook.ValidateAccess(ctx, user.ID, req.ModelID); err != nil {
 			return nil, err
@@ -526,7 +513,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 		}
 	}
 
-	// 根据 GitIdentityID 解析 git token / username / email
 	if req.GitIdentityID != uuid.Nil {
 		identity, err := a.girepo.Get(ctx, req.GitIdentityID)
 		if err != nil {
@@ -544,9 +530,17 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 
 	a.logger.InfoContext(ctx, "resolved git identity for task", slog.Any("git", git))
 
+	// A user-configured system prompt takes precedence over the built-in task
+	// hook prompt. An explicit prompt on the request still wins.
+	if req.SystemPrompt == "" && a.dbClient != nil {
+		if u, err := a.dbClient.User.Get(ctx, user.ID); err == nil && strings.TrimSpace(u.SystemPrompt) != "" {
+			req.SystemPrompt = u.SystemPrompt
+		}
+	}
+
 	if a.taskHook != nil {
 		if req.SystemPrompt == "" {
-			// 如果有 TaskHook，获取系统提示词
+			// If a TaskHook is available, fetch the system prompt.
 			if prompt, err := a.taskHook.GetSystemPrompt(ctx, req.Type, req.SubType); err == nil && prompt != "" {
 				req.SystemPrompt = prompt
 			}
@@ -578,8 +572,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 	if git.URL == "" {
 		git.URL = pt.RepoURL
 	}
-	// Codeup 仓库 URL 必须带 .git 后缀才能 clone，做一次兜底归一化
-	// （覆盖用户手输仓库地址未带后缀的场景）
 	git.URL = giturl.NormalizeCloneURL(git.URL)
 
 	var runtimeToken string
@@ -634,9 +626,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 
 	mcps := a.buildMCPConfigs(t.ID, runtimeToken)
 
-	// DEBUG: 把准备透传给 taskflow → codingmatrix 的整组 ConfigFile
-	// marshal 成一个 JSON 串、一行日志打出来。仅在 DEBUG 级别开启，
-	// 生产无噪声。
 	if a.logger.Enabled(ctx, slog.LevelDebug) {
 		if payload, err := json.Marshal(configs); err != nil {
 			a.logger.WarnContext(ctx, "tasker configs marshal failed",
@@ -651,7 +640,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 		}
 	}
 
-	// 存储 CreateTaskReq 到 Redis（10 分钟过期），供 Lifecycle Manager 消费
 	createTaskReq := &taskflow.CreateTaskReq{
 		ID:           t.ID,
 		VMID:         createdVm.ID,
@@ -709,7 +697,6 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 
 	result := cvt.From(pt, &domain.ProjectTask{})
 
-	// 通知 TaskHook（如内部项目的 git task 创建等）
 	if a.taskHook != nil {
 		if err := a.taskHook.OnTaskCreated(ctx, result); err != nil {
 			a.logger.WarnContext(ctx, "taskHook.OnTaskCreated failed", "error", err)
@@ -792,21 +779,13 @@ func modelRuntimeDefaults(m *db.Model) (thinking bool, contextLimit int, outputL
 	return thinking, contextLimit, outputLimit
 }
 
-// agentRuleBaseDir / agentSkillBaseDir / agentPluginBaseDir 是 codingmatrix 在
-// VM 内部约定的 .ai-ready/ 投放路径。rule 走 .md 平铺；skill / plugin 解 zip
-// 后按目录结构展开；plugin 的 entry 字段再以 file:// 注入到 opencode.json 的
-// `plugin` 数组里。Claude / Codex 不消费 plugin（spec §6.3）。
 const (
 	agentRuleBaseDir   = "${HOME}/.codingmatrix/project-tpl/.ai-ready/rules/"
 	agentSkillBaseDir  = "${HOME}/.codingmatrix/project-tpl/.ai-ready/skills/"
 	agentPluginBaseDir = "${HOME}/.codingmatrix/project-tpl/.ai-ready/plugins/"
 )
 
-// parseStringUUIDs 把字符串切片解析成 uuid.UUID 切片。单条解析失败时打一条
-// WARN 日志后跳过，避免一个脏 ID 把整个 task 创建打挂（resolver 内部对
-// per-resource fetch 失败也是 skip-and-log 的策略，这里保持一致）。
 //
-// kind 用来在日志里区分是 skill_ids 还是 plugin_ids。
 func (a *TaskUsecase) parseStringUUIDs(ctx context.Context, kind string, raw []string) []uuid.UUID {
 	if len(raw) == 0 {
 		return nil
@@ -827,10 +806,6 @@ func (a *TaskUsecase) parseStringUUIDs(ctx context.Context, kind string, raw []s
 	return out
 }
 
-// injectOpenCodePlugins 重写 cfs 中 path==opencodePath 的那个 ConfigFile，
-// 把 file:// URL 列表注入到 JSON 的 `plugin` 数组。opencode.json 模板里
-// 没有 plugin 字段是有意为之（plugin 列表是运行时动态的），所以这里走渲染后
-// 后置处理而不是 fork 模板。
 func injectOpenCodePlugins(cfs []taskflow.ConfigFile, opencodePath string, pluginURLs []string) ([]taskflow.ConfigFile, error) {
 	for i, c := range cfs {
 		if c.Path != opencodePath {
@@ -851,7 +826,6 @@ func injectOpenCodePlugins(cfs []taskflow.ConfigFile, opencodePath string, plugi
 	return nil, fmt.Errorf("opencode.json ConfigFile not found at %s", opencodePath)
 }
 
-// userScope 从 DB 查用户所在 team,不依赖 session 里的 Team 字段。
 func (a *TaskUsecase) userScope(ctx context.Context, user *domain.User) agentresource.ScopeFilter {
 	f := agentresource.ScopeFilter{IncludeGlobal: true}
 	if user == nil || a.dbClient == nil {
@@ -952,10 +926,10 @@ func (a *TaskUsecase) getCodingConfigs(ctx context.Context, cli consts.CliName, 
 		Content: buf.String(),
 	})
 
-	// 注入 agent-resource：rule 仍走 ConfigFile inline（DB content 小，对
-	// gRPC 4MiB ceiling 不构成压力）；skill / plugin 走 AgentResources
-	// presigned URL，由 codingmatrix agent 在 VM 内 HTTP GET + 解压。
-	// resolver==nil 时（zero-value TaskUsecase{} 单测）整个块跳过。
+	// Inject agent resources: rules still go through ConfigFile inline (DB content is small, so the
+	// gRPC 4MiB ceiling is not a concern); skills/plugins go through AgentResources
+	// presigned URLs, which the codingmatrix agent HTTP GETs and extracts inside the VM.
+	// When resolver == nil (zero-value TaskUsecase{} in unit tests), skip this whole block.
 	var agentRes *taskflow.AgentResources
 	if a.resolver == nil {
 		if a.logger != nil {
@@ -964,7 +938,7 @@ func (a *TaskUsecase) getCodingConfigs(ctx context.Context, cli consts.CliName, 
 		return coding, cfs, nil, nil
 	}
 
-	// rule — 仅 Create 路径下发；切模型等 rebuild 路径跳过避免重复覆盖。
+	// Rules: only send on the Create path; rebuild paths (e.g. model switch) skip them to avoid overwriting.
 	if includeRules {
 		if materializedRules, err := a.resolver.Rules(ctx); err != nil {
 			a.logger.WarnContext(ctx, "getCodingConfigs: list rules failed, continuing without rules",
@@ -979,8 +953,8 @@ func (a *TaskUsecase) getCodingConfigs(ctx context.Context, cli consts.CliName, 
 		}
 	}
 
-	// skill — 三种 CLI 都下发；resolver 内部按 scope 过滤 + 用户选中 ∪
-	// force_delivery + name 覆盖(user>team>global) + 跳过 enabled=false。
+	// Skills: sent for all three CLIs; the resolver filters by scope, then user-selected ∪
+	// force_delivery, applies name override (user > team > global), and skips enabled=false.
 	skillUUIDs := a.parseStringUUIDs(ctx, "skill_ids", skillIDs)
 	if skillRefs, err := a.resolver.SkillRefsScoped(ctx, agentresource.SkillSelection{
 		Scope:           scope,
@@ -1001,7 +975,7 @@ func (a *TaskUsecase) getCodingConfigs(ctx context.Context, cli consts.CliName, 
 		}
 	}
 
-	// plugin — 仅 OpenCode 下发；其它 CLI 跳过省一次 S3 round-trip
+	// Plugins: only sent for OpenCode; other CLIs skip them to save an S3 round-trip.
 	if cli == consts.CliNameOpencode {
 		pluginUUIDs := a.parseStringUUIDs(ctx, "plugin_ids", pluginIDs)
 		if pluginRefs, err := a.resolver.PluginRefsScoped(ctx, agentresource.SkillSelection{
@@ -1064,7 +1038,6 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
 		return err
 	}
 
-	// 回收 VM（如果有且未回收）
 	if vms := t.Edges.Vms; len(vms) > 0 {
 		vm := vms[0]
 		if !vm.IsRecycled {

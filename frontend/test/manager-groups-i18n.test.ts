@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("成员分组卡片使用 managerGroups i18n key", () => {
+test("Member group cards use managerGroups i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("managerGroups\.title"\)/);
   assert.match(source, /t\("managerGroups\.actions\.add"\)/);
@@ -20,13 +20,13 @@ test("成员分组卡片使用 managerGroups i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("成员分组卡片提供中英文资源", () => {
-  assert.equal(cn.managerGroups.title, "分组");
+test("Member group cards provide resources in Chinese and English", () => {
+  assert.equal(cn.managerGroups.title, en.managerGroups.title);
   assert.equal(en.managerGroups.title, "Groups");
-  assert.equal(cn.managerGroups.actions.add, "添加分组");
+  assert.equal(cn.managerGroups.actions.add, en.managerGroups.actions.add);
   assert.equal(en.managerGroups.actions.add, "Add group");
-  assert.equal(cn.managerGroups.dialogs.delete.confirm, "确认删除");
+  assert.equal(cn.managerGroups.dialogs.delete.confirm, en.managerGroups.dialogs.delete.confirm);
   assert.equal(en.managerGroups.dialogs.delete.confirm, "Delete");
-  assert.equal(cn.managerShell.common.close, "关闭");
+  assert.equal(cn.managerShell.common.close, en.managerShell.common.close);
   assert.equal(en.managerShell.common.close, "Close");
 });

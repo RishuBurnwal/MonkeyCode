@@ -1,43 +1,37 @@
-# 任务 Skills 检索功能实施计划
+# Task Skills retrieval function implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**目标：** 为普通用户创建任务时使用的共享 Skills 选择弹窗增加即时检索功能。
+**Goal:** Add an instant retrieval function to the shared Skills selection pop-up window used by ordinary users when creating tasks.
 
-**架构：** 在共享 `TaskSkillSelector` 内保存搜索关键词，并在现有标签过滤前增加名称、描述和标签匹配。三个调用方继续负责加载和选择 Skills，无需修改 API、调用方接口或持久化数据。
+**Architecture:** Save search keywords within shared `TaskSkillSelector` and add name, description and tag matches before existing tag filtering. The three callers continue to be responsible for loading and selecting Skills without modifying the API, caller interface, or persistent data.
 
-**技术栈：** React、TypeScript、Vite、项目现有 UI 组件、react-i18next。
+**Technology stack:** React, TypeScript, Vite, existing UI components of the project, react-i18next.
 
-## 全局约束
-
-- 搜索覆盖 Skill 名称、描述和标签。
-- 搜索忽略大小写和关键词首尾空白。
-- 搜索结果与当前标签取交集，并保持原始顺序。
-- 关闭弹窗时清空搜索关键词。
-- 保持默认 Skill、强制下发 Skill 和选择状态的现有行为。
-- 不新增依赖和后端 API。
-- 项目没有前端单元测试脚本，通过 `pnpm lint`、`pnpm run build:online` 和三个入口的人工预览验证。
-- 用户明确下达提交指令前不执行 `git commit`。
+## Global constraints- Search covers Skill name, description and tags.
+- Search ignores capitalization and leading and trailing spaces of keywords.
+- The search results are intersected with the current tag and the original order is maintained.
+- Clear the search keywords when closing the pop-up window.
+- Maintain the existing behavior of default skills, force-delivered skills, and selected states.
+- No new dependencies and backend APIs will be added.
+- The project does not have front-end unit test scripts and has been verified by manual preview of `pnpm lint`, `pnpm run build:online` and three entrances.
+- `git commit` will not be executed until the user explicitly issues a submission instruction.
 
 ---
 
-### 任务 1：实现共享 Skills 选择器检索
+### Task 1: Implement shared Skills selector retrieval**File:**
+- Modification: `frontend/src/components/console/task/task-skill-selector.tsx`
+- Modification: `frontend/src/i18n/resources/cn.ts`
+- Modification: `frontend/src/i18n/resources/en.ts`
 
-**文件：**
-- 修改：`frontend/src/components/console/task/task-skill-selector.tsx`
-- 修改：`frontend/src/i18n/resources/cn.ts`
-- 修改：`frontend/src/i18n/resources/en.ts`
+**Interface:**
+- Use existing `TaskSkillSelectorProps.skills: SkillForPicker[]`.
+- Keep the external interface of `TaskSkillSelectorProps` unchanged.
+- Output component internal `searchQuery: string` status and `matchesSearch(skill): boolean` judgment.
 
-**接口：**
-- 使用现有 `TaskSkillSelectorProps.skills: SkillForPicker[]`。
-- 保持 `TaskSkillSelectorProps` 对外接口不变。
-- 产出组件内部 `searchQuery: string` 状态和 `matchesSearch(skill): boolean` 判断。
+- [x] **Step 1: Add search state, normalize and turn off cleanup**
 
-- [x] **步骤 1：增加搜索状态、规范化和关闭清理**
-
-在 `TaskSkillSelector` 中增加内部状态，并在 `open` 变为 `false` 时清空关键词：
-
-```tsx
+Add internal status to `TaskSkillSelector` and clear keywords when `open` becomes `false`:```tsx
 const [searchQuery, setSearchQuery] = useState("")
 const normalizedSearchQuery = searchQuery.trim().toLowerCase()
 
@@ -45,14 +39,9 @@ useEffect(() => {
   if (!open) {
     setSearchQuery("")
   }
-}, [open])
-```
+}, [open])```- [x] **Step 2: Add name, description and tag matching functions**
 
-- [x] **步骤 2：增加名称、描述和标签匹配函数**
-
-空关键词匹配全部 Skills；有关键词时对三个用户可见字段做包含匹配：
-
-```tsx
+Empty keywords match all Skills; when there are keywords, the three user-visible fields are included and matched:```tsx
 const matchesSearch = (skill: SkillForPicker) => {
   if (!normalizedSearchQuery) {
     return true
@@ -61,13 +50,7 @@ const matchesSearch = (skill: SkillForPicker) => {
   return [skill.name || "", skill.description || "", ...(skill.tags || [])]
     .some((value) => value.toLowerCase().includes(normalizedSearchQuery))
 }
-```
-
-- [x] **步骤 3：在标签栏上方增加搜索框**
-
-导入现有 `Input` 和 `IconSearch`，在 `Tabs` 内、标签栏之前渲染：
-
-```tsx
+```- [x] **Step 3: Add a search box above the tab bar**Import existing `Input` and `IconSearch`, rendering inside `Tabs`, before the tab bar:```tsx
 <div className="relative mb-2">
   <IconSearch className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
   <Input
@@ -78,13 +61,7 @@ const matchesSearch = (skill: SkillForPicker) => {
     className="h-11 pl-8 md:h-8"
   />
 </div>
-```
-
-- [x] **步骤 4：组合搜索和标签条件并显示空结果**
-
-每个标签页先排除强制下发 Skill，再依次应用搜索和标签条件。结果为空时显示独立文案：
-
-```tsx
+```- [x] **Step 4: Combine search and tag criteria and display empty results**Each tab page first excludes the forced delivery of Skills, and then applies the search and tag conditions in sequence. Display independent copy when the result is empty:```tsx
 const visibleSkills = skills
   .filter((skill) => !skill.is_force_delivery)
   .filter(matchesSearch)
@@ -104,94 +81,66 @@ return visibleSkills.length > 0 ? (
     {t("taskWorkflow.skill.searchEmpty")}
   </div>
 )
-```
+```- [x] **Step 5: Add Chinese and English copy**
 
-- [x] **步骤 5：增加中英文文案**
-
-在 `taskWorkflow.skill` 中增加：
-
-```ts
-searchPlaceholder: "搜索 Skill 名称、描述或标签",
-searchEmpty: "未找到匹配的 Skill",
-```
-
-```ts
+Added in `taskWorkflow.skill`:```ts
+searchPlaceholder: "Search Skill name, description or tag",
+searchEmpty: "No matching Skill found",
+``````ts
 searchPlaceholder: "Search Skill names, descriptions, or tags",
 searchEmpty: "No matching Skills found",
-```
+```### Task 2: Remove wrong entry changes
 
-### 任务 2：移除错误入口改动
+**File:**
+- Modification: `frontend/src/pages/console/manager/skills.tsx`
+- Modification: `frontend/src/i18n/resources/cn.ts`
+- Modification: `frontend/src/i18n/resources/en.ts`
 
-**文件：**
-- 修改：`frontend/src/pages/console/manager/skills.tsx`
-- 修改：`frontend/src/i18n/resources/cn.ts`
-- 修改：`frontend/src/i18n/resources/en.ts`
+**Interface:**
+- Restore `TeamManagerSkills` using original `skills` list.
+- Remove the `managerSkills.search` copy and keep other existing content in the same file.
 
-**接口：**
-- 恢复 `TeamManagerSkills` 使用原始 `skills` 列表。
-- 移除 `managerSkills.search` 文案，保留同文件内其他现有内容。
+- [x] **Step 1: Remove team admin page search UI and filtering logic**
 
-- [x] **步骤 1：移除团队管理页搜索 UI 和过滤逻辑**
-
-移除本分支新增的 `Search`、`Input`、`searchQuery`、`normalizedSearchQuery`、`filteredSkills` 和搜索空结果分支，并恢复：
-
-```tsx
+Remove the newly added `Search`, `Input`, `searchQuery`, `normalizedSearchQuery`, `filteredSkills` and search empty result branches in this branch, and restore:```tsx
 {skills.map((skill) => (
   <Card key={skill.id}>
-```
+```- [x] **Step 2: Remove Team Management Search Copy**Remove the `search` object newly added in this branch from the Chinese and English `managerSkills` objects, and other keys remain unchanged.
 
-- [x] **步骤 2：移除团队管理搜索文案**
+### Task 3: Static verification and manual preview
 
-从中英文 `managerSkills` 对象移除本分支新增的 `search` 对象，其他键保持不变。
+**File:**
+- Verification: `frontend/src/components/console/task/task-skill-selector.tsx`
+- Verification: `frontend/src/i18n/resources/cn.ts`
+- Verification: `frontend/src/i18n/resources/en.ts`
 
-### 任务 3：静态验证和人工预览
+- [x] **Step 1: Check patch format**
 
-**文件：**
-- 验证：`frontend/src/components/console/task/task-skill-selector.tsx`
-- 验证：`frontend/src/i18n/resources/cn.ts`
-- 验证：`frontend/src/i18n/resources/en.ts`
-
-- [x] **步骤 1：检查补丁格式**
-
-执行：
-
-```bash
+Execution:```bash
 git diff --check
-```
+```Expected: Exit code 0, no blank errors.
 
-预期：退出码为 0，无空白错误。
+- [x] **Step 2: Run lint**
 
-- [x] **步骤 2：运行 lint**
+Execution:```bash
+pnpmlint
+```Expected: ESLint exit code 0.
 
-执行：
+- [x] **Step 3: Run the online build**
 
-```bash
-pnpm lint
-```
-
-预期：ESLint 退出码为 0。
-
-- [x] **步骤 3：运行 online 构建**
-
-执行：
-
-```bash
+Execution:```bash
 pnpm run build:online
-```
+```Expected: TypeScript and Vite builds successfully with exit code 0.
 
-预期：TypeScript 和 Vite 构建成功，退出码为 0。
+- [x] **Step 4: Manually preview three entrances**
 
-- [x] **步骤 4：人工预览三个入口**
+Reuse online preview and verify:- Search boxes are shown for task entry, default task creation and project start development.
+- Names, descriptions and tags can match, and the English case results are consistent.
+- The search results are intersected with the current tag, and the keywords are cleared to restore the original order.
+- Empty results are displayed if there are no matches, and the keywords are empty after closing and reopening.
+- Skill selection, deselection, default Skill, and force-delivered Skill behaviors remain unchanged.
+- Desktop and mobile layouts available.
 
-复用 online 预览并验证：
+- [x] **Step 5: Wait for user to submit instructions**
 
-- 任务输入、默认任务创建和项目开始开发均显示搜索框。
-- 名称、描述和标签可以匹配，英文大小写结果一致。
-- 搜索结果与当前标签取交集，清空关键词恢复原始顺序。
-- 无匹配项显示空结果，关闭并重新打开后关键词为空。
-- Skill 选择、取消选择、默认 Skill 和强制下发 Skill 行为保持不变。
-- 桌面端和移动端布局可用。
-
-- [x] **步骤 5：等待用户提交指令**
-
-保持功能文件、设计文档和实施计划为未提交状态。用户测试通过并明确要求提交后，再按中文提交规范执行提交。
+Keep feature files, design documents, and implementation plans uncommitted. After the user test passes and the submission is clearly required, the submission will be carried out according to the Chinese submission specifications.

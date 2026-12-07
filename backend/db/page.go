@@ -4,7 +4,7 @@ package db
 
 import "context"
 
-// PageInfo 分页信息
+// PageInfo holds pagination information
 type PageInfo struct {
 	NextToken   string `json:"next_token,omitempty"`
 	HasNextPage bool   `json:"has_next_page"`

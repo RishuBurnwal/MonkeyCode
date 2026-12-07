@@ -1,6 +1,6 @@
 {{ define "cursor" }}
 
-{{/* 头部引用 */}}
+{{/* Header imports */}}
 {{ $pkg := base $.Config.Package }}
 {{ template "header" $ }}
 
@@ -14,8 +14,8 @@ import (
 )
 
 type Cursor struct {
-	Cursor      string `json:"cursor,omitempty"` // 游标
-	HasNextPage bool   `json:"has_next_page"`    // 是否有下一页
+	Cursor      string `json:"cursor,omitempty"` // Cursor
+	HasNextPage bool   `json:"has_next_page"`    // Whether there is a next page
 }
 
 type createdAtCursor struct {
@@ -154,7 +154,7 @@ func unmarshalUpdatedAt(s string) (*updateAtCursor, error) {
 
 
 {{ range $n := $.Nodes }}
-    {{/* 检查 Annotation（使用内置模板函数） */}}
+    {{/* Check Annotation (uses built-in template functions) */}}
     {{- with $cur := $n.Annotations.CursorPagination -}}
         func (q *{{ $n.QueryName }}) After(ctx context.Context, cursor string, limit int) ([]*{{ $n.Name }}, *Cursor, error) {
 			{{- if eq $cur.kind "updated_at" }}

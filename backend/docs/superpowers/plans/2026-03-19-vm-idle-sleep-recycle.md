@@ -1,10 +1,10 @@
-# VM 空闲休眠与回收 实现计划
+# VM idle sleep and recycling implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 将现有 TTL 过期机制替换为基于空闲检测的自动休眠（10 分钟）和回收（7 天）策略。
+**Goal:** Replace the existing TTL expiration mechanism with an automatic sleep (10 minutes) and recycle (7 days) policy based on idle detection.
 
-**Architecture:** taskflow 监控 TaskStream 活动并通过 EventReport HTTP 回调上报 MonkeyCode；MonkeyCode 使用三个 Redis DelayQueue（sleep/notify/recycle）管理空闲计时器，用户活跃时刷新所有队列的 score。
+**Architecture:** taskflow monitors TaskStream activities and reports to MonkeyCode through EventReport HTTP callback; MonkeyCode uses three Redis DelayQueue (sleep/notify/recycle) to manage idle timers and refresh the scores of all queues when the user is active.
 
 **Tech Stack:** Go, Redis DelayQueue (ZSet), gRPC, HTTP callbacks
 
@@ -12,85 +12,63 @@
 
 ---
 
-## 文件结构
+## File structure### MonkeyCode (`/Users/yoko/chaitin/ai/MonkeyCode/backend`)
 
-### MonkeyCode (`/Users/yoko/chaitin/ai/MonkeyCode/backend`)
-
-| 操作 | 文件 | 职责 |
+| Operations | Documentation | Responsibilities |
 |------|------|------|
-| 创建 | `pkg/delayqueue/vmidlequeue.go` | 三个空闲队列的工厂函数 |
-| 修改 | `domain/host.go:60-66` | 新增 VmIdleInfo，更新 HostUsecase 接口 |
-| 修改 | `biz/host/usecase/host.go` | 移除旧 TTL 逻辑，新增 RefreshIdleTimers 和三个消费者 |
-| 修改 | `biz/host/handler/v1/host.go` | VM handler 中调用 RefreshIdleTimers |
-| 修改 | `biz/host/handler/v1/internal.go` | 新增 VMActivity 回调端点 |
-| 修改 | `biz/host/register.go` | 更新路由注册 |
-| 修改 | `pkg/taskflow/types.go:47-69` | 新增 sleeping 状态 |
+| Create | `pkg/delayqueue/vmidlequeue.go` | Factory functions for three idle queues |
+| Modification | `domain/host.go:60-66` | Added VmIdleInfo, updated HostUsecase interface |
+| Modification | `biz/host/usecase/host.go` | Remove old TTL logic, add RefreshIdleTimers and three consumers |
+| Modify | `biz/host/handler/v1/host.go` | Call RefreshIdleTimers in VM handler |
+| Modify | `biz/host/handler/v1/internal.go` | Add VMActivity callback endpoint |
+| Modify | `biz/host/register.go` | Update route registration |
+| Modify | `pkg/taskflow/types.go:47-69` | Add sleeping status |
 
-### taskflow (`/Users/yoko/chaitin/ai/taskflow`)
-
-| 操作 | 文件 | 职责 |
+### taskflow (`/Users/yoko/chaitin/ai/taskflow`)| Operations | Documentation | Responsibilities |
 |------|------|------|
-| 修改 | `types/task.go` | 新增 VMActivity 结构体 |
-| 修改 | `internal/connector/eventreport.go` | 新增 ReportVMActivity 方法 |
-| 修改 | `internal/agent/handler/grpc/task.go` | TaskStream 消息时上报活跃 |
+| Modify | `types/task.go` | Add VMActivity structure |
+| Modification | `internal/connector/eventreport.go` | Added ReportVMActivity method |
+| Modify | `internal/agent/handler/grpc/task.go` | TaskStream message is reported when active |
 
 ---
 
-## Task 1: 定义数据结构与接口（MonkeyCode）
+## Task 1: Define data structure and interface (MonkeyCode)
 
 **Files:**
 - Modify: `domain/host.go`
 - Modify: `pkg/taskflow/types.go`
 
-- [ ] **Step 1: 新增 VmIdleInfo 结构体**
-
-在 `domain/host.go` 中，在 `VmExpireInfo` 定义附近新增：
-
-```go
-// VmIdleInfo 空闲队列 payload
+- [ ] **Step 1: Add VmIdleInfo structure**In `domain/host.go`, add next to the `VmExpireInfo` definition:```go
+// VmIdleInfo idle queue payload
 type VmIdleInfo struct {
-	UID    uuid.UUID `json:"uid"`
-	VmID   string    `json:"vm_id"`
-	HostID string    `json:"host_id"`
-	EnvID  string    `json:"env_id"`
-}
-```
+	UID uuid.UUID `json:"uid"`
+	VmID string `json:"vm_id"`
+	HostID string `json:"host_id"`
+	EnvID string `json:"env_id"`
+}```> Note: The task information (TaskID, Name) required for notification is not carried in the payload. When triggered by the notify consumer, it is obtained from the DB query `vm.Edges.Tasks` to avoid information inconsistency caused by payload expiration.
 
-> 注意：通知所需的任务信息（TaskID、Name）不在 payload 中携带，由 notify 消费者触发时从 DB 查询 `vm.Edges.Tasks` 获取，避免 payload 过期导致信息不一致。
+- [ ] **Step 2: Add sleeping status constant**
 
-- [ ] **Step 2: 新增 sleeping 状态常量**
+Added in the status constant area of `pkg/taskflow/types.go`:```go
+const VirtualMachineStatusSleeping VirtualMachineStatus = "sleeping"```- [ ] **Step 3: Update HostUsecase interface**
 
-在 `pkg/taskflow/types.go` 的状态常量区域新增：
+In the `HostUsecase` interface of `domain/host.go`:
+- Added `RefreshIdleTimers(ctx context.Context, vmID string, payload *VmIdleInfo) error`
+- Note: The deletion of `FireExpiredVM` and `EnqueueAllCountDownVM` is postponed to Task 9 to avoid intermediate compilation errors.
 
-```go
-const VirtualMachineStatusSleeping VirtualMachineStatus = "sleeping"
-```
-
-- [ ] **Step 3: 更新 HostUsecase 接口**
-
-在 `domain/host.go` 的 `HostUsecase` 接口中：
-- 新增 `RefreshIdleTimers(ctx context.Context, vmID string, payload *VmIdleInfo) error`
-- 注意：`FireExpiredVM` 和 `EnqueueAllCountDownVM` 的删除推迟到 Task 9，避免中间编译错误
-
-- [ ] **Step 4: Commit**
-
-```bash
+- [ ] **Step 4: Commit**```bash
 git add domain/host.go pkg/taskflow/types.go
 git commit -m "feat(idle): define VmIdleInfo struct and sleeping status"
-```
+```---
 
----
-
-## Task 2: 创建空闲队列基础设施（MonkeyCode）
+## Task 2: Create idle queue infrastructure (MonkeyCode)
 
 **Files:**
 - Create: `pkg/delayqueue/vmidlequeue.go`
 
-- [ ] **Step 1: 创建 vmidlequeue.go**
+- [ ] **Step 1: Create vmidlequeue.go**
 
-参考现有 `vmexpirequeue.go` 的模式，创建三个队列的工厂函数：
-
-```go
+Referring to the existing `vmexpirequeue.go` pattern, create factory functions for three queues:```go
 package delayqueue
 
 import (
@@ -100,20 +78,18 @@ import (
 	"github.com/redis/go-redis/v9"
 
 	"github.com/chaitin/MonkeyCode/backend/domain"
-)
-
-// VMSleepQueue 10 分钟空闲休眠队列
+)// VMSleepQueue 10 minutes idle sleep queue
 type VMSleepQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }
 
-// VMNotifyQueue 回收预警通知队列
-type VMNotifyQueue struct {
+// VMNotifyQueue recycles the early warning notification queue
+typeVMNotifyQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }
 
-// VMRecycleQueue 7 天空闲回收队列
-type VMRecycleQueue struct {
+// VMRecycleQueue 7-day idle recycling queue
+typeVMRecycleQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }
 
@@ -123,18 +99,14 @@ func NewVMSleepQueue(rdb *redis.Client, logger *slog.Logger) *VMSleepQueue {
 		WithPollInterval[*domain.VmIdleInfo](5*time.Second),
 		WithRequeueDelay[*domain.VmIdleInfo](1*time.Minute),
 	)}
-}
-
-func NewVMNotifyQueue(rdb *redis.Client, logger *slog.Logger) *VMNotifyQueue {
+}func NewVMNotifyQueue(rdb *redis.Client, logger *slog.Logger) *VMNotifyQueue {
 	return &VMNotifyQueue{NewRedisDelayQueue[*domain.VmIdleInfo](rdb, logger,
 		WithPrefix[*domain.VmIdleInfo]("mcai:vmnotify"),
 		WithPollInterval[*domain.VmIdleInfo](30*time.Second),
 		WithRequeueDelay[*domain.VmIdleInfo](1*time.Minute),
 		WithJobTTL[*domain.VmIdleInfo](8*24*time.Hour),
 	)}
-}
-
-func NewVMRecycleQueue(rdb *redis.Client, logger *slog.Logger) *VMRecycleQueue {
+}func NewVMRecycleQueue(rdb *redis.Client, logger *slog.Logger) *VMRecycleQueue {
 	return &VMRecycleQueue{NewRedisDelayQueue[*domain.VmIdleInfo](rdb, logger,
 		WithPrefix[*domain.VmIdleInfo]("mcai:vmrecycle"),
 		WithPollInterval[*domain.VmIdleInfo](30*time.Second),
@@ -142,71 +114,49 @@ func NewVMRecycleQueue(rdb *redis.Client, logger *slog.Logger) *VMRecycleQueue {
 		WithJobTTL[*domain.VmIdleInfo](8*24*time.Hour),
 	)}
 }
-```
+```> Note: You must use a named wrapper structure (not the type alias `=`), otherwise samber/do will have a DI registration conflict because the underlying types of the three queues are the same.
 
-> 注意：必须使用命名包装结构体（而非类型别名 `=`），否则 samber/do 会因为三个队列的底层类型相同而产生 DI 注册冲突。
-
-- [ ] **Step 2: Commit**
-
-```bash
+- [ ] **Step 2: Commit**```bash
 git add pkg/delayqueue/vmidlequeue.go
 git commit -m "feat(idle): add idle queue factory functions"
-```
+```---
 
----
-
-## Task 3: 实现 RefreshIdleTimers 和三个消费者（MonkeyCode）
+## Task 3: Implement RefreshIdleTimers and three consumers (MonkeyCode)
 
 **Files:**
 - Modify: `biz/host/usecase/host.go`
 
-- [ ] **Step 1: 替换 HostUsecase 字段**
-
-在 `HostUsecase` 结构体中：
-- 删除 `vmexpireQueue *delayqueue.VMExpireQueue` (line 39)
-- 新增三个队列字段：
-
-```go
-vmSleepQueue   *delayqueue.VMSleepQueue
-vmNotifyQueue  *delayqueue.VMNotifyQueue
+- [ ] **Step 1: Replace the HostUsecase field**In the `HostUsecase` structure:
+- Remove `vmexpireQueue *delayqueue.VMExpireQueue` (line 39)
+- Added three new queue fields:```go
+vmSleepQueue *delayqueue.VMSleepQueue
+vmNotifyQueue *delayqueue.VMNotifyQueue
 vmRecycleQueue *delayqueue.VMRecycleQueue
-```
-
-- [ ] **Step 2: 更新 NewHostUsecase 构造函数**
-
-替换 `vmexpireQueue` 的注入为三个新队列，替换 goroutine 启动：
-
-```go
+```- [ ] **Step 2: Update NewHostUsecase constructor**Replace the injection of `vmexpireQueue` with three new queues and replace the goroutine startup:```go
 func NewHostUsecase(i *do.Injector) (domain.HostUsecase, error) {
 	h := &HostUsecase{
-		cfg:            do.MustInvoke[*config.Config](i),
-		redis:          do.MustInvoke[*redis.Client](i),
-		taskflow:       do.MustInvoke[taskflow.Clienter](i),
-		logger:         do.MustInvoke[*slog.Logger](i).With("module", "HostUsecase"),
-		repo:           do.MustInvoke[domain.HostRepo](i),
-		userRepo:       do.MustInvoke[domain.UserRepo](i),
-		vmSleepQueue:   do.MustInvoke[*delayqueue.VMSleepQueue](i),
-		vmNotifyQueue:  do.MustInvoke[*delayqueue.VMNotifyQueue](i),
+		cfg: do.MustInvoke[*config.Config](i),
+		redis: do.MustInvoke[*redis.Client](i),
+		taskflow: do.MustInvoke[taskflow.Clienter](i),
+		logger: do.MustInvoke[*slog.Logger](i).With("module", "HostUsecase"),
+		repo: do.MustInvoke[domain.HostRepo](i),
+		userRepo: do.MustInvoke[domain.UserRepo](i),
+		vmSleepQueue: do.MustInvoke[*delayqueue.VMSleepQueue](i),
+		vmNotifyQueue: do.MustInvoke[*delayqueue.VMNotifyQueue](i),
 		vmRecycleQueue: do.MustInvoke[*delayqueue.VMRecycleQueue](i),
 	}
 
 	if pc, err := do.Invoke[domain.PrivilegeChecker](i); err == nil {
 		h.privilegeChecker = pc
-	}
-
-	go h.vmSleepConsumer()
+	}go h.vmSleepConsumer()
 	go h.vmNotifyConsumer()
 	go h.vmRecycleConsumer()
 	return h, nil
 }
-```
-
-- [ ] **Step 3: 实现 RefreshIdleTimers（含去抖）**
-
-```go
+```- [ ] **Step 3: Implement RefreshIdleTimers (including debounce)**```go
 const (
-	VM_SLEEP_QUEUE_KEY   = "vm:idle:sleep"
-	VM_NOTIFY_QUEUE_KEY  = "vm:idle:notify"
+	VM_SLEEP_QUEUE_KEY = "vm:idle:sleep"
+	VM_NOTIFY_QUEUE_KEY = "vm:idle:notify"
 	VM_RECYCLE_QUEUE_KEY = "vm:idle:recycle"
 )
 
@@ -214,9 +164,7 @@ func (h *HostUsecase) RefreshIdleTimers(ctx context.Context, vmID string, payloa
 	debounceKey := fmt.Sprintf("vm:idle:debounce:%s", vmID)
 	if ok, _ := h.redis.SetNX(ctx, debounceKey, "1", 30*time.Second).Result(); !ok {
 		return nil
-	}
-
-	now := time.Now()
+	}now := time.Now()
 	if _, err := h.vmSleepQueue.Enqueue(ctx, VM_SLEEP_QUEUE_KEY, payload, now.Add(10*time.Minute), vmID); err != nil {
 		h.logger.ErrorContext(ctx, "failed to enqueue sleep", "error", err, "vmID", vmID)
 	}
@@ -228,19 +176,14 @@ func (h *HostUsecase) RefreshIdleTimers(ctx context.Context, vmID string, payloa
 	}
 	return nil
 }
-```
-
-- [ ] **Step 4: 实现 vmSleepConsumer**
-
-```go
+```- [ ] **Step 4: Implement vmSleepConsumer**```go
 func (h *HostUsecase) vmSleepConsumer() {
 	logger := h.logger.With("fn", "vmSleepConsumer")
 	for {
-		err := h.vmSleepQueue.StartConsumer(context.Background(), VM_SLEEP_QUEUE_KEY,
-			func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
+		err := h.vmSleepQueue.StartConsumer(context.Background(), VM_SLEEP_QUEUE_KEY,func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
 				logger.InfoContext(ctx, "vm idle sleep triggered", "vmID", job.Payload.VmID)
-				// Phase 1: 仅标记状态为 sleeping
-				// Phase 2: 调用 agent gRPC 休眠接口
+				// Phase 1: Only mark the status as sleeping
+				// Phase 2: Call agent gRPC sleep interface
 				if err := h.repo.UpdateVirtualMachine(ctx, job.Payload.VmID, func(vmuo *db.VirtualMachineUpdateOne) error {
 					vmuo.SetStatus(string(taskflow.VirtualMachineStatusSleeping))
 					return nil
@@ -254,39 +197,28 @@ func (h *HostUsecase) vmSleepConsumer() {
 		time.Sleep(10 * time.Second)
 	}
 }
-```
-
-- [ ] **Step 5: 实现 vmNotifyConsumer**
-
-```go
+```- [ ] **Step 5: Implement vmNotifyConsumer**```go
 func (h *HostUsecase) vmNotifyConsumer() {
 	logger := h.logger.With("fn", "vmNotifyConsumer")
 	for {
-		err := h.vmNotifyQueue.StartConsumer(context.Background(), VM_NOTIFY_QUEUE_KEY,
-			func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
+		err := h.vmNotifyQueue.StartConsumer(context.Background(), VM_NOTIFY_QUEUE_KEY,func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
 				logger.InfoContext(ctx, "vm recycle notify triggered", "vmID", job.Payload.VmID)
-				// 通过 Notify 模块发送回收预警（任务维度）
-				// TODO: 对接现有 Notify 模块
+				//Send recycling warning through Notify module (task dimension)
+				// TODO: Connect to existing Notify module
 				return nil
 			})
 		logger.Warn("notify consumer error, retrying...", "error", err)
 		time.Sleep(10 * time.Second)
 	}
 }
-```
-
-- [ ] **Step 6: 实现 vmRecycleConsumer**
-
-```go
+```- [ ] **Step 6: Implement vmRecycleConsumer**```go
 func (h *HostUsecase) vmRecycleConsumer() {
 	logger := h.logger.With("fn", "vmRecycleConsumer")
 	for {
 		err := h.vmRecycleQueue.StartConsumer(context.Background(), VM_RECYCLE_QUEUE_KEY,
 			func(ctx context.Context, job *delayqueue.Job[*domain.VmIdleInfo]) error {
 				innerLogger := logger.With("job", job)
-				innerLogger.InfoContext(ctx, "vm recycle triggered")
-
-				ctx = entx.SkipSoftDelete(ctx)
+				innerLogger.InfoContext(ctx, "vm recycle triggered")ctx = entx.SkipSoftDelete(ctx)
 				vm, err := h.repo.GetVirtualMachine(ctx, job.Payload.VmID)
 				if err != nil {
 					innerLogger.ErrorContext(ctx, "failed to get vm", "error", err)
@@ -296,7 +228,7 @@ func (h *HostUsecase) vmRecycleConsumer() {
 				if err := h.taskflow.VirtualMachiner().Delete(ctx, &taskflow.DeleteVirtualMachineReq{
 					UserID: vm.UserID.String(),
 					HostID: vm.HostID,
-					ID:     vm.EnvironmentID,
+					ID: vm.EnvironmentID,
 				}); err != nil {
 					innerLogger.ErrorContext(ctx, "failed to delete vm", "error", err)
 				}
@@ -314,120 +246,78 @@ func (h *HostUsecase) vmRecycleConsumer() {
 		time.Sleep(10 * time.Second)
 	}
 }
-```
-
-- [ ] **Step 7: Commit**
-
-```bash
+```- [ ] **Step 7: Commit**```bash
 git add biz/host/usecase/host.go
 git commit -m "feat(idle): implement RefreshIdleTimers and idle consumers"
-```
+```---
 
----
-
-## Task 4: taskflow 侧 VMActivity 上报（taskflow）
+## Task 4: Taskflow side VMActivity reporting (taskflow)
 
 **Files:**
 - Modify: `types/task.go`
 - Modify: `internal/connector/eventreport.go`
 
-- [ ] **Step 1: 新增 VMActivity 结构体**
+- [ ] **Step 1: Add VMActivity structure**
 
-在 `types/task.go` 中新增：
-
-```go
-type VMActivity struct {
-	VMID         string `json:"vm_id"`
-	LastActiveAt int64  `json:"last_active_at"` // Unix timestamp
+Added in `types/task.go`:```go
+typeVMActivity struct {
+	VMID string `json:"vm_id"`
+	LastActiveAt int64 `json:"last_active_at"` // Unix timestamp
 }
-```
-
-- [ ] **Step 2: EventReport 新增 ReportVMActivity 方法**
-
-在 `internal/connector/eventreport.go` 中，参考现有 `ReportHostInfo` 模式新增（使用硬编码路径，与其他方法一致）：
-
-```go
+```- [ ] **Step 2: Added ReportVMActivity method to EventReport**In `internal/connector/eventreport.go`, refer to the existing `ReportHostInfo` mode addition (using hard-coded paths, consistent with other methods):```go
 func (e *EventReport) ReportVMActivity(activity *types.VMActivity) error {
 	_, err := request.Post[any](e.client, context.Background(), "/internal/vm/activity", activity)
 	return err
 }
-```
+```No need to add a new config field.
 
-无需新增 config 字段。
-
-- [ ] **Step 3: Commit**
-
-```bash
+- [ ] **Step 3: Commit**```bash
 git add types/task.go internal/connector/eventreport.go
 git commit -m "feat(idle): add VMActivity reporting in taskflow"
-```
+```---
 
----
-
-## Task 5: TaskStream 活动监控（taskflow）
+## Task 5: TaskStream activity monitoring (taskflow)
 
 **Files:**
 - Modify: `internal/agent/handler/grpc/task.go`
 
-- [ ] **Step 1: 在 TaskStream recv 回调中上报活跃**
-
-在 `task.go` 的 `Task()` 方法中，recv 回调处理消息后调用 EventReport：
-
-```go
-// 在 recv handler 中，每次收到消息时上报
+- [ ] **Step 1: Report activity in TaskStream recv callback**In the `Task()` method of `task.go`, the recv callback calls EventReport after processing the message:```go
+//In the recv handler, report every time a message is received
 go func() {
 	if err := t.connector.EventReport.ReportVMActivity(&types.VMActivity{
-		VMID:         token.Token,
+		VMID: token.Token,
 		LastActiveAt: time.Now().Unix(),
 	}); err != nil {
 		logger.Warn("failed to report vm activity", "error", err)
 	}
 }()
-```
+```- [ ] **Step 2: Also report activity in the send callback**
 
-- [ ] **Step 2: 在 send 回调中也上报活跃**
+Also add reporting logic in the send handler (task output is also considered active).
 
-在 send handler 中同样添加上报逻辑（任务输出也算活跃）。
-
-- [ ] **Step 3: Commit**
-
-```bash
+- [ ] **Step 3: Commit**```bash
 git add internal/agent/handler/grpc/task.go
 git commit -m "feat(idle): report VM activity on TaskStream messages"
-```
+```---
 
----
-
-## Task 6: MonkeyCode 接收 VMActivity 回调
+## Task 6: MonkeyCode receives VMActivity callback
 
 **Files:**
 - Modify: `biz/host/handler/v1/internal.go`
 
-- [ ] **Step 1: InternalHostHandler 新增 hostUsecase 字段**
-
-在 `InternalHostHandler` 结构体中新增：
-
-```go
+- [ ] **Step 1: InternalHostHandler adds hostUsecase field**Added to the `InternalHostHandler` structure:```go
 type InternalHostHandler struct {
-	// ... 现有字段
-	hostUsecase   domain.HostUsecase
+	// ... existing fields
+	hostUsecase domain.HostUsecase
 }
-```
-
-在 `NewInternalHostHandler` 中注入：
-
-```go
+```Inject in `NewInternalHostHandler`:```go
 hostUsecase: do.MustInvoke[domain.HostUsecase](i),
-```
+```- [ ] **Step 2: Add VMActivity handler (using web.BindHandler mode)**
 
-- [ ] **Step 2: 新增 VMActivity handler（使用 web.BindHandler 模式）**
-
-定义请求结构体和 handler，与现有 `ReportHostInfo` 等方法风格一致：
-
-```go
-type VMActivityReq struct {
-	VMID         string `json:"vm_id"`
-	LastActiveAt int64  `json:"last_active_at"`
+Define the request structure and handler, consistent with the existing `ReportHostInfo` and other methods:```go
+typeVMActivityReq struct {
+	VMID string `json:"vm_id"`
+	LastActiveAt int64 `json:"last_active_at"`
 }
 
 func (h *InternalHostHandler) VMActivity(c *web.Context, req VMActivityReq) error {
@@ -435,57 +325,41 @@ func (h *InternalHostHandler) VMActivity(c *web.Context, req VMActivityReq) erro
 	if err != nil {
 		h.logger.ErrorContext(c.Request().Context(), "vm activity: vm not found", "vmID", req.VMID, "error", err)
 		return err
-	}
-
-	payload := &domain.VmIdleInfo{
-		UID:    vm.UserID,
-		VmID:   vm.ID,
+	}payload := &domain.VmIdleInfo{
+		UID: vm.UserID,
+		VmID: vm.ID,
 		HostID: vm.HostID,
-		EnvID:  vm.EnvironmentID,
+		EnvID: vm.EnvironmentID,
 	}
 	return h.hostUsecase.RefreshIdleTimers(c.Request().Context(), req.VMID, payload)
 }
-```
+```- [ ] **Step 3: Register route (inside NewInternalHostHandler)**
 
-- [ ] **Step 3: 注册路由（在 NewInternalHostHandler 内部）**
-
-在 `NewInternalHostHandler` 的路由注册区域（line 55-64）新增：
-
-```go
+Added in the routing registration area (line 55-64) of `NewInternalHostHandler`:```go
 g.POST("/vm/activity", web.BindHandler(h.VMActivity))
-```
-
-- [ ] **Step 4: Commit**
-
-```bash
+```- [ ] **Step 4: Commit**```bash
 git add biz/host/handler/v1/internal.go
 git commit -m "feat(idle): add VMActivity callback endpoint"
-```
+```---
 
----
-
-## Task 7: VM Handler 中调用 RefreshIdleTimers（MonkeyCode）
+## Task 7: Call RefreshIdleTimers (MonkeyCode) in VM Handler
 
 **Files:**
 - Modify: `biz/host/handler/v1/host.go`
 
-- [ ] **Step 1: 在终端连接时刷新**
+- [ ] **Step 1: Refresh on terminal connection**
 
-在 `ConnectVMTerminal` handler 中，连接成功后调用 RefreshIdleTimers。
+In the `ConnectVMTerminal` handler, RefreshIdleTimers is called after the connection is successful.
 
-- [ ] **Step 2: 在其他 VM 操作时刷新**
+- [ ] **Step 2: Refresh during other VM operations**
 
-在以下 handler 中添加 RefreshIdleTimers 调用：
-- `TerminalList` - 查看终端列表
-- `ApplyPort` - 申请端口
-- `GetPorts` - 获取端口列表
+Add RefreshIdleTimers calls in the following handlers:
+- `TerminalList` - View terminal list
+- `ApplyPort` - Application port
+- `GetPorts` - Get port list
 
-- [ ] **Step 3: 休眠唤醒逻辑**
-
-在 `ConnectVMTerminal` 和 `VMInfo` 中检查 VM 状态，如果是 sleeping 则标记为 online 并刷新：
-
-```go
-// 检查 VM 状态，如果是 sleeping 则唤醒
+- [ ] **Step 3: Sleep wake-up logic**Check the VM status in `ConnectVMTerminal` and `VMInfo`. If it is sleeping, mark it as online and refresh:```go
+// Check the VM status, if it is sleeping, wake it up
 if vm.Status == string(taskflow.VirtualMachineStatusSleeping) {
 	_ = h.repo.UpdateVirtualMachine(ctx, vm.ID, func(vmuo *db.VirtualMachineUpdateOne) error {
 		vmuo.SetStatus(string(taskflow.VirtualMachineStatusOnline))
@@ -493,108 +367,78 @@ if vm.Status == string(taskflow.VirtualMachineStatusSleeping) {
 	})
 }
 h.hostUsecase.RefreshIdleTimers(ctx, vm.ID, payload)
-```
-
-- [ ] **Step 4: Commit**
-
-```bash
+```- [ ] **Step 4: Commit**```bash
 git add biz/host/handler/v1/host.go
 git commit -m "feat(idle): refresh idle timers on VM interactions"
-```
+```---
 
----
-
-## Task 8: CreateVM/DeleteVM 对接空闲队列（MonkeyCode）
+## Task 8: CreateVM/DeleteVM docking idle queue (MonkeyCode)
 
 **Files:**
 - Modify: `biz/host/usecase/host.go`
 
-- [ ] **Step 1: CreateVM 中入队空闲队列**
+- [ ] **Step 1: Enter the idle queue in CreateVM**
 
-在 `CreateVM()` 方法中，VM 创建成功后替换原有 vmexpireQueue 入队逻辑：
-
-```go
-// 替换原有 TTL 入队逻辑
+In the `CreateVM()` method, after the VM is successfully created, the original vmexpireQueue enqueue logic is replaced:```go
+//Replace the original TTL enqueuing logic
 h.RefreshIdleTimers(ctx, tfvm.ID, &domain.VmIdleInfo{
-	UID:    user.ID,
-	VmID:   tfvm.ID,
+	UID: user.ID,
+	VmID: tfvm.ID,
 	HostID: req.HostID,
-	EnvID:  tfvm.EnvironmentID,
+	EnvID: tfvm.EnvironmentID,
 })
-```
+```Also remove the `req.Life` related TTL logic and `TTLCountDown`/`TTLForever` judgment. When creating, pass `TTLForever` to taskflow.
 
-同时移除 `req.Life` 相关的 TTL 逻辑和 `TTLCountDown`/`TTLForever` 判断。创建时统一传 `TTLForever` 给 taskflow。
-
-- [ ] **Step 2: DeleteVM 中清理三个队列**
-
-在 `DeleteVM()` 方法中，替换 `vmexpireQueue.Remove` 为：
-
-```go
+- [ ] **Step 2: Clean up three queues in DeleteVM**In the `DeleteVM()` method, replace `vmexpireQueue.Remove` with:```go
 _ = h.vmSleepQueue.Remove(ctx, VM_SLEEP_QUEUE_KEY, vm.ID)
 _ = h.vmNotifyQueue.Remove(ctx, VM_NOTIFY_QUEUE_KEY, vm.ID)
 _ = h.vmRecycleQueue.Remove(ctx, VM_RECYCLE_QUEUE_KEY, vm.ID)
-```
-
-- [ ] **Step 3: Commit**
-
-```bash
+```- [ ] **Step 3: Commit**```bash
 git add biz/host/usecase/host.go
 git commit -m "feat(idle): wire idle queues into CreateVM/DeleteVM"
-```
+```---
 
----
-
-## Task 9: 移除旧 TTL 机制（MonkeyCode）
+## Task 9: Remove the old TTL mechanism (MonkeyCode)
 
 **Files:**
 - Modify: `biz/host/usecase/host.go`
 - Modify: `biz/host/handler/v1/host.go`
 - Modify: `domain/host.go`
 
-- [ ] **Step 1: 删除旧方法**
+- [ ] **Step 1: Delete old method**
 
-从 `biz/host/usecase/host.go` 中删除：
+Removed from `biz/host/usecase/host.go`:
 - `periodicEnqueueVm()` (lines 64-88)
 - `vmexpireConsumer()` (lines 90-128)
 - `FireExpiredVM()` (lines 544-591)
 - `EnqueueAllCountDownVM()` (lines 593-620)
 
-- [ ] **Step 2: 清理 UpdateVM 中的 TTL 逻辑**
+- [ ] **Step 2: Clean up the TTL logic in UpdateVM**
 
-从 `UpdateVM()` 中移除 vmexpireQueue 相关代码。
+Remove vmexpireQueue related code from `UpdateVM()`.
 
-- [ ] **Step 3: 删除 HTTP 端点**
+- [ ] **Step 3: Remove HTTP endpoint**
 
-从 `biz/host/handler/v1/host.go` 中移除 `/internal/vm/fire` 端点（line 45）及其 handler `fireExpiredVM`。
+Remove the `/internal/vm/fire` endpoint (line 45) and its handler `fireExpiredVM` from `biz/host/handler/v1/host.go`.
 
-- [ ] **Step 4: 清理 domain 接口**
+- [ ] **Step 4: Clean up domain interface**Removed from `domain/host.go`:
+- `FireExpiredVM(ctx context.Context, fire bool) ([]FireExpiredVMItem, error)` interface method
+- `EnqueueAllCountDownVM(ctx context.Context) ([]string, error)` interface method
+- `FireExpiredVMItem` type definition
 
-从 `domain/host.go` 中移除：
-- `FireExpiredVM(ctx context.Context, fire bool) ([]FireExpiredVMItem, error)` 接口方法
-- `EnqueueAllCountDownVM(ctx context.Context) ([]string, error)` 接口方法
-- `FireExpiredVMItem` 类型定义
+> Note: Interface removal is deferred to this Task to avoid compilation errors between Task 1 to Task 9.
 
-> 注意：接口删除推迟到此 Task 是为了避免 Task 1 到 Task 9 之间的编译错误。
-
-- [ ] **Step 5: Commit**
-
-```bash
+- [ ] **Step 5: Commit**```bash
 git add biz/host/usecase/host.go biz/host/handler/v1/host.go domain/host.go
 git commit -m "refactor(idle): remove legacy TTL expiration mechanism"
-```
+```---
 
----
-
-## Task 10: DI 注册更新（MonkeyCode）
+## Task 10: DI registration update (MonkeyCode)
 
 **Files:**
 - Modify: `pkg/register.go:101-106`
 
-- [ ] **Step 1: 替换 VMExpireQueue 注册为三个新队列**
-
-在 `pkg/register.go` 中，将 lines 101-106 的 VMExpireQueue 注册替换为：
-
-```go
+- [ ] **Step 1: Replace VMExpireQueue registration with three new queues**In `pkg/register.go`, replace the VMExpireQueue registration for lines 101-106 with:```go
 // VM Idle Sleep Queue
 do.Provide(i, func(i *do.Injector) (*delayqueue.VMSleepQueue, error) {
 	r := do.MustInvoke[*redis.Client](i)
@@ -615,11 +459,7 @@ do.Provide(i, func(i *do.Injector) (*delayqueue.VMRecycleQueue, error) {
 	l := do.MustInvoke[*slog.Logger](i)
 	return delayqueue.NewVMRecycleQueue(r, l), nil
 })
-```
-
-- [ ] **Step 2: Commit**
-
-```bash
+```- [ ] **Step 2: Commit**```bash
 git add pkg/register.go
 git commit -m "feat(idle): update DI registration for idle queues"
 ```

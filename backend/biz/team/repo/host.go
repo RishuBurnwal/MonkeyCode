@@ -25,14 +25,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// TeamHostRepo 团队宿主机数据访问层
 type TeamHostRepo struct {
 	db     *db.Client
 	cache  *cache.Cache
 	logger *slog.Logger
 }
 
-// NewTeamHostRepo 创建团队宿主机数据访问层
 func NewTeamHostRepo(i *do.Injector) (domain.TeamHostRepo, error) {
 	return &TeamHostRepo{
 		db:     do.MustInvoke[*db.Client](i),
@@ -41,7 +39,6 @@ func NewTeamHostRepo(i *do.Injector) (domain.TeamHostRepo, error) {
 	}, nil
 }
 
-// List 获取团队宿主机列表
 func (r *TeamHostRepo) List(ctx context.Context, teamID uuid.UUID) ([]*db.Host, error) {
 	ths, err := r.db.TeamHost.Query().
 		WithHost(func(hq *db.HostQuery) {
@@ -63,7 +60,6 @@ func (r *TeamHostRepo) List(ctx context.Context, teamID uuid.UUID) ([]*db.Host, 
 	return hs, nil
 }
 
-// Delete 删除团队宿主机
 func (r *TeamHostRepo) Delete(ctx context.Context, teamUser *domain.TeamUser, hostID string) error {
 	return entx.WithTx2(ctx, r.db, func(tx *db.Tx) error {
 		th, err := tx.TeamHost.Query().
@@ -197,7 +193,6 @@ func (r *TeamHostRepo) Update(ctx context.Context, teamUser *domain.TeamUser, re
 			return errcode.ErrNotFound.Wrap(err)
 		}
 
-		// 更新宿主机备注
 		upt := tx.Host.Update().Where(host.IDEQ(req.HostID))
 		if req.Remark != "" {
 			upt.SetRemark(req.Remark)

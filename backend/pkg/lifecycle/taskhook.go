@@ -17,7 +17,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// TaskHook 用于管理任务的整个状态
 type TaskHook struct {
 	redis         *redis.Client
 	taskflow      taskflow.Clienter
@@ -26,8 +25,6 @@ type TaskHook struct {
 	taskLifecycle *Manager[uuid.UUID, consts.TaskStatus, TaskMetadata]
 }
 
-// NewTaskCreateHook 创建 TaskCreateHook
-// 注意：taskLifecycle 需要在使用时已经创建完成，避免循环依赖
 func NewTaskCreateHook(
 	i *do.Injector,
 	taskLifecycle *Manager[uuid.UUID, consts.TaskStatus, TaskMetadata],
@@ -91,7 +88,6 @@ func (h *TaskHook) handleFinished(ctx context.Context, id, uid uuid.UUID) error 
 
 func (h *TaskHook) handleProcessing(ctx context.Context, id uuid.UUID, metadata TaskMetadata) error {
 	h.withError(ctx, id, metadata.UserID, func() error {
-		// 从 DB 查询当前任务状态，如果已经是 processing 说明是 Agent 重连触发的重复 vm-ready，跳过
 		t, err := h.repo.GetByID(ctx, id)
 		if err != nil {
 			return fmt.Errorf("failed to get task: %w", err)

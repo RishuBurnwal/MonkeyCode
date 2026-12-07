@@ -1,10 +1,5 @@
 /**
- * 图片附件 / zip 文件：选择 + 上传。对齐 Web 端「预签名直传」流程：
  *   1) POST /api/v1/uploader/presign { filename } -> { access_url, upload_url }
- *   2) PUT 原始字节到 upload_url（预签名 URL 自带鉴权，不需要 cookie）
- *   3) 发消息时带上 { url: access_url, filename }
- * 任务工作区文件则走 /users/files/upload multipart 直传到 VM。
- * 约束与 Web 对齐：图片单张 ≤2MB、最多 3 张；zip / 工作区文件 ≤10MB。
  */
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
@@ -15,9 +10,9 @@ import { Platform } from 'react-native';
 import { request } from './client';
 
 export const MAX_ATTACHMENTS = 3;
-export const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2MB（与 Web MAX_UPLOAD_FILE_SIZE 一致）
-export const MAX_ZIP_BYTES = 10 * 1024 * 1024; // 10MB（与 Web 端 zip 上传限制一致）
-export const MAX_WORKSPACE_FILE_BYTES = 10 * 1024 * 1024; // 10MB（与 Web 工作区文件上传一致）
+export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+export const MAX_ZIP_BYTES = 10 * 1024 * 1024;
+export const MAX_WORKSPACE_FILE_BYTES = 10 * 1024 * 1024;
 
 export interface PickedImage {
   uri: string;
@@ -53,7 +48,6 @@ const EXT_BY_MIME: Record<string, string> = {
   'image/heif': 'heif',
 };
 
-/** 取一个带扩展名的文件名（后端按文件名推断类型）：优先用系统给的，其次从 uri 末段，最后按 mime 造一个。 */
 function fileNameFor(asset: ImagePicker.ImagePickerAsset, index: number): string {
   if (asset.fileName) return asset.fileName;
   const fromUri = asset.uri.split('/').pop()?.split('?')[0];
@@ -62,14 +56,13 @@ function fileNameFor(asset: ImagePicker.ImagePickerAsset, index: number): string
   return `image-${index}.${ext}`;
 }
 
-/** 从相册多选图片（最多 limit 张，封顶 MAX_ATTACHMENTS）。返回本地资源（尚未上传）；用户取消返回 []。 */
 export async function pickImages(limit: number): Promise<PickedImage[]> {
   const n = Math.max(1, Math.min(limit, MAX_ATTACHMENTS));
   const res = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     allowsMultipleSelection: true,
     selectionLimit: n,
-    quality: 0.7, // 适度压缩，尽量落在 2MB 内
+    quality: 0.7,
     exif: false,
   });
   if (res.canceled || !res.assets?.length) return [];
@@ -82,7 +75,6 @@ export async function pickImages(limit: number): Promise<PickedImage[]> {
   }));
 }
 
-/** 选择一个本地 zip 文件。并发调用会复用同一次系统选择，用户取消返回 null。 */
 export function pickZipFile(): Promise<PickedFile | null> {
   if (pendingZipPick) return pendingZipPick;
 
@@ -97,7 +89,7 @@ export function pickZipFile(): Promise<PickedFile | null> {
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
       if (/document picking in progress/i.test(message)) {
-        throw new Error('文件选择器状态异常，请重新打开 App 后重试');
+        throw new Error('The file picker is in an unexpected state. Reopen the app and try again');
       }
       throw error;
     }
@@ -105,11 +97,11 @@ export function pickZipFile(): Promise<PickedFile | null> {
 
     const asset = res.assets[0];
     const name = asset.name || asset.uri.split('/').pop()?.split('?')[0] || 'project.zip';
-    if (!name.toLowerCase().endsWith('.zip')) throw new Error('请选择 .zip 文件');
+    if (!name.toLowerCase().endsWith('.zip')) throw new Error('Select a .zip file');
 
     const size = typeof asset.size === 'number' && asset.size > 0 ? asset.size : await fileSizeOf(asset.uri);
-    if (size <= 0) throw new Error('无法读取 zip 文件大小，请重新选择');
-    if (size > MAX_ZIP_BYTES) throw new Error('zip 文件不能超过 10MB');
+    if (size <= 0) throw new Error('Cannot read the zip file size, please select it again');
+    if (size > MAX_ZIP_BYTES) throw new Error('The zip file cannot exceed 10MB');
 
     return {
       uri: asset.uri,
@@ -130,7 +122,6 @@ function pickedFileName(name: string | undefined, uri: string): string {
   return !cleaned || cleaned === '.' || cleaned === '..' ? 'upload' : cleaned;
 }
 
-/** 从系统文件选择器选择一个要写入任务工作区的文件；用户取消返回 null。 */
 export function pickWorkspaceFile(): Promise<PickedFile | null> {
   if (pendingWorkspaceFilePick) return pendingWorkspaceFilePick;
 
@@ -145,7 +136,7 @@ export function pickWorkspaceFile(): Promise<PickedFile | null> {
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
       if (/document picking in progress/i.test(message)) {
-        throw new Error('文件选择器状态异常，请重新打开 App 后重试');
+        throw new Error('The file picker is in an unexpected state. Reopen the app and try again');
       }
       throw error;
     }
@@ -157,10 +148,10 @@ export function pickWorkspaceFile(): Promise<PickedFile | null> {
       try {
         const info = await FileSystem.getInfoAsync(asset.uri);
         if (info.exists && typeof (info as { size?: number }).size === 'number') size = (info as { size: number }).size;
-      } catch { /* 下面统一报错 */ }
+      } catch { /* Errors are reported below. */ }
     }
-    if (size === undefined || size < 0) throw new Error('无法读取文件大小，请重新选择');
-    if (size > MAX_WORKSPACE_FILE_BYTES) throw new Error('单个文件不能超过 10MB');
+    if (size === undefined || size < 0) throw new Error('Cannot read the file size, please select it again');
+    if (size > MAX_WORKSPACE_FILE_BYTES) throw new Error('A single file cannot exceed 10MB');
 
     return {
       uri: asset.uri,
@@ -184,7 +175,6 @@ async function fileSizeOf(uri: string): Promise<number> {
   }
 }
 
-/** 压到 ≤2MB：逐步缩边长 + JPEG 压缩，取第一个达标的（已比目标更窄就只压缩、不放大）；最坏取最小那次。 */
 async function compressUnderLimit(img: PickedImage): Promise<string> {
   const ow = typeof img.width === 'number' ? img.width : 0;
   const steps: { w: number; c: number }[] = [
@@ -208,7 +198,6 @@ async function compressUnderLimit(img: PickedImage): Promise<string> {
   return best?.uri ?? img.uri;
 }
 
-/** 保证 ≤2MB：原图已达标直接用；超限（或大小未知）则压缩，并把文件名改成 .jpg（压缩输出为 JPEG）。 */
 async function ensureUnderLimit(img: PickedImage): Promise<{ uri: string; name: string }> {
   if (typeof img.size === 'number' && img.size > 0 && img.size <= MAX_IMAGE_BYTES) {
     return { uri: img.uri, name: img.name };
@@ -218,22 +207,20 @@ async function ensureUnderLimit(img: PickedImage): Promise<{ uri: string; name: 
   return { uri, name: `${base}.jpg` };
 }
 
-/** 读取本地文件为 ArrayBuffer；RN 网络层发送 ArrayBuffer 时不会自动添加 Content-Type。 */
 function readLocalArrayBuffer(uri: string): Promise<ArrayBuffer> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.responseType = 'arraybuffer';
     xhr.onload = () => {
       if (xhr.response instanceof ArrayBuffer) resolve(xhr.response);
-      else reject(new Error('读取本地文件失败'));
+      else reject(new Error('Failed to read the local file'));
     };
-    xhr.onerror = () => reject(new Error('读取本地文件失败'));
+    xhr.onerror = () => reject(new Error('Failed to read the local file'));
     xhr.open('GET', uri, true);
     xhr.send(null);
   });
 }
 
-/** 本地文件：预签名 -> PUT 原始字节 -> 返回可访问 URL + 文件名。 */
 export async function uploadFileWithPresignedUrl(file: PickedFile): Promise<UploadedAttachment> {
   let resp;
   try {
@@ -242,16 +229,15 @@ export async function uploadFileWithPresignedUrl(file: PickedFile): Promise<Uplo
       { method: 'POST', body: { filename: file.name } },
     );
   } catch (e) {
-    throw new Error(`获取上传地址失败（${e instanceof Error ? e.message : '未知'}）`);
+    throw new Error(`Failed to get the upload URL (${e instanceof Error ? e.message : 'unknown'})`);
   }
   const uploadUrl = resp.data?.upload_url;
   const accessUrl = resp.data?.access_url;
-  if (!uploadUrl || !accessUrl) throw new Error('获取上传地址失败：响应缺少 URL');
+  if (!uploadUrl || !accessUrl) throw new Error('Failed to get the upload URL: the response has no URL');
 
   let status: number;
   let responseBody = '';
   if (Platform.OS === 'android') {
-    // Android 的 fetch(ArrayBuffer) 要求 Content-Type；原生二进制上传允许完全省略该 header。
     const put = await FileSystem.uploadAsync(uploadUrl, file.uri, {
       httpMethod: 'PUT',
       uploadType: FileSystem.FileSystemUploadType.BINARY_CONTENT,
@@ -259,8 +245,6 @@ export async function uploadFileWithPresignedUrl(file: PickedFile): Promise<Uplo
     status = put.status;
     responseBody = put.body ?? '';
   } else {
-    // iOS 的 URLSession 文件上传会自动补 application/octet-stream，导致 OSS V1 签名不匹配。
-    // ArrayBuffer 请求不会补 Content-Type，与预签名时的请求头保持一致。
     const body = await readLocalArrayBuffer(file.uri);
     const put = await fetch(uploadUrl, { method: 'PUT', body, credentials: 'omit' });
     status = put.status;
@@ -269,7 +253,7 @@ export async function uploadFileWithPresignedUrl(file: PickedFile): Promise<Uplo
   if (status < 200 || status >= 300) {
     const code = responseBody.match(/<Code>([^<]*)<\/Code>/)?.[1] ?? '';
     const message = responseBody.match(/<Message>([^<]*)<\/Message>/)?.[1] ?? '';
-    throw new Error(`上传失败（${status}${code ? ` ${code}` : ''}${message ? `：${message}` : ''}）`);
+    throw new Error(`Upload failed (${status}${code ? ` ${code}` : ''}${message ? `: ${message}` : ''})`);
   }
   return { url: accessUrl, filename: file.name };
 }
@@ -279,7 +263,6 @@ export interface WorkspaceUploadOptions {
   onProgress?: (loaded: number, total: number | null) => void;
 }
 
-/** 把本地文件以 multipart/form-data 直接写入任务 VM 的绝对路径。 */
 export async function uploadWorkspaceFile(vmId: string, path: string, file: PickedFile, options: WorkspaceUploadOptions = {}): Promise<void> {
   const formData = new FormData();
   formData.append('file', {
@@ -296,7 +279,6 @@ export async function uploadWorkspaceFile(vmId: string, path: string, file: Pick
   });
 }
 
-/** 单张图片：必要时压到 ≤2MB -> 预签名 -> PUT 原始字节 -> 返回可访问 URL + 文件名。 */
 export async function uploadImage(img: PickedImage): Promise<UploadedAttachment> {
   const { uri, name } = await ensureUnderLimit(img);
   return uploadFileWithPresignedUrl({ uri, name, mimeType: 'image/jpeg' });
@@ -308,22 +290,20 @@ async function downloadToCache(url: string): Promise<string> {
   const name = /\.[a-z0-9]+$/i.test(safe) ? safe : `${safe}.jpg`;
   const target = `${FileSystem.cacheDirectory ?? ''}save-${name}`;
   const dl = await FileSystem.downloadAsync(url, target);
-  if (dl.status < 200 || dl.status >= 300) throw new Error(`下载失败（${dl.status}）`);
+  if (dl.status < 200 || dl.status >= 300) throw new Error(`Download failed (${dl.status})`);
   return dl.uri;
 }
 
-/** 把对话里的图片下载后存进系统相册（expo-media-library）。需原生构建里编入了该模块。 */
 export async function saveImageToAlbum(url: string): Promise<void> {
-  if (!url) throw new Error('图片地址为空');
+  if (!url) throw new Error('The image URL is empty');
   let granted: boolean;
   try {
-    const perm = await MediaLibrary.requestPermissionsAsync(true); // writeOnly：仅请求「添加到相册」
+    const perm = await MediaLibrary.requestPermissionsAsync(true);
     granted = !!perm.granted;
   } catch {
-    // 当前运行的包没编入 expo-media-library 原生模块（直接调用会抛 undefined is not a function）
-    throw new Error('保存到相册需重新构建 App 后生效');
+    throw new Error('Saving to the photo library requires rebuilding the app');
   }
-  if (!granted) throw new Error('未授予相册权限，请在系统设置中允许访问照片');
+  if (!granted) throw new Error('Photo library permission was not granted. Allow photo access in the system settings');
   const localUri = await downloadToCache(url);
   await MediaLibrary.saveToLibraryAsync(localUri);
 }

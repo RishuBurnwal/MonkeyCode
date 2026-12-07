@@ -1,97 +1,74 @@
-# 任务停止与 VM 回收实施计划
+# Task stopping and VM recycling implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Stop/Delete 任务时通过 lifecycle 机制回收 VM 并清理 Redis 数据，失败时降级到 delay queue 重试。
+**Goal:** During the Stop/Delete task, recycle the VM and clean up the Redis data through the lifecycle mechanism. If it fails, it will be downgraded to the delay queue and try again.
 
-**Architecture:** 新增 `VMStateRecycled` 状态和 `VMRecycleHook`。Stop/Delete 触发 VM lifecycle 转换到 `recycled`，hook 负责删除 VM、清理 delay queue 和 Redis 键、标记 DB。删除 VM 失败时投入 `vmRecycleQueue` 由已有 consumer 重试。
+**Architecture:** Added `VMStateRecycled` status and `VMRecycleHook`. Stop/Delete triggers the VM lifecycle transition to `recycled`, and the hook is responsible for deleting the VM, cleaning up the delay queue and Redis keys, and marking the DB. When deletion of VM fails, `vmRecycleQueue` is put in and the existing consumer retries.
 
-**Tech Stack:** Go, Ent ORM, Redis, samber/do DI
-
-**Spec:** `backend/docs/superpowers/specs/2026-03-26-task-stop-recycle-design.md`
+**Tech Stack:** Go, Ent ORM, Redis, samber/do DI**Spec:** `backend/docs/superpowers/specs/2026-03-26-task-stop-recycle-design.md`
 
 ---
 
 ## File Map
 
-| 文件 | 操作 | 职责 |
+| Documentation | Operations | Responsibilities |
 |------|------|------|
-| `backend/pkg/lifecycle/types.go` | 修改 | 新增 `VMStateRecycled` 常量，更新 `VMTransitions()` |
-| `backend/pkg/lifecycle/vmrecyclehook.go` | 新建 | VM 回收 hook：删除 VM、清理队列/Redis、标记 DB、失败降级 |
-| `backend/pkg/register.go` | 修改 | 注册 `VMRecycleHook` 到 VM lifecycle manager |
-| `backend/biz/task/usecase/task.go` | 修改 | `Stop()` 新增 VM 回收，`Delete()` 去掉限制并回收 VM |
+| `backend/pkg/lifecycle/types.go` | Modify | Add `VMStateRecycled` constant, update `VMTransitions()` |
+| `backend/pkg/lifecycle/vmrecyclehook.go` | New | VM recycling hook: delete VM, clean queue/Redis, mark DB, failed downgrade |
+| `backend/pkg/register.go` | Modify | Register `VMRecycleHook` to VM lifecycle manager |
+| `backend/biz/task/usecase/task.go` | Modification | `Stop()` adds VM recycling, `Delete()` removes restrictions and recycles VM |
 
 ---
 
-### Task 1: 新增 VMStateRecycled 状态和转换规则
+### Task 1: Add VMStateRecycled state and transition rules
 
 **Files:**
-- Modify: `backend/pkg/lifecycle/types.go:40-46` (常量) 和 `backend/pkg/lifecycle/manager.go:180-188` (VMTransitions)
+- Modify: `backend/pkg/lifecycle/types.go:40-46` (constants) and `backend/pkg/lifecycle/manager.go:180-188` (VMTransitions)
 
-- [ ] **Step 1: 在 `types.go` 新增 `VMStateRecycled` 常量**
+- [ ] **Step 1: Add `VMStateRecycled` constant in `types.go`**Add below `VMStateSucceeded`:```go
+VMStateRecycled VMState = "recycled"```- [ ] **Step 2: Update `VMTransitions()` in `manager.go`**
 
-在 `VMStateSucceeded` 下方新增：
-
-```go
-VMStateRecycled  VMState = "recycled"
-```
-
-- [ ] **Step 2: 更新 `manager.go` 中的 `VMTransitions()`**
-
-将整个函数体替换为：
-
-```go
+Replace the entire function body with:```go
 func VMTransitions() map[VMState][]VMState {
 	return map[VMState][]VMState{
-		"":               {VMStatePending, VMStateCreating, VMStateRecycled},
-		VMStatePending:   {VMStateCreating, VMStateFailed, VMStateRecycled},
-		VMStateCreating:  {VMStateRunning, VMStateFailed, VMStateRecycled},
-		VMStateRunning:   {VMStateSucceeded, VMStateFailed, VMStateRecycled},
-		VMStateFailed:    {VMStateRunning, VMStateRecycled},
+		"": {VMStatePending, VMStateCreating, VMStateRecycled},
+		VMStatePending: {VMStateCreating, VMStateFailed, VMStateRecycled},
+		VMStateCreating: {VMStateRunning, VMStateFailed, VMStateRecycled},
+		VMStateRunning: {VMStateSucceeded, VMStateFailed, VMStateRecycled},
+		VMStateFailed: {VMStateRunning, VMStateRecycled},
 		VMStateSucceeded: {VMStateRecycled},
 	}
 }
-```
-
-- [ ] **Step 3: 编译验证**
+```- [ ] **Step 3: Compilation Verification**
 
 Run: `cd /Users/yoko/chaitin/ai/MonkeyCode/backend && go build ./...`
-Expected: 编译通过，无错误
-
-- [ ] **Step 4: Commit**
-
-```bash
+Expected: Compilation passed, no errors- [ ] **Step 4: Commit**```bash
 git add backend/pkg/lifecycle/types.go backend/pkg/lifecycle/manager.go
 git commit -m "feat: add VMStateRecycled and update VM transition rules"
-```
+```---
 
----
-
-### Task 2: 实现 VMRecycleHook
+### Task 2: Implement VMRecycleHook
 
 **Files:**
 - Create: `backend/pkg/lifecycle/vmrecyclehook.go`
 
 **Reference files:**
-- `backend/pkg/lifecycle/vmnotifyhook.go` — hook 结构模板
-- `backend/pkg/lifecycle/taskhook.go` — 复杂 hook 示例
-- `backend/biz/host/usecase/host.go:610-630` — DeleteVM 中的清理逻辑
-- `backend/domain/host.go:45-53` — HostRepo 接口（GetVirtualMachine, UpdateVirtualMachine）
-- `backend/pkg/delayqueue/vmidlequeue.go` — VMRecycleQueue 类型定义
-- `backend/biz/host/usecase/host.go:81-84` — delay queue key 常量
+- `backend/pkg/lifecycle/vmnotifyhook.go` — hook structure template
+- `backend/pkg/lifecycle/taskhook.go` — complex hook example
+- `backend/biz/host/usecase/host.go:610-630` — Cleanup logic in DeleteVM
+- `backend/domain/host.go:45-53` — HostRepo interface (GetVirtualMachine, UpdateVirtualMachine)
+- `backend/pkg/delayqueue/vmidlequeue.go` — VMRecycleQueue type definition
+- `backend/biz/host/usecase/host.go:81-84` — delay queue key constant
 
-- [ ] **Step 1: 创建 `vmrecyclehook.go`**
-
-```go
+- [ ] **Step 1: Create `vmrecyclehook.go`**```go
 package lifecycle
 
 import (
 	"context"
 	"fmt"
 	"log/slog"
-	"time"
-
-	"github.com/redis/go-redis/v9"
+	"time""github.com/redis/go-redis/v9"
 	"github.com/samber/do"
 
 	"github.com/chaitin/MonkeyCode/backend/db"
@@ -102,43 +79,39 @@ import (
 )
 
 const (
-	vmSleepQueueKey   = "vm:idle:sleep"
-	vmNotifyQueueKey  = "vm:idle:notify"
+	vmSleepQueueKey = "vm:idle:sleep"
+	vmNotifyQueueKey = "vm:idle:notify"
 	vmRecycleQueueKey = "vm:idle:recycle"
-	vmExpireQueueKey  = "vm:expire"
+	vmExpireQueueKey = "vm:expire"
 )
 
-// VMRecycleHook VM 回收 Hook，负责删除 VM、清理队列和 Redis 键、标记 DB
-type VMRecycleHook struct {
-	taskflow       taskflow.Clienter
-	redis          *redis.Client
-	hostRepo       domain.HostRepo
-	vmSleepQueue   *delayqueue.VMSleepQueue
-	vmNotifyQueue  *delayqueue.VMNotifyQueue
+// VMRecycleHook VM recycling Hook, responsible for deleting VM, cleaning queue and Redis keys, and marking DB
+typeVMRecycleHook struct {
+	taskflow taskflow.Clienter
+	redis *redis.Client
+	hostRepo domain.HostRepo
+	vmSleepQueue *delayqueue.VMSleepQueue
+	vmNotifyQueue *delayqueue.VMNotifyQueue
 	vmRecycleQueue *delayqueue.VMRecycleQueue
-	vmExpireQueue  *delayqueue.VMExpireQueue
-	logger         *slog.Logger
-}
-
-// NewVMRecycleHook 创建 VM 回收 Hook
+	vmExpireQueue *delayqueue.VMExpireQueue
+	logger *slog.Logger
+}// NewVMRecycleHook creates VM recycling Hook
 func NewVMRecycleHook(i *do.Injector) *VMRecycleHook {
 	return &VMRecycleHook{
-		taskflow:       do.MustInvoke[taskflow.Clienter](i),
-		redis:          do.MustInvoke[*redis.Client](i),
-		hostRepo:       do.MustInvoke[domain.HostRepo](i),
-		vmSleepQueue:   do.MustInvoke[*delayqueue.VMSleepQueue](i),
-		vmNotifyQueue:  do.MustInvoke[*delayqueue.VMNotifyQueue](i),
+		taskflow: do.MustInvoke[taskflow.Clienter](i),
+		redis: do.MustInvoke[*redis.Client](i),
+		hostRepo: do.MustInvoke[domain.HostRepo](i),
+		vmSleepQueue: do.MustInvoke[*delayqueue.VMSleepQueue](i),
+		vmNotifyQueue: do.MustInvoke[*delayqueue.VMNotifyQueue](i),
 		vmRecycleQueue: do.MustInvoke[*delayqueue.VMRecycleQueue](i),
-		vmExpireQueue:  do.MustInvoke[*delayqueue.VMExpireQueue](i),
-		logger:         do.MustInvoke[*slog.Logger](i).With("hook", "vm-recycle-hook"),
+		vmExpireQueue: do.MustInvoke[*delayqueue.VMExpireQueue](i),
+		logger: do.MustInvoke[*slog.Logger](i).With("hook", "vm-recycle-hook"),
 	}
 }
 
-func (h *VMRecycleHook) Name() string  { return "vm-recycle-hook" }
+func (h *VMRecycleHook) Name() string { return "vm-recycle-hook" }
 func (h *VMRecycleHook) Priority() int { return 100 }
-func (h *VMRecycleHook) Async() bool   { return false }
-
-func (h *VMRecycleHook) OnStateChange(ctx context.Context, vmID string, from, to VMState, metadata VMMetadata) error {
+func (h *VMRecycleHook) Async() bool { return false }func (h *VMRecycleHook) OnStateChange(ctx context.Context, vmID string, from, to VMState, metadata VMMetadata) error {
 	if to != VMStateRecycled {
 		return nil
 	}
@@ -146,63 +119,57 @@ func (h *VMRecycleHook) OnStateChange(ctx context.Context, vmID string, from, to
 	logger := h.logger.With("vm_id", vmID, "task_id", metadata.TaskID)
 	logger.InfoContext(ctx, "recycling VM")
 
-	// 1. 查询 VM 完整信息
+	// 1. Query VM complete information
 	ctx = entx.SkipSoftDelete(ctx)
 	vm, err := h.hostRepo.GetVirtualMachine(ctx, vmID)
 	if err != nil {
 		logger.ErrorContext(ctx, "failed to get VM info", "error", err)
-		return nil // VM 不存在则跳过
+		return nil // skip if VM does not exist
 	}
 
 	if vm.IsRecycled {
 		logger.InfoContext(ctx, "VM already recycled, skipping")
 		return nil
-	}
-
-	// 2. 删除 VM
+	}// 2. Delete VM
 	if err := h.taskflow.VirtualMachiner().Delete(ctx, &taskflow.DeleteVirtualMachineReq{
 		UserID: metadata.UserID.String(),
 		HostID: vm.HostID,
-		ID:     vm.EnvironmentID,
+		ID: vm.EnvironmentID,
 	}); err != nil {
 		logger.ErrorContext(ctx, "failed to delete VM, falling back to recycle queue", "error", err)
 		h.enqueueRetry(ctx, vm, metadata)
 		return nil
 	}
 
-	// 3-6. 清理操作（失败仅记录日志）
+	// 3-6. Cleanup operation (only log if failed)
 	h.cleanup(ctx, logger, vm, metadata)
 
 	return nil
-}
-
-// enqueueRetry 将 VM 投入 vmRecycleQueue 进行重试
+}// enqueueRetry puts the VM into vmRecycleQueue for retry
 func (h *VMRecycleHook) enqueueRetry(ctx context.Context, vm *db.VirtualMachine, metadata VMMetadata) {
 	taskID := ""
 	if metadata.TaskID != nil {
 		taskID = metadata.TaskID.String()
 	}
 	payload := &domain.VmIdleInfo{
-		UID:    metadata.UserID,
-		VmID:   vm.ID,
+		UID: metadata.UserID,
+		VmID: vm.ID,
 		HostID: vm.HostID,
-		EnvID:  vm.EnvironmentID,
+		EnvID: vm.EnvironmentID,
 		TaskID: taskID,
 	}
 	if _, err := h.vmRecycleQueue.Enqueue(ctx, vmRecycleQueueKey, payload, time.Now(), vm.ID); err != nil {
 		h.logger.ErrorContext(ctx, "failed to enqueue VM for retry", "vm_id", vm.ID, "error", err)
 	}
-}
-
-// cleanup 清理 delay queue、Redis 键、标记 DB
+}// cleanup cleans delay queue, Redis key, mark DB
 func (h *VMRecycleHook) cleanup(ctx context.Context, logger *slog.Logger, vm *db.VirtualMachine, metadata VMMetadata) {
-	// 3. 清理 delay queue 条目
+	// 3. Clean up delay queue entries
 	_ = h.vmSleepQueue.Remove(ctx, vmSleepQueueKey, vm.ID)
 	_ = h.vmNotifyQueue.Remove(ctx, vmNotifyQueueKey, vm.ID)
 	_ = h.vmRecycleQueue.Remove(ctx, vmRecycleQueueKey, vm.ID)
 	_ = h.vmExpireQueue.Remove(ctx, vmExpireQueueKey, vm.ID)
 
-	// 4. 清理 task 相关 Redis 键
+	// 4. Clean up task-related Redis keys
 	if metadata.TaskID != nil {
 		taskIDStr := metadata.TaskID.String()
 		if err := h.redis.Del(ctx,
@@ -211,9 +178,7 @@ func (h *VMRecycleHook) cleanup(ctx context.Context, logger *slog.Logger, vm *db
 		).Err(); err != nil {
 			logger.WarnContext(ctx, "failed to clean task redis keys", "error", err)
 		}
-	}
-
-	// 5. DB 标记 is_recycled = true
+	}// 5. DB flag is_recycled = true
 	if err := h.hostRepo.UpdateVirtualMachine(ctx, vm.ID, func(vmuo *db.VirtualMachineUpdateOne) error {
 		vmuo.SetIsRecycled(true)
 		return nil
@@ -221,7 +186,7 @@ func (h *VMRecycleHook) cleanup(ctx context.Context, logger *slog.Logger, vm *db
 		logger.WarnContext(ctx, "failed to mark VM as recycled", "error", err)
 	}
 
-	// 6. 清理 lifecycle Redis 键（最后执行）
+	// 6. Clean up lifecycle Redis keys (executed last)
 	lifecycleKey := fmt.Sprintf("lifecycle:%s", vm.ID)
 	if err := h.redis.Del(ctx, lifecycleKey).Err(); err != nil {
 		logger.WarnContext(ctx, "failed to clean lifecycle key", "error", err)
@@ -229,73 +194,49 @@ func (h *VMRecycleHook) cleanup(ctx context.Context, logger *slog.Logger, vm *db
 
 	logger.InfoContext(ctx, "VM recycled successfully")
 }
-```
-
-- [ ] **Step 2: 编译验证**
+```- [ ] **Step 2: Compilation Verification**
 
 Run: `cd /Users/yoko/chaitin/ai/MonkeyCode/backend && go build ./...`
-Expected: 编译通过
+Expected: Compile passed
 
-- [ ] **Step 3: Commit**
-
-```bash
+- [ ] **Step 3: Commit**```bash
 git add backend/pkg/lifecycle/vmrecyclehook.go
 git commit -m "feat: add VMRecycleHook for VM cleanup on recycled state"
-```
+```---
 
----
-
-### Task 3: 注册 VMRecycleHook
-
-**Files:**
+### Task 3: Register VMRecycleHook**Files:**
 - Modify: `backend/pkg/register.go:200-214`
 
-- [ ] **Step 1: 在 VM lifecycle manager 注册 VMRecycleHook**
+- [ ] **Step 1: Register VMRecycleHook in VM lifecycle manager**
 
-将 `register.go` 中 VM lifecycle 的 hook 注册部分：
-
-```go
+Register the hook of VM lifecycle in `register.go`:```go
 		lc.Register(
 			lifecycle.NewVMNotifyHook(i),
 		)
-```
-
-替换为：
-
-```go
+```Replace with:```go
 		lc.Register(
 			lifecycle.NewVMNotifyHook(i),
 			lifecycle.NewVMRecycleHook(i),
 		)
-```
-
-- [ ] **Step 2: 编译验证**
+```- [ ] **Step 2: Compilation Verification**
 
 Run: `cd /Users/yoko/chaitin/ai/MonkeyCode/backend && go build ./...`
-Expected: 编译通过
+Expected: Compile passed
 
-- [ ] **Step 3: Commit**
-
-```bash
+- [ ] **Step 3: Commit**```bash
 git add backend/pkg/register.go
 git commit -m "feat: register VMRecycleHook in VM lifecycle manager"
-```
+```---
 
----
-
-### Task 4: 改造 Stop 和 Delete
+### Task 4: Transform Stop and Delete
 
 **Files:**
-- Modify: `backend/biz/task/usecase/task.go:175-193` (Stop) 和 `backend/biz/task/usecase/task.go:504-532` (Delete)
+- Modify: `backend/biz/task/usecase/task.go:175-193` (Stop) and `backend/biz/task/usecase/task.go:504-532` (Delete)
 
 **Reference files:**
-- `backend/pkg/lifecycle/types.go` — VMStateRecycled, VMMetadata
+- `backend/pkg/lifecycle/types.go` — VMStateRecycled, VMMetadata- [ ] **Step 1: Transform `Stop()` — Add VM recycling**
 
-- [ ] **Step 1: 改造 `Stop()` — 新增 VM 回收**
-
-将 `task.go` 中的 `Stop` 方法：
-
-```go
+Convert `task.go` to `Stop` method:```go
 func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID) error {
 	t, err := a.repo.Info(ctx, user, id)
 	if err != nil {
@@ -305,8 +246,8 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
 	return a.repo.Stop(ctx, user, id, func(t *db.Task) error {
 		return a.taskflow.TaskManager().Stop(ctx, taskflow.TaskReq{
 			VirtualMachine: &taskflow.VirtualMachine{
-				ID:            tk.VirtualMachine.ID,
-				HostID:        tk.VirtualMachine.Host.ID,
+				ID: tk.VirtualMachine.ID,
+				HostID: tk.VirtualMachine.Host.ID,
 				EnvironmentID: tk.VirtualMachine.EnvironmentID,
 			},
 			Task: &taskflow.Task{
@@ -315,23 +256,17 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
 		})
 	})
 }
-```
-
-替换为：
-
-```go
+```Replace with:```go
 func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID) error {
 	t, err := a.repo.Info(ctx, user, id)
 	if err != nil {
 		return err
 	}
-	tk := cvt.From(t, &domain.Task{})
-
-	if err := a.repo.Stop(ctx, user, id, func(t *db.Task) error {
+	tk := cvt.From(t, &domain.Task{})if err := a.repo.Stop(ctx, user, id, func(t *db.Task) error {
 		return a.taskflow.TaskManager().Stop(ctx, taskflow.TaskReq{
 			VirtualMachine: &taskflow.VirtualMachine{
-				ID:            tk.VirtualMachine.ID,
-				HostID:        tk.VirtualMachine.Host.ID,
+				ID: tk.VirtualMachine.ID,
+				HostID: tk.VirtualMachine.Host.ID,
 				EnvironmentID: tk.VirtualMachine.EnvironmentID,
 			},
 			Task: &taskflow.Task{
@@ -342,28 +277,22 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
 		return err
 	}
 
-	// 通过 lifecycle 回收 VM
+	//Recycle VM through lifecycle
 	if vm := tk.VirtualMachine; vm != nil {
 		if err := a.vmLifecycle.Transition(ctx, vm.ID, lifecycle.VMStateRecycled, lifecycle.VMMetadata{
-			VMID:   vm.ID,
+			VMID: vm.ID,
 			TaskID: &id,
 			UserID: user.ID,
 		}); err != nil {
 			a.logger.WarnContext(ctx, "vm recycle transition failed", "error", err, "vm_id", vm.ID)
 		}
-	}
-
-	return nil
+	}return nil
 }
-```
+```Note: You need to confirm in the import at the top of the file that the `lifecycle` package has been imported (`"github.com/chaitin/MonkeyCode/backend/pkg/lifecycle"`), and the current file has been imported.
 
-注意：需要在文件顶部 import 中确认已有 `lifecycle` 包的导入（`"github.com/chaitin/MonkeyCode/backend/pkg/lifecycle"`），当前文件已导入。
+- [ ] **Step 2: Transform `Delete()` — remove restrictions and recycle VM**
 
-- [ ] **Step 2: 改造 `Delete()` — 去掉限制并回收 VM**
-
-将 `task.go` 中的 `Delete` 方法：
-
-```go
+Convert `task.go` to `Delete` method:```go
 func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUID) error {
 	t, err := a.repo.Info(ctx, user, id)
 	if err != nil {
@@ -373,12 +302,10 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
 		return err
 	}
 
-	// 运行中不允许删除
+	// Deletion is not allowed during operation
 	if t.Status == consts.TaskStatusPending || t.Status == consts.TaskStatusProcessing {
 		return errcode.ErrTaskCannotDelete
-	}
-
-	// VM 在线不允许删除
+	}// VM is not allowed to be deleted online
 	if vms := t.Edges.Vms; len(vms) > 0 {
 		resp, err := a.taskflow.VirtualMachiner().IsOnline(ctx, &taskflow.IsOnlineReq[string]{
 			IDs: []string{vms[0].ID},
@@ -393,11 +320,7 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
 
 	return a.repo.Delete(ctx, user, id)
 }
-```
-
-替换为：
-
-```go
+```Replace with:```go
 func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUID) error {
 	t, err := a.repo.Info(ctx, user, id)
 	if err != nil {
@@ -405,14 +328,12 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
 			return errcode.ErrNotFound
 		}
 		return err
-	}
-
-	// 回收 VM（如果有且未回收）
+	}// Recycle the VM (if there is one and it is not recycled)
 	if vms := t.Edges.Vms; len(vms) > 0 {
 		vm := vms[0]
 		if !vm.IsRecycled {
 			if err := a.vmLifecycle.Transition(ctx, vm.ID, lifecycle.VMStateRecycled, lifecycle.VMMetadata{
-				VMID:   vm.ID,
+				VMID: vm.ID,
 				TaskID: &id,
 				UserID: user.ID,
 			}); err != nil {
@@ -423,16 +344,12 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
 
 	return a.repo.Delete(ctx, user, id)
 }
-```
-
-- [ ] **Step 3: 编译验证**
+```- [ ] **Step 3: Compilation Verification**
 
 Run: `cd /Users/yoko/chaitin/ai/MonkeyCode/backend && go build ./...`
-Expected: 编译通过
+Expected: Compile passed
 
-- [ ] **Step 4: Commit**
-
-```bash
+- [ ] **Step 4: Commit**```bash
 git add backend/biz/task/usecase/task.go
 git commit -m "feat: recycle VM on task stop and delete via lifecycle"
 ```

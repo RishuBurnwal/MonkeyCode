@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("对话管理页面使用 managerConversations i18n key", () => {
+test("The conversation management page uses managerConversations i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -28,11 +28,11 @@ test("对话管理页面使用 managerConversations i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("对话管理页面提供中英文资源", () => {
-  assert.equal(cn.managerConversations.title, "对话");
+test("The dialogue management page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerConversations.title, en.managerConversations.title);
   assert.equal(en.managerConversations.title, "Conversations");
-  assert.equal(cn.managerConversations.columns.input, "用户输入");
+  assert.equal(cn.managerConversations.columns.input, en.managerConversations.columns.input);
   assert.equal(en.managerConversations.columns.input, "User input");
-  assert.equal(cn.managerList.count, " · 当前 {{count}} 条");
+  assert.equal(cn.managerList.count, en.managerList.count);
   assert.equal(en.managerList.count, " · {{count}} items");
 });

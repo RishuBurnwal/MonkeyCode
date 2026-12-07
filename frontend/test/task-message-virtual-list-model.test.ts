@@ -16,7 +16,7 @@ const messages = [
   { id: "m-5", type: "agent_message_chunk" },
 ];
 
-test("虚拟消息列表把历史加载按钮作为首行", () => {
+test("The virtual message list puts the history loading button as the first row", () => {
   assert.equal(getTaskMessageVirtualRowCount(messages.length, true), 6);
   assert.deepEqual(getTaskMessageVirtualRow(0, messages.length, true), { type: "history-loader" });
   assert.deepEqual(getTaskMessageVirtualRow(1, messages.length, true), { type: "message", messageIndex: 0 });
@@ -24,7 +24,7 @@ test("虚拟消息列表把历史加载按钮作为首行", () => {
   assert.equal(getTaskMessageIndexFromVirtualRow(4, true), 3);
 });
 
-test("没有历史加载按钮时消息索引不偏移", () => {
+test("Message index is not offset when there is no history load button", () => {
   assert.equal(getTaskMessageVirtualRowCount(messages.length, false), 5);
   assert.deepEqual(getTaskMessageVirtualRow(0, messages.length, false), { type: "message", messageIndex: 0 });
   assert.equal(getTaskMessageVirtualRowIndex(3, false), 3);

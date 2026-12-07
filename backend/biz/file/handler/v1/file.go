@@ -35,7 +35,6 @@ func validateUploadFileSize(size int64) error {
 	return nil
 }
 
-// FileHandler VM 内文件管理处理器
 type FileHandler struct {
 	logger   *slog.Logger
 	taskflow taskflow.Clienter
@@ -58,7 +57,6 @@ func downloadFilename(name string) string {
 	return name
 }
 
-// NewFileHandler 创建文件管理处理器
 func NewFileHandler(i *do.Injector) (*FileHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 	auth := do.MustInvoke[*middleware.AuthMiddleware](i)
@@ -101,16 +99,10 @@ func wraperr(err error, path string) error {
 	return errcode.ErrFileOp.Wrap(err)
 }
 
-// ListFolder 目录列表
 //
-//	@Summary		目录列表
-//	@Description	目录列表
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	query		domain.FilePathReq				false	"参数"
-//	@Success		200		{object}	web.Resp{data=[]taskflow.File}	"成功"
 //	@Router			/api/v1/users/folders [get]
 func (f *FileHandler) ListFolder(c *web.Context, req domain.FilePathReq) error {
 	user := middleware.GetUser(c)
@@ -127,16 +119,10 @@ func (f *FileHandler) ListFolder(c *web.Context, req domain.FilePathReq) error {
 	}), req.Path)
 }
 
-// Mkdir 创建目录
 //
-//	@Summary		创建目录
-//	@Description	创建目录
-//	@Tags			【用户】文件管理
 //	@Accept			multipart/form-data
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	body		domain.FilePathReq	false	"参数"
-//	@Success		200		{object}	web.Resp{}			"成功"
 //	@Router			/api/v1/users/folders [post]
 func (f *FileHandler) Mkdir(c *web.Context, req domain.FilePathReq) error {
 	user := middleware.GetUser(c)
@@ -154,16 +140,10 @@ func (f *FileHandler) Mkdir(c *web.Context, req domain.FilePathReq) error {
 	}), req.Path)
 }
 
-// Move 移动文件/目录
 //
-//	@Summary		移动文件/目录
-//	@Description	移动文件/目录
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	body		domain.FileChangeReq	false	"参数"
-//	@Success		200		{object}	web.Resp{}				"成功"
 //	@Router			/api/v1/users/files/move [put]
 func (f *FileHandler) Move(c *web.Context, req domain.FileChangeReq) error {
 	user := middleware.GetUser(c)
@@ -181,16 +161,10 @@ func (f *FileHandler) Move(c *web.Context, req domain.FileChangeReq) error {
 	}), req.Source)
 }
 
-// Copy 复制文件/目录
 //
-//	@Summary		复制文件/目录
-//	@Description	复制文件/目录
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	body		domain.FileChangeReq	false	"参数"
-//	@Success		200		{object}	web.Resp{}				"成功"
 //	@Router			/api/v1/users/files/copy [post]
 func (f *FileHandler) Copy(c *web.Context, req domain.FileChangeReq) error {
 	user := middleware.GetUser(c)
@@ -208,16 +182,10 @@ func (f *FileHandler) Copy(c *web.Context, req domain.FileChangeReq) error {
 	}), req.Source)
 }
 
-// Delete 删除文件/目录
 //
-//	@Summary		删除文件/目录
-//	@Description	删除文件/目录
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	query		domain.FilePathReq	false	"参数"
-//	@Success		200		{object}	web.Resp{}			"成功"
 //	@Router			/api/v1/users/files [delete]
 func (f *FileHandler) Delete(c *web.Context, req domain.FilePathReq) error {
 	user := middleware.GetUser(c)
@@ -234,16 +202,10 @@ func (f *FileHandler) Delete(c *web.Context, req domain.FilePathReq) error {
 	}), req.Path)
 }
 
-// Save 保存文件内容
 //
-//	@Summary		保存文件内容
-//	@Description	保存文件内容
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param	body		domain.FileSaveReq	false	"参数"
-//	@Success		200		{object}	web.Resp{}			"成功"
 //	@Router			/api/v1/users/files/save [put]
 func (f *FileHandler) Save(c *web.Context, req domain.FileSaveReq) error {
 	user := middleware.GetUser(c)
@@ -261,18 +223,10 @@ func (f *FileHandler) Save(c *web.Context, req domain.FileSaveReq) error {
 	}), req.Path)
 }
 
-// Upload 上传文件
 //
-//	@Summary		上传文件
-//	@Description	上传文件
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		query		string		true	"虚拟机 id"
-//	@Param			path	query		string		true	"文件上传的绝对地址"
-//	@Param			file	formData	file		true	"文件"
-//	@Success		200		{object}	web.Resp{}	"成功"
 //	@Router			/api/v1/users/files/upload [post]
 func (f *FileHandler) Upload(c *web.Context) error {
 	id := c.QueryParam("id")
@@ -286,7 +240,6 @@ func (f *FileHandler) Upload(c *web.Context) error {
 		return wraperr(err, path)
 	}
 
-	// 客户端也会限制 10MB，但服务端必须独立兜底。额外预留 1MB 给 multipart boundary/headers。
 	c.Request().Body = http.MaxBytesReader(c.Response().Writer, c.Request().Body, maxUploadFileSize+maxUploadMultipartOverhead)
 	fh, err := c.FormFile("file")
 	if err != nil {
@@ -314,7 +267,6 @@ func (f *FileHandler) Upload(c *web.Context) error {
 	errChan := make(chan error, 1)
 	done := make(chan struct{})
 
-	// 创建可取消的 context 给 reader，确保 Upload 返回后能终止 reader
 	readerCtx, cancelReader := context.WithCancel(ctx)
 	defer cancelReader()
 
@@ -353,7 +305,6 @@ func (f *FileHandler) Upload(c *web.Context) error {
 		Path: path,
 	}, data)
 
-	// Upload 返回后立即取消 reader，确保 goroutine 能退出
 	cancelReader()
 
 	if uploadErr != nil {
@@ -368,7 +319,6 @@ func (f *FileHandler) Upload(c *web.Context) error {
 		waitTimeout = 200 * time.Millisecond
 	}
 
-	// 等待 goroutine 完成（带超时保护）
 	timer := time.NewTimer(waitTimeout)
 	defer timer.Stop()
 	select {
@@ -381,13 +331,11 @@ func (f *FileHandler) Upload(c *web.Context) error {
 		return fmt.Errorf("timeout waiting for file reader to complete")
 	}
 
-	// 检查文件读取错误
 	select {
 	case err := <-errChan:
 		if uploadErr == nil {
 			return wraperr(err, path)
 		}
-		// 两个错误都存在，优先返回 upload 错误
 		f.logger.With("read_error", err, "upload_error", uploadErr).ErrorContext(ctx, "multiple errors during upload")
 		return wraperr(uploadErr, path)
 	default:
@@ -400,17 +348,10 @@ func (f *FileHandler) Upload(c *web.Context) error {
 	return c.Success(nil)
 }
 
-// Download 下载文件
 //
-//	@Summary		下载文件
-//	@Description	下载文件
-//	@Tags			【用户】文件管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			param		query		domain.FilePathReq	false	"参数"
-//	@Param			filename	query		string				false	"下载文件名"
-//	@Success		200			{object}	web.Resp{}			"成功"
 //	@Router			/api/v1/users/files/download [get]
 func (f *FileHandler) Download(c *web.Context, req domain.FilePathReq) error {
 	user := middleware.GetUser(c)
@@ -418,7 +359,7 @@ func (f *FileHandler) Download(c *web.Context, req domain.FilePathReq) error {
 		return nil
 	}); err != nil {
 		if strings.Contains(err.Error(), "virtual_machine not found") {
-			c.Response().Header().Set("X-Internal-Error", base64.StdEncoding.EncodeToString([]byte("开发环境已被回收")))
+			c.Response().Header().Set("X-Internal-Error", base64.StdEncoding.EncodeToString([]byte("The development environment has been recycled")))
 			return errcode.ErrVmRemoved.Wrap(err)
 		}
 		c.Response().Header().Set("X-Internal-Error", base64.StdEncoding.EncodeToString([]byte(err.Error())))

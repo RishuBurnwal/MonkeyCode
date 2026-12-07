@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("管理员管理页面使用 managerAdmins i18n key", () => {
+test("The administrator management page uses managerAdmins i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("managerAdmins\.title"\)/);
   assert.match(source, /t\("managerAdmins\.actions\.add"\)/);
@@ -21,11 +21,11 @@ test("管理员管理页面使用 managerAdmins i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("管理员管理页面提供中英文资源", () => {
-  assert.equal(cn.managerAdmins.title, "管理员");
+test("The administrator management page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerAdmins.title, en.managerAdmins.title);
   assert.equal(en.managerAdmins.title, "Admins");
-  assert.equal(cn.managerAdmins.actions.add, "添加管理员");
+  assert.equal(cn.managerAdmins.actions.add, en.managerAdmins.actions.add);
   assert.equal(en.managerAdmins.actions.add, "Add admin");
-  assert.equal(cn.managerAdmins.dialogs.resetPassword.confirm, "确认重置");
+  assert.equal(cn.managerAdmins.dialogs.resetPassword.confirm, en.managerAdmins.dialogs.resetPassword.confirm);
   assert.equal(en.managerAdmins.dialogs.resetPassword.confirm, "Reset password");
 });

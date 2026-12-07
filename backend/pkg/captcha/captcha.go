@@ -20,7 +20,6 @@ func NewCaptcha() *Captcha {
 	}
 }
 
-// Verify 验证验证码 token
 func (c *Captcha) Verify(token string, solutions []int64) (bool, error) {
 	_, err := c.Cap.RedeemChallenge(context.Background(), token, solutions)
 	if err != nil {

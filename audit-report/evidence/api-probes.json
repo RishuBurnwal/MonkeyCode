@@ -1,0 +1,140 @@
+{
+  "anonymous": [
+    {
+      "path": "/api/v1/server/config",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"edition\":\"private\"}}\n"
+    },
+    {
+      "path": "/api/v1/users/status",
+      "status": 401,
+      "body": "{\"code\":401,\"message\":\"message \\\"err-unauthorized\\\" not found in language \\\"zh\\\" [trace_id: cf81f9da1c032bd6e102ce6900449339]\"}\n"
+    },
+    {
+      "path": "/api/v1/users/hosts",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/users/wallet",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/teams/hosts",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/users/tasks",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/users/projects",
+      "status": 401,
+      "body": "Unauthorized"
+    }
+  ],
+  "user": [
+    {
+      "path": "/api/v1/users/status",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"user\":{\"id\":\"600759c1-ae80-41af-adab-efda8fb74ec4\",\"name\":\"Local Admin\",\"avatar_url\":\"\",\"email\":\"admin@monkeycode.local\",\"role\":\"subaccount\",\"status\":\"active\",\"is_blocked\":false,\"wechat_mp_bound\":false,\"identities\":[],\"team\":{\"id\":\"19942d10-b3ff-4802-af46-49255"
+    },
+    {
+      "path": "/api/v1/users/hosts",
+      "status": 200,
+      "body": "{\"code\":500,\"message\":\"Internal server error [trace_id: 6bce75097ec7833a3ae3295e32d39d33]\"}\n"
+    },
+    {
+      "path": "/api/v1/users/wallet",
+      "status": 404,
+      "body": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "path": "/api/v1/users/wallet/checkin",
+      "status": 404,
+      "body": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "path": "/api/v1/teams/hosts",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/teams/users",
+      "status": 401,
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/api/v1/users/tasks",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"tasks\":[],\"page_info\":{\"has_next_page\":false,\"total_count\":0}}}\n"
+    },
+    {
+      "path": "/api/v1/users/projects",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"projects\":[],\"page\":{\"has_next_page\":false}}}\n"
+    },
+    {
+      "path": "/api/v1/users/models",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"models\":[],\"page\":{\"has_next_page\":false}}}\n"
+    }
+  ],
+  "manager": [
+    {
+      "path": "/api/v1/teams/users",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"members\":[{\"user\":{\"id\":\"132f007e-084c-4265-b376-a0751a1f603d\",\"name\":\"Local Admin\",\"avatar_url\":\"\",\"email\":\"admin@monkeycode.local\",\"role\":\"enterprise\",\"status\":\"active\",\"is_blocked\":false,\"wechat_mp_bound\":false,\"identities\":[],\"has_password\":true},\"role\":\"ad"
+    },
+    {
+      "path": "/api/v1/teams/hosts",
+      "status": 200,
+      "body": "{\"code\":500,\"message\":\"Internal server error [trace_id: dbab31f733c69e5473410a50dab7ac66]\"}\n"
+    },
+    {
+      "path": "/api/v1/teams/projects",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"projects\":null,\"page\":{\"has_next_page\":false}}}\n"
+    },
+    {
+      "path": "/api/v1/teams/tasks",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"tasks\":null,\"page\":{\"has_next_page\":false}}}\n"
+    },
+    {
+      "path": "/api/v1/teams/models",
+      "status": 200,
+      "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"models\":[]}}\n"
+    },
+    {
+      "path": "/api/v1/teams/licenses",
+      "status": 404,
+      "body": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "path": "/api/v1/users/hosts",
+      "status": 401,
+      "body": "Unauthorized"
+    }
+  ],
+  "pprof": [
+    {
+      "path": "/debug/pprof/",
+      "status": 404,
+      "head": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "path": "/debug/pprof/goroutine?debug=1",
+      "status": 404,
+      "head": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "path": "/metrics",
+      "status": 404,
+      "head": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

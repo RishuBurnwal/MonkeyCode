@@ -11,18 +11,18 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("设置弹窗外壳使用 consoleSettings dialog i18n key", () => {
+test("Set the pop-up shell using consoleSettings dialog i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /consoleSettings\.dialog\./);
   assert.match(source, /consoleSettings\.nav\./);
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("设置弹窗外壳提供中英文资源", () => {
-  assert.equal(cn.consoleSettings.dialog.title, "配置");
+test("Set up a pop-up shell to provide Chinese and English resources", () => {
+  assert.equal(cn.consoleSettings.dialog.title, en.consoleSettings.dialog.title);
   assert.equal(en.consoleSettings.dialog.title, "Settings");
-  assert.equal(cn.consoleSettings.nav.identities, "Git 身份");
+  assert.equal(cn.consoleSettings.nav.identities, en.consoleSettings.nav.identities);
   assert.equal(en.consoleSettings.nav.identities, "Git identities");
-  assert.equal(cn.consoleSettings.githubApp.successTitle, "GitHub App 安装成功");
+  assert.equal(cn.consoleSettings.githubApp.successTitle, en.consoleSettings.githubApp.successTitle);
   assert.equal(en.consoleSettings.githubApp.successTitle, "GitHub App installed");
 });

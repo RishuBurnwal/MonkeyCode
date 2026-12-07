@@ -152,9 +152,7 @@ func (u *UserUsecase) GetUserByEmail(ctx context.Context, emails []string) ([]*d
 	return result, nil
 }
 
-// SendBindEmailVerification 发送邮箱绑定验证邮件
 func (u *UserUsecase) SendBindEmailVerification(ctx context.Context, userID uuid.UUID, req *domain.SendBindEmailVerificationReq) error {
-	// 检查邮箱是否已被其他用户使用
 	existingUsers, err := u.repo.GetUserByEmail(ctx, []string{req.Email})
 	if err != nil && !db.IsNotFound(err) {
 		return errcode.ErrDatabaseQuery.Wrap(err)
@@ -166,10 +164,8 @@ func (u *UserUsecase) SendBindEmailVerification(ctx context.Context, userID uuid
 		return errcode.ErrEmailTaken
 	}
 
-	// 生成验证 token（使用 UUID，避免 base32 填充字符在邮件传输中被破坏）
 	token := uuid.NewString()
 
-	// 存储 token 到 Redis，key: bind_email_token:{token}，value: {userID}:{email}，有效期 24 小时
 	key := fmt.Sprintf("bind_email_token:%s", token)
 	value := fmt.Sprintf("%s:%s", userID.String(), req.Email)
 	if err := u.redis.Set(ctx, key, value, time.Hour*24).Err(); err != nil {
@@ -177,14 +173,12 @@ func (u *UserUsecase) SendBindEmailVerification(ctx context.Context, userID uuid
 		return errcode.ErrDatabaseOperation.Wrap(err)
 	}
 
-	// 获取用户信息用于邮件发送
 	user, err := u.repo.Get(ctx, userID)
 	if err != nil {
 		u.logger.ErrorContext(ctx, "get user failed", "userID", userID, "email", req.Email, "error", err)
 		return errcode.ErrDatabaseQuery.Wrap(err)
 	}
 
-	// 异步发送邮件
 	verifyURL := fmt.Sprintf("%s/api/v1/users/email/verify?token=%s", u.config.Server.BaseURL, token)
 	go func() {
 		if err := u.email.SendBindEmailVerification(context.Background(), req.Email, user.Name, verifyURL); err != nil {
@@ -195,9 +189,7 @@ func (u *UserUsecase) SendBindEmailVerification(ctx context.Context, userID uuid
 	return nil
 }
 
-// VerifyBindEmail 验证邮箱绑定
 func (u *UserUsecase) VerifyBindEmail(ctx context.Context, token string) error {
-	// 以 token 为 key 从 Redis 中取出 userID 和邮箱（一次性消费）
 	key := fmt.Sprintf("bind_email_token:%s", token)
 	redisValue, err := u.redis.GetDel(ctx, key).Result()
 	if err != nil {
@@ -208,7 +200,6 @@ func (u *UserUsecase) VerifyBindEmail(ctx context.Context, token string) error {
 		return errcode.ErrDatabaseOperation.Wrap(err)
 	}
 
-	// 解析 Redis 中的值：{userID}:{email}
 	parts := strings.SplitN(redisValue, ":", 2)
 	if len(parts) != 2 {
 		u.logger.WarnContext(ctx, "invalid redis value format", "value", redisValue)
@@ -222,7 +213,6 @@ func (u *UserUsecase) VerifyBindEmail(ctx context.Context, token string) error {
 	}
 	email := parts[1]
 
-	// 再次检查邮箱是否被其他用户占用（防止竞态条件）
 	existingUsers, err := u.repo.GetUserByEmail(ctx, []string{email})
 	if err != nil && !db.IsNotFound(err) {
 		return errcode.ErrDatabaseQuery.Wrap(err)
@@ -233,7 +223,6 @@ func (u *UserUsecase) VerifyBindEmail(ctx context.Context, token string) error {
 		}
 	}
 
-	// 更新用户邮箱
 	if err := u.repo.SetEmail(ctx, userID, email); err != nil {
 		u.logger.ErrorContext(ctx, "set email failed", "error", err)
 		return errcode.ErrDatabaseOperation.Wrap(err)

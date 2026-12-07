@@ -43,6 +43,9 @@ func (User) Fields() []ent.Field {
 		field.String("status").GoType(consts.UserStatus("")),
 		field.Bool("is_blocked").Default(false),
 		field.JSON("default_configs", map[consts.DefaultConfigType]uuid.UUID{}).Optional(),
+		field.Text("system_prompt").Optional(),
+		field.Bool("agent_fallback_enabled").Default(false),
+		field.UUID("agent_fallback_model_id", uuid.UUID{}).Optional(),
 		field.Time("created_at").Default(time.Now),
 		field.Time("updated_at").Default(time.Now).UpdateDefault(time.Now),
 	}

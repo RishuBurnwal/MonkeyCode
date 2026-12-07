@@ -43,7 +43,6 @@ func NewNotifyChannelUsecase(i *do.Injector) (domain.NotifyChannelUsecase, error
 }
 
 func (u *NotifyChannelUsecaseImpl) Create(ctx context.Context, ownerID uuid.UUID, ownerType consts.NotifyOwnerType, req *domain.CreateNotifyChannelReq) (*domain.NotifyChannel, error) {
-	// 微信公众号渠道由扫码 callback (HandleBindEvent) 自动创建，不允许从这里手动建。
 	if req.Kind == consts.NotifyChannelWechatMP {
 		return nil, errcode.ErrInvalidParameter
 	}
@@ -78,7 +77,6 @@ func (u *NotifyChannelUsecaseImpl) Update(ctx context.Context, ownerID uuid.UUID
 	if ch.OwnerID != ownerID {
 		return nil, errcode.ErrForbidden
 	}
-	// 微信公众号渠道对 CRUD 接口隐藏，仅由扫码/取关回调维护。
 	if ch.Kind == consts.NotifyChannelWechatMP {
 		return nil, errcode.ErrNotFound
 	}
@@ -134,7 +132,6 @@ func (u *NotifyChannelUsecaseImpl) List(ctx context.Context, ownerID uuid.UUID, 
 	}
 	result := make([]*domain.NotifyChannel, 0, len(channels))
 	for _, ch := range channels {
-		// 微信公众号渠道对 CRUD 接口隐藏。
 		if ch.Kind == consts.NotifyChannelWechatMP {
 			continue
 		}
@@ -168,14 +165,13 @@ func (u *NotifyChannelUsecaseImpl) Test(ctx context.Context, ownerID uuid.UUID, 
 		BlockPrivateNetwork: u.blockPrivateNetwork,
 	}
 
-	// 由 sender 自己判定哪些字段需要校验（URL 类做 SSRF，ID 类做 target_id 非空等）。
 	if err := sender.Validate(cfg); err != nil {
 		return errcode.ErrInvalidParameter.Wrap(err)
 	}
 
 	msg := channel.Message{
-		Title: "🔔 通知渠道测试",
-		Body:  "这是一条测试消息，说明您的通知渠道配置正确。\n\n**时间**: " + time.Now().Format("2006-01-02 15:04:05"),
+		Title: "🔔 Notification channel test",
+		Body:  "This is a test message confirming that your notification channel is configured correctly.\n\n**Time**: " + time.Now().Format("2006-01-02 15:04:05"),
 	}
 
 	return sender.Send(ctx, cfg, nil, msg)

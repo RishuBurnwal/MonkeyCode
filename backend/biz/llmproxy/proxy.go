@@ -12,7 +12,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
-	"path/filepath"
+	"path"
 	"strings"
 	"time"
 
@@ -25,7 +25,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/netguard"
 )
 
-const upstreamFailureMessage = "连接上游模型失败，请检查模型配置，或重试"
+const upstreamFailureMessage = "Failed to connect to the upstream model. Check the model configuration or try again"
 
 var allowPaths = map[string]string{
 	"/v1/chat/completions": "/chat/completions",
@@ -47,6 +47,9 @@ type modelContext struct {
 
 type proxyContext struct {
 	model        *modelContext
+	fallback     *modelContext
+	fallbackUsed bool
+	body         []byte
 	upstreamPath string
 	stream       bool
 }
@@ -104,7 +107,7 @@ func NewProxy(db *db.Client, logger *slog.Logger, opts ...Option) *Proxy {
 	}
 	p.transport = netguard.New(p.blockPrivateNetwork).HTTPClient(&http.Client{Transport: transport}).Transport
 	p.proxy = &httputil.ReverseProxy{
-		Transport:      p.transport,
+		Transport:      &fallbackTransport{base: p.transport, proxy: p},
 		Rewrite:        p.rewrite,
 		ModifyResponse: p.modifyResponse,
 		ErrorHandler:   p.errorHandler,
@@ -151,6 +154,8 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	ctx := context.WithValue(r.Context(), contextKey{}, &proxyContext{
 		model:        m,
+		fallback:     p.resolveFallback(r.Context(), m),
+		body:         body,
 		upstreamPath: upstreamPath,
 		stream:       reqMeta.Stream,
 	})
@@ -185,6 +190,45 @@ func (p *Proxy) resolveModel(ctx context.Context, token string) (*modelContext, 
 	}, nil
 }
 
+// resolveFallback returns the user's configured fallback model when fallback
+// is enabled and the model is usable for the same request interface. Any
+// problem simply disables fallback; the primary request is never failed by it.
+func (p *Proxy) resolveFallback(ctx context.Context, primary *modelContext) *modelContext {
+	user, err := p.db.User.Get(ctx, primary.userID)
+	if err != nil {
+		return nil
+	}
+	if !user.AgentFallbackEnabled || user.AgentFallbackModelID == uuid.Nil {
+		return nil
+	}
+	if user.AgentFallbackModelID == primary.modelID {
+		return nil
+	}
+	fallbackModel, err := p.db.Model.Get(ctx, user.AgentFallbackModelID)
+	if err != nil {
+		p.logger.WarnContext(ctx, "fallback model not found", "model_id", user.AgentFallbackModelID, "error", err)
+		return nil
+	}
+	primaryModel, err := p.db.Model.Get(ctx, primary.modelID)
+	if err != nil {
+		return nil
+	}
+	if !sameInterface(primaryModel.InterfaceType, fallbackModel.InterfaceType) {
+		p.logger.WarnContext(ctx, "fallback model interface mismatch",
+			"primary", primaryModel.InterfaceType, "fallback", fallbackModel.InterfaceType)
+		return nil
+	}
+	return &modelContext{
+		modelID:   fallbackModel.ID,
+		userID:    primary.userID,
+		vmID:      primary.vmID,
+		provider:  fallbackModel.Provider,
+		modelName: fallbackModel.Model,
+		baseURL:   fallbackModel.BaseURL,
+		apiKey:    fallbackModel.APIKey,
+	}
+}
+
 var LLMAllowPaths []string = []string{
 	"/v1/messages",
 	"/chat/completions",
@@ -201,8 +245,8 @@ func fetchAllowPath(path string) string {
 }
 
 func (p *Proxy) rewrite(r *httputil.ProxyRequest) {
-	path := r.In.URL.Path
-	p.logger.With("path", path).DebugContext(r.In.Context(), "new rewrite request")
+	reqPath := r.In.URL.Path
+	p.logger.With("path", reqPath).DebugContext(r.In.Context(), "new rewrite request")
 
 	ctx, ok := r.In.Context().Value(contextKey{}).(*proxyContext)
 	if !ok || ctx == nil || ctx.model == nil {
@@ -210,9 +254,9 @@ func (p *Proxy) rewrite(r *httputil.ProxyRequest) {
 		return
 	}
 
-	uppath := fetchAllowPath(path)
+	uppath := fetchAllowPath(reqPath)
 	if uppath == "" {
-		p.logger.With("path", path).WarnContext(r.In.Context(), "unsupport api type")
+		p.logger.With("path", reqPath).WarnContext(r.In.Context(), "unsupport api type")
 		return
 	}
 
@@ -224,7 +268,7 @@ func (p *Proxy) rewrite(r *httputil.ProxyRequest) {
 	}
 	r.Out.URL.Scheme = ul.Scheme
 	r.Out.URL.Host = ul.Host
-	r.Out.URL.Path = filepath.Join(ul.Path, uppath)
+	r.Out.URL.Path = path.Join(ul.Path, uppath)
 	r.Out.Header.Set("Authorization", "Bearer "+m.apiKey)
 	r.Out.Header.Set("X-Api-Key", m.apiKey)
 	r.SetXForwarded()

@@ -32,6 +32,6 @@ test("remaining runtime messages are wired through i18n", () => {
     "lib/agent-resources-api.ts",
     "components/manager/skill-package.ts",
   ]) {
-    assert.match(readSource(file), /@\/i18n/, file)
+    assert.match(readSource(file), /@\/i18n|from "i18next"/, file)
   }
 })

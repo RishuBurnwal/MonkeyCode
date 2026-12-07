@@ -1,7 +1,7 @@
 BEGIN;
 
--- up 建了全部 agent_* 表,down 直接 DROP(含级联的索引/约束)。
--- 按外键依赖反序删除。
+-- Up creates all agent_* tables, down directly DROPs (including cascaded indexes/constraints).
+-- Delete by foreign key dependency in reverse order.
 DROP TABLE IF EXISTS agent_skill_group_bindings;
 DROP TABLE IF EXISTS agent_skill_versions;
 DROP TABLE IF EXISTS agent_plugin_versions;

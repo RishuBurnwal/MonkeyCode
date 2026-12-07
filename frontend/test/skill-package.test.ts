@@ -8,29 +8,28 @@ import {
 } from "../src/components/manager/skill-package.ts";
 
 const skillMarkdown = `---
-name: 设计系统模式
-description: 使用设计令牌、主题基础设施和组件架构模式构建可扩展的设计系统。
-tags: ["前端", "设计", "前端"]
+name: design system patterns
+description: Build scalable design systems using design tokens, theming infrastructure, and component architecture patterns.
+tags: ["front end", "design", "front end"]
 ---
 
-# 设计系统模式
 
-使用这些说明构建设计系统。
+Use these instructions to build a design system.
 `;
 
-test("解析 SKILL.md frontmatter 生成可确认的 Skill 表单草稿", () => {
+test("Parse SKILL.md frontmatter to generate a confirmable Skill form draft", () => {
   const parsed = parseSkillMarkdown(skillMarkdown);
 
-  assert.equal(parsed.name, "设计系统模式");
-  assert.equal(parsed.description, "使用设计令牌、主题基础设施和组件架构模式构建可扩展的设计系统。");
-  assert.deepEqual(parsed.tags, ["前端", "设计"]);
+  assert.equal(parsed.name, "design system patterns");
+  assert.equal(parsed.description, "Build scalable design systems using design tokens, theming infrastructure, and component architecture patterns.");
+  assert.deepEqual(parsed.tags, ["front end", "design"]);
   assert.equal(parsed.content, skillMarkdown);
 });
 
-test("允许无 frontmatter 的 SKILL.md 由用户手动填写元数据", () => {
-  const content = `# 自定义 Skill
+test("Allow SKILL.md without frontmatter to have metadata manually filled in by the user", () => {
+  const content = `# Custom Skill
 
-这里是 Skill 正文。
+This is the Skill body.
 `;
 
   const parsed = parseSkillMarkdown(content);
@@ -42,30 +41,29 @@ test("允许无 frontmatter 的 SKILL.md 由用户手动填写元数据", () => 
   assert.equal(parsed.body, content);
 });
 
-test("frontmatter 缺少部分元数据时保留已解析字段并留空缺失字段", () => {
+test("frontmatter retains parsed fields and leaves empty missing fields when some metadata is missing", () => {
   const content = `---
-name: 只有名称
+name: Only name
 tags:
-  - 测试
+  - test
 ---
 
-# 正文
 `;
 
   const parsed = parseSkillMarkdown(content);
 
-  assert.equal(parsed.name, "只有名称");
+  assert.equal(parsed.name, "Only name");
   assert.equal(parsed.description, "");
-  assert.deepEqual(parsed.tags, ["测试"]);
+  assert.deepEqual(parsed.tags, ["test"]);
   assert.equal(parsed.content, content);
 });
 
-test("标签输入支持数组、逗号字符串并去重", () => {
-  assert.deepEqual(normalizeSkillTags(["前端", "设计", "前端", " "]), ["前端", "设计"]);
-  assert.deepEqual(normalizeSkillTags("前端, 设计，测试\n开发"), ["前端", "设计", "测试", "开发"]);
+test("Tag input supports arrays, comma strings and deduplication", () => {
+  assert.deepEqual(normalizeSkillTags(["front end", "design", "front end", " "]), ["front end", "design"]);
+  assert.deepEqual(normalizeSkillTags("Front-end, design, testing\ndevelopment"), ["Front-end", "design", "testing", "development"]);
 });
 
-test("zip 包路径列表优先选择最短的 SKILL.md", () => {
+test("The zip package path list preferentially selects the shortest SKILL.md", () => {
   assert.equal(
     findSkillMarkdownPath([
       "design-system/references/token.md",

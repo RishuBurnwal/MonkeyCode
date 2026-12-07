@@ -1,0 +1,150 @@
+{
+  "steps": {
+    "theme": {
+      "buttons": [
+        "Toggle theme"
+      ],
+      "before": "light",
+      "after": "light"
+    },
+    "task_dialog": {
+      "text": "Create task Code Skills Advanced options Cancel Start task Close",
+      "placeholders": [
+        "What do you want MonkeyCode to do? For example: build a small game, implement a feature, analyze data, research a technical topic, write a thesis, and more...",
+        null,
+        null,
+        "What do you want MonkeyCode to do? For example: build a small game, implement a feature, analyze data, research a technical topic, write a thesis, and more...",
+        null
+      ]
+    },
+    "task_empty_submit": "ERR Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\").get_by_role(\"button\", name=\"Start task\", exact=True)\n    - locator resolved to <button disabled data-slot=\"butt",
+    "project_dialog": {
+      "text": "Create project Project name Repository No Git account is bound yet. Bind one first. Settings Cancel Create Close",
+      "inputs": 4,
+      "buttons": [
+        "Settings",
+        "Cancel",
+        "Create",
+        "Close"
+      ]
+    },
+    "receiver_dialog": {
+      "text": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Notifications Configure receivers for task, system, and other messages. DingTalk, Lark, WeCom robots, and Webhook are supported. Add receiver WeChat Official Account Unbound Subscribe to task notifications to avoid losing work files after tasks are automatically stopped. Bind Add a receiver to receive task, system, and other notifications",
+      "buttons": [
+        "Cancel",
+        "Add",
+        "Close"
+      ]
+    },
+    "model_dialog": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account AI models Configure AI models for code generation and project analysis Bind No configuration yet. Bind a model first.",
+    "git_bind_dialog": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account Git platform identities Credentials used to commit and pull code in Git repositories Bind GitHub Unbound Bind a GitHub identity for syncing and committing code Bind Gitee Unbound Bind a Gitee identity for syncing and committing code Bind Gitea Unbound Bind a Gitea identity for syncing and committing code Bind GitLab Unbound Bind a GitLab identity for syncing and committing code Bind",
+    "mcp_dialog": "Settings Customize your settings Settings Git identities MCP and tools AI models System images Hosts Development environments Notifications Account MCP and tools Manage MCP servers and the tools they provide. Add monkeycode-ai http://localhost:8888/mcp Built-in MCP service No tools",
+    "files_new_menu": "Unknown Parent directory / Reload New Name Size User Permissions Modified No data Create folder Create file Upload file",
+    "gitbot": {
+      "text": "MonkeyCode Chaitin Baizhi Cloud Start task Task history No projects Add project Settings Local Admin Pro 0 Toggle Sidebar MonkeyCode AI Git bots Daily quota 0 Feedback Refresh Toggle theme Review tasks Bots Refresh No tasks Refresh How to use? Failed to load hosts: Internal server error [trace_id: 04257b4fe2972498f3609abf7b1071f8] v1UsersWalletList request failed: Not Found",
+      "tabs": [
+        "Review tasks",
+        "Bots"
+      ]
+    }
+  },
+  "http": [
+    {
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "status": 401,
+      "url": "http://localhost:11180/api/v1/users/status"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet"
+    },
+    {
+      "status": 404,
+      "url": "http://localhost:11180/api/v1/users/wallet/checkin"
+    }
+  ],
+  "page_errors": []
+}

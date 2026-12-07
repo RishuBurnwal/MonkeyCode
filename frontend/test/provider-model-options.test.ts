@@ -15,7 +15,7 @@ const models = [
   {},
 ];
 
-test("空搜索词返回全部有效模型并稳定分组排序", () => {
+test("Empty search terms return all valid models and stabilize grouping sorting", () => {
   const groups = filterAndGroupProviderModels(models, "", "other");
 
   assert.deepEqual(groups.map((group) => group.key), [
@@ -29,7 +29,7 @@ test("空搜索词返回全部有效模型并稳定分组排序", () => {
   ]);
 });
 
-test("搜索按完整模型 ID 执行大小写无关包含匹配", () => {
+test("Search performs case-independent inclusion matching by full model ID", () => {
   const groups = filterAndGroupProviderModels(models, " GEMINI-2.5 ", "other");
 
   assert.deepEqual(groups, [{
@@ -38,7 +38,7 @@ test("搜索按完整模型 ID 执行大小写无关包含匹配", () => {
   }]);
 });
 
-test("搜索支持斜杠、点号、短横线和数字", () => {
+test("Search supports slashes, periods, dashes and numbers", () => {
   const groups = filterAndGroupProviderModels(models, "claude-3.7", "other");
 
   assert.deepEqual(groups.flatMap((group) => group.models), [
@@ -52,18 +52,18 @@ test("搜索支持斜杠、点号、短横线和数字", () => {
   );
 });
 
-test("无匹配结果时返回空分组列表", () => {
+test("If there is no matching result, an empty grouping list is returned.", () => {
   assert.deepEqual(filterAndGroupProviderModels(models, "missing", "other"), []);
 });
 
-test("缺少分组前缀时使用 fallback 分组", () => {
+test("Use fallback grouping when grouping prefix is ​​missing", () => {
   assert.deepEqual(filterAndGroupProviderModels([{ model: "-preview" }], "", "other"), [{
     key: "other",
     models: [{ model: "-preview" }],
   }]);
 });
 
-test("重复模型 ID 保留首个条目", () => {
+test("Duplicate model IDs keep first entry", () => {
   const first = { model: "openai/gpt-4.1", name: "first" };
   const duplicate = { model: "openai/gpt-4.1", name: "duplicate" };
 
@@ -72,7 +72,7 @@ test("重复模型 ID 保留首个条目", () => {
   assert.deepEqual(groups.flatMap((group) => group.models), [first]);
 });
 
-test("cmdk 标识在 trim 后仍能区分首尾空白不同的模型 ID", () => {
+test("The cmdk logo can still distinguish model IDs with different leading and trailing blanks after trimming.", () => {
   const modelIds = ["model-a", " model-a", "model-a ", "model-a\t"];
   const commandValues = modelIds.map((modelId) => (
     getProviderModelCommandValue(modelId).trim()

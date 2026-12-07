@@ -1,6 +1,5 @@
 package gitee
 
-// Repository 仓库信息
 type Repository struct {
 	ID            int64                 `json:"id,omitempty"`
 	FullName      string                `json:"full_name,omitempty"`
@@ -18,14 +17,12 @@ type Repository struct {
 	Permission    *RepositoryPermission `json:"permission,omitempty"`
 }
 
-// RepositoryPermission 表示当前 token 在该仓库下的权限
 type RepositoryPermission struct {
 	Admin bool `json:"admin"`
 	Push  bool `json:"push"`
 	Pull  bool `json:"pull"`
 }
 
-// User 表示 Gitee 用户信息
 type User struct {
 	ID        int64  `json:"id,omitempty"`
 	Login     string `json:"login,omitempty"`

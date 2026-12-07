@@ -1,6 +1,5 @@
 "use strict"
 
-/** CI / 无桌面需求时设为 1，可跳过 Chromium 下载 */
 if (process.env.ELECTRON_SKIP_BINARY_DOWNLOAD === "1") {
   process.exit(0)
 }

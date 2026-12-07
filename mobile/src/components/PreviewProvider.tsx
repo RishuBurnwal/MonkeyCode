@@ -1,7 +1,4 @@
 /**
- * 全局在线预览：把 PreviewBrowser 挂在导航器之上（App 根），这样：
- *   - 收起后切到首页 / 别的页面再回来，预览不会被销毁（WebView 一直存活，展开秒回）；
- *   - 一个时刻只保留一个预览（taskId 标记归属，便于任务详情判断是不是“自己的”预览）。
  */
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { View } from 'react-native';
@@ -11,7 +8,7 @@ type PreviewState = { url: string; taskId: string; minimized: boolean } | null;
 
 interface PreviewApi {
   preview: PreviewState;
-  open: (url: string, taskId: string) => void; // 打开（或切换 URL）并展开
+  open: (url: string, taskId: string) => void;
   expand: () => void;
   minimize: () => void;
   close: () => void;

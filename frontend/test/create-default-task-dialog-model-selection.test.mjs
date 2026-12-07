@@ -19,7 +19,7 @@ const selectionModule = await import(
 )
 const { resolveTaskModelSelection } = selectionModule
 
-test("侧边栏启动任务弹窗在用户选择模型后保留该选择", () => {
+test("Sidebar startup task popup retains selection after user selects a model", () => {
   assert.match(dialogSource, /const modelTouchedRef = useRef\(false\)/)
   assert.match(
     dialogSource,
@@ -32,7 +32,7 @@ test("侧边栏启动任务弹窗在用户选择模型后保留该选择", () =>
   assert.match(dialogSource, /setSelectedModelId=\{handleModelChange\}/)
 })
 
-test("模型数据刷新时执行真实的选择保持规则", () => {
+test("Enforce true selection retention rules when model data is refreshed", () => {
   const initialModelId = resolveTaskModelSelection({
     availableModelIds: ["default", "custom"],
     currentModelId: "",
@@ -50,7 +50,7 @@ test("模型数据刷新时执行真实的选择保持规则", () => {
   assert.equal(selectedModelId, "custom")
 })
 
-test("用户选择的模型失效后要求重新选择", () => {
+test("The model selected by the user is required to be reselected after it expires.", () => {
   const selectedModelId = resolveTaskModelSelection({
     availableModelIds: ["new-default"],
     currentModelId: "custom",
@@ -65,7 +65,7 @@ test("用户选择的模型失效后要求重新选择", () => {
   )
 })
 
-test("模型列表暂不可用或用户尚未完成选择时保持空值", () => {
+test("Remain empty if the model list is temporarily unavailable or the user has not completed selection", () => {
   assert.equal(resolveTaskModelSelection({
     availableModelIds: [],
     currentModelId: "custom",
@@ -80,13 +80,13 @@ test("模型列表暂不可用或用户尚未完成选择时保持空值", () =>
   }), "")
 })
 
-test("侧边栏启动任务弹窗关闭时重置模型操作状态", () => {
+test("Reset the model operation status when the sidebar startup task pop-up window is closed", () => {
   assert.match(
     dialogSource,
     /if \(!open\) \{[\s\S]*?modelTouchedRef\.current = false[\s\S]*?setSelectedModelId\(""\)/,
   )
 })
 
-test("侧边栏启动任务弹窗提交用户最后选择的模型", () => {
+test("The sidebar launches the task pop-up window to submit the model last selected by the user.", () => {
   assert.match(dialogSource, /model_id: selectedModelId/)
 })

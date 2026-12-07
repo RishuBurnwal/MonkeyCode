@@ -1,4 +1,3 @@
-// Package llm 提供统一的 LLM 客户端，支持 OpenAI Chat、OpenAI Responses 和 Anthropic 三种 API 格式
 package llm
 
 import (
@@ -16,14 +15,12 @@ import (
 	"github.com/sashabaranov/go-openai"
 )
 
-// WithInterfaceType 设置接口类型
 func WithInterfaceType(t InterfaceType) ClientOption {
 	return func(c *Client) {
 		c.interfaceType = t
 	}
 }
 
-// NewClient 创建新的 LLM 客户端
 func NewClient(cfg Config, opts ...ClientOption) *Client {
 	interfaceType := cfg.InterfaceType
 	if interfaceType == "" {
@@ -60,11 +57,10 @@ func NewClient(cfg Config, opts ...ClientOption) *Client {
 	return client
 }
 
-// Chat 发送聊天请求（统一入口）
 func (c *Client) Chat(ctx context.Context, req ChatRequest) (*ChatResponse, error) {
 	if c.apiKey == "" {
 		return &ChatResponse{
-			Content: "这是一个模拟的AI响应。请设置API Key以使用真实的AI服务。",
+			Content: "This is a simulated AI response. Set an API key to use the real AI service.",
 			Usage:   Usage{},
 		}, nil
 	}
@@ -133,11 +129,11 @@ func (c *Client) chatOpenAI(ctx context.Context, req ChatRequest) (*ChatResponse
 		},
 	)
 	if err != nil {
-		return nil, fmt.Errorf("OpenAI Chat API调用失败: %w", err)
+		return nil, fmt.Errorf("OpenAI Chat API call failed: %w", err)
 	}
 
 	if len(resp.Choices) == 0 {
-		return nil, fmt.Errorf("OpenAI Chat API返回空响应")
+		return nil, fmt.Errorf("OpenAI Chat API returned an empty response")
 	}
 
 	return &ChatResponse{
@@ -179,12 +175,12 @@ func (c *Client) chatOpenAIResponses(ctx context.Context, req ChatRequest) (*Cha
 
 	bodyBytes, err := json.Marshal(requestBody)
 	if err != nil {
-		return nil, fmt.Errorf("序列化请求失败: %w", err)
+		return nil, fmt.Errorf("failed to serialize request: %w", err)
 	}
 
 	httpReq, err := http.NewRequestWithContext(ctx, "POST", url, bytes.NewReader(bodyBytes))
 	if err != nil {
-		return nil, fmt.Errorf("创建请求失败: %w", err)
+		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
 	httpReq.Header.Set("Content-Type", "application/json")
@@ -192,26 +188,26 @@ func (c *Client) chatOpenAIResponses(ctx context.Context, req ChatRequest) (*Cha
 
 	resp, err := c.httpClient.Do(httpReq)
 	if err != nil {
-		return nil, fmt.Errorf("OpenAI Responses API调用失败: %w", err)
+		return nil, fmt.Errorf("OpenAI Responses API call failed: %w", err)
 	}
 	defer resp.Body.Close()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, fmt.Errorf("读取响应失败: %w", err)
+		return nil, fmt.Errorf("failed to read response: %w", err)
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("OpenAI Responses API返回错误: %s, body: %s", resp.Status, string(respBody))
+		return nil, fmt.Errorf("OpenAI Responses API returned an error: %s, body: %s", resp.Status, string(respBody))
 	}
 
 	var apiResp openAIResponsesResponse
 	if err := json.Unmarshal(respBody, &apiResp); err != nil {
-		return nil, fmt.Errorf("解析响应失败: %w", err)
+		return nil, fmt.Errorf("failed to parse response: %w", err)
 	}
 
 	if apiResp.Error != nil {
-		return nil, fmt.Errorf("OpenAI Responses API错误: %s", apiResp.Error.Message)
+		return nil, fmt.Errorf("OpenAI Responses API error: %s", apiResp.Error.Message)
 	}
 
 	var content strings.Builder
@@ -283,7 +279,7 @@ func (c *Client) chatAnthropic(ctx context.Context, req ChatRequest) (*ChatRespo
 
 	resp, err := c.anthropicClient.Messages.New(ctx, params)
 	if err != nil {
-		return nil, fmt.Errorf("anthropic API调用失败: %w", err)
+		return nil, fmt.Errorf("anthropic API call failed: %w", err)
 	}
 
 	var content strings.Builder
@@ -304,12 +300,11 @@ func (c *Client) chatAnthropic(ctx context.Context, req ChatRequest) (*ChatRespo
 	}, nil
 }
 
-// ChatNoException 发送聊天请求，出错时返回错误信息而不是抛出异常
 func (c *Client) ChatNoException(ctx context.Context, req ChatRequest) (*ChatResponse, error) {
 	resp, err := c.Chat(ctx, req)
 	if err != nil {
 		return &ChatResponse{
-			Content: "无法处理消息，请稍后重试。（错误信息：" + err.Error() + "）",
+			Content: "Unable to process the message, please try again later. (Error: " + err.Error() + ")",
 		}, nil
 	}
 	return resp, nil

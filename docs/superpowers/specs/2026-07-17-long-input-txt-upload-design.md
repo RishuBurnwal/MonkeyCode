@@ -1,184 +1,174 @@
-# 对话超长文本转 TXT 附件设计
+# Converting long conversation text to TXT attachment design
 
-## 背景
+## Background
 
-Issue #885 希望改善长需求、PRD 和日志的输入体验。任务对话输入框当前完整保留文本，并在内容超过 `MAX_TASK_CONTENT_LENGTH` 的 10000 字限制后禁用发送。用户需要手工创建文本文件后再上传。
+Issue #885 Hope to improve the input experience of long requirements, PRD and logs. Task dialog input boxes currently leave text intact and disable sending after the content exceeds the 10000 word limit of `MAX_TASK_CONTENT_LENGTH`. Users need to manually create text files and then upload them.
 
-本设计在任务详情对话输入框中提供超长文本转 TXT 附件能力，并复用现有任务附件上传链路。
+This design provides the ability to convert ultra-long text into TXT attachments in the task details dialog input box, and reuses the existing task attachment upload link.
 
-## 已确认决策
+## Decision confirmed
 
-- 首期仅覆盖任务详情对话输入框 `TaskChatInputBox`。
-- 超长文本转换采用专用确认流程，一次确认完成文件创建和上传。
-- 文件名采用 `long-input-YYYYMMDD-HHmmss.txt` 时间格式。
-- 转换完成后清空原文并显示附件卡片。
-- 用户需要补充说明文字后才能发送，前后端现有非空文本校验保持现状。
-- 取消转换后保留完整原文，并提供手动“转为 TXT”入口。
+- The first issue only covers the task details dialog input box `TaskChatInputBox`.
+- Ultra-long text conversion adopts a dedicated confirmation process, and file creation and upload are completed with one confirmation.
+- The file name is in `long-input-YYYYMMDD-HHmmss.txt` time format.
+- After the conversion is completed, the original text will be cleared and the attachment card will be displayed.
+- Users need to add explanatory text before sending, and the existing non-empty text verification on the front and back ends remains as it is.
+- Retain the complete original text after canceling the conversion, and provide a manual "convert to TXT" entry.
 
-## 目标
+## Target
 
-1. 输入或粘贴内容首次超过 10000 字时主动提示转换。
-2. 用户确认后自动创建 UTF-8 TXT 文件并上传为当前消息附件。
-3. 上传成功后允许用户继续输入补充说明。
-4. 取消或上传失败时完整保留用户原文。
-5. 沿用现有附件数量、文件大小、附件卡片、删除和发送逻辑。
+1. Actively prompt for conversion when the input or pasted content exceeds 10,000 words for the first time.
+2. After the user confirms, a UTF-8 TXT file is automatically created and uploaded as an attachment to the current message.
+3. After the upload is successful, the user is allowed to continue to enter additional instructions.
+4. The user’s original text will be retained completely when the upload fails or is canceled.
+5. Inherit the existing attachment number, file size, attachment card, deletion and sending logic.
 
-## 首期范围
+## Initial period range
 
-- `frontend/src/components/console/task/chat-inputbox.tsx` 的文本输入和附件状态。
-- 超长文本确认弹窗及手动转换入口。
-- TXT 文件创建、时间命名和上传编排。
-- 中英文界面文案。
-- 专项测试、静态检查、在线构建和 SaaS 人工验收。
+- Text input and attachment status for `frontend/src/components/console/task/chat-inputbox.tsx`.
+- Extra long text confirmation pop-up window and manual conversion entrance.
+- TXT file creation, time naming and upload scheduling.
+- Chinese and English interface copywriting.
+- Specialized testing, static checking, online builds and SaaS manual acceptance.
 
-## 后续范围
+## Subsequent scope
 
-- 创建任务、默认任务和开始开发等其他 10000 字输入入口。
-- 根据正文摘要自动生成文件名。
-- 纯附件消息发送及后端非空文本校验调整。
-- 提升模型上下文或消息文本上限。
+- Additional 10,000-word input portals for create tasks, default tasks, and start development.
+- Automatically generate file names based on text abstracts.
+- Pure attachment message sending and back-end non-empty text verification adjustments.
+- Increase model context or message text limit.
 
-## 交互流程
+## Interaction process
 
-### 自动触发
+### Automatically trigger1. Record a complete text snapshot when the input content spans from less than 10,000 words to 10,001 words for the first time. Length calculations follow the existing JavaScript `string.length` semantics.
+2. After the IME combination input is completed, out-of-bounds judgment is performed to ensure the continuity of the Chinese input process.
+3. Open the confirmation pop-up window when the current task is idle and there is still room for attachments.
+4. During the execution of the task, it enters the waiting state and continuously synchronizes the latest original text. After the task is idle, the latest complete content will be used to open the confirmation pop-up window.
 
-1. 输入内容从 10000 字以内首次跨越到 10001 字时记录完整文本快照。长度计算沿用现有 JavaScript `string.length` 语义。
-2. IME 组合输入结束后执行越界判断，保证中文输入过程连贯。
-3. 当前任务处于空闲状态且附件仍有空位时打开确认弹窗。
-4. 任务执行期间进入待提示状态并持续同步最新原文，任务恢复空闲后使用最新完整内容打开确认弹窗。
+A confirmation popup displays the current character count, generated file name, 2MB file limit, and confirmation and cancellation of the operation.
 
-确认弹窗展示当前字符数、生成文件名、2MB 文件限制，以及确认和取消操作。
+### Confirm conversion
 
-### 确认转换
+1. Lock the input area and pop-up window operations to prevent repeated submissions.
+2. Create a `text/plain;charset=utf-8` file using the complete text saved on confirmation.
+3. Call the existing `uploadTaskFile()` to perform a 2MB checksum presigned upload.
+4. After the upload is successful, append the return value to `uploadedFiles` and clear the input content and local draft.
+5. Restore the focus of the input box and prompt the user to add additional information before sending.
 
-1. 锁定输入区和弹窗操作，防止重复提交。
-2. 使用确认时保存的完整文本创建 `text/plain;charset=utf-8` 文件。
-3. 调用现有 `uploadTaskFile()` 执行 2MB 校验和 presigned upload。
-4. 上传成功后将返回值追加到 `uploadedFiles`，清空输入内容和本地草稿。
-5. 恢复输入框焦点并提示用户补充说明后发送。
+Converted attachments are displayed and deleted using existing attachment cards. The send button continues to be controlled by a combination of non-empty description text and a character limit.
 
-转换后的附件使用现有附件卡片展示和删除。发送按钮继续由非空说明文字和字符上限共同控制。
+### Cancel and re-initiate
 
-### 取消与重新发起
+After canceling, close the pop-up window and keep the complete text. If the same out-of-bounds state enters suppression mode, subsequent inputs will not pop up continuously. The suppression status is reset when the content returns to within 10,000 words.
 
-取消后关闭弹窗并保留完整文本。同一次越界状态进入抑制模式，后续输入不会连续弹窗。内容回到 10000 字以内时重置抑制状态。
+A "Convert to TXT" button is added to the over-limit character prompt area, and users can manually reopen the confirmation pop-up window at any time.
 
-超限字符提示区域增加“转为 TXT”按钮，用户可随时手动重新打开确认弹窗。
-
-## 组件与职责
+## Components and Responsibilities
 
 ### `chat-inputbox.tsx`
 
-- 识别字符上限跨越和 IME 状态。
-- 管理待转换文本快照、弹窗开关、转换中状态和自动提示抑制状态。
-- 检查任务空闲状态和附件数量。
-- 调用 TXT 创建函数与 `uploadTaskFile()`。
-- 复用现有附件追加、焦点恢复和草稿清理逻辑。
+- Recognize character cap crossing and IME status.
+- Manage text snapshots to be converted, pop-up windows, conversion status and automatic prompt suppression status.
+- Check task idle status and number of attachments.
+- Call the TXT creation function with `uploadTaskFile()`.
+- Reuse existing attachment appending, focus restoration and draft cleaning logic.
 
 ### `task-long-content.ts`
 
-新增纯函数模块，包含：
+New pure function modules are added, including:
 
-- 判断本次内容变化是否应触发自动转换提示。
-- 生成 `long-input-YYYYMMDD-HHmmss.txt` 文件名。
-- 通过完整文本创建 UTF-8 `File`。
-
-纯函数保持浏览器状态之外的逻辑可独立测试。
+- Determine whether this content change should trigger an automatic conversion prompt.
+- Generate `long-input-YYYYMMDD-HHmmss.txt` filename.
+- Create UTF-8 `File` from complete text.Pure functions keep logic outside of browser state independently testable.
 
 ### `task-long-content-dialog.tsx`
 
-新增轻量确认弹窗，接收字符数、文件名、转换状态和确认/取消回调。上传期间按钮显示处理中状态，并锁定关闭操作。
+Added a lightweight confirmation pop-up window that receives the number of characters, file name, conversion status and confirmation/cancel callbacks. During the upload, the button displays the processing status and locks the close operation.
 
-### 现有上传链路
+### Existing upload link
 
-继续使用 `task-file-upload.tsx` 导出的：
+Continue to use `task-file-upload.tsx` exported:
 
-- `uploadTaskFile()`
-- `TaskUploadFileTooLargeError`
-- `MAX_TASK_UPLOAD_FILE_SIZE_LABEL`
+-`uploadTaskFile()`
+-`TaskUploadFileTooLargeError`
+-`MAX_TASK_UPLOAD_FILE_SIZE_LABEL`
 
-后端接口、附件 payload 和任务消息结构保持现状。
+The backend interface, attachment payload, and task message structures remain as they are.
 
-## 状态规则
+## Status rules
 
-- `content.length <= 10000`：正常输入，自动提示抑制状态重置。
-- `content.length > 10000` 且首次越界：在可上传时打开确认弹窗。
-- `content.length > 10000` 且任务执行中：记录待提示状态并随输入更新快照，恢复空闲后打开弹窗。
-- 用户取消：保留内容并抑制本轮自动弹窗。
-- 用户手动点击“转为 TXT”：忽略自动提示抑制并打开弹窗。
-- 转换中：锁定输入、确认、取消和重复上传。
-- 转换成功：追加附件、清空内容、关闭弹窗、恢复焦点。
-- 转换失败：保留内容和已有附件，关闭转换中状态并展示错误。
+- `content.length <= 10000`: Normal input, automatic prompt to reset the suppression status.
+- `content.length > 10000` and crossing the boundary for the first time: Open a confirmation popup when uploading is available.
+- `content.length > 10000` and the task is executing: record the pending prompt status and update the snapshot with the input, and open the pop-up window after returning to idle.
+- User cancellation: retain the content and suppress automatic pop-ups in this round.
+- User manually clicks "Convert to TXT": Ignores automatic prompt suppression and opens popup.
+- Converting: lock input, confirm, cancel and repeat upload.
+- Conversion successful: append attachments, clear content, close pop-up windows, and restore focus.
+- Conversion failed: Keep the content and existing attachments, close the conversion status and display an error.
 
-## 错误处理
+## Error handling
 
-### 附件已满
+### Attachment is full
 
-当前消息已有 3 个附件时展示现有附件数量限制提示。原文继续保留，用户移除附件后可手动重新转换。
+When the current message has 3 attachments, a prompt showing the limit on the number of existing attachments is displayed. The original text continues to be retained, and users can manually convert it again after removing the attachments.
 
-### 文件超过 2MB
+### File exceeds 2MB
 
-沿用 `TaskUploadFileTooLargeError` 和现有本地化提示。原文继续保留。
+Inherit `TaskUploadFileTooLargeError` and existing localization hints. The original text remains.
 
-### 网络或上传失败
+### Network or upload failed
 
-展示上传错误，保留原文和已有附件。确认弹窗恢复可操作状态，用户可以重试或取消。
+Show upload error, keep the original text and existing attachments. The confirmation pop-up window is restored to an operable state, and the user can try again or cancel.
 
-### 组件卸载或任务切换
+### Component uninstallation or task switching
 
-使用现有 mounted 状态保护异步回调。上传结果仅应用到发起转换的当前任务输入框。
+Protect asynchronous callbacks using existing mounted state. Upload results are only applied to the current task input box that initiated the conversion.
 
-## 可访问性
+## Accessibility- The pop-up window uses the existing Dialog component of the project, and the title and description are semantically related to the content.
+- The initial focus is on canceling operations to reduce the risk of false conversions.
+- Express progress via button status and visible text during upload.
+- The "Convert to TXT" entry uses a focusable button and provides complete Chinese and English labels.
+- After the upload is completed, the focus returns to the dialog input box.
 
-- 弹窗使用项目现有 Dialog 组件，标题和说明与内容建立语义关联。
-- 初始焦点放在取消操作，降低误转换风险。
-- 上传期间通过按钮状态和可见文字表达进度。
-- “转为 TXT”入口使用可聚焦按钮，并提供完整中英文标签。
-- 上传完成后焦点回到对话输入框。
+## Localization
 
-## 本地化
+Added to Chinese and English resources:
 
-在中文和英文资源中增加：
+- Conversion of titles and descriptions for very long content.
+- Generate file name and character number display.
+- "Convert to TXT", confirm, cancel and convert Chinese copy.
+- Conversion failed, attachment is full and additional explanation prompts.
 
-- 超长内容转换标题与说明。
-- 生成文件名和字符数展示。
-- “转为 TXT”、确认、取消和转换中文案。
-- 转换失败、附件已满和补充说明提示。
+## Test strategy
 
-## 测试策略
+### Pure function testing
 
-### 纯函数测试
+- 10000 and 10001 word boundaries.
+- Unsuppression and reset after content reaches the upper limit.
+- The UTF-8 files generated for Chinese, Emoji and newline content are consistent.
+- Time file name format is stable.
 
-- 10000 和 10001 字边界。
-- 取消抑制与内容回到上限后的重置。
-- 中文、Emoji 和换行内容生成的 UTF-8 文件保持一致。
-- 时间文件名格式稳定。
+### Component contract and regression testing
 
-### 组件契约与回归测试
+- Normal input and normal send behavior remains as is.
+- Both plain text pasting and continued typing can trigger conversions.
+- IME combination remains stable during input.
+- After the user cancels, the original text will be kept intact, and the manual entry can be reinitiated.
+- After successful upload, the original text will be cleared and the attachment will be displayed.
+- The original text will be retained if the upload fails, the file exceeds 2MB, or there are more than 3 attachments.
+- Delay prompt during task execution, triggered after idle time is restored.
+- File pasting, drag-and-drop upload and manual upload processes remain current.
+- After generating the attachment, click the Send button to wait for additional instructions from the user.
 
-- 普通输入和普通发送行为保持现状。
-- 纯文本粘贴和持续输入都可触发转换。
-- IME 组合输入期间保持稳定。
-- 用户取消后原文完整保留，手动入口可重新发起。
-- 上传成功后清空原文并显示附件。
-- 上传失败、文件超过 2MB、附件满 3 个时保留原文。
-- 任务执行期间延迟提示，恢复空闲后触发。
-- 文件粘贴、拖拽上传和手工上传流程保持现状。
-- 生成附件后发送按钮等待用户补充说明。
-
-### 完整验证
+### Complete verification
 
 ```bash
 cd frontend
 pnpm lint
 pnpm run build:online
-```
+```Connected to SaaS backend for manual acceptance of input, paste, cancel, retry, attachment deletion, additional notes, and send processes.
 
-连接 SaaS 后端人工验收输入、粘贴、取消、重试、附件删除、补充说明和发送流程。
-
-## 风险与控制
-
-- `chat-inputbox.tsx` 状态较多：文件创建逻辑和弹窗 UI 分离到独立模块，主组件仅保留编排状态。
-- 用户可能一次粘贴数 MB 文本：上传前沿用 2MB 文件限制，失败后保留完整文本。
-- 弹窗可能反复打断输入：首次越界自动提示，取消后抑制，超限区域提供手动入口。
-- 异步上传期间内容竞争：转换期间锁定输入，并基于任务和文本快照应用成功结果。
+## Risk and Control- `chat-inputbox.tsx` has many states: the file creation logic and pop-up UI are separated into independent modules, and the main component only retains the arrangement state.
+- User may be pasting several MB of text at a time: Use 2MB file limit on upload front, retain full text on failure.
+- Pop-up windows may repeatedly interrupt input: automatically prompt when crossing the limit for the first time, suppress after canceling, and provide manual entry for over-limit areas.
+- Content race during asynchronous upload: Lock input during conversion and apply success results based on task and text snapshots.

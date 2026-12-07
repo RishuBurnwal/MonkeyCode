@@ -37,7 +37,6 @@ func NewCaptchaHandler(i *do.Injector) (*CaptchaHandler, error) {
 //
 //	@Summary		CreateCaptcha
 //	@Description	CreateCaptcha
-//	@Tags			【验证码】
 //	@Accept			json
 //	@Produce		json
 //	@Success		200	{object}	gocap.ChallengeData
@@ -55,7 +54,6 @@ func (h *CaptchaHandler) CreateCaptcha(c *web.Context) error {
 //
 //	@Summary		RedeemCaptcha
 //	@Description	RedeemCaptcha
-//	@Tags			【验证码】
 //	@Accept			json
 //	@Produce		json
 //	@Param			body	body		domain.RedeemCaptchaReq	true	"request"

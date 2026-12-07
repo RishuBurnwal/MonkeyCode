@@ -10,7 +10,7 @@ import {
   normalizeUserInputIndexPage,
 } from "../src/components/console/task/task-user-input-index-model.ts";
 
-test("对话目录把接口倒序结果反转为旧到新展示", () => {
+test("The conversation directory reverses the reverse order of the interface and displays it from oldest to newest.", () => {
   const page = normalizeUserInputIndexPage([
     { id: "newest", timestamp: 300, content: "newest" },
     { id: "middle", timestamp: 200, content: "middle" },
@@ -20,7 +20,7 @@ test("对话目录把接口倒序结果反转为旧到新展示", () => {
   assert.deepEqual(page.map((entry) => entry.content), ["oldest", "middle", "newest"]);
 });
 
-test("加载更多的旧数据插入到已有目录前面", () => {
+test("Load more old data and insert it in front of the existing directory", () => {
   const current = normalizeUserInputIndexPage([
     { id: "newest", timestamp: 400, content: "newest" },
     { id: "newer", timestamp: 300, content: "newer" },
@@ -35,7 +35,7 @@ test("加载更多的旧数据插入到已有目录前面", () => {
   assert.deepEqual(next.map((entry) => entry.content), ["oldest", "older", "newer", "newest"]);
 });
 
-test("合并实时 user input 时保留目录顺序并追加到底部", () => {
+test("Preserve directory order when merging live user input and append to bottom", () => {
   const merged = mergeUserInputIndexEntries(
     [
       { id: "oldest", timestamp: 100, content: "oldest", truncated: false },
@@ -50,7 +50,7 @@ test("合并实时 user input 时保留目录顺序并追加到底部", () => {
   assert.deepEqual(merged.map((entry) => entry.id), ["oldest", "newest", "live"]);
 });
 
-test("收起态圆点数量跟随 user input 数量但最多 20 个", () => {
+test("The number of closed dots follows the number of user inputs but can be up to 20", () => {
   const entries = Array.from({ length: 25 }, (_, index) => ({
     id: `entry-${index}`,
     timestamp: index,
@@ -65,7 +65,7 @@ test("收起态圆点数量跟随 user input 数量但最多 20 个", () => {
   assert.deepEqual(dots[19], { key: "entry-23", startIndex: 23, endIndex: 24 });
 });
 
-test("高亮当前 user input 所在的分段圆点", () => {
+test("Highlight the segmented dot where the current user input is located", () => {
   const entries = Array.from({ length: 25 }, (_, index) => ({
     id: `entry-${index}`,
     timestamp: index,
@@ -78,7 +78,7 @@ test("高亮当前 user input 所在的分段圆点", () => {
   assert.equal(getUserInputIndexDotIndexForEntryId(entries, "missing", 20), null);
 });
 
-test("根据当前视口中心选择最近的 user input", () => {
+test("Select the nearest user input based on the current viewport center", () => {
   const nearest = getNearestUserInputIdToViewport(
     [
       { id: "first", top: 0, bottom: 20 },

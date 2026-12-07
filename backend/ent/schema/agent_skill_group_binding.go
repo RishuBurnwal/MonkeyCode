@@ -12,9 +12,6 @@ import (
 	"github.com/google/uuid"
 )
 
-// AgentSkillGroupBinding 把 team scope 下的 agent_skill 关联到 team_group,
-// 用于"按分组共享 skill"语义。仅对 scope_type='team' 的 skill 有意义;
-// global/user scope 的 skill 不应出现在这张表里。
 type AgentSkillGroupBinding struct {
 	ent.Schema
 }

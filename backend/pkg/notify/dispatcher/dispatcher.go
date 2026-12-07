@@ -21,7 +21,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/notify/template"
 )
 
-// Dispatcher 事件分发器
 type Dispatcher struct {
 	redis               *redis.Client
 	channelRepo         domain.NotifyChannelRepo
@@ -36,7 +35,6 @@ type Dispatcher struct {
 	blockPrivateNetwork bool
 }
 
-// NewDispatcher 创建事件分发器
 func NewDispatcher(
 	i *do.Injector,
 	teamResolver func(ctx context.Context, userID uuid.UUID) ([]uuid.UUID, error),
@@ -54,7 +52,6 @@ func NewDispatcher(
 	}
 }
 
-// Start 启动分发器消费循环
 func (d *Dispatcher) Start(ctx context.Context) {
 	ctx, d.cancel = context.WithCancel(ctx)
 
@@ -75,7 +72,6 @@ func (d *Dispatcher) Start(ctx context.Context) {
 	}()
 }
 
-// Close 停止分发器
 func (d *Dispatcher) Close() {
 	if d.cancel != nil {
 		d.cancel()
@@ -83,7 +79,6 @@ func (d *Dispatcher) Close() {
 	d.wg.Wait()
 }
 
-// Publish 发布通知事件到 Redis Stream
 func (d *Dispatcher) Publish(ctx context.Context, event *domain.NotifyEvent) error {
 	data, err := json.Marshal(event)
 	if err != nil {
@@ -223,7 +218,6 @@ func (d *Dispatcher) dispatchOne(ctx context.Context, event *domain.NotifyEvent)
 					BlockPrivateNetwork: d.blockPrivateNetwork,
 				}
 
-				// 校验 ChannelConfig 由各 sender 自己负责（URL 类做 SSRF，ID 类做 target_id 非空等）。
 				if err := sender.Validate(cfg); err != nil {
 					logger.WarnContext(ctx, "channel config invalid", "channel_id", ch.ID, "kind", ch.Kind, "error", err)
 					return

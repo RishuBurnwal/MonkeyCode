@@ -377,8 +377,7 @@ function HeaderAction({
 }
 
 export default function TerminalNativePage() {
-  const { auth, serverConfig } = useAppRuntime();
-  const isLoggedIn = auth.status === "authenticated";
+  const { serverConfig } = useAppRuntime();
   const { t } = useTranslation();
   const pricingRegion = getPricingRegion(serverConfig?.region);
   const [openFaq, setOpenFaq] = React.useState(0);
@@ -985,7 +984,7 @@ export default function TerminalNativePage() {
               {t("terminalNative.finalCta.description")}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <HeaderAction to={isLoggedIn ? "/console" : "/login"} primary>
+              <HeaderAction to="/console" primary>
                 <IconArrowRight className="size-4" />
                 <span>{t("terminalNative.actions.start")}</span>
               </HeaderAction>

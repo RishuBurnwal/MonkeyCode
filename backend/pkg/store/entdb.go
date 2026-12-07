@@ -27,7 +27,6 @@ func NewEntDBV2(cfg *config.Config, logger *slog.Logger) (*db.Client, error) {
 	w.DB().SetMaxOpenConns(cfg.Database.MaxOpenConns)
 	w.DB().SetMaxIdleConns(cfg.Database.MaxIdleConns)
 	w.DB().SetConnMaxLifetime(time.Duration(cfg.Database.ConnMaxLifetime) * time.Minute)
-	// 如果 slave 为空，使用 master 连接字符串
 	slaveConnStr := cfg.Database.Slave
 	if slaveConnStr == "" {
 		slaveConnStr = cfg.Database.Master

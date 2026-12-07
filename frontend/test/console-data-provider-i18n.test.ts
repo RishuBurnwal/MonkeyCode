@@ -19,8 +19,8 @@ test("console data provider uses i18n keys", () => {
 });
 
 test("console data provider provides Chinese and English resources", () => {
-  assert.equal(cn.consoleDataProvider.toast.fetchHostsFailed, "获取宿主机列表失败: {{message}}");
+  assert.equal(cn.consoleDataProvider.toast.fetchHostsFailed, en.consoleDataProvider.toast.fetchHostsFailed);
   assert.equal(en.consoleDataProvider.toast.fetchHostsFailed, "Failed to load hosts: {{message}}");
-  assert.equal(cn.consoleDataProvider.fallback.unknownModel, "未知模型");
+  assert.equal(cn.consoleDataProvider.fallback.unknownModel, en.consoleDataProvider.fallback.unknownModel);
   assert.equal(en.consoleDataProvider.fallback.unknownModel, "Unknown model");
 });

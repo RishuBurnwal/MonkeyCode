@@ -8,9 +8,7 @@
 
 **Tech Stack:** React 19, TypeScript 5.9, Radix UI, Tailwind CSS 4, Node.js test runner, ESLint, Vite 7, pnpm.
 
-## Global Constraints
-
-- Continue using `sm:max-w-xl` for the task-skills dialog.
+## Global Constraints- Continue using `sm:max-w-xl` for the task-skills dialog.
 - Keep the generic `Dialog` and generic `TabsList` defaults unchanged.
 - Preserve skill loading, searching, tag filtering, selection, saving, and wheel behavior.
 - Keep tags on one line and scroll them horizontally inside the dialog.
@@ -18,9 +16,7 @@
 - Validate desktop and narrow viewport layouts in an isolated preview environment.
 - Do not create a Git commit unless the user explicitly requests one.
 
-## File Map
-
-- Create `frontend/test/task-skills-dialog-layout.test.mjs`: source-level regression checks for the width constraints that prevent Grid and Flex min-content overflow.
+## File Map- Create `frontend/test/task-skills-dialog-layout.test.mjs`: source-level regression checks for the width constraints that prevent Grid and Flex min-content overflow.
 - Modify `frontend/src/components/console/task/task-skills-update-dialog.tsx`: constrain the direct Dialog Grid child that contains the picker.
 - Modify `frontend/src/components/console/task/task-skill-selector.tsx`: allow the picker root and tag row to shrink, and override the tag list's intrinsic `w-fit` width locally.
 - Validate `frontend/src/components/ui/dialog.tsx` and `frontend/src/components/ui/tabs.tsx` remain unchanged.
@@ -33,18 +29,14 @@
 
 - Create: `frontend/test/task-skills-dialog-layout.test.mjs`
 - Modify: `frontend/src/components/console/task/task-skills-update-dialog.tsx:153-166`
-- Modify: `frontend/src/components/console/task/task-skill-selector.tsx:202-246`
-
-**Interfaces:**
+- Modify: `frontend/src/components/console/task/task-skill-selector.tsx:202-246`**Interfaces:**
 
 - Consumes: `TaskSkillsUpdateDialog`, `TaskSkillPickerBody`, the existing `TabsList` horizontal scrolling behavior, and Tailwind utility merging through `cn`.
 - Produces: a task-skills dialog whose direct Grid child has zero minimum width and whose picker tag row shrinks within the dialog.
 
 - [ ] **Step 1: Write the failing layout regression test**
 
-Create `frontend/test/task-skills-dialog-layout.test.mjs`:
-
-```javascript
+Create `frontend/test/task-skills-dialog-layout.test.mjs`:```javascript
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -64,17 +56,15 @@ const skillSelector = readSource(
 function extractClassTokens(source, pattern) {
   const match = source.match(pattern);
 
-  assert.ok(match, `未找到布局元素：${pattern}`);
+  assert.ok(match, `Layout element not found: ${pattern}`);
   return new Set(match[1].split(/\s+/));
 }
 
 function assertHasClasses(classTokens, expectedClasses) {
   for (const expectedClass of expectedClasses) {
-    assert.ok(classTokens.has(expectedClass), `缺少布局类：${expectedClass}`);
+    assert.ok(classTokens.has(expectedClass), `Missing layout class: ${expectedClass}`);
   }
-}
-
-test("任务技能弹窗限制 Grid 子项宽度", () => {
+}test("Task skill pop-up window limits the width of Grid sub-items", () => {
   const dialogBodyClasses = extractClassTokens(
     updateDialog,
     /<div className="([^"]+)">\s*<TaskSkillPickerBody/,
@@ -84,7 +74,7 @@ test("任务技能弹窗限制 Grid 子项宽度", () => {
   assert.equal(dialogBodyClasses.has("overflow-hidden"), false);
 });
 
-test("任务技能标签栏在弹窗宽度内横向滚动", () => {
+test("The task skill label bar scrolls horizontally within the width of the pop-up window", () => {
   const pickerClasses = extractClassTokens(
     skillSelector,
     /<Tabs[\s\S]*?className=\{cn\("([^"]+)", className\)\}/,
@@ -96,9 +86,7 @@ test("任务技能标签栏在弹窗宽度内横向滚动", () => {
   const tabsListClasses = extractClassTokens(
     skillSelector,
     /<TabsList[\s\S]*?className="([^"]+)"/,
-  );
-
-  assertHasClasses(pickerClasses, ["min-w-0", "w-full"]);
+  );assertHasClasses(pickerClasses, ["min-w-0", "w-full"]);
   assertHasClasses(tagRowClasses, ["min-w-0"]);
   assertHasClasses(tabsListClasses, [
     "min-w-0",
@@ -112,67 +100,37 @@ test("任务技能标签栏在弹窗宽度内横向滚动", () => {
   assert.match(mergedTabsListClasses, /(?:^|\s)w-auto(?:\s|$)/);
   assert.doesNotMatch(mergedTabsListClasses, /(?:^|\s)w-fit(?:\s|$)/);
 });
-```
+```- [ ] **Step 2: Run the regression test and verify the initial failure**
 
-- [ ] **Step 2: Run the regression test and verify the initial failure**
-
-Run:
-
-```bash
+Run:```bash
 node --test test/task-skills-dialog-layout.test.mjs
-```
-
-Working directory: `frontend`
+```Working directory: `frontend`
 
 Expected: two failed tests because the required `min-w-0`, `max-w-full`, and local `w-auto` classes are absent.
 
 - [ ] **Step 3: Apply the minimal dialog and picker constraints**
 
-In `frontend/src/components/console/task/task-skills-update-dialog.tsx`, change the picker wrapper to:
-
-```tsx
+In `frontend/src/components/console/task/task-skills-update-dialog.tsx`, change the picker wrapper to:```tsx
 <div className="flex h-80 min-h-0 min-w-0 max-w-full flex-col">
-```
-
-In `frontend/src/components/console/task/task-skill-selector.tsx`, change the picker root to:
-
-```tsx
+```In `frontend/src/components/console/task/task-skill-selector.tsx`, change the picker root to:```tsx
 className={cn("flex min-h-0 min-w-0 w-full flex-1 flex-col", className)}
-```
-
-Change the tag row wrapper to:
-
-```tsx
+```Change the tag row wrapper to:```tsx
 <div className="flex min-w-0 items-center gap-1">
-```
-
-Change the local `TabsList` classes to:
-
-```tsx
+```Change the local `TabsList` classes to:```tsx
 className="no-scrollbar h-7 min-w-0 w-auto flex-1 justify-start gap-1 overflow-x-auto overflow-y-hidden bg-background p-0 whitespace-nowrap group-data-horizontal/tabs:h-7"
-```
-
-The local `w-auto` class overrides the generic `TabsList` `w-fit` class through `cn`, while `min-w-0 flex-1` allows the list to use the space between the two navigation buttons.
+```The local `w-auto` class overrides the generic `TabsList` `w-fit` class through `cn`, while `min-w-0 flex-1` allows the list to use the space between the two navigation buttons.
 
 - [ ] **Step 4: Run the new and existing task-skill tests**
 
-Run:
-
-```bash
+Run:```bash
 node --test test/task-skills-dialog-layout.test.mjs test/task-skill-selector-wheel.test.mjs
-```
-
-Expected: all tests pass.
+```Expected: all tests pass.
 
 - [ ] **Step 5: Verify generic components were not changed**
 
-Run:
-
-```bash
+Run:```bash
 git diff -- frontend/src/components/ui/dialog.tsx frontend/src/components/ui/tabs.tsx
-```
-
-Expected: empty output.
+```Expected: empty output.
 
 ### Task 2: Validate Build and Isolated Preview
 
@@ -189,41 +147,29 @@ Expected: empty output.
 
 - [ ] **Step 1: Run targeted ESLint**
 
-Run:
-
-```bash
+Run:```bash
 pnpm exec eslint src/components/console/task/task-skills-update-dialog.tsx src/components/console/task/task-skill-selector.tsx test/task-skills-dialog-layout.test.mjs
-```
-
-Working directory: `frontend`
+```Working directory: `frontend`
 
 Expected: exit code 0 with no lint errors.
 
 - [ ] **Step 2: Run the online production build**
 
-Run:
-
-```bash
+Run:```bash
 pnpm run build:online
-```
-
-Working directory: `frontend`
+```Working directory: `frontend`
 
 Expected: TypeScript compilation and Vite build complete successfully, producing `frontend/dist`.
 
 - [ ] **Step 3: Start the isolated online development server**
 
-Use the `deploy-website` skill to start the frontend from this worktree on port `4207` with the online mode equivalent of:
-
-```bash
+Use the `deploy-website` skill to start the frontend from this worktree on port `4207` with the online mode equivalent of:```bash
 pnpm run dev:online --host 0.0.0.0 --port 4207
-```
-
-Expected: Vite reports a local server on port `4207`, and the platform returns an isolated preview URL.
+```Expected: Vite reports a local server on port `4207`, and the platform returns an isolated preview URL.
 
 - [ ] **Step 4: Verify the desktop layout**
 
-Open a task detail page in the isolated preview, then click the top-right “技能” button next to “终端”. Use a task whose skill data includes enough tags to overflow the available label width.
+Open a task detail page in the isolated preview, then click the top-right “Skills” button next to “Terminal”. Use a task whose skill data includes enough tags to overflow the available label width.
 
 Expected:
 
@@ -234,9 +180,7 @@ Expected:
 - The skill list scrolls vertically.
 - Cancel and Save remain in the dialog's lower-right corner.
 
-- [ ] **Step 5: Verify the narrow viewport layout**
-
-Set the browser viewport below the `sm` breakpoint and reopen the task-skills dialog.
+- [ ] **Step 5: Verify the narrow viewport layout**Set the browser viewport below the `sm` breakpoint and reopen the task-skills dialog.
 
 Expected:
 
@@ -246,15 +190,11 @@ Expected:
 
 - [ ] **Step 6: Inspect the final working-tree diff**
 
-Run:
-
-```bash
+Run:```bash
 git status --short
 git diff --check
 git diff -- frontend/src/components/console/task/task-skills-update-dialog.tsx frontend/src/components/console/task/task-skill-selector.tsx
 git diff --no-index /dev/null frontend/test/task-skills-dialog-layout.test.mjs
 git diff --no-index /dev/null docs/superpowers/specs/2026-07-21-task-skills-dialog-overflow-design.md
 git diff --no-index /dev/null docs/superpowers/plans/2026-07-21-task-skills-dialog-overflow.md
-```
-
-Expected: only the design, plan, two component changes, and one regression test appear. Each `git diff --no-index` command exits with status 1 because it intentionally compares a new file with `/dev/null`; its output contains the complete new file. `git diff --check` reports no whitespace errors.
+```Expected: only the design, plan, two component changes, and one regression test appear. Each `git diff --no-index` command exits with status 1 because it intentionally compares a new file with `/dev/null`; its output contains the complete new file. `git diff --check` reports no whitespace errors.

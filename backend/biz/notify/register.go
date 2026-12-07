@@ -8,7 +8,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/biz/notify/usecase"
 )
 
-// ProvideNotify 注册 notify 模块的服务工厂
 func ProvideNotify(i *do.Injector) {
 	do.Provide(i, repo.NewNotifyChannelRepo)
 	do.Provide(i, repo.NewNotifySubscriptionRepo)
@@ -20,7 +19,6 @@ func ProvideNotify(i *do.Injector) {
 	do.Provide(i, v1.NewWechatCallbackHandler)
 }
 
-// InvokeNotify 触发 notify 模块的 handler 初始化
 func InvokeNotify(i *do.Injector) {
 	do.MustInvoke[*v1.NotifyHandler](i)
 	do.MustInvoke[*v1.WechatMPHandler](i)

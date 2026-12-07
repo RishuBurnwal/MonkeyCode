@@ -11,17 +11,14 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GitTaskUsecase GitTask 业务逻辑接口
 type GitTaskUsecase interface {
 	Create(ctx context.Context, req CreateGitTaskReq) (*GitTask, error)
 }
 
-// GitTaskRepoInterface GitTask 数据访问接口
 type GitTaskRepoInterface interface {
 	Create(ctx context.Context, req CreateGitTaskReq, fn func(user *db.User, t *db.Task, m *db.Model) (*taskflow.VirtualMachine, error)) (*db.Task, error)
 }
 
-// CreateGitTaskReq 创建 GitTask 请求
 type CreateGitTaskReq struct {
 	HostID               string             `json:"host_id"`
 	ImageID              uuid.UUID          `json:"image_id"`
@@ -39,7 +36,6 @@ type CreateGitTaskReq struct {
 	Bot                  *GitBot            `json:"-"`
 }
 
-// Subject 任务主题
 type Subject struct {
 	ID     string `json:"id"`
 	Type   string `json:"type"`
@@ -48,7 +44,6 @@ type Subject struct {
 	Number int    `json:"number"`
 }
 
-// Repo 仓库信息
 type Repo struct {
 	ID        string  `json:"id"`
 	Name      string  `json:"name"`

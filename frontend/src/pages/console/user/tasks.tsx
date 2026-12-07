@@ -48,8 +48,8 @@ export default function TasksPage() {
   const loadingRef = useRef(false)
   // Open Design handoff: od-web carries the prompt in the #od-task= fragment.
   // takeOdTaskContent() decodes it (persisting to sessionStorage and stripping
-  // the URL on the spot, so the value survives a 401 → /login round trip and
-  // pre-fills again on the post-login mount); the persisted copy is dropped
+  // the URL on the spot, so the value survives a 401 → / round trip and
+  // pre-fills again on the next mount); the persisted copy is dropped
   // after the first successful list fetch proves the user is signed in.
   const [importedTaskContent] = useState<string | null>(() => takeOdTaskContent())
 

@@ -38,6 +38,12 @@ type User struct {
 	IsBlocked bool `json:"is_blocked,omitempty"`
 	// DefaultConfigs holds the value of the "default_configs" field.
 	DefaultConfigs map[consts.DefaultConfigType]uuid.UUID `json:"default_configs,omitempty"`
+	// SystemPrompt holds the value of the "system_prompt" field.
+	SystemPrompt string `json:"system_prompt,omitempty"`
+	// AgentFallbackEnabled holds the value of the "agent_fallback_enabled" field.
+	AgentFallbackEnabled bool `json:"agent_fallback_enabled,omitempty"`
+	// AgentFallbackModelID holds the value of the "agent_fallback_model_id" field.
+	AgentFallbackModelID uuid.UUID `json:"agent_fallback_model_id,omitempty"`
 	// CreatedAt holds the value of the "created_at" field.
 	CreatedAt time.Time `json:"created_at,omitempty"`
 	// UpdatedAt holds the value of the "updated_at" field.
@@ -293,13 +299,13 @@ func (*User) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case user.FieldDefaultConfigs:
 			values[i] = new([]byte)
-		case user.FieldIsBlocked:
+		case user.FieldIsBlocked, user.FieldAgentFallbackEnabled:
 			values[i] = new(sql.NullBool)
-		case user.FieldName, user.FieldEmail, user.FieldAvatarURL, user.FieldPassword, user.FieldRole, user.FieldStatus:
+		case user.FieldName, user.FieldEmail, user.FieldAvatarURL, user.FieldPassword, user.FieldRole, user.FieldStatus, user.FieldSystemPrompt:
 			values[i] = new(sql.NullString)
 		case user.FieldDeletedAt, user.FieldCreatedAt, user.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
-		case user.FieldID:
+		case user.FieldID, user.FieldAgentFallbackModelID:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -377,6 +383,24 @@ func (_m *User) assignValues(columns []string, values []any) error {
 				if err := json.Unmarshal(*value, &_m.DefaultConfigs); err != nil {
 					return fmt.Errorf("unmarshal field default_configs: %w", err)
 				}
+			}
+		case user.FieldSystemPrompt:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field system_prompt", values[i])
+			} else if value.Valid {
+				_m.SystemPrompt = value.String
+			}
+		case user.FieldAgentFallbackEnabled:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field agent_fallback_enabled", values[i])
+			} else if value.Valid {
+				_m.AgentFallbackEnabled = value.Bool
+			}
+		case user.FieldAgentFallbackModelID:
+			if value, ok := values[i].(*uuid.UUID); !ok {
+				return fmt.Errorf("unexpected type %T for field agent_fallback_model_id", values[i])
+			} else if value != nil {
+				_m.AgentFallbackModelID = *value
 			}
 		case user.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -557,6 +581,15 @@ func (_m *User) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("default_configs=")
 	builder.WriteString(fmt.Sprintf("%v", _m.DefaultConfigs))
+	builder.WriteString(", ")
+	builder.WriteString("system_prompt=")
+	builder.WriteString(_m.SystemPrompt)
+	builder.WriteString(", ")
+	builder.WriteString("agent_fallback_enabled=")
+	builder.WriteString(fmt.Sprintf("%v", _m.AgentFallbackEnabled))
+	builder.WriteString(", ")
+	builder.WriteString("agent_fallback_model_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.AgentFallbackModelID))
 	builder.WriteString(", ")
 	builder.WriteString("created_at=")
 	builder.WriteString(_m.CreatedAt.Format(time.ANSIC))

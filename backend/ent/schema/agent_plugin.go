@@ -39,7 +39,6 @@ func (AgentPlugin) Fields() []ent.Field {
 		field.Bool("is_force_delivery").Default(false),
 		field.Bool("is_orphan").Default(false),
 		field.Bool("is_deleted").Default(false),
-		// enabled:见 AgentSkill 同名字段语义说明。
 		field.Bool("enabled").Default(true),
 		field.Time("created_at").Default(time.Now),
 		field.Time("updated_at").Default(time.Now).UpdateDefault(time.Now),

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>验证邮箱 - MonkeyCode-AI</title>
+  <title>Verify email - MonkeyCode-AI</title>
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <style>
@@ -72,31 +72,31 @@
             </tr>
             <tr>
               <td class="content">
-                <h1 class="title">验证您的邮箱</h1>
+                <h1 class="title">Verify your email</h1>
                 <p class="greeting">
-                  你好，{{if .user}}{{.user}}{{else}}用户{{end}}：
+                  Hello {{if .user}}{{.user}}{{else}}there{{end}},
                 </p>
                 <p class="desc">
-                  我们收到了您的邮箱绑定请求。请点击下方按钮完成邮箱验证。
+                  We received a request to link this email address. Click the button below to verify it.
                 </p>
                 <div class="cta-wrap">
-                  <a class="btn" href="{{.verify_url}}" target="_blank" rel="noopener">验证邮箱</a>
+                  <a class="btn" href="{{.verify_url}}" target="_blank" rel="noopener">Verify email</a>
                   <div class="url-fallback">
-                    如果按钮无法打开，请将以下链接复制到浏览器地址栏访问：<br>
+                    If the button does not work, copy the link below into your browser:<br>
                     <a href="{{.verify_url}}" target="_blank" rel="noopener">{{.verify_url}}</a>
                   </div>
                 </div>
                 <p class="tip">
-                  出于安全考虑，验证链接将在 24 小时后失效。如果您未发起此请求，请忽略此邮件。
+                  For security reasons the verification link expires after 24 hours. If you did not request it, ignore this email.
                 </p>
               </td>
             </tr>
             <tr>
               <td class="footer">
-                本邮件由 MonkeyCode-AI 系统自动发送，请勿直接回复。<br>
-                需要帮助？请访问
-                <a href="https://monkeycode-ai.com" target="_blank" rel="noopener">MonkeyCode-AI 官网</a>
-                获取支持。
+                This email was sent automatically by the MonkeyCode-AI system, please do not reply.<br>
+                Need help? Visit
+                <a href="https://monkeycode-ai.com" target="_blank" rel="noopener">the MonkeyCode-AI website</a>
+                for support.
               </td>
             </tr>
           </table>

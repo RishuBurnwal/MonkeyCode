@@ -439,6 +439,27 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   useEffect(() => {
+    if (auth.status === "unknown") {
+      return;
+    }
+
+    if (auth.status !== "authenticated") {
+      // Signed out: skip the protected requests so the console (and its Settings
+      // dialog) stays reachable instead of bouncing on a 401.
+      setHostsInited(true);
+      setLoadingHosts(false);
+      setLoadingModels(false);
+      setLoadingImages(false);
+      setLoadingIdentities(false);
+      setLoadingCheckinStatus(false);
+      setLoadingSubscription(false);
+      setLoadingMembers(false);
+      setLoadingProjects(false);
+      setLoadingUnlinkedTasks(false);
+      setLoadingHistoricalTasks(false);
+      return;
+    }
+
     fetchHosts();
     fetchModels();
     fetchImages();
@@ -450,7 +471,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     fetchProjects();
     fetchUnlinkedTasks();
     fetchHistoricalTasks();
-  }, []);
+  }, [auth.status]);
 
   useEffect(() => {
     if (auth.status === "authenticated" && auth.user) {
@@ -459,6 +480,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [auth.status, auth.user, maybeOpenWechatMpBindDialog]);
 
   useEffect(() => {
+    if (auth.status !== "authenticated") {
+      return;
+    }
+
     const timer = window.setInterval(() => {
       fetchWallet();
       fetchCheckinStatus(false);
@@ -468,7 +493,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       window.clearInterval(timer);
     };
-  }, []);
+  }, [auth.status]);
 
   return (
     <>

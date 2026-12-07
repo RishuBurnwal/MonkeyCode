@@ -24,7 +24,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GithubWebhookHandler GitHub Webhook 处理器
 type GithubWebhookHandler struct {
 	cfg            *config.Config
 	logger         *slog.Logger
@@ -34,7 +33,6 @@ type GithubWebhookHandler struct {
 	gitTaskUsecase domain.GitTaskUsecase
 }
 
-// NewGithubWebhookHandler 创建 GitHub Webhook 处理器
 func NewGithubWebhookHandler(i *do.Injector) (*GithubWebhookHandler, error) {
 	h := &GithubWebhookHandler{
 		cfg:            do.MustInvoke[*config.Config](i),
@@ -51,7 +49,6 @@ func NewGithubWebhookHandler(i *do.Injector) (*GithubWebhookHandler, error) {
 	return h, nil
 }
 
-// Webhook 处理 GitHub Webhook 请求
 func (h *GithubWebhookHandler) Webhook(c *web.Context) error {
 	ctx := c.Request().Context()
 	id, err := uuid.Parse(c.Param("id"))
@@ -70,7 +67,6 @@ func (h *GithubWebhookHandler) Webhook(c *web.Context) error {
 		return err
 	}
 
-	// 验证签名
 	sig := c.Request().Header.Get("X-Hub-Signature-256")
 	if err := validateHMACSHA256(bot.SecretToken, sig, body); err != nil {
 		h.logger.With("error", err).WarnContext(ctx, "github webhook signature validation failed")
@@ -175,7 +171,6 @@ func (h *GithubWebhookHandler) handlePullRequest(ctx context.Context, bot *domai
 	}
 }
 
-// --- 公共工具函数 ---
 
 func validateHMACSHA256(secret, signature string, body []byte) error {
 	if secret == "" {

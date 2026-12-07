@@ -2,7 +2,7 @@
   "name": "monkeycode-ai",
   "private": true,
   "version": "260323.0.5",
-  "description": "MonkeyCode Web 前端",
+  "description": "MonkeyCode web frontend",
   "author": "MonkeyCode",
   "type": "module",
   "scripts": {

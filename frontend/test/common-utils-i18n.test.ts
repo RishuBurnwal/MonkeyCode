@@ -20,10 +20,10 @@ test("common utilities use commonUtils i18n resources", () => {
 });
 
 test("common utilities provide Chinese and English resources", () => {
-  assert.equal(cn.commonUtils.model.basic, "基础模型");
+  assert.equal(cn.commonUtils.model.basic, en.commonUtils.model.basic);
   assert.equal(en.commonUtils.model.basic, "Basic model");
-  assert.equal(cn.commonUtils.taskStatus.started, "正在执行任务");
+  assert.equal(cn.commonUtils.taskStatus.started, en.commonUtils.taskStatus.started);
   assert.equal(en.commonUtils.taskStatus.started, "Running task");
-  assert.equal(cn.commonUtils.download.streamUnavailable, "无法获取文件流");
+  assert.equal(cn.commonUtils.download.streamUnavailable, en.commonUtils.download.streamUnavailable);
   assert.equal(en.commonUtils.download.streamUnavailable, "Unable to read the file stream");
 });

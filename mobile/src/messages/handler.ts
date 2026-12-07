@@ -1,14 +1,8 @@
 /**
- * 任务对话解码 —— 移植自 Web 端
- * `frontend/src/components/console/task/task-message-handler.ts`。
+ * `frontend/src/components/console/task/task-message-handler.ts`.
  *
- * 有状态处理器：既用于 rounds 历史（一次性 push 全部 chunk），
- * 也用于 WebSocket 实时流（逐条 push，增量累积 agent 文本）。
  *
- * 事件结构（event 即流里的 type）：
- *   - user-input        : data(base64) -> { content(base64文本), attachments }
  *   - task-running + acp_event             : data(base64) -> { update:{ sessionUpdate, ... } }
- *   - task-running + acp_ask_user_question : 提问
  *   - task-error / task-ended / user-cancel / cursor / reply-question
  */
 import type { TaskChunkEntry } from '@/api/types';
@@ -23,7 +17,6 @@ export interface AskQuestion {
   answer?: string | string[];
 }
 
-/** 用户消息里的图片附件（url 为对象存储可访问地址）。 */
 export interface MessageAttachment {
   url: string;
   filename?: string;
@@ -40,7 +33,6 @@ export type ChatMessage =
       title: string;
       status?: string;
       toolKind?: string;
-      // ACP 工具调用的原始入参/产物/内容 —— 用于消息流里两行标题（动作 + 目标）与展开详情。
       rawInput?: any;
       rawOutput?: any;
       content?: any;
@@ -70,7 +62,6 @@ export interface ContextUsage {
   used: number | null;
 }
 
-/** Agent 上报的可用斜杠指令（slash commands）。 */
 export interface AvailableCommand {
   name: string;
   description?: string;
@@ -198,7 +189,7 @@ export class TaskMessageHandler {
         break;
       }
       case 'user-cancel':
-        this.messages.push({ id: nextId(), kind: 'system', text: '已请求取消当前执行', time });
+        this.messages.push({ id: nextId(), kind: 'system', text: 'Cancellation of the current run was requested', time });
         break;
       case 'task-started':
       case 'ping':
@@ -217,9 +208,7 @@ export class TaskMessageHandler {
         break;
       case 'task-error': {
         const data = decodeJSON(chunk.data);
-        // 完整错误在 details（web 端 message-error 渲染的就是 data.details）；message/error 往往只是
-        // “task execution failed” 这类泛化分类，故优先取 details。
-        const text = data?.details || data?.message || data?.error || '任务出错';
+        const text = data?.details || data?.message || data?.error || 'Task error';
         this.failPendingToolCalls();
         this.messages.push({ id: nextId(), kind: 'error', text: String(text), time });
         break;
@@ -250,7 +239,6 @@ export class TaskMessageHandler {
         if (update.content?.type !== 'text') return;
         const text = update.content.text || '';
         const last = this.messages[this.messages.length - 1];
-        // 不可变更新：替换为新对象，否则 FlashList/React.memo 检测不到文本增长（流式更新会丢）。
         if (last?.kind === 'agent')
           this.messages[this.messages.length - 1] = { ...last, text: last.text + text };
         else if (text.trim().length > 0)
@@ -261,7 +249,6 @@ export class TaskMessageHandler {
         if (update.content?.type !== 'text') return;
         const text = update.content.text || '';
         const last = this.messages[this.messages.length - 1];
-        // 不可变更新（同 agent）：替换为新对象，保证思考块的后续流式文本能刷新。
         if (last?.kind === 'thought')
           this.messages[this.messages.length - 1] = { ...last, text: last.text + text };
         else this.messages.push({ id: nextId(), kind: 'thought', text, time });
@@ -295,17 +282,17 @@ export class TaskMessageHandler {
       case 'compact_status': {
         const status = data?.update?.status;
         if (status === 'started')
-          this.messages.push({ id: nextId(), kind: 'system', text: '启动上下文压缩', time });
+          this.messages.push({ id: nextId(), kind: 'system', text: 'Starting context compaction', time });
         else if (status === 'ended')
-          this.messages.push({ id: nextId(), kind: 'system', text: '上下文压缩完成', time });
+          this.messages.push({ id: nextId(), kind: 'system', text: 'Context compaction complete', time });
         break;
       }
       case 'llm_call_retry': {
         const u = data?.update ?? {};
         const msg =
           typeof u.attempt === 'number'
-            ? `模型调用失败，正在重试第 ${u.attempt} 次：${u.message || ''}`
-            : `模型调用失败，正在重试：${u.message || ''}`;
+            ? `Model call failed, retrying attempt ${u.attempt}: ${u.message || ''}`
+            : `Model call failed, retrying: ${u.message || ''}`;
         this.messages.push({ id: nextId(), kind: 'system', text: msg, time });
         break;
       }
@@ -431,7 +418,7 @@ export class TaskMessageHandler {
         id: nextId(),
         kind: 'tool',
         toolCallId: data.toolCallId,
-        title: data.title || '工具调用',
+        title: data.title || 'Tool call',
         status: data.status,
         toolKind: data.kind,
         rawInput: data.rawInput,
@@ -479,7 +466,6 @@ export class TaskMessageHandler {
     } catch {
       /* ignore */
     }
-    // 不可变更新：替换为新对象，保证「已回答」状态与选项能即时刷新。
     this.messages[idx] = {
       ...ask,
       status: 'completed',
@@ -488,7 +474,6 @@ export class TaskMessageHandler {
   }
 }
 
-/** rounds 历史：一次性解码一批 chunk，返回消息与计划。 */
 export function decodeChunks(chunks: TaskChunkEntry[]): {
   messages: ChatMessage[];
   plan: { content: string; status: string }[];

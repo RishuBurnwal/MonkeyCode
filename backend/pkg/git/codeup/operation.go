@@ -15,12 +15,9 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// Tree 实现 GitClienter 接口
 //
-// Codeup 文件树接口：GET /oapi/v1/codeup/organizations/{orgId}/repositories/{repoIdent}/files/tree
 // query: ref=branch, path=subdir, type=DIRECT|RECURSIVE|FLATTEN
 //
-// 响应是 TreeNode 数组（当前目录或递归目录下的所有节点）。
 func (c *Codeup) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.GetRepoTreeResp, error) {
 	orgID, identity, err := c.resolveRepoCtx(ctx, opts.Token, opts.Owner, opts.Repo)
 	if err != nil {
@@ -74,10 +71,7 @@ func (c *Codeup) Tree(ctx context.Context, opts *domain.TreeOptions) (*domain.Ge
 	}, nil
 }
 
-// Blob 实现 GitClienter 接口
 //
-// Codeup 文件内容接口：GET /oapi/v1/codeup/organizations/{orgId}/repositories/{repoIdent}/files/{filePath}
-// filePath 走 path 段，需要 URL-encode（含把 / 编成 %2F）；ref 是必填 query。
 func (c *Codeup) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.GetBlobResp, error) {
 	orgID, identity, err := c.resolveRepoCtx(ctx, opts.Token, opts.Owner, opts.Repo)
 	if err != nil {
@@ -122,9 +116,7 @@ func (c *Codeup) Blob(ctx context.Context, opts *domain.BlobOptions) (*domain.Ge
 	}, nil
 }
 
-// Logs 实现 GitClienter 接口
 //
-// Codeup commits 接口：GET /oapi/v1/codeup/organizations/{orgId}/repositories/{repoIdent}/commits
 // query: refName, path, page, perPage
 func (c *Codeup) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.GetGitLogsResp, error) {
 	orgID, identity, err := c.resolveRepoCtx(ctx, opts.Token, opts.Owner, opts.Repo)
@@ -193,14 +185,11 @@ func (c *Codeup) Logs(ctx context.Context, opts *domain.LogsOptions) (*domain.Ge
 	}, nil
 }
 
-// Archive 实现 GitClienter 接口
 //
-// 云效 Codeup 不提供归档下载接口，前端也未调用，这里返回未实现错误以满足接口约定。
 func (c *Codeup) Archive(ctx context.Context, opts *domain.ArchiveOptions) (*domain.GetRepoArchiveResp, error) {
 	return nil, fmt.Errorf("codeup archive: not supported")
 }
 
-// Branches 实现 GitClienter 接口
 func (c *Codeup) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]*domain.BranchInfo, error) {
 	orgID, identity, err := c.resolveRepoCtx(ctx, opts.Token, opts.Owner, opts.Repo)
 	if err != nil {
@@ -238,9 +227,7 @@ func (c *Codeup) Branches(ctx context.Context, opts *domain.BranchesOptions) ([]
 	return result, nil
 }
 
-// CreateWebhook 实现 GitClienter 接口
 //
-// Codeup webhook 接口：POST /oapi/v1/codeup/organizations/{orgId}/repositories/{repoIdent}/webhooks
 func (c *Codeup) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOptions) error {
 	orgID, identity, err := ParseRepoPath(opts.RepoURL)
 	if err != nil {
@@ -272,7 +259,6 @@ func (c *Codeup) CreateWebhook(ctx context.Context, opts *domain.CreateWebhookOp
 	return nil
 }
 
-// DeleteWebhook 实现 GitClienter 接口
 func (c *Codeup) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions) error {
 	orgID, identity, err := ParseRepoPath(opts.RepoURL)
 	if err != nil {
@@ -280,7 +266,6 @@ func (c *Codeup) DeleteWebhook(ctx context.Context, opts *domain.WebhookOptions)
 	}
 
 	apiPath := c.repoPath(orgID, identity) + "/webhooks"
-	// 分页查找匹配 webhook 后删除
 	for page := 1; page <= 20; page++ {
 		query := request.Query{
 			"page":    fmt.Sprintf("%d", page),

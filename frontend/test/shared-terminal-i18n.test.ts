@@ -7,16 +7,16 @@ import en from "../src/i18n/resources/en.ts";
 
 const source = readFileSync(new URL("../src/pages/shared-terminal.tsx", import.meta.url), "utf8");
 
-test("共享终端页面使用 sharedTerminal i18n key", () => {
+test("Shared terminal page uses sharedTerminal i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("sharedTerminal\.status\.connecting"\)/);
   assert.match(source, /t\("sharedTerminal\.password\.title"\)/);
   assert.match(source, /t\("sharedTerminal\.theme\.label"\)/);
 });
 
-test("共享终端页面提供中英文资源", () => {
-  assert.equal(cn.sharedTerminal.status.connecting, "正在连接");
+test("The shared terminal page provides resources in Chinese and English", () => {
+  assert.equal(cn.sharedTerminal.status.connecting, en.sharedTerminal.status.connecting);
   assert.equal(en.sharedTerminal.status.connecting, "Connecting");
-  assert.equal(cn.sharedTerminal.password.title, "输入连接密码");
+  assert.equal(cn.sharedTerminal.password.title, en.sharedTerminal.password.title);
   assert.equal(en.sharedTerminal.password.title, "Enter connection password");
 });

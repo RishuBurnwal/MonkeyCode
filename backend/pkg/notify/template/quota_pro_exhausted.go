@@ -15,12 +15,12 @@ func (r *QuotaProExhaustedRenderer) EventType() consts.NotifyEventType {
 }
 
 func (r *QuotaProExhaustedRenderer) Render(event *domain.NotifyEvent) (channel.Message, error) {
-	title := "⛔ 今日专业模型额度已耗尽"
+	title := "⛔ Daily pro model quota exhausted"
 	body := fmt.Sprintf("### %s\n\n", title)
 	if event.Payload.UserName != "" {
-		body += fmt.Sprintf("**账户**: %s\n\n", event.Payload.UserName)
+		body += fmt.Sprintf("**Account**: %s\n\n", event.Payload.UserName)
 	}
-	body += "今日专业模型免费额度已用完，可升级旗舰会员或等待明日刷新。\n\n"
-	body += fmt.Sprintf("**时间**: %s", event.OccurredAt.Format("2006-01-02 15:04:05"))
+	body += "The free quota for pro models is used up for today. Upgrade to the flagship plan or wait for tomorrow's refresh.\n\n"
+	body += fmt.Sprintf("**Time**: %s", event.OccurredAt.Format("2006-01-02 15:04:05"))
 	return channel.Message{Title: title, Body: body}, nil
 }

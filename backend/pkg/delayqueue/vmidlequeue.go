@@ -9,17 +9,14 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/domain"
 )
 
-// VMSleepQueue 空闲休眠队列
 type VMSleepQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }
 
-// VMNotifyQueue 回收预警通知队列
 type VMNotifyQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }
 
-// VMRecycleQueue 空闲回收队列
 type VMRecycleQueue struct {
 	*RedisDelayQueue[*domain.VmIdleInfo]
 }

@@ -23,7 +23,7 @@ import (
 type HostHandler struct {
 	usecase     domain.HostUsecase
 	userusecase domain.UserUsecase
-	pubhost     domain.PublicHostUsecase // 可选，由内部项目通过 WithPublicHost 注入
+	pubhost     domain.PublicHostUsecase
 	logger      *slog.Logger
 }
 
@@ -51,7 +51,6 @@ func NewHostHandler(i *do.Injector) (*HostHandler, error) {
 		logger:      do.MustInvoke[*slog.Logger](i).With("module", "handler.host"),
 	}
 
-	// 可选注入 PublicHostUsecase
 	if pubhost, err := do.Invoke[domain.PublicHostUsecase](i); err == nil {
 		h.pubhost = pubhost
 	}
@@ -80,15 +79,10 @@ func NewHostHandler(i *do.Injector) (*HostHandler, error) {
 	return h, nil
 }
 
-// GetInstallCommand 获取绑定宿主机命令
 //
-//	@Summary		获取绑定宿主机命令
-//	@Description	获取绑定宿主机命令
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Success		200	{object}	web.Resp{data=domain.InstallCommand}	"成功"
 //	@Router			/api/v1/users/hosts/install-command [get]
 func (h *HostHandler) GetInstallCommand(c *web.Context) error {
 	user := middleware.GetUser(c)
@@ -113,17 +107,10 @@ func (h *HostHandler) Install(c *web.Context, req domain.InstallReq) error {
 	return err
 }
 
-// HostList 获取主机列表
 //
-//	@Summary		获取主机列表
-//	@Description	获取主机列表
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Success		200	{object}	web.Resp{data=domain.HostListResp}	"成功"
-//	@Failure		401	{object}	web.Resp							"未授权"
-//	@Failure		500	{object}	web.Resp							"服务器错误"
 //	@Router			/api/v1/users/hosts [get]
 func (h *HostHandler) HostList(c *web.Context) error {
 	user := middleware.GetUser(c)
@@ -134,18 +121,10 @@ func (h *HostHandler) HostList(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// VMInfo 获取虚拟机详情
 //
-//	@Summary		获取虚拟机详情
-//	@Description	获取虚拟机详情
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string									true	"虚拟机ID"
-//	@Success		200	{object}	web.Resp{data=domain.VirtualMachine}	"成功"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		500	{object}	web.Resp								"服务器错误"
 //	@Router			/api/v1/users/hosts/vms/{id} [get]
 func (h *HostHandler) VMInfo(c *web.Context, req domain.IDReq[string]) error {
 	user := middleware.GetUser(c)
@@ -156,18 +135,10 @@ func (h *HostHandler) VMInfo(c *web.Context, req domain.IDReq[string]) error {
 	return c.Success(host)
 }
 
-// TerminalList 获取虚拟机终端session列表
 //
-//	@Summary		获取虚拟机终端session列表
-//	@Description	获取虚拟机终端session列表
-//	@Tags			【用户】终端连接管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string								true	"虚拟机ID"
-//	@Success		200	{object}	web.Resp{data=[]domain.Terminal}	"成功"
-//	@Failure		401	{object}	web.Resp							"未授权"
-//	@Failure		500	{object}	web.Resp							"服务器错误"
 //	@Router			/api/v1/users/hosts/vms/{id}/terminals [get]
 func (h *HostHandler) TerminalList(c *web.Context, req domain.IDReq[string]) error {
 	user := middleware.GetUser(c)
@@ -180,19 +151,10 @@ func (h *HostHandler) TerminalList(c *web.Context, req domain.IDReq[string]) err
 	})
 }
 
-// CloseTerminal 关闭虚拟机终端session
 //
-//	@Summary		关闭虚拟机终端session
-//	@Description	关闭虚拟机终端session
-//	@Tags			【用户】终端连接管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id			path		string								true	"虚拟机ID"
-//	@Param			terminal_id	path		string								true	"终端 id"
-//	@Success		200			{object}	web.Resp{data=[]domain.Terminal}	"成功"
-//	@Failure		401			{object}	web.Resp							"未授权"
-//	@Failure		500			{object}	web.Resp							"服务器错误"
 //	@Router			/api/v1/users/hosts/vms/{id}/terminals/{terminal_id} [delete]
 func (h *HostHandler) CloseTerminal(c *web.Context, req domain.CloseTerminalReq) error {
 	user := middleware.GetUser(c)
@@ -204,18 +166,10 @@ func (h *HostHandler) CloseTerminal(c *web.Context, req domain.CloseTerminalReq)
 	})
 }
 
-// JoinTerminal 通过 WebSocket 加入终端
 //
-//	@Summary		通过 WebSocket 加入终端
-//	@Description	通过 WebSocket 加入终端
-//	@Tags			【用户】终端连接管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			request	query		domain.JoinTerminalReq					true	"参数"
-//	@Success		200		{object}	web.Resp{data=domain.ShareTerminalResp}	"成功"
-//	@Failure		400		{object}	web.Resp								"请求参数错误"
-//	@Failure		401		{object}	web.Resp								"未授权"
 //	@Router			/api/v1/users/hosts/vms/terminals/join [get]
 func (h *HostHandler) JoinTerminal(c *web.Context, req domain.JoinTerminalReq) error {
 	col := cvt.ZeroWithDefault(req.Col, 80)
@@ -235,10 +189,10 @@ func (h *HostHandler) JoinTerminal(c *web.Context, req domain.JoinTerminalReq) e
 
 	shell, shared, err := h.usecase.JoinTerminal(ctx, &req)
 	if err != nil {
-		h.logger.With("req", req).ErrorContext(c.Request().Context(), "failed to connect to vm terminal 验证密码失败", "error", err)
+		h.logger.With("req", req).ErrorContext(c.Request().Context(), "failed to connect to vm terminal: password verification failed", "error", err)
 		wsConn.WriteJSON(domain.VMTerminalMessage{
 			Type: domain.VMTerminalMessageTypeError,
-			Data: "验证密码失败",
+			Data: "Password verification failed",
 		})
 		return err
 	}
@@ -360,22 +314,10 @@ func (h *HostHandler) JoinTerminal(c *web.Context, req domain.JoinTerminalReq) e
 	return nil
 }
 
-// ConnectVMTerminal 通过 WebSocket 连接到虚拟机终端
 //
-//	@Summary		连接虚拟机终端
-//	@Description	通过 WebSocket 连接到指定虚拟机的终端，支持双向通信
-//	@Tags			【用户】终端连接管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id			path		string		true	"虚拟机ID"
-//	@Param			terminal_id	query		string		false	"终端ID"
-//	@Param			col			query		int			false	"终端列数"	default(80)
-//	@Param			row			query		int			false	"终端行数"	default(24)
-//	@Success		101			{string}	string		"WebSocket 连接成功"
-//	@Failure		400			{object}	web.Resp	"请求参数错误"
-//	@Failure		401			{object}	web.Resp	"未授权"
-//	@Failure		500			{object}	web.Resp	"服务器错误"
 //	@Router			/api/v1/users/hosts/vms/{id}/terminals/connect [get]
 func (h *HostHandler) ConnectVMTerminal(c *web.Context, req domain.TerminalReq) error {
 	user := middleware.GetUser(c)
@@ -566,18 +508,10 @@ func (h *HostHandler) terminalPing(
 	}
 }
 
-// ShareTerminal 分享终端
 //
-//	@Summary		分享终端
-//	@Description	分享终端
-//	@Tags			【用户】终端连接管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			request	body		domain.ShareTerminalReq					true	"分享终端请求"
-//	@Success		200		{object}	web.Resp{data=domain.ShareTerminalResp}	"成功"
-//	@Failure		400		{object}	web.Resp								"请求参数错误"
-//	@Failure		401		{object}	web.Resp								"未授权"
 //	@Router			/api/v1/users/hosts/vms/{id}/terminals/share [post]
 func (h *HostHandler) ShareTerminal(c *web.Context, req domain.ShareTerminalReq) error {
 	user := middleware.GetUser(c)
@@ -590,24 +524,14 @@ func (h *HostHandler) ShareTerminal(c *web.Context, req domain.ShareTerminalReq)
 	})
 }
 
-// CreateVM 创建虚拟机
 //
-//	@Summary		创建虚拟机
-//	@Description	创建虚拟机
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			request	body		domain.CreateVMReq						true	"创建虚拟机请求"
-//	@Success		200		{object}	web.Resp{data=domain.VirtualMachine}	"成功"
-//	@Failure		400		{object}	web.Resp								"请求参数错误"
-//	@Failure		401		{object}	web.Resp								"未授权"
-//	@Failure		500		{object}	web.Resp								"服务器错误"
 //	@Router			/api/v1/users/hosts/vms [post]
 func (h *HostHandler) CreateVM(c *web.Context, req domain.CreateVMReq) error {
 	user := middleware.GetUser(c)
 
-	// 公共主机逻辑（仅在内部项目注入 PublicHostUsecase 时生效）
 	if req.HostID == consts.PUBLIC_HOST_ID && h.pubhost != nil {
 		if req.Life > 3*60*60 || req.Life <= 0 {
 			return errcode.ErrPublicHostBeyondLimit
@@ -631,21 +555,10 @@ func (h *HostHandler) CreateVM(c *web.Context, req domain.CreateVMReq) error {
 	return c.Success(vm)
 }
 
-// DeleteVM 删除虚拟机
 //
-//	@Summary		删除虚拟机
-//	@Description	删除虚拟机
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			host_id	path		string		true	"宿主机ID"
-//	@Param			id		path		string		true	"虚拟机ID"
-//	@Success		200		{object}	web.Resp	"成功"
-//	@Failure		400		{object}	web.Resp	"请求参数错误"
-//	@Failure		401		{object}	web.Resp	"未授权"
-//	@Failure		404		{object}	web.Resp	"虚拟机不存在"
-//	@Failure		500		{object}	web.Resp	"服务器错误"
 //	@Router			/api/v1/users/hosts/{host_id}/vms/{id} [delete]
 func (h *HostHandler) DeleteVM(c *web.Context, req domain.DeleteVirtualMachineReq) error {
 	user := middleware.GetUser(c)
@@ -656,20 +569,10 @@ func (h *HostHandler) DeleteVM(c *web.Context, req domain.DeleteVirtualMachineRe
 	return c.Success(nil)
 }
 
-// UpdateVM 修改虚拟机
 //
-//	@Summary		修改虚拟机
-//	@Description	修改虚拟机
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			req	body		domain.UpdateVMReq						true	"修改虚拟机请求"
-//	@Success		200	{object}	web.Resp{data=domain.VirtualMachine}	"成功"
-//	@Failure		400	{object}	web.Resp								"请求参数错误"
-//	@Failure		401	{object}	web.Resp								"未授权"
-//	@Failure		404	{object}	web.Resp								"虚拟机不存在"
-//	@Failure		500	{object}	web.Resp								"服务器错误"
 //	@Router			/api/v1/users/hosts/vms [put]
 func (h *HostHandler) UpdateVM(c *web.Context, req domain.UpdateVMReq) error {
 	user := middleware.GetUser(c)
@@ -682,19 +585,10 @@ func (h *HostHandler) UpdateVM(c *web.Context, req domain.UpdateVMReq) error {
 	return c.Success(resp)
 }
 
-// DeleteHost 删除宿主机
 //
-//	@Summary		删除宿主机
-//	@Description	删除宿主机
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id	path		string		true	"宿主机ID"
-//	@Success		200	{object}	web.Resp	"成功"
-//	@Failure		400	{object}	web.Resp	"请求参数错误"
-//	@Failure		401	{object}	web.Resp	"未授权"
-//	@Failure		500	{object}	web.Resp	"服务器错误"
 //	@Router			/api/v1/users/hosts/{id} [delete]
 func (h *HostHandler) DeleteHost(c *web.Context, req domain.IDReq[string]) error {
 	user := middleware.GetUser(c)
@@ -704,20 +598,10 @@ func (h *HostHandler) DeleteHost(c *web.Context, req domain.IDReq[string]) error
 	return c.Success(nil)
 }
 
-// UpdateHost 更新宿主机
 //
-//	@Summary		更新宿主机
-//	@Description	更新宿主机
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			id		path		string					true	"宿主机ID"
-//	@Param			request	body		domain.UpdateHostReq	true	"更新宿主机请求"
-//	@Success		200		{object}	web.Resp				"成功"
-//	@Failure		400		{object}	web.Resp				"请求参数错误"
-//	@Failure		401		{object}	web.Resp				"未授权"
-//	@Failure		500		{object}	web.Resp				"服务器错误"
 //	@Router			/api/v1/users/hosts/{id} [put]
 func (h *HostHandler) UpdateHost(c *web.Context, req domain.UpdateHostReq) error {
 	user := middleware.GetUser(c)
@@ -727,21 +611,10 @@ func (h *HostHandler) UpdateHost(c *web.Context, req domain.UpdateHostReq) error
 	return c.Success(nil)
 }
 
-// ListPort 列出开发环境的监听端口
 //
-//	@Summary		列出开发环境的监听端口
-//	@Description	列出开发环境的监听端口
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			host_id	path		string							true	"宿主机ID"
-//	@Param			id		path		string							true	"虚拟机ID"
-//	@Param			request	body		domain.ApplyPortReq				true	"申请端口请求"
-//	@Success		200		{object}	web.Resp{data=[]domain.VMPort}	"成功"
-//	@Failure		400		{object}	web.Resp						"请求参数错误"
-//	@Failure		401		{object}	web.Resp						"未授权"
-//	@Failure		500		{object}	web.Resp						"服务器错误"
 //	@Router			/api/v1/users/hosts/{host_id}/vms/{id}/ports [get]
 func (h *HostHandler) ListPort(c *web.Context, req domain.ListPortsReq) error {
 	user := middleware.GetUser(c)
@@ -753,21 +626,10 @@ func (h *HostHandler) ListPort(c *web.Context, req domain.ListPortsReq) error {
 	return c.Success(port)
 }
 
-// ApplyPort 为开发环境申请一个端口
 //
-//	@Summary		申请端口
-//	@Description	为开发环境申请一个端口
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			host_id	path		string							true	"宿主机ID"
-//	@Param			id		path		string							true	"虚拟机ID"
-//	@Param			request	body		domain.ApplyPortReq				true	"申请端口请求"
-//	@Success		200		{object}	web.Resp{data=domain.VMPort}	"成功"
-//	@Failure		400		{object}	web.Resp						"请求参数错误"
-//	@Failure		401		{object}	web.Resp						"未授权"
-//	@Failure		500		{object}	web.Resp						"服务器错误"
 //	@Router			/api/v1/users/hosts/{host_id}/vms/{id}/ports [post]
 func (h *HostHandler) ApplyPort(c *web.Context, req domain.ApplyPortReq) error {
 	user := middleware.GetUser(c)
@@ -779,21 +641,10 @@ func (h *HostHandler) ApplyPort(c *web.Context, req domain.ApplyPortReq) error {
 	return c.Success(port)
 }
 
-// RecyclePort 为开发环境回收一个端口
 //
-//	@Summary		回收端口
-//	@Description	为开发环境回收一个端口
-//	@Tags			【用户】主机管理
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAIAuth
-//	@Param			host_id	path		string					true	"宿主机ID"
-//	@Param			id		path		string					true	"虚拟机ID"
-//	@Param			request	body		domain.RecyclePortReq	true	"回收端口请求"
-//	@Success		200		{object}	web.Resp				"成功"
-//	@Failure		400		{object}	web.Resp				"请求参数错误"
-//	@Failure		401		{object}	web.Resp				"未授权"
-//	@Failure		500		{object}	web.Resp				"服务器错误"
 //	@Router			/api/v1/users/hosts/{host_id}/vms/{id}/ports/{port} [delete]
 func (h *HostHandler) RecyclePort(c *web.Context, req domain.RecyclePortReq) error {
 	user := middleware.GetUser(c)

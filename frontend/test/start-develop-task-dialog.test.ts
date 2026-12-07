@@ -12,7 +12,7 @@ const createDefaultDialogSource = readFileSync(
   "utf8",
 );
 
-test("项目启动任务弹窗允许选择系统镜像并提交选中的镜像", () => {
+test("The project startup task pop-up window allows you to select a system image and submit the selected image", () => {
   assert.match(dialogSource, /selectedImageId/);
   assert.match(dialogSource, /setSelectedImageId\(selectImage\(images, true\)\)/);
   assert.match(dialogSource, /image_id: selectedImageId/);
@@ -20,7 +20,7 @@ test("项目启动任务弹窗允许选择系统镜像并提交选中的镜像",
   assert.match(dialogSource, /<Select value=\{selectedImageId\} onValueChange=\{setSelectedImageId\}>/);
 });
 
-test("项目启动任务弹窗把模型宿主机和系统镜像折叠到高级选项", () => {
+test("The project startup task pop-up window collapses the model host and system image to advanced options", () => {
   assert.match(dialogSource, /const \[advancedOptionsOpen, setAdvancedOptionsOpen\] = useState\(false\)/);
   assert.match(dialogSource, /<Collapsible[\s\S]*open=\{advancedOptionsOpen\}[\s\S]*onOpenChange=\{setAdvancedOptionsOpen\}/);
   assert.match(dialogSource, /t\("consoleProject\.startTask\.advancedOptions"\)/);
@@ -37,13 +37,13 @@ test("项目启动任务弹窗把模型宿主机和系统镜像折叠到高级�
   assert.match(advancedContent, /<Select value=\{selectedImageId\} onValueChange=\{setSelectedImageId\}>/);
 });
 
-test("项目启动任务弹窗提交前要求模型宿主机和系统镜像都有值", () => {
+test("The project startup task pop-up window requires that both the model host and the system image have values ​​before submission.", () => {
   assert.match(dialogSource, /if \(!selectedModelId\) \{[\s\S]*?toast\.error\(t\("consoleProject\.startTask\.toast\.modelRequired"\)\)/);
   assert.match(dialogSource, /if \(!selectedHostId\) \{[\s\S]*?toast\.error\(t\("consoleProject\.startTask\.toast\.hostRequired"\)\)/);
   assert.match(dialogSource, /if \(!selectedImageId\) \{[\s\S]*?toast\.error\(t\("consoleProject\.startTask\.toast\.imageRequired"\)\)/);
 });
 
-test("项目启动任务弹窗在高级选项里支持 Skills 并提交选中项", () => {
+test("Project startup task pop-up window supports Skills in advanced options and submits selected items", () => {
   assert.match(dialogSource, /type DomainSkill/);
   assert.match(dialogSource, /defaultSkills/);
   assert.match(dialogSource, /ALL_SKILLS_TAG, TaskSkillSelector/);
@@ -55,7 +55,7 @@ test("项目启动任务弹窗在高级选项里支持 Skills 并提交选中项
   assert.match(dialogSource, /skill_ids: selectedSkill/);
 });
 
-test("启动任务弹窗在 skill 列表为空时不会重复请求", () => {
+test("The startup task popup window will not make repeated requests when the skill list is empty.", () => {
   for (const source of [dialogSource, createDefaultDialogSource]) {
     assert.match(source, /const \[skillsLoaded, setSkillsLoaded\] = useState\(false\)/);
     assert.match(source, /if \(!skillsLoaded\) \{[\s\S]*?apiRequest\("v1SkillsList"/);

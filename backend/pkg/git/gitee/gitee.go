@@ -1,4 +1,3 @@
-// Package gitee 提供 Gitee 客户端功能
 package gitee
 
 import (
@@ -14,14 +13,12 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/request"
 )
 
-// Gitee 客户端
 type Gitee struct {
 	client  *request.Client
 	logger  *slog.Logger
 	baseURL string
 }
 
-// NewGitee 创建新的 Gitee 客户端
 func NewGitee(baseURL string, logger *slog.Logger) *Gitee {
 	if baseURL == "" {
 		baseURL = "https://gitee.com"
@@ -37,12 +34,10 @@ func NewGitee(baseURL string, logger *slog.Logger) *Gitee {
 	}
 }
 
-// BaseURL 返回 Gitee base URL
 func (g *Gitee) BaseURL() string {
 	return g.baseURL
 }
 
-// ParseRepoPath 从仓库 URL 解析出 owner/repo
 func ParseRepoPath(repoURL string) (owner, repo string, err error) {
 	return parseGiteeRepoPath(repoURL)
 }
@@ -68,7 +63,6 @@ type giteeUserResponse struct {
 	Avatar  string `json:"avatar_url"`
 }
 
-// GetRepoInfoByPAT 根据 PAT 获取仓库信息
 func (g *Gitee) GetRepoInfoByPAT(ctx context.Context, token string, repoURL string) (*Repository, error) {
 	owner, repo, err := parseGiteeRepoPath(repoURL)
 	if err != nil {
@@ -83,7 +77,6 @@ func (g *Gitee) GetRepoInfoByPAT(ctx context.Context, token string, repoURL stri
 	return repoInfo, nil
 }
 
-// CheckPAT 校验 PAT
 func (g *Gitee) CheckPAT(ctx context.Context, token string, repoURL string) (bool, *domain.BindRepository, error) {
 	repo, err := g.GetRepoInfoByPAT(ctx, token, repoURL)
 	if err != nil {
@@ -110,7 +103,6 @@ func (g *Gitee) CheckPAT(ctx context.Context, token string, repoURL string) (boo
 	return false, nil, fmt.Errorf("token has no access to this repository")
 }
 
-// GetUserInfoByPAT 根据 PAT 获取用户信息
 func (g *Gitee) GetUserInfoByPAT(ctx context.Context, token string) (*domain.PlatformUserInfo, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://gitee.com/api/v5/user", nil)
 	if err != nil {
@@ -134,7 +126,6 @@ func (g *Gitee) GetUserInfoByPAT(ctx context.Context, token string) (*domain.Pla
 	}, nil
 }
 
-// ListUserReposByToken 使用指定 token 获取用户的仓库列表
 func (g *Gitee) ListUserReposByToken(baseURL, token string, page, perPage int) ([]*Repository, error) {
 	if perPage > 100 {
 		perPage = 100
@@ -158,7 +149,6 @@ func (g *Gitee) ListUserReposByToken(baseURL, token string, page, perPage int) (
 	return *repos, nil
 }
 
-// newRequestClientForToken 使用指定 token 创建 request client
 func (g *Gitee) newRequestClientForToken(token string) *request.Client {
 	return request.NewClient(
 		"https",

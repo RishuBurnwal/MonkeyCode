@@ -16,38 +16,38 @@ const skillsSource = readFileSync(
   "utf8",
 );
 
-test("管理后台挂载 Skills 页面路由和侧边栏入口", () => {
+test("Management background mounting Skills page routing and sidebar entry", () => {
   assert.match(appSource, /TeamManagerSkills/);
   assert.match(appSource, /path="skills"/);
   assert.match(navSource, /to="\/manager\/skills"/);
-  assert.match(navSource, />Skills</);
+  assert.match(navSource, /managerShell\.nav\.skills/);
   assert.match(pageSource, /"\/manager\/skills"/);
-  assert.match(pageSource, /label: "Skills"/);
+  assert.match(pageSource, /t\("managerShell\.nav\.skills"\)/);
 });
 
-test("添加 Skill 对话框默认选中输入文本并放在上传文件左侧", () => {
+test("The input text is selected by default in the Add Skill dialog box and placed on the left side of the uploaded file.", () => {
   const tabsMatch = skillsSource.match(/<Tabs defaultValue="paste">[\s\S]*?<\/Tabs>/);
   assert.ok(tabsMatch, "Add Skill tabs should default to the text input tab");
 
   const tabsSource = tabsMatch[0];
-  const inputTextIndex = tabsSource.indexOf("输入文本");
-  const uploadFileIndex = tabsSource.indexOf("上传文件");
+  const inputTextIndex = tabsSource.indexOf('t("managerSkills.tabs.paste")');
+  const uploadFileIndex = tabsSource.indexOf('t("managerSkills.tabs.upload")');
 
-  assert.ok(inputTextIndex >= 0, "Add Skill tabs should show 输入文本");
-  assert.ok(uploadFileIndex >= 0, "Add Skill tabs should show 上传文件");
-  assert.ok(inputTextIndex < uploadFileIndex, "输入文本 should appear before 上传文件");
-  assert.doesNotMatch(tabsSource, /粘贴文本/);
+  assert.ok(inputTextIndex >= 0, "Add Skill tabs should show the paste tab");
+  assert.ok(uploadFileIndex >= 0, "Add Skill tabs should show the upload tab");
+  assert.ok(inputTextIndex < uploadFileIndex, "the paste tab should appear before the upload tab");
+  assert.doesNotMatch(tabsSource, /Paste text/);
 });
 
-test("添加 Skill 对话框不显示默认解析提示", () => {
-  assert.doesNotMatch(skillsSource, /请选择文件或粘贴完整 SKILL\.md 内容/);
+test("Add Skill dialog box does not display default parsing prompts", () => {
+  assert.doesNotMatch(skillsSource, /Please select a file or paste the complete SKILL\.md contents/);
 });
 
-test("添加 Skill 对话框不显示解析成功提示", () => {
-  assert.doesNotMatch(skillsSource, /已解析/);
+test("The Add Skill dialog box does not display a successful parsing prompt", () => {
+  assert.doesNotMatch(skillsSource, /Successfully parsed/i);
 });
 
-test("添加 Skill 对话框的元数据表单在输入内容前也可编辑", () => {
+test("The metadata form of the Add Skill dialog box can also be edited before entering content.", () => {
   const addDialogMatch = skillsSource.match(/function AddSkillDialog[\s\S]*?function EditSkillDialog/);
   assert.ok(addDialogMatch, "AddSkillDialog source should be present");
 

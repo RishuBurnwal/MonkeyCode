@@ -20,7 +20,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/taskflow"
 )
 
-// GitTaskUsecase GitTask 业务逻辑实现
 type GitTaskUsecase struct {
 	cfg           *config.Config
 	logger        *slog.Logger
@@ -31,7 +30,6 @@ type GitTaskUsecase struct {
 	vmLifecycle   *lifecycle.Manager[string, lifecycle.VMState, lifecycle.VMMetadata]
 }
 
-// NewGitTaskUsecase 创建 GitTaskUsecase
 func NewGitTaskUsecase(i *do.Injector) (domain.GitTaskUsecase, error) {
 	return &GitTaskUsecase{
 		cfg:           do.MustInvoke[*config.Config](i),
@@ -46,8 +44,8 @@ func NewGitTaskUsecase(i *do.Injector) (domain.GitTaskUsecase, error) {
 
 // Create implements domain.GitTaskUsecase.
 func (g *GitTaskUsecase) Create(ctx context.Context, req domain.CreateGitTaskReq) (*domain.GitTask, error) {
-	if strings.Contains(req.Body, "> 我是 [MonkeyCode AI 编程助手]") {
-		g.logger.With("comment", req.Subject.ID).Info("ignore comment from MonkeyCode AI 编程助手")
+	if strings.Contains(req.Body, "> I am the [MonkeyCode AI coding assistant]") {
+		g.logger.With("comment", req.Subject.ID).Info("ignore comment from MonkeyCode AI coding assistant")
 		return nil, nil
 	}
 
@@ -66,7 +64,6 @@ func (g *GitTaskUsecase) Create(ctx context.Context, req domain.CreateGitTaskReq
 			HostID:   req.HostID,
 			HostName: t.ID.String(),
 			Git: taskflow.Git{
-				// Codeup 仓库 URL 必须带 .git 后缀才能 clone，做一次兜底归一化
 				URL:      giturl.NormalizeCloneURL(req.Repo.URL),
 				Username: "MonkeyCode-AI",
 				Email:    "monkeycode-ai@chaitin.com",
@@ -92,7 +89,6 @@ func (g *GitTaskUsecase) Create(ctx context.Context, req domain.CreateGitTaskReq
 			return nil, fmt.Errorf("failed to create virtual machine")
 		}
 
-		// Lifecycle 状态转换
 		taskMeta := lifecycle.TaskMetadata{TaskID: t.ID, UserID: u.ID}
 		if err := g.taskLifecycle.Transition(ctx, t.ID, consts.TaskStatusPending, taskMeta); err != nil {
 			g.logger.WarnContext(ctx, "task lifecycle transition failed", "error", err)
@@ -103,7 +99,6 @@ func (g *GitTaskUsecase) Create(ctx context.Context, req domain.CreateGitTaskReq
 			g.logger.WarnContext(ctx, "vm lifecycle transition failed", "error", err)
 		}
 
-		// 存储 CreateTaskReq 到 Redis，供 Lifecycle TaskHook 消费
 		req.Env["BASE_URL"] = g.cfg.Server.BaseURL
 		req.Env["TASK_ID"] = t.ID.String()
 		createTaskReq := &taskflow.CreateTaskReq{

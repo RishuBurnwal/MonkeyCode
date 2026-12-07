@@ -15,17 +15,14 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/errcode"
 )
 
-// AuditRepo 审计日志仓库
 type AuditRepo struct {
 	db *db.Client
 }
 
-// NewAuditRepo 创建审计日志仓库
 func NewAuditRepo(i *do.Injector) (domain.AuditRepo, error) {
 	return &AuditRepo{db: do.MustInvoke[*db.Client](i)}, nil
 }
 
-// CreateAudit 创建审计日志
 func (r *AuditRepo) CreateAudit(ctx context.Context, a *domain.Audit) error {
 	if a.User == nil {
 		return errcode.ErrDatabaseOperation.Wrap(errors.New("user is nil"))
@@ -41,7 +38,6 @@ func (r *AuditRepo) CreateAudit(ctx context.Context, a *domain.Audit) error {
 		Exec(ctx)
 }
 
-// ListAudits 查询审计日志
 func (r *AuditRepo) ListAudits(ctx context.Context, teamUser *domain.TeamUser, req *domain.ListAuditsRequest) ([]*db.Audit, *db.Cursor, error) {
 	var userIDs []uuid.UUID
 	err := r.db.TeamMember.Query().

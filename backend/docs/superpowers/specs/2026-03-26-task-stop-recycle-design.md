@@ -1,58 +1,48 @@
-# 任务停止与 VM 回收设计
+# Task stopping and VM recycling design
 
-## 背景
+## Background
 
-当前 `Stop` 只停止任务执行并标记 `finished`，不回收 VM 资源。`Delete` 要求 VM 离线才能删除，无法主动回收。需要在停止/删除任务时，通过 lifecycle 机制回收 VM 并清理 Redis 数据。
+Currently `Stop` only stops task execution and marks `finished` without reclaiming VM resources. `Delete` requires the VM to be offline before it can be deleted and cannot be actively recycled. It is necessary to recycle the VM and clean the Redis data through the lifecycle mechanism when stopping/deleting the task.
 
-## 设计
+## Design
 
-### 1. 新增 VM 状态 `recycled`
+### 1. Add VM status `recycled`
 
-`backend/pkg/lifecycle/types.go`:
-
-```go
+`backend/pkg/lifecycle/types.go`:```go
 VMStateRecycled VMState = "recycled"
-```
-
-`VMTransitions()` 新增转换规则，所有状态（含初始空状态）均可转到 `recycled`:
-
-```go
+````VMTransitions()` adds a new conversion rule, all states (including the initial empty state) can be converted to `recycled`:```go
 "":               {VMStatePending, VMStateCreating, VMStateRecycled},
 VMStatePending:   {VMStateCreating, VMStateFailed, VMStateRecycled},
 VMStateCreating:  {VMStateRunning, VMStateFailed, VMStateRecycled},
 VMStateRunning:   {VMStateSucceeded, VMStateFailed, VMStateRecycled},
 VMStateFailed:    {VMStateRunning, VMStateRecycled},
 VMStateSucceeded: {VMStateRecycled},
-```
-
-### 2. 新增 VMRecycleHook
+```### 2. Add VMRecycleHook
 
 `backend/pkg/lifecycle/vmrecyclehook.go`:
 
-- 监听 `→ VMStateRecycled` 转换
-- 同步执行，优先级 100（高于通知 hook）
-- 职责（按顺序执行）：
-  1. 从 DB 查询 VM 完整信息（HostID、EnvironmentID 等），用于后续操作和降级入队
-  2. 调用 `taskflow.VirtualMachiner().Delete()` 删除 VM
-  3. 清理 4 个 delay queue 条目（sleep/notify/recycle/expire）
-  4. 清理 task 相关 Redis 键：`task:create_req:{taskID}`、`mcai:task:{taskID}:last_input`
-  5. DB 标记 `is_recycled = true`
-  6. 清理 lifecycle Redis 键 `lifecycle:{vmID}`（最后执行，确保 is_recycled 已持久化）
-- 失败降级：步骤 2 失败时，将 VM 信息（含 HostID、EnvID）投入 `vmRecycleQueue`（runAt=now，payload 为 `*domain.VmIdleInfo`），由已有 `vmRecycleConsumer` 接管重试（最多 5 次，间隔 5s）。步骤 3-6 为清理操作，失败仅记录日志不阻塞。
+- Monitor `→ VMStateRecycled` conversion
+- Synchronous execution, priority 100 (higher than notification hook)
+- Responsibilities (performed in order):
+  1. Query the complete information of the VM (HostID, EnvironmentID, etc.) from the DB for subsequent operations and downgrading into the queue.
+  2. Call `taskflow.VirtualMachiner().Delete()` to delete the VM
+  3. Clean up 4 delay queue entries (sleep/notify/recycle/expire)
+  4. Clean up task-related Redis keys: `task:create_req:{taskID}`, `mcai:task:{taskID}:last_input`
+  5. DB mark `is_recycled = true`
+  6. Clean up the lifecycle Redis key `lifecycle:{vmID}` (execute last, make sure is_recycled is persisted)
+- Failed downgrade: When step 2 fails, put the VM information (including HostID, EnvID) into `vmRecycleQueue` (runAt=now, payload is `*domain.VmIdleInfo`), and the existing `vmRecycleConsumer` will take over and try again (up to 5 times, with an interval of 5s). Steps 3-6 are clean-up operations. Failure will only be logged and not blocked.
 
-依赖注入：
-- `taskflow.Clienter`
-- `*redis.Client`
-- `domain.HostRepo`（用于查询 VM 信息和标记 `is_recycled`）
-- `*delayqueue.VMRecycleQueue`（降级入队）
-- 4 个 delay queue 实例（清理条目）
-- `*slog.Logger`
+Dependency injection:
+-`taskflow.Clienter`
+-`*redis.Client`
+- `domain.HostRepo` (for querying VM information and marking `is_recycled`)
+- `*delayqueue.VMRecycleQueue` (relegated to the team)
+- 4 delay queue instances (cleaning entries)
+-`*slog.Logger`
 
-### 3. Stop 改造
+### 3. Stop transformation
 
-`backend/biz/task/usecase/task.go` `Stop()`:
-
-```go
+`backend/biz/task/usecase/task.go` `Stop()`:```go
 func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID) error {
     t, err := a.repo.Info(ctx, user, id)
     if err != nil {
@@ -60,12 +50,12 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
     }
     tk := cvt.From(t, &domain.Task{})
 
-    // 1. 停止任务执行 + 更新状态为 finished（保持不变）
+// 1. Stop task execution + update status to finished (remain unchanged)
     if err := a.repo.Stop(ctx, user, id, func(t *db.Task) error {
         return a.taskflow.TaskManager().Stop(ctx, taskflow.TaskReq{
             VirtualMachine: &taskflow.VirtualMachine{
-                ID:            tk.VirtualMachine.ID,
-                HostID:        tk.VirtualMachine.Host.ID,
+                ID: tk.VirtualMachine.ID,
+                HostID: tk.VirtualMachine.Host.ID,
                 EnvironmentID: tk.VirtualMachine.EnvironmentID,
             },
             Task: &taskflow.Task{ID: id},
@@ -74,26 +64,20 @@ func (a *TaskUsecase) Stop(ctx context.Context, user *domain.User, id uuid.UUID)
         return err
     }
 
-    // 2. 通过 lifecycle 回收 VM
+    // 2. Recycle VM through lifecycle
     if vm := tk.VirtualMachine; vm != nil {
         _ = a.vmLifecycle.Transition(ctx, vm.ID, lifecycle.VMStateRecycled, lifecycle.VMMetadata{
-            VMID:   vm.ID,
+            VMID: vm.ID,
             TaskID: &id,
             UserID: user.ID,
         })
-    }
-
-    return nil
+    }return nil
 }
-```
+```If the VM recycling fails, Stop returns without blocking (error is ignored), and the hook is internally downgraded to the delay queue to try again.
 
-VM 回收失败不阻塞 Stop 返回（忽略 error），由 hook 内部降级到 delay queue 重试。
+### 4. Delete transformation
 
-### 4. Delete 改造
-
-`backend/biz/task/usecase/task.go` `Delete()`:
-
-```go
+`backend/biz/task/usecase/task.go` `Delete()`:```go
 func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUID) error {
     t, err := a.repo.Info(ctx, user, id)
     if err != nil {
@@ -103,40 +87,32 @@ func (a *TaskUsecase) Delete(ctx context.Context, user *domain.User, id uuid.UUI
         return err
     }
 
-    // 回收 VM（如果有且未回收）
+    // Recycle the VM (if there is one and it is not recycled)
     if vms := t.Edges.Vms; len(vms) > 0 {
         vm := vms[0]
         if !vm.IsRecycled {
             _ = a.vmLifecycle.Transition(ctx, vm.ID, lifecycle.VMStateRecycled, lifecycle.VMMetadata{
-                VMID:   vm.ID,
+                VMID: vm.ID,
                 TaskID: &id,
                 UserID: user.ID,
             })
         }
-    }
-
-    return a.repo.Delete(ctx, user, id)
+    }    return a.repo.Delete(ctx, user, id)
 }
-```
+```Remove the restrictions of "Deletion is not allowed while running" and "Deletion is not allowed when VM is online".
 
-去掉"运行中不允许删除"和"VM 在线不允许删除"的限制。
+### 5. Register Hook
 
-### 5. 注册 Hook
-
-`backend/pkg/register.go` 中 VM lifecycle manager 注册 `VMRecycleHook`:
-
-```go
+VM lifecycle manager registration `VMRecycleHook` in `backend/pkg/register.go`:```go
 lc.Register(
     lifecycle.NewVMNotifyHook(i),
     lifecycle.NewVMRecycleHook(i),
 )
-```
+```## Involved files
 
-## 涉及文件
-
-| 文件 | 变更 |
+| Documentation | Changes |
 |------|------|
-| `backend/pkg/lifecycle/types.go` | 新增 `VMStateRecycled`，更新 `VMTransitions()` |
-| `backend/pkg/lifecycle/vmrecyclehook.go` | 新增文件 |
-| `backend/biz/task/usecase/task.go` | 改造 `Stop()` 和 `Delete()` |
-| `backend/pkg/register.go` | 注册 `VMRecycleHook` |
+| `backend/pkg/lifecycle/types.go` | Add `VMStateRecycled`, update `VMTransitions()` |
+| `backend/pkg/lifecycle/vmrecyclehook.go` | New file |
+| `backend/biz/task/usecase/task.go` | Modification of `Stop()` and `Delete()` |
+| `backend/pkg/register.go` | Register `VMRecycleHook` |

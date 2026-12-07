@@ -1290,12 +1290,16 @@ func init() {
 	userDescIsBlocked := userFields[7].Descriptor()
 	// user.DefaultIsBlocked holds the default value on creation for the is_blocked field.
 	user.DefaultIsBlocked = userDescIsBlocked.Default.(bool)
+	// userDescAgentFallbackEnabled is the schema descriptor for agent_fallback_enabled field.
+	userDescAgentFallbackEnabled := userFields[10].Descriptor()
+	// user.DefaultAgentFallbackEnabled holds the default value on creation for the agent_fallback_enabled field.
+	user.DefaultAgentFallbackEnabled = userDescAgentFallbackEnabled.Default.(bool)
 	// userDescCreatedAt is the schema descriptor for created_at field.
-	userDescCreatedAt := userFields[9].Descriptor()
+	userDescCreatedAt := userFields[12].Descriptor()
 	// user.DefaultCreatedAt holds the default value on creation for the created_at field.
 	user.DefaultCreatedAt = userDescCreatedAt.Default.(func() time.Time)
 	// userDescUpdatedAt is the schema descriptor for updated_at field.
-	userDescUpdatedAt := userFields[10].Descriptor()
+	userDescUpdatedAt := userFields[13].Descriptor()
 	// user.DefaultUpdatedAt holds the default value on creation for the updated_at field.
 	user.DefaultUpdatedAt = userDescUpdatedAt.Default.(func() time.Time)
 	// user.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.

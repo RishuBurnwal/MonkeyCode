@@ -9,7 +9,7 @@ const markdownSource = readFileSync(new URL("../src/components/common/markdown.t
 const editorSource = readFileSync(new URL("../src/components/common/markdown-editor.tsx", import.meta.url), "utf8");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("Markdown 公共组件使用 common i18n key", () => {
+test("Markdown public components use common i18n key", () => {
   assert.match(markdownSource, /useTranslation/);
   assert.match(markdownSource, /t\("common\.markdown\.copyCode"\)/);
   assert.match(editorSource, /useTranslation/);
@@ -19,9 +19,9 @@ test("Markdown 公共组件使用 common i18n key", () => {
   assert.doesNotMatch(editorSource, cjkPattern);
 });
 
-test("Markdown 公共组件提供中英文资源", () => {
-  assert.equal(cn.common.markdown.copyCode, "复制代码");
+test("Markdown public components provide Chinese and English resources", () => {
+  assert.equal(cn.common.markdown.copyCode, en.common.markdown.copyCode);
   assert.equal(en.common.markdown.copyCode, "Copy code");
-  assert.equal(cn.common.markdownEditor.uploadingImage, "正在上传图片...");
+  assert.equal(cn.common.markdownEditor.uploadingImage, en.common.markdownEditor.uploadingImage);
   assert.equal(en.common.markdownEditor.uploadingImage, "Uploading image...");
 });

@@ -51,7 +51,7 @@ func Setup(ctx context.Context, cfg Config) (Shutdown, error) {
 	tp, ok := otel.GetTracerProvider().(*sdktrace.TracerProvider)
 	if !ok {
 		_ = exporter.Shutdown(ctx)
-		return nil, errors.New("全局 tracer provider 不是 SDK provider")
+		return nil, errors.New("global tracer provider is not an SDK provider")
 	}
 
 	processor := sdktrace.NewBatchSpanProcessor(

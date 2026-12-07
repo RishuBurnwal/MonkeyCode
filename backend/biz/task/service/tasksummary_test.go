@@ -36,25 +36,25 @@ func (f *fakeTasklogGateway) QueryTurns(ctx context.Context, taskID uuid.UUID, t
 func TestTasklogConversationReaderFetchClickHouseChunks(t *testing.T) {
 	taskID := uuid.New()
 	createdAt := time.Date(2026, 4, 24, 10, 0, 0, 0, time.UTC)
-	runningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "好的"}}})
+	runningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "OK"}}})
 	gateway := &fakeTasklogGateway{responses: []*tasklog.QueryTurnsResp{{
 		Chunks: []*tasklog.TurnChunk{
 			{Event: "task-running", Data: []byte(base64.StdEncoding.EncodeToString(runningData)), Timestamp: 2},
-			{Event: "user-input", Data: []byte(`{"encoding":"plaintext","content":"请帮我修复测试"}`), Timestamp: 1},
+			{Event: "user-input", Data: []byte(`{"encoding":"plaintext","content":"Please help me fix the test"}`), Timestamp: 1},
 		},
 	}}}
 	reader := newTasklogConversationReader(gateway, slog.New(slog.NewTextHandler(io.Discard, nil)))
 
-	messages, err := reader.Fetch(context.Background(), taskID, createdAt, consts.LogStoreClickHouse, "初始任务", 3)
+	messages, err := reader.Fetch(context.Background(), taskID, createdAt, consts.LogStoreClickHouse, "initial task", 3)
 	if err != nil {
 		t.Fatalf("Fetch() error = %v", err)
 	}
 	if len(messages) != 3 {
 		t.Fatalf("len(messages) = %d, want 3: %#v", len(messages), messages)
 	}
-	assertMessage(t, messages[0], "user", "初始任务")
-	assertMessage(t, messages[1], "user", "请帮我修复测试")
-	assertMessage(t, messages[2], "assistant", "好的")
+	assertMessage(t, messages[0], "user", "initial task")
+	assertMessage(t, messages[1], "user", "Please help me fix the test")
+	assertMessage(t, messages[2], "assistant", "OK")
 	if len(gateway.stores) != 1 || gateway.stores[0] != consts.LogStoreClickHouse {
 		t.Fatalf("gateway stores = %#v, want [%q]", gateway.stores, consts.LogStoreClickHouse)
 	}
@@ -89,7 +89,7 @@ func TestBuildSummaryConversationUsesUserInputPayloadContent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("buildSummaryConversation() error = %v", err)
 	}
-	if len(messages) != 1 || messages[0].Content != "请继续实现" {
+	if len(messages) != 1 || messages[0].Content != "\u8bf7\u7ee7\u7eed\u5b9e\u73b0" {
 		t.Fatalf("messages = %#v", messages)
 	}
 }
@@ -119,7 +119,7 @@ func TestBuildSummaryConversationUsesPlaintextUserInputPayloadContent(t *testing
 		context.Background(),
 		slog.New(slog.NewTextHandler(io.Discard, nil)),
 		taskID,
-		[]*tasklog.TurnChunk{{Event: "user-input", Data: []byte(`{"encoding":"plaintext","content":"继续实现"}`), Timestamp: 1}},
+		[]*tasklog.TurnChunk{{Event: "user-input", Data: []byte(`{"encoding":"plaintext","content":"Continue to implement"}`), Timestamp: 1}},
 		1,
 		1,
 		"",
@@ -127,7 +127,7 @@ func TestBuildSummaryConversationUsesPlaintextUserInputPayloadContent(t *testing
 	if err != nil {
 		t.Fatalf("buildSummaryConversation() error = %v", err)
 	}
-	if len(messages) != 1 || messages[0].Content != "继续实现" {
+	if len(messages) != 1 || messages[0].Content != "Continue to implement" {
 		t.Fatalf("messages = %#v", messages)
 	}
 }
@@ -171,18 +171,18 @@ func TestBuildSummaryConversationKeepsEmptyPlaintextUserInputPayloadContent(t *t
 }
 
 func TestTasklogConversationReaderStopsWhenMaxRoundsReached(t *testing.T) {
-	runningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "助手回复"}}})
+	runningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "Assistant reply"}}})
 	gateway := &fakeTasklogGateway{responses: []*tasklog.QueryTurnsResp{
 		{
 			Chunks: []*tasklog.TurnChunk{
-				{Event: "user-input", Data: []byte("第一轮"), Timestamp: 1},
+				{Event: "user-input", Data: []byte("first round"), Timestamp: 1},
 				{Event: "task-running", Data: []byte(base64.StdEncoding.EncodeToString(runningData)), Timestamp: 2},
 			},
 			HasMore:    true,
 			NextCursor: "next",
 		},
 		{
-			Chunks: []*tasklog.TurnChunk{{Event: "user-input", Data: []byte("不应读取"), Timestamp: 0}},
+			Chunks: []*tasklog.TurnChunk{{Event: "user-input", Data: []byte("should not be read"), Timestamp: 0}},
 		},
 	}}
 	reader := newTasklogConversationReader(gateway, slog.New(slog.NewTextHandler(io.Discard, nil)))
@@ -197,18 +197,18 @@ func TestTasklogConversationReaderStopsWhenMaxRoundsReached(t *testing.T) {
 	if len(messages) != 2 {
 		t.Fatalf("len(messages) = %d, want 2: %#v", len(messages), messages)
 	}
-	assertMessage(t, messages[0], "user", "第一轮")
-	assertMessage(t, messages[1], "assistant", "助手回复")
+	assertMessage(t, messages[0], "user", "first round")
+	assertMessage(t, messages[1], "assistant", "Assistant reply")
 }
 
 func TestTasklogConversationReaderKeepsOnlyRecentMaxRoundsInSinglePage(t *testing.T) {
-	latestRunningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "最新助手"}}})
-	olderRunningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "更旧助手"}}})
+	latestRunningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "Latest assistant"}}})
+	olderRunningData := mustJSON(t, wsData{Update: wsUpdate{SessionUpdate: "agent_message_chunk", Content: wsContent{Text: "Update Assistant"}}})
 	gateway := &fakeTasklogGateway{responses: []*tasklog.QueryTurnsResp{{
 		Chunks: []*tasklog.TurnChunk{
-			{Event: "user-input", Data: []byte("最新用户"), Timestamp: 1},
+			{Event: "user-input", Data: []byte("Latest users"), Timestamp: 1},
 			{Event: "task-running", Data: []byte(base64.StdEncoding.EncodeToString(latestRunningData)), Timestamp: 2},
-			{Event: "user-input", Data: []byte("更旧用户"), Timestamp: 3},
+			{Event: "user-input", Data: []byte("Older users"), Timestamp: 3},
 			{Event: "task-running", Data: []byte(base64.StdEncoding.EncodeToString(olderRunningData)), Timestamp: 4},
 		},
 	}}}
@@ -221,15 +221,15 @@ func TestTasklogConversationReaderKeepsOnlyRecentMaxRoundsInSinglePage(t *testin
 	if len(messages) != 2 {
 		t.Fatalf("len(messages) = %d, want 2: %#v", len(messages), messages)
 	}
-	assertMessage(t, messages[0], "user", "最新用户")
-	assertMessage(t, messages[1], "assistant", "最新助手")
+	assertMessage(t, messages[0], "user", "Latest users")
+	assertMessage(t, messages[1], "assistant", "Latest assistant")
 }
 
 func TestTasklogConversationReaderUsesInitialContentWhenLogRoundsAreInsufficient(t *testing.T) {
 	gateway := &fakeTasklogGateway{responses: []*tasklog.QueryTurnsResp{{}}}
 	reader := newTasklogConversationReader(gateway, slog.New(slog.NewTextHandler(io.Discard, nil)))
 
-	messages, err := reader.Fetch(context.Background(), uuid.New(), time.Now(), consts.LogStoreClickHouse, "修复 ClickHouse 日志查询失败", 3)
+	messages, err := reader.Fetch(context.Background(), uuid.New(), time.Now(), consts.LogStoreClickHouse, "Fix ClickHouse log query failure", 3)
 	if err != nil {
 		t.Fatalf("Fetch() error = %v", err)
 	}
@@ -239,13 +239,13 @@ func TestTasklogConversationReaderUsesInitialContentWhenLogRoundsAreInsufficient
 	if len(messages) != 1 {
 		t.Fatalf("len(messages) = %d, want 1: %#v", len(messages), messages)
 	}
-	assertMessage(t, messages[0], "user", "修复 ClickHouse 日志查询失败")
+	assertMessage(t, messages[0], "user", "Fix ClickHouse log query failure")
 }
 
 func TestTasklogConversationReaderDoesNotUseInitialContentWhenLogRoundsAreEnough(t *testing.T) {
 	gateway := &fakeTasklogGateway{responses: []*tasklog.QueryTurnsResp{{
 		Chunks: []*tasklog.TurnChunk{
-			{Event: "user-input", Data: []byte("实现登录页"), Timestamp: 1},
+			{Event: "user-input", Data: []byte("Implement login page"), Timestamp: 1},
 		},
 	}}}
 	reader := newTasklogConversationReader(gateway, slog.New(slog.NewTextHandler(io.Discard, nil)))
@@ -257,7 +257,7 @@ func TestTasklogConversationReaderDoesNotUseInitialContentWhenLogRoundsAreEnough
 	if len(messages) != 1 {
 		t.Fatalf("len(messages) = %d, want 1: %#v", len(messages), messages)
 	}
-	assertMessage(t, messages[0], "user", "实现登录页")
+	assertMessage(t, messages[0], "user", "Implement login page")
 }
 
 func TestFallbackSummaryForLowInformationGreeting(t *testing.T) {
@@ -287,7 +287,7 @@ func TestFallbackSummaryForNumericInput(t *testing.T) {
 func TestFallbackSummaryForAllLowInformationInputsUsesLatest(t *testing.T) {
 	summary, ok := fallbackSummaryFromConversation([]llm.Message{
 		{Role: "user", Content: "111"},
-		{Role: "assistant", Content: "请提供更多信息"},
+		{Role: "assistant", Content: "please provide more information"},
 		{Role: "user", Content: "222"},
 	}, 300)
 	if !ok {

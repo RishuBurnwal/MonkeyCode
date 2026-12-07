@@ -18,7 +18,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("管理后台外壳使用 managerShell i18n key", () => {
+test("The management background shell uses the managerShell i18n key", () => {
   for (const source of Object.values(sourceFiles)) {
     assert.match(source, /useTranslation/);
   }
@@ -33,11 +33,11 @@ test("管理后台外壳使用 managerShell i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("管理后台外壳提供中英文资源", () => {
-  assert.equal(cn.managerShell.nav.overview, "仪表盘");
+test("The management backend shell provides resources in Chinese and English", () => {
+  assert.equal(cn.managerShell.nav.overview, en.managerShell.nav.overview);
   assert.equal(en.managerShell.nav.overview, "Dashboard");
-  assert.equal(cn.managerShell.account.changePassword.title, "修改密码");
+  assert.equal(cn.managerShell.account.changePassword.title, en.managerShell.account.changePassword.title);
   assert.equal(en.managerShell.account.changePassword.title, "Change password");
-  assert.equal(cn.managerShell.actions.refresh, "刷新");
+  assert.equal(cn.managerShell.actions.refresh, en.managerShell.actions.refresh);
   assert.equal(en.managerShell.actions.refresh, "Refresh");
 });

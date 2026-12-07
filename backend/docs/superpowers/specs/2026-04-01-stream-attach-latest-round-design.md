@@ -1,108 +1,108 @@
-# Stream Attach 最新论次设计
+#StreamAttach latest discussion design
 
-## 背景
+## Background
 
-当前任务流的 `mode=attach` 目标语义是：
+The `mode=attach` target semantics of the current task flow are:
 
-- 只拉取最新一个论次的消息
-- 如果该论次已结束（已出现 `task-ended`），完整回放后立即关闭 WebSocket
-- 如果该论次未结束，先回放该论次已有历史，再持续接收该论次后续实时消息
-- 一旦收到该论次的 `task-ended`，立即关闭 WebSocket
+- Only pull the latest news of the discussion
+- If the session has ended (`task-ended` has appeared), close WebSocket immediately after complete playback
+- If the discussion is not over, the history of the discussion will be played back first, and then the subsequent real-time messages of the discussion will be continuously received.
+- Once the `task-ended` of this discussion is received, immediately close the WebSocket
 
-现有实现存在两个问题：
+There are two problems with the existing implementation:
 
-1. `attach` 的历史阶段调用了 `loki.Tail()`，它会在历史结束后继续停留在 Loki 实时阶段，导致后续 `TaskLive` 拼接逻辑无法按预期工作。
-2. `attach` 只按“最后一个 `user-input`”估算起点，无法准确表达“最新一个论次”的完整边界语义。
+1. The history stage of `attach` calls `loki.Tail()`, which will continue to stay in the Loki real-time stage after the history ends, causing the subsequent `TaskLive` splicing logic to not work as expected.
+2. `attach` only estimates the starting point based on the "last `user-input`", which cannot accurately express the complete boundary semantics of the "latest argument".
 
-这会导致任务运行中刷新页面时，`attach` 返回的数据被截断；稍后再次刷新，由于 Loki 数据补齐，又会看到完整论次。
+This will cause the data returned by `attach` to be truncated when the page is refreshed while the task is running; if it is refreshed again later, the complete report will be seen again due to the completion of Loki data.
 
-## 目标
+## Target
 
-将 `mode=attach` 改为严格的“最新论次订阅”语义：
+Change `mode=attach` to strict "latest article subscription" semantics:
 
-- 历史阶段和实时阶段都只覆盖最新论次
-- 运行中刷新不会丢失当前论次开头，也不会串入上一论次
-- 已结束论次只回放一次，不进入实时订阅
+- Both the historical stage and the real-time stage only cover the latest discussions
+- Refreshing during operation will not lose the beginning of the current article, nor will it string together the previous article.
+- The finished discussion can only be played back once and does not enter real-time subscription.
 
-## 论次定义
+## Discussion definition
 
-系统中的一个完整论次定义为：
+A complete argument in the system is defined as:
 
 `user-input -> ... -> task-started -> ... -> task-ended`
 
-其中：
+Among them:
 
-- `user-input` 表示本轮用户输入
-- `task-started` 表示本轮任务正式启动
-- `task-ended` 表示本轮任务结束
+- `user-input` represents user input in this round
+- `task-started` indicates that this round of tasks has officially started
+- `task-ended` indicates the end of this round of tasks
 
-历史分页已经按 `task-started` 进行分割，但在论次内容中仍包含与该 `task-started` 对应的前导 `user-input`。
+The history pagination has been split according to `task-started`, but the content of the discussion still contains the leading `user-input` corresponding to the `task-started`.
 
-## attach 语义
+## attach semantics
 
-### 1. 最新论次判定
+### 1. Judgment of latest argumentation
 
-`attach` 需要定位“最新一个论次”的起点时间。
+`attach` needs to locate the starting time of "the latest discussion".
 
-规则如下：
+The rules are as follows:
 
-1. 直接取最近一个 `user-input` 作为最新论次起点
-2. 如果不存在 `user-input`，则退回任务创建时间
+1. Directly take the latest `user-input` as the starting point of the latest discussion
+2. If `user-input` does not exist, return to the task creation time
 
-该规则保证：
+This rule guarantees:
 
-- `attach` 的起点语义足够简单，和用户视角一致
-- `user-input` 已发送但 `task-started` 尚未落日志时，不会漏掉新一轮开头
-- 不依赖 `task-started` 是否及时落日志
+- The starting point semantics of `attach` are simple enough and consistent with the user’s perspective
+- When `user-input` has been sent but `task-started` has not yet been logged, the beginning of the new round will not be missed.
+- Does not depend on whether `task-started` logs in time
 
-### 2. 历史阶段
+### 2. Historical stage
 
-`attach` 建立时记录一个固定时间点 `attachNow`。
+`attach` is created to record a fixed time point `attachNow`.
 
-历史阶段只查询区间 `[latestRoundStart, attachNow]` 内的日志，并按时间正序回放。
+In the historical stage, only logs within the interval `[latestRoundStart, attachNow]` are queried and played back in chronological order.
 
-如果这段历史中已经包含 `task-ended`，说明最新论次在 attach 开始时已经结束：
+If this history already contains `task-ended`, it means that the latest discussion has ended when attach starts:
 
-- 直接完成回放
-- 立即关闭 WebSocket
+- Complete playback directly
+- Close WebSocket immediately
 
-### 3. 实时阶段
+### 3. Real-time stage
 
-如果历史阶段未发现 `task-ended`，说明最新论次仍在进行中：
+If `task-ended` is not found in the historical stage, it means that the latest discussion is still in progress:
 
-- 继续消费 `TaskLive` 缓冲和后续实时流
-- 实时阶段只关注最新论次后续消息
-- 收到 `task-ended` 后立即关闭 WebSocket
+- Continue to consume `TaskLive` buffering and subsequent live streaming
+- In the real-time stage, only the latest follow-up news will be followed
+- Close WebSocket immediately after receiving `task-ended`
 
-## 实现方案
+## Implementation plan
 
-### Loki 客户端
+### Loki Client
 
-在 `pkg/loki/client.go` 新增仅查询历史区间的接口，避免复用 `Tail()`：
+Add an interface that only queries historical intervals in `pkg/loki/client.go` to avoid reusing `Tail()`:
 
-- 支持按时间窗口读取历史日志
-- 支持在窗口内查找最后一个指定事件
-- 支持在指定上界之前查找“某事件前最近的另一个事件”
+- Support reading historical logs by time window
+- Supports searching for the last specified event in the window
+- Supports finding "another recent event before an event" before specifying an upper bound
 
 ### TaskHandler
 
-在 `biz/task/handler/v1/task.go` 中：
+In `biz/task/handler/v1/task.go`:
 
-- 将 `attach` 过程拆成“定位最新论次起点 -> 回放窗口历史 -> 按需消费实时流”
-- 不再把 `loki.Tail()` 当作历史回放接口
-- 关闭条件严格绑定到最新论次的 `task-ended`
+- Split the `attach` process into "locating the latest starting point -> playback window history -> consuming real-time streams on demand"
+- No longer regard `loki.Tail()` as a historical playback interface
+- The closing condition is strictly bound to the latest edition of `task-ended`
 
-## 测试策略
+## Test strategy
 
-需要覆盖以下场景：
+The following scenarios need to be covered:
 
-1. 最新论次已结束：`attach` 只回放这一论并关闭
-2. 最新论次运行中：`attach` 回放历史后继续等待实时流，收到 `task-ended` 后关闭
-3. 存在多轮历史：应以最近一个 `user-input` 作为最新论次起点
-4. 存在多论历史：`attach` 只返回最新一论
+1. The latest discussion has ended: `attach` will only play back this discussion and close it.
+2. The latest discussion is running: `attach` continues to wait for the real-time stream after replaying the history, and closes after receiving `task-ended`
+3. There are multiple rounds of history: the latest `user-input` should be used as the starting point of the latest discussion
+4. There are multiple comment histories: `attach` only returns the latest comment
 
-## 影响范围
+## Scope of influence
 
-- `mode=new` 实时推送语义不变
-- `/rounds` 历史分页逻辑不变
-- 只修正 `mode=attach` 的论次选择与拼接方式
+- `mode=new` real-time push semantics remain unchanged
+- `/rounds` history paging logic remains unchanged
+- Only correct the argument selection and splicing method of `mode=attach`

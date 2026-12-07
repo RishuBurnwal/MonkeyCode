@@ -59,8 +59,8 @@ func (u *teamExtensionPackageUsecase) Import(ctx context.Context, teamUser *doma
 		}
 	}
 
-	// Skill 导入:复用 TeamSkillUsecase.Add 走 bare repo + agent_skill 标准流程。
-	// extension_version 作为 agent_skill_version 的版本号,name 做幂等匹配。
+	// Skill import: reuse TeamSkillUsecase.Add so it follows the standard bare repo + agent_skill flow.
+	// Use extension_version as the agent_skill_version version and name for idempotent matching.
 	var createdSkills, updatedSkills int
 	for _, s := range extensionSkillImports(pkg) {
 		_, err := u.skillUsecase.Add(ctx, teamUser, &domain.AddTeamSkillReq{
@@ -76,12 +76,12 @@ func (u *teamExtensionPackageUsecase) Import(ctx context.Context, teamUser *doma
 		if err != nil {
 			return nil, err
 		}
-		// Add 内部按 name upsert:已存在 → 新版本(算 updated),不存在 → 新建(算 created)。
-		// 这里简化为全算 updated(首次也创建了 version);精确区分需要 Add 返回 created flag。
+		// Add upserts by name: existing -> new version (counts as updated), missing -> create (counts as created).
+		// For now we count all as updated (the first import also creates a version); exact counts need Add to return a created flag.
 		updatedSkills++
 	}
 
-	// Image 导入:保持原有流程。
+	// Image import: keep the existing flow.
 	images, err := publishExtensionImages(u.staticDir, u.staticRoutePrefix, teamID, pkg)
 	if err != nil {
 		return nil, err

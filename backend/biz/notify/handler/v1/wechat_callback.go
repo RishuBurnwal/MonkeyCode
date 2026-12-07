@@ -16,23 +16,20 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/msgpush"
 )
 
-// 微信回调的默认回复文案。usecase 返回非空文本时优先用 usecase 的；为空时回退到这里。
 const (
-	defaultReplySubscribe = `🎉 感谢关注，欢迎体验 MonkeyCode AI！
-🔗 官方网站：https://monkeycode-ai.com
-🌟 帮助文档：https://monkeycode.docs.baizhi.cloud`
-	defaultReplyScan  = "扫码成功"
-	defaultReplyClick = "收到点击事件"
+	defaultReplySubscribe = `🎉 Thanks for following. Welcome to MonkeyCode AI!
+🔗 Website: https://monkeycode-ai.com
+🌟 Documentation: https://monkeycode.docs.baizhi.cloud`
+	defaultReplyScan  = "Scan successful"
+	defaultReplyClick = "Click event received"
 )
 
-// WechatCallbackHandler 微信公众号回调处理器
 type WechatCallbackHandler struct {
 	logger       *slog.Logger
 	wechatClient *msgpush.WechatClient
 	usecase      domain.WechatMPUsecase
 }
 
-// NewWechatCallbackHandler 创建微信公众号回调处理器
 func NewWechatCallbackHandler(i *do.Injector) (*WechatCallbackHandler, error) {
 	w := do.MustInvoke[*web.Web](i)
 
@@ -42,7 +39,6 @@ func NewWechatCallbackHandler(i *do.Injector) (*WechatCallbackHandler, error) {
 		usecase:      do.MustInvoke[domain.WechatMPUsecase](i),
 	}
 
-	// 微信回调路由（无需鉴权）
 	w.GET("/api/v1/wechat/callback", web.BaseHandler(h.Callback))
 	w.POST("/api/v1/wechat/callback", web.BaseHandler(h.Callback))
 
@@ -67,7 +63,6 @@ func (h *WechatCallbackHandler) Callback(c *web.Context) error {
 	return nil
 }
 
-// handleVerify 处理 GET 校验请求：明文模式验签后回 echostr，加密模式解密 echostr 后回明文。
 func (h *WechatCallbackHandler) handleVerify(ctx context.Context, w http.ResponseWriter, query map[string][]string, encrypted bool) {
 	timestamp := getQuery(query, "timestamp")
 	nonce := getQuery(query, "nonce")
@@ -94,7 +89,6 @@ func (h *WechatCallbackHandler) handleVerify(ctx context.Context, w http.Respons
 	writeText(w, http.StatusOK, echostr)
 }
 
-// handleEvent 处理 POST 事件推送：读 body → (可选)解密 → 解 XML → 路由 → (可选)加密回复 → 写响应。
 func (h *WechatCallbackHandler) handleEvent(ctx context.Context, w http.ResponseWriter, r *http.Request, query map[string][]string, encrypted bool) {
 	timestamp := getQuery(query, "timestamp")
 	nonce := getQuery(query, "nonce")
@@ -149,7 +143,6 @@ func (h *WechatCallbackHandler) handleEvent(ctx context.Context, w http.Response
 	_, _ = w.Write(reply)
 }
 
-// routeEvent 按 MsgType / Event 路由到对应 usecase，并返回 XML 回复（或 "success" 哨兵字符串）。
 func (h *WechatCallbackHandler) routeEvent(ctx context.Context, msg *msgpush.Message) []byte {
 	var replyContent string
 
@@ -158,7 +151,6 @@ func (h *WechatCallbackHandler) routeEvent(ctx context.Context, msg *msgpush.Mes
 		switch msg.Event {
 		case "subscribe":
 			h.logger.InfoContext(ctx, "wechat mp callback: user subscribed", "openid", msg.FromUserName, "event_key", msg.EventKey)
-			// 扫码关注的 EventKey 形如 "qrscene_<scene>"；普通关注无 scene 不做绑定。
 			scene := usecase.ExtractScene(msg.EventKey, true)
 			if scene != "" && scene != msg.EventKey {
 				if reply, err := h.usecase.HandleBindEvent(ctx, scene, msg.FromUserName); err != nil {
@@ -180,7 +172,6 @@ func (h *WechatCallbackHandler) routeEvent(ctx context.Context, msg *msgpush.Mes
 
 		case "SCAN":
 			h.logger.InfoContext(ctx, "wechat mp callback: user scanned", "openid", msg.FromUserName, "event_key", msg.EventKey)
-			// 已关注用户扫码：EventKey 即 scene
 			if reply, err := h.usecase.HandleBindEvent(ctx, msg.EventKey, msg.FromUserName); err != nil {
 				h.logger.ErrorContext(ctx, "wechat mp callback: handle bind on scan failed", "error", err)
 			} else {
@@ -206,7 +197,7 @@ func (h *WechatCallbackHandler) routeEvent(ctx context.Context, msg *msgpush.Mes
 			h.logger.ErrorContext(ctx, "wechat mp callback: handle text failed", "error", err)
 		}
 		if reply == "" {
-			return []byte("success") // 已去重，无需回复
+			return []byte("success")
 		}
 		replyContent = reply
 

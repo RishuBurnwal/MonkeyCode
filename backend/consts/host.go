@@ -27,7 +27,6 @@ const (
 	ProxyProtocolSOCKS5 ProxyProtocol = "socks5"
 )
 
-// TerminalMode 终端模式
 type TerminalMode string
 
 const (
@@ -35,7 +34,6 @@ const (
 	TerminalModeReadWrite TerminalMode = "read_write"
 )
 
-// TerminalType 终端类型
 type TerminalType string
 
 const (

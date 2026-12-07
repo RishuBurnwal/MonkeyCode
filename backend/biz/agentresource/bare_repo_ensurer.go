@@ -11,23 +11,16 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillrepo"
 )
 
-// BareRepoSourceType / BareRepoScopeType 与 ent enum 字符串严格保持一致。
 const (
 	BareRepoSourceType      = "bare"
 	BareRepoScopeTypeTeam   = "team"
 	BareRepoScopeTypeGlobal = "global"
 )
 
-// teamBareRepoName 生成 bare repo 的展示名,与 docs/skill-architecture.md §3
-// 锁定的命名一致(`team-<team_id>`)。
 func teamBareRepoName(teamID uuid.UUID) string {
 	return fmt.Sprintf("team-%s", teamID.String())
 }
 
-// EnsureTeamBareReposTx 保证给定 team 存在恰好一个 bare skill_repo 与一个 bare
-// plugin_repo(对应 docs/skill-architecture.md §3 中的 provision 钩子)。
-// 幂等:已存在则原样返回(不重复创建,不更新);不存在则插入。
-// 必须在事务内调用,事务由调用方持有(典型场景是 InitTeam 的事务尾部)。
 func EnsureTeamBareReposTx(ctx context.Context, tx *db.Tx, teamID, createdBy uuid.UUID) (*db.AgentSkillRepo, *db.AgentPluginRepo, error) {
 	scopeID := teamID.String()
 

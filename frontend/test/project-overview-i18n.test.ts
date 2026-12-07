@@ -15,7 +15,7 @@ const sources = files.map((file) => readFileSync(new URL(file, import.meta.url),
 const combinedSource = sources.join("\n");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("项目 overview 页面使用 projectOverview i18n key", () => {
+test("The project overview page uses the projectOverview i18n key", () => {
   assert.match(combinedSource, /useTranslation/);
   assert.match(combinedSource, /t\("projectOverview\.tabs\.info"\)/);
   assert.match(combinedSource, /t\("projectOverview\.issues\.create"\)/);
@@ -24,11 +24,11 @@ test("项目 overview 页面使用 projectOverview i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("项目 overview 页面提供中英文资源", () => {
-  assert.equal(cn.projectOverview.tabs.info, "信息");
+test("The project overview page provides resources in Chinese and English", () => {
+  assert.equal(cn.projectOverview.tabs.info, en.projectOverview.tabs.info);
   assert.equal(en.projectOverview.tabs.info, "Info");
-  assert.equal(cn.projectOverview.tasks.emptyTitle, "暂无任务");
+  assert.equal(cn.projectOverview.tasks.emptyTitle, en.projectOverview.tasks.emptyTitle);
   assert.equal(en.projectOverview.tasks.emptyTitle, "No tasks");
-  assert.equal(cn.projectOverview.issues.create, "创建需求");
+  assert.equal(cn.projectOverview.issues.create, en.projectOverview.issues.create);
   assert.equal(en.projectOverview.issues.create, "Create issue");
 });

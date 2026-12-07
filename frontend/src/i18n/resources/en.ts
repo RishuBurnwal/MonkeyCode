@@ -36,18 +36,6 @@ const en = {
       connectionError: "Terminal connection error",
     },
   },
-  siteRegionPrompt: {
-    title: "Switch to {{targetRegion}}?",
-    description: "You are currently visiting the {{currentRegion}}. Switch to the {{targetRegion}}?",
-    versions: {
-      cn: "Chinese",
-      global: "International",
-    },
-    actions: {
-      stay: "Stay on {{region}}",
-      switch: "Switch to {{region}}",
-    },
-  },
   requestUtils: {
     errors: {
       methodMissing: "API method \"{{method}}\" does not exist",
@@ -853,10 +841,47 @@ const en = {
       identities: "Git identities",
       "tools-mcp": "MCP and tools",
       models: "AI models",
+      agent: "Agent",
       images: "System images",
       hosts: "Hosts",
       vms: "Development environments",
       notifications: "Notifications",
+      account: "Account",
+    },
+    account: {
+      title: "Account",
+      description: "Sign in to MonkeyCode. The sign-in page is only reachable from here.",
+      signIn: "Open sign-in page",
+    },
+    agent: {
+      title: "Agent",
+      description: "Configure automatic model fallback and the system prompt used for every task.",
+      save: "Save",
+      saving: "Saving…",
+      fallback: {
+        title: "Automatic API fallback",
+        description:
+          "If the primary model API fails (outage, rate limit, or rejected credentials), automatically retry the request on a second model instead of failing the task.",
+        modelLabel: "Fallback model",
+        modelPlaceholder: "Select a fallback model",
+        modelDescription:
+          "Only models you own are listed. The fallback must use the same API interface as the primary model.",
+        none: "No fallback model",
+      },
+      prompt: {
+        title: "System prompt",
+        description:
+          "Leave empty to use the built-in prompt. A custom prompt replaces the built-in one for all of your tasks.",
+        placeholder: "Leave empty to use the built-in system prompt",
+        reset: "Use built-in prompt",
+        defaultTitle: "Built-in system prompt",
+      },
+      toast: {
+        loadFailed: "Failed to load agent settings: {{message}}",
+        saveSuccess: "Agent settings saved",
+        saveFailed: "Failed to save agent settings: {{message}}",
+        fallbackRequired: "Select a fallback model before enabling automatic fallback",
+      },
     },
     githubApp: {
       successTitle: "GitHub App installed",
@@ -1929,7 +1954,7 @@ const en = {
       safelineWaf: "SafeLine WAF",
       copyright: "© 2026 MonkeyCode · Copyright: Beijing Chaitin Technology Co., Ltd. · Built with MonkeyCode",
       globalCopyright: "© 2026 MonkeyCode · Copyright: CyberServal Co., Limited · Built with MonkeyCode",
-      icp: "京ICP备2024055124号-12",
+      icp: "ICP Filing No. 2024055124-12",
     },
     community: {
       wechat: "WeCom group",
@@ -1943,6 +1968,12 @@ const en = {
     },
     terminal: {
       systemOnline: "System Online",
+    },
+    signedOut: {
+      title: "You are signed out",
+      description: "Your session has ended. To sign in again, open the console and go to Settings → Account.",
+      openConsole: "Open console",
+      dismiss: "Dismiss",
     },
     legal: {
       lastUpdated: "Last updated: {{date}}",

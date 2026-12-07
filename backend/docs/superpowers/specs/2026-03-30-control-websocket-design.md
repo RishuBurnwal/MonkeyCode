@@ -1,247 +1,150 @@
-# Control WebSocket 接口设计
+#Control WebSocket interface design
 
-## 背景
+## Background
 
-当前 stream 接口（`GET /api/v1/users/tasks/stream`）的生命周期绑定在 task 执行上：task 结束后连接断开。但 `call` / `call-response`（文件浏览、diff 查看等同步请求）需要在 task 结束后仍然可用。
+The life cycle of the current stream interface (`GET /api/v1/users/tasks/stream`) is bound to task execution: the connection is disconnected after the task ends. But `call` / `call-response` (synchronous requests such as file browsing, diff viewing, etc.) need to be still available after the task ends.
 
-需求：将 `call` / `call-response` 从 stream 接口迁移到一个独立的、长期保持的 WebSocket 控制接口。
+Requirement: Migrate `call` / `call-response` from the stream interface to an independent, long-term persistence WebSocket control interface.
 
-## 设计决策
-
-| 决策点 | 选择 | 理由 |
+## Design Decisions| Decision Point | Choice | Reason |
 |--------|------|------|
-| 迁移动机 | stream 生命周期问题 | task 结束后仍需文件操作能力 |
-| 控制连接生命周期 | 用户会话级别 | 页面开着就保持，刷新重连 |
-| call 路由目标 | 仍路由到 taskflow（通过 taskID） | 后端处理逻辑不变 |
-| 与 stream 的关系 | 完全独立 | 两条连接各自管理生命周期 |
-| 端点参数 | 连接时带 taskId | `GET /api/v1/users/tasks/control?taskId=<uuid>` |
-| 架构方案 | 独立 Handler（方案 A） | 完全解耦，不引入共享状态 |
-
-## 架构概览
-
-```
+| Migration motivation | Stream life cycle issues | File operation capabilities are still required after the task ends |
+| Control the connection life cycle | User session level | Keep the page open, refresh and reconnect |
+| call routing target | still routed to taskflow (via taskID) | backend processing logic unchanged |
+| Relationship with stream | Completely independent | Two connections manage their own life cycles |
+| Endpoint parameters | Connect with taskId | `GET /api/v1/users/tasks/control?taskId=<uuid>` |
+| Architecture plan | Independent Handler (Plan A) | Completely decoupled, no shared state is introduced |## Architecture Overview```
 Frontend
-    ├─ stream WS ──→ StreamHandler   (task 执行期间，task-ended 后断开)
-    └─ control WS ─→ ControlHandler  (页面期间保持，task 结束不断开)
+    ├─ stream WS ──→ StreamHandler (during task execution, disconnected after task-ended)
+    └─ control WS ─→ ControlHandler (retained during the page and will not be disconnected after the task ends)
                           │
-                          ├─ 读 call 消息 → HTTP 调 taskflow → 写 call-response
-                          └─ ping 心跳
-```
+                          ├─ Read call message → HTTP taskflow → Write call-response
+                          └─ ping heartbeat
+```The two connections are completely independent:
+- The stream still operates according to the original logic (TaskLive subscription, task-ended disconnection)
+- control does not subscribe to TaskLive and does not perceive task rounds
 
-两条连接完全独立：
-- stream 仍按原有逻辑运作（TaskLive 订阅、task-ended 断开）
-- control 不订阅 TaskLive，不感知 task 轮次
-
-## 详细设计
-
-### 1. 端点
-
-```
+## Detailed design### 1. Endpoint```
 GET /api/v1/users/tasks/control?taskId=<uuid>
-```
-
-- 认证：复用现有 JWT 中间件
-- 参数：`taskId` 必填
-- 路由注册位置：`biz/task/handler/v1/task.go` 的 `Register()` 方法，与 `/stream`、`/rounds` 同级
-
-### 2. 请求参数
-
-新增 `TaskControlReq`，不复用 `TaskStreamReq`（后者带有无关的 `Mode` 字段）：
-
-```go
+```- Authentication: Reuse existing JWT middleware
+- Parameter: `taskId` required
+- Route registration location: `Register()` method of `biz/task/handler/v1/task.go`, the same level as `/stream` and `/rounds`### 2. Request parametersAdd `TaskControlReq` and do not reuse `TaskStreamReq` (the latter has irrelevant `Mode` fields):```go
 // domain/task.go
 type TaskControlReq struct {
     ID uuid.UUID `json:"id" query:"taskId" validate:"required"`
 }
-```
+```### 3. Message protocol
 
-### 3. 消息协议
-
-复用现有 `domain.TaskStream` 结构，不引入新的数据类型：
-
-```go
+Reuse the existing `domain.TaskStream` structure without introducing new data types:```go
 type TaskStream struct {
-    Type      consts.TaskStreamType `json:"type"`
-    Data      []byte                `json:"data"`
-    Kind      string                `json:"kind"`
-    Timestamp int64                 `json:"timestamp"`
+    Type consts.TaskStreamType `json:"type"`
+    Data []byte `json:"data"`
+    Kind string `json:"kind"`
+    Timestamp int64 `json:"timestamp"`
 }
-```
-
-**上行（前端 → 服务端）：**
-
-| Type | Kind | 说明 |
+```**Upstream (front-end → server):**| Type | Kind | Description |
 |------|------|------|
-| `call` | `repo_file_changes` | 查询变更文件列表 |
-| `call` | `repo_file_list` | 列出目录文件 |
-| `call` | `repo_read_file` | 读取文件内容 |
-| `call` | `repo_file_diff` | 获取文件 diff |
-| `call` | `restart` | 重启任务（**无 call-response 返回**） |
+| `call` | `repo_file_changes` | Query the changed file list |
+| `call` | `repo_file_list` | List directory files |
+| `call` | `repo_read_file` | Read file content |
+| `call` | `repo_file_diff` | Get file diff |
+| `call` | `restart` | Restart task (**No call-response returned**) |
 
-**下行（服务端 → 前端）：**
+**Downstream (server → frontend):**
 
-| Type | Kind | 说明 |
+| Type | Kind | Description |
 |------|------|------|
-| `call-response` | `repo_*` 系列 | 同步请求响应（`restart` 除外） |
-| `call-response`（错误） | 同上 | taskflow 调用失败时返回错误信息 |
-| `ping` | — | 心跳 |
+| `call-response` | `repo_*` series | Synchronous request response (except `restart`) |
+| `call-response` (error) | Same as above | Return error message when taskflow call fails |
+| `ping` | — | Heartbeat |
 
-**注意**：`restart` 是一个特殊的 fire-and-forget 调用，不返回 `call-response`。这是从现有 stream handler 继承的行为。
-
-### 4. 文件组织
-
-```
+**Note**: `restart` is a special fire-and-forget call that does not return `call-response`. This is behavior inherited from existing stream handlers.### 4. File organization```
 biz/task/handler/v1/
-├── task.go             // 现有，移除 call 处理
-├── task_control.go     // 新增，Control() handler
-```
-
-新文件 `task_control.go` 挂在现有 `TaskHandler` struct 上，复用 `h.taskflow`、`h.logger` 等依赖。
-
-### 5. Control Handler 实现
-
-```go
+├── task.go // Existing, remove call processing
+├── task_control.go // Newly added, Control() handler
+```The new file `task_control.go` is hung on the existing `TaskHandler` struct, reusing `h.taskflow`, `h.logger` and other dependencies.### 5. Control Handler implementation```go
 func (h *TaskHandler) Control(c *web.Context, req domain.TaskControlReq) error {
-    // 1. 获取当前用户
-    // 2. 验证 task 归属（调用 h.usecase.Info()）
-    //    ↑ 必须在 ws.Accept() 之前完成，失败直接返回 HTTP 错误
-    // 3. ws.Accept() 升级连接
-    // 4. 注册到 ControlConn 连接池
-    // 5. 使用 errgroup.WithContext 启动协程组：
-    //    a. ping()          — 心跳保活
-    //    b. readMessages()  — 读取 call → HTTP 调 taskflow → 写回 call-response
-    //    任意协程返回 error → errgroup cancel context → 另一个协程退出
-    // 6. 等待 errgroup.Wait() → 从连接池移除 → 关闭连接
-}
-```
-
-**关键点**：task 归属验证必须在 `ws.Accept()` 之前执行。先升级再校验会导致非法连接占用资源。这与现有 stream handler 的做法一致。
-
-#### 5.1 readMessages
-
-从 stream handler 的 `handleSyncCall()` **迁移**（move，非 copy），逻辑调整如下：
-
-```
-循环读取前端消息 →
-  解析为 TaskStream
-  if Type != "call" → 忽略
-  if Kind == "restart" → 调用 taskflow.TaskManager().Restart()，无响应
-  else → 根据 Kind 调用对应 taskflow HTTP 接口：
-    "repo_file_diff"    → h.taskflow.TaskManager().FileDiff()
-    "repo_file_list"    → h.taskflow.TaskManager().ListFiles()
-    "repo_read_file"    → h.taskflow.TaskManager().ReadFile()
-    "repo_file_changes" → h.taskflow.TaskManager().FileChanges()
-  → 成功：将结果序列化，写回 call-response
-  → 失败：写回错误 call-response（见下方错误处理）
-```
-
-#### 5.2 错误处理
-
-现有 stream handler 中，taskflow 调用失败时静默丢弃（仅日志）。在长生命周期的控制连接上，这会导致前端无限等待。
-
-改进：taskflow 调用失败时，返回一条错误 `call-response`：
-
-```go
+    // 1. Get the current user
+    // 2. Verify task ownership (call h.usecase.Info())
+    // ↑ must be completed before ws.Accept(), failure will directly return HTTP error
+    // 3. ws.Accept() upgrade connection
+    // 4. Register to the ControlConn connection pool
+    // 5. Use errgroup.WithContext to start the coroutine group:
+    // a. ping() — heartbeat keep-alive
+    // b. readMessages() — read call → HTTP call taskflow → write back call-response// Any coroutine returns error → errgroup cancel context → another coroutine exits
+    // 6. Wait for errgroup.Wait() → Remove from the connection pool → Close the connection
+}```**Key Point**: Task ownership verification must be performed before `ws.Accept()`. Upgrading first and then verifying will cause illegal connections to occupy resources. This is consistent with existing stream handlers.#### 5.1 readMessagesFrom stream handler's `handleSyncCall()` **migration** (move, not copy), the logic is adjusted as follows:```
+Loop to read front-end messages →
+  Resolves as TaskStream
+  if Type != "call" → ignore
+  if Kind == "restart" → Call taskflow.TaskManager().Restart(), no response
+  else → call the corresponding taskflow HTTP interface according to Kind:
+    "repo_file_diff" → h.taskflow.TaskManager().FileDiff()
+    "repo_file_list" → h.taskflow.TaskManager().ListFiles()
+    "repo_read_file" → h.taskflow.TaskManager().ReadFile()"repo_file_changes" → h.taskflow.TaskManager().FileChanges()
+  → Success: Serialize the result and write it back to call-response
+  → Failure: write back error call-response (see error handling below)
+```#### 5.2 Error handlingIn existing stream handlers, taskflow calls are silently discarded on failure (log only). On long-lived control connections, this can cause the front end to wait indefinitely.Improvement: When taskflow call fails, an error `call-response` is returned:```go
 if err != nil {
     logger.With("error", err, "kind", m.Kind).WarnContext(ctx, "sync call failed")
     errData, _ := json.Marshal(map[string]string{"error": err.Error()})
     wsConn.WriteJSON(domain.TaskStream{
-        Type:      consts.TaskStreamTypeCallResponse,
-        Data:      errData,
-        Kind:      m.Kind,
+        Type: consts.TaskStreamTypeCallResponse,
+        Data: errData,
+        Kind: m.Kind,
         Timestamp: time.Now().UnixMilli(),
     })
     return
 }
-```
+```#### 5.3 pingReuse the existing `ping()` logic and send `TaskStreamTypePing` messages regularly to maintain the connection.
 
-#### 5.3 ping
+### 6. Connection management
 
-复用现有 `ping()` 逻辑，定期发送 `TaskStreamTypePing` 消息保持连接。
+Added `ControlConn` to `pkg/ws/ws.go`.
 
-### 6. 连接管理
-
-在 `pkg/ws/ws.go` 中新增 `ControlConn`。
-
-由于用户可能在多个浏览器 tab 打开同一个 task，ControlConn 需要支持同一 taskID 的多个并发连接，使用 slice 而非单值：
-
-```go
-type ControlConn struct {
-    conns map[string][]*WebsocketManager  // key: taskID
-    mu    sync.RWMutex
-}
-
-func NewControlConn() *ControlConn { ... }
-func (cc *ControlConn) Add(id string, conn *WebsocketManager) { ... }     // append 到 slice
-func (cc *ControlConn) Remove(id string, conn *WebsocketManager) { ... }  // 从 slice 中移除特定连接
-func (cc *ControlConn) Get(id string) ([]*WebsocketManager, bool) { ... } // 返回所有连接
-```
-
-`ControlConn` 实例通过 DI 注入到 `TaskHandler`，与现有 `TaskConn` 并列。
-
-### 7. 对 Stream Handler 的改动
-
-在 `handleClientMessage()` 中**移除** `TaskStreamTypeCall` 分支：
-
-```go
-// 删除以下两行：
+Since users may open the same task in multiple browser tabs, ControlConn needs to support multiple concurrent connections with the same taskID, using slices instead of single values:```go
+typeControlConn struct {
+    conns map[string][]*WebsocketManager // key: taskID
+    mu sync.RWMutex
+}func NewControlConn() *ControlConn { ... }
+func (cc *ControlConn) Add(id string, conn *WebsocketManager) { ... } // append to slice
+func (cc *ControlConn) Remove(id string, conn *WebsocketManager) { ... } // Remove a specific connection from the slice
+func (cc *ControlConn) Get(id string) ([]*WebsocketManager, bool) { ... } // Return all connections
+```The `ControlConn` instance is injected via DI into `TaskHandler`, alongside the existing `TaskConn`.### 7. Changes to Stream Handler**Removed** `TaskStreamTypeCall` branch in `handleClientMessage()`:```go
+// Delete the following two lines:
 case consts.TaskStreamTypeCall:
     h.handleSyncCall(ctx, wsConn, logger, task, m)
-```
-
-`handleSyncCall()` 函数从 `task.go` 中**删除**，迁移到 `task_control.go`（同时加入错误响应逻辑）。
-
-stream handler 的其他逻辑（TaskLive 订阅、mode=new/attach、user-input/user-stop 等）完全不变。
-
-## 改动清单
-
-| 文件 | 改动 |
+```The `handleSyncCall()` function is **deleted** from `task.go` and migrated to `task_control.go` (error response logic is added at the same time).The other logic of the stream handler (TaskLive subscription, mode=new/attach, user-input/user-stop, etc.) remains completely unchanged.## Change list| Documentation | Changes |
 |------|------|
-| `biz/task/handler/v1/task_control.go` | **新增**：`Control()` handler、`readMessages()`、`handleSyncCall()`（含错误响应） |
-| `biz/task/handler/v1/task.go` | `Register()` 新增 `/control` 路由；`handleClientMessage()` 移除 call 分支；**删除** `handleSyncCall()` 函数 |
-| `pkg/ws/ws.go` | 新增 `ControlConn` 类型（支持多连接） |
-| `pkg/register.go` | 新增 `ControlConn` 的 DI 注册（`do.Provide`） |
-| `domain/task.go` | 新增 `TaskControlReq` 结构体 |
-| `consts/task.go` | 无改动（复用 `TaskStreamTypeCall`、`TaskStreamTypeCallResponse`） |
-
-## 连接生命周期对比
-
-```
-时间线：  ──────────────────────────────────────────→
-
-用户打开 task 页面
+| `biz/task/handler/v1/task_control.go` | **New**: `Control()` handler, `readMessages()`, `handleSyncCall()` (including error response) |
+| `biz/task/handler/v1/task.go` | `Register()` adds `/control` route; `handleClientMessage()` removes call branch; **delete** `handleSyncCall()` function |
+| `pkg/ws/ws.go` | Added `ControlConn` type (supports multiple connections) |
+| `pkg/register.go` | Added DI registration for `ControlConn` (`do.Provide`) |
+| `domain/task.go` | Added `TaskControlReq` structure |
+| `consts/task.go` | No changes (reuse `TaskStreamTypeCall`, `TaskStreamTypeCallResponse`) |## Connection life cycle comparison```
+Timeline: ───────────────────────────────────────→The user opens the task page
           │
-          ├─ control WS 建立 ─────────────────────── control WS 保持 ──→ 用户离开页面，断开
+          ├─ control WS Create ─────────────────── Control WS Keep ──→ The user leaves the page and disconnects
           │
-          ├─ 用户发起 task
-          │   ├─ stream WS 建立 ── task 执行中 ── task-ended ── stream WS 断开
-          │   │
-          │   └─ (control WS 不受影响，call 仍可用)
+          ├─User initiated task
+          │ ├─ stream WS established ── task executing ── task-ended ── stream WS disconnected
+          │ │
+          │ └─ (control WS is not affected, call is still available)
           │
-          ├─ 用户再次发起 task
-          │   ├─ stream WS 建立 ── task 执行中 ── task-ended ── stream WS 断开
-          │   │
-          │   └─ (control WS 仍保持)
-```
-
-## 未来扩展
-
-当 `file-change` 事件在 Agent 侧实现后，在 control handler 中新增 `subscribeLoop()` 协程：
-
-```
+          ├─ The user initiates the task again
+          │ ├─ stream WS established ── task executing ── task-ended ── stream WS disconnected
+          │ │
+          │ └─ (control WS remains)
+```## Future expansionWhen the `file-change` event is implemented on the Agent side, add the `subscribeLoop()` coroutine in the control handler:```
 subscribeLoop:
-  for {
-      订阅 taskflow TaskLive(taskID)
-      for chunk := range chunks {
-          if chunk.Event == "file-change" → 写到 control 连接
-          else → 跳过
+  for {Subscribe taskflow TaskLive(taskID)for chunk := range chunks {
+          if chunk.Event == "file-change" → write to control connection
+          else → skip
       }
-      // TaskLive 断开不退出，等待后重新订阅
+      // TaskLive disconnects without exiting, waits and then resubscribes
       select {
       case <-ctx.Done(): return
-      case <-time.After(重连间隔): continue
+      case <-time.After (reconnection interval): continue
       }
   }
-```
-
-这不在本次实现范围内。
+```This is outside the scope of this implementation.

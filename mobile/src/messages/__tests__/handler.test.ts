@@ -21,8 +21,8 @@ describe('TaskMessageHandler', () => {
       status: 'pending',
       rawInput: {
         questions: [{
-          question: '继续吗？',
-          options: [{ label: '继续' }, { label: '停止' }],
+          question: 'Continue?',
+          options: [{ label: 'continue' }, { label: 'stop' }],
         }],
       },
     }));
@@ -33,7 +33,7 @@ describe('TaskMessageHandler', () => {
       kind: 'ask',
       askId: 'ask-1',
       status: 'pending',
-      questions: [{ question: '继续吗？', multiSelect: false }],
+      questions: [{ question: 'Continue?', multiSelect: false }],
     });
 
     handler.pushChunk(acpChunk({

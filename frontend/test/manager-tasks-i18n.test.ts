@@ -21,8 +21,8 @@ test("manager tasks page uses managerTasks i18n keys", () => {
 });
 
 test("manager tasks page provides Chinese and English resources", () => {
-  assert.equal(cn.managerTasks.title, "任务");
+  assert.equal(cn.managerTasks.title, en.managerTasks.title);
   assert.equal(en.managerTasks.title, "Tasks");
-  assert.equal(cn.managerTasks.status.pending, "准备中");
+  assert.equal(cn.managerTasks.status.pending, en.managerTasks.status.pending);
   assert.equal(en.managerTasks.status.pending, "Pending");
 });

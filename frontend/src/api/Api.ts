@@ -219,9 +219,7 @@ export enum ConstsUserStatus {
 }
 
 export interface Dbv2Cursor {
-  /** 游标 */
   cursor?: string;
-  /** 是否有下一页 */
   has_next_page?: boolean;
 }
 
@@ -242,9 +240,7 @@ export interface DomainAddGitIdentityReq {
 }
 
 export interface DomainAddTeamAdminReq {
-  /** 邮箱 */
   email: string;
-  /** 姓名 */
   name: string;
 }
 
@@ -292,9 +288,7 @@ export interface DomainAddTeamOAuthSiteReq {
 }
 
 export interface DomainAddTeamUserReq {
-  /** 邮箱列表 */
   emails: string[];
-  /** 团队组ID */
   group_id?: string;
 }
 
@@ -314,15 +308,12 @@ export interface DomainAppleLoginReq {
 }
 
 export interface DomainApplyPortReq {
-  /** 转发 id */
   forward_id?: string;
   /**
-   * 端口号，范围 1-65535
    * @min 1
    * @max 65535
    */
   port: number;
-  /** IP 白名单列表 */
   white_list: string[];
 }
 
@@ -350,12 +341,10 @@ export interface DomainAutoRenewReq {
 export interface DomainAvailableModelResp {
   access_level?: string;
   id?: string;
-  /** 积分/1K input tokens（账面值） */
   input_price?: number;
   is_free?: boolean;
   is_hidden?: boolean;
   name?: string;
-  /** 积分/1K output tokens（账面值） */
   output_price?: number;
   support_image?: boolean;
 }
@@ -365,10 +354,8 @@ export interface DomainBranch {
 }
 
 export interface DomainChangePasswordReq {
-  /** 当前密码 */
   current_password?: string;
   /**
-   * 新密码
    * @minLength 8
    * @maxLength 32
    */
@@ -388,7 +375,6 @@ export interface DomainCheckInReq {
 }
 
 export interface DomainCheckInResp {
-  /** 今天是否已签到 */
   checked_in?: boolean;
 }
 
@@ -400,15 +386,12 @@ export interface DomainCheckModelResp {
 export interface DomainCollaborator {
   avatar_url?: string;
   email?: string;
-  /** 免费 Tokens 耗尽后是否继续启用积分消费模型，未配置时默认 true */
   enable_credit_consumption?: boolean;
   has_password?: boolean;
   id?: string;
-  /** 用户绑定的身份列表，例如 github, gitlab */
   identities?: DomainUserIdentity[];
   is_blocked?: boolean;
   name?: string;
-  /** 权限 */
   permission?: ConstsProjectCollaboratorRole;
   read_only?: boolean;
   role?: ConstsUserRole;
@@ -419,9 +402,7 @@ export interface DomainCollaborator {
 }
 
 export interface DomainCreateCollaboratorItem {
-  /** 权限 */
   permission?: ConstsProjectCollaboratorRole;
-  /** 用户ID */
   user_id?: string;
 }
 
@@ -439,20 +420,14 @@ export interface DomainCreateImageReq {
 }
 
 export interface DomainCreateIssueCommentReq {
-  /** 评论内容 */
   comment: string;
-  /** 父评论ID（可选，用于回复） */
   parent_id?: string;
 }
 
 export interface DomainCreateIssueReq {
-  /** 指派用户ID */
   assignee_id?: string;
-  /** 问题优先级, 1, 2, 3 */
   priority?: ConstsProjectIssuePriority;
-  /** 问题描述 */
   requirement_document?: string;
-  /** 问题标题 */
   title?: string;
 }
 
@@ -475,7 +450,6 @@ export interface DomainCreateModelReq {
 
 export interface DomainCreateNotifyChannelReq {
   /**
-   * 订阅的事件类型
    * @minItems 1
    */
   event_types: ConstsNotifyEventType[];
@@ -488,70 +462,43 @@ export interface DomainCreateNotifyChannelReq {
 }
 
 export interface DomainCreateProjectReq {
-  /** 项目描述 */
   description?: string;
-  /** 环境变量 */
   env_variables?: Record<string, any>;
-  /** 关联的 git identity id */
   git_identity_id?: string;
-  /** 关联的镜像ID */
   image_id?: string;
-  /** 项目名 */
   name?: string;
-  /** 项目平台 */
   platform?: ConstsGitPlatform;
-  /** 项目仓库URL */
   repo_url?: string;
 }
 
 export interface DomainCreateTaskReq {
-  /** 客户端名称 codex | claude | opencode */
   cli_name?: ConstsCliName;
-  /** 任务内容 */
   content: string;
-  /** 额外参数 */
   extra?: DomainTaskExtraConfig;
-  /** Git 身份ID */
   git_identity_id?: string;
-  /** 宿主机 id, 当 host_id 为 public_host 时使用公共宿主机 */
   host_id: string;
-  /** 镜像ID */
   image_id: string;
-  /** 模型ID economy: 指定用便宜的模型 */
   model_id: string;
-  /** 仓库信息 */
   repo: DomainTaskRepoReq;
-  /** 资源配置 */
   resource: DomainVMResource;
   sub_type?: ConstsTaskSubType;
   system_prompt?: string;
-  /** 任务类型 */
   task_type?: ConstsTaskType;
 }
 
 export interface DomainCreateVMReq {
-  /** Git 身份 ID */
   git_identity_id?: string;
-  /** 宿主机 id, 当 host_id 为 public_host 时使用公共宿主机 */
   host_id: string;
-  /** 镜像 id, 这里指的是images列表接口返回的id */
   image_id: string;
-  /** 是否安装 AI Coding 工具集，如 Qwen Code, Codex, Gemini Cli 等 */
   install_coding_agents?: boolean;
-  /** 过期时间: 倒计时时间，以秒为单位, 0 表示永不过期 */
   life?: number;
-  /** 模型ID economy: 指定用便宜的模型 */
   model_id: string;
-  /** 宿主机名称 */
   name: string;
-  /** 仓库请求 */
   repo?: DomainTaskRepoReq;
-  /** 资源配置 */
   resource: DomainResource;
 }
 
 export interface DomainCreditConsumptionReq {
-  /** 免费 Tokens 耗尽后是否继续启用积分消费模型 */
   enable_credit_consumption?: boolean;
 }
 
@@ -560,32 +507,23 @@ export interface DomainDeleteImageReq {
 }
 
 export interface DomainExchangeReq {
-  /** 兑换码 */
   code?: string;
 }
 
 export interface DomainFileChangeReq {
-  /** 虚拟机 id */
   id: string;
-  /** 来源 */
   source: string;
-  /** 目标 */
   target: string;
 }
 
 export interface DomainFilePathReq {
-  /** 虚拟机 id */
   id: string;
-  /** 文件/目录路径 */
   path: string;
 }
 
 export interface DomainFileSaveReq {
-  /** 文件内容 */
   content?: string;
-  /** 虚拟机 id */
   id: string;
-  /** 文件路径 */
   path: string;
 }
 
@@ -596,34 +534,26 @@ export interface DomainGetProviderModelListResp {
 
 export interface DomainGitBot {
   created_at?: number;
-  /** 主机 */
   host?: DomainHost;
   id?: string;
-  /** 名称 */
   name?: string;
-  /** 平台 */
   platform?: ConstsGitPlatform;
   /** secret token */
   secret_token?: string;
   /** access token */
   token?: string;
-  /** 可查看任务的用户列表 */
   users?: DomainUser[];
   /** webhook */
   webhook_url?: string;
 }
 
 export interface DomainGitBotTask {
-  /** bot 信息 */
   bot?: DomainGitBot;
   created_at?: number;
   /** id */
   id?: string;
-  /** pr/mr 信息 */
   pull_request?: DomainPullRequest;
-  /** 仓库 */
   repo?: DomainGitRepository;
-  /** 任务状态 */
   status?: ConstsTaskStatus;
 }
 
@@ -638,7 +568,6 @@ export interface DomainGitIdentity {
   oauth_site_id?: string;
   platform?: ConstsGitPlatform;
   remark?: string;
-  /** 仅当请求带分页参数时返回 */
   repo_page_info?: Dbv2PageInfo;
   username?: string;
 }
@@ -683,9 +612,7 @@ export interface DomainImage {
 }
 
 export interface DomainImportLicenseResp {
-  /** license 唯一 ID */
   license_id?: string;
-  /** 导入后的授权状态 */
   state?: DomainLicenseState;
 }
 
@@ -708,15 +635,10 @@ export interface DomainInvitationListResp {
 }
 
 export interface DomainLicenseMachineCodeResp {
-  /** 机器码生成时间，RFC3339 */
   generated_at?: string;
-  /** 客户部署实例 ID */
   installation_id?: string;
-  /** 产品标识，首版固定为 monkeycode-enterprise */
   product?: DomainLicenseProduct;
-  /** 当前私有化产品版本 */
   product_version?: string;
-  /** 协议版本，首版固定为 1 */
   version?: number;
 }
 
@@ -732,17 +654,11 @@ export enum DomainLicenseState {
 }
 
 export interface DomainLicenseStatusResp {
-  /** 客户名称 */
   customer_name?: string;
-  /** 授权过期时间，RFC3339 */
   expires_at?: string;
-  /** 当前生效 license ID */
   license_id?: string;
-  /** 授权席位数 */
   seats?: number;
-  /** 当前授权状态 */
   state?: DomainLicenseState;
-  /** 当前已使用席位数 */
   used_seats?: number;
 }
 
@@ -752,7 +668,6 @@ export interface DomainListAuditsResponse {
 }
 
 export interface DomainListCollaboratorsResp {
-  /** 协作者列表 */
   collaborators?: DomainCollaborator[];
 }
 
@@ -761,55 +676,55 @@ export interface DomainListGitBotResp {
 }
 
 export interface DomainListGitBotTaskResp {
-  /** 分页信息 */
   page_info?: Dbv2PageInfo;
   tasks?: DomainGitBotTask[];
 }
 
 export interface DomainListImageResp {
   images?: DomainImage[];
-  /** 游标信息 */
   page?: Dbv2Cursor;
 }
 
 export interface DomainListIssueCommentsResp {
-  /** 评论列表 */
   comments?: DomainProjectIssueComment[];
-  /** 游标信息 */
   page?: Dbv2Cursor;
 }
 
 export interface DomainListIssuesResp {
-  /** 问题列表 */
   issues?: DomainProjectIssue[];
-  /** 游标信息 */
   page?: Dbv2Cursor;
+}
+
+export interface DomainAgentSettings {
+  default_system_prompt?: string;
+  fallback_enabled?: boolean;
+  fallback_model_id?: string;
+  system_prompt?: string;
+}
+
+export interface DomainUpdateAgentSettingsReq {
+  fallback_enabled?: boolean;
+  fallback_model_id?: string;
+  system_prompt?: string;
 }
 
 export interface DomainListModelResp {
   models?: DomainModel[];
-  /** 游标信息 */
   page?: Dbv2Cursor;
 }
 
 export interface DomainListPlaygroundPostResp {
-  /** 游标信息 */
   page?: Dbv2Cursor;
-  /** 广场帖子列表 */
   playground_posts?: DomainPlaygroundPost[];
 }
 
 export interface DomainListProjectResp {
-  /** 游标信息 */
   page?: Dbv2Cursor;
-  /** 项目列表 */
   projects?: DomainProject[];
 }
 
 export interface DomainListTaskResp {
-  /** 分页信息 */
   page_info?: Dbv2PageInfo;
-  /** 任务列表 */
   tasks?: DomainProjectTask[];
 }
 
@@ -838,15 +753,12 @@ export interface DomainListTeamOAuthSitesResp {
 }
 
 export interface DomainListTransactionResp {
-  /** 分页信息 */
   page?: Dbv2PageInfo;
   transactions?: DomainTransactionLog[];
 }
 
 export interface DomainListUserPlaygroundPostResp {
-  /** 游标信息 */
   page?: Dbv2Cursor;
-  /** 广场帖子列表 */
   playground_posts?: DomainPlaygroundPost[];
 }
 
@@ -856,7 +768,6 @@ export interface DomainMemberListResp {
 }
 
 export interface DomainModel {
-  /** 访问级别 basic | pro | ultra */
   access_level?: string;
   api_key?: string;
   base_url?: string;
@@ -939,74 +850,44 @@ export interface DomainOwner {
 }
 
 export interface DomainPlaygroundAuditLog {
-  /** 创建时间 */
   created_at?: number;
-  /** 审计日志ID */
   id?: string;
-  /** 原因 */
   reason?: string;
-  /** 状态 */
   status?: ConstsPlaygroundAuditStatus;
 }
 
 export interface DomainPlaygroundNormalPost {
-  /** 代码 */
   code?: string;
-  /** 内容 */
   content?: string;
-  /** 普通帖子ID */
   id?: string;
-  /** 图片列表 */
   images?: string[];
-  /** 广场帖子ID */
   playground_post_id?: string;
-  /** 标题 */
   title?: string;
 }
 
 export interface DomainPlaygroundPost {
-  /** 审计日志 */
   audit_log?: DomainPlaygroundAuditLog;
-  /** 创建时间 */
   created_at?: number;
-  /** 帖子ID */
   id?: string;
-  /** 帖子类型 */
   kind?: ConstsPostKind;
-  /** 普通帖子 */
   normal_post?: DomainPlaygroundNormalPost;
-  /** 状态 */
   status?: ConstsPlaygroundItemStatus;
-  /** 任务帖子 */
   task_post?: DomainPlaygroundTaskPost;
-  /** 更新时间 */
   updated_at?: number;
-  /** 用户信息 */
   user?: DomainUser;
-  /** 浏览次数 */
   views?: number;
 }
 
 export interface DomainPlaygroundTaskPost {
-  /** CLI 名称 */
   cli?: ConstsCliName;
-  /** 代码 */
   code?: string;
-  /** 内容 */
   content?: string;
-  /** 创建时间 */
   created_at?: number;
-  /** 任务帖子ID */
   id?: string;
-  /** 图片列表 */
   images?: string[];
-  /** 广场帖子ID */
   playground_post_id?: string;
-  /** 任务信息 */
   task_id?: string;
-  /** 标题 */
   title?: string;
-  /** 更新时间 */
   updated_at?: number;
 }
 
@@ -1020,60 +901,38 @@ export interface DomainPluginListItem {
 }
 
 export interface DomainPresignReq {
-  /** 文件名，服务端会保留扩展名并生成临时文件 object key */
   filename: string;
 }
 
 export interface DomainPresignResp {
-  /** 文件访问URL */
   access_url?: string;
-  /** 预签名上传URL，使用PUT方法上传 */
   upload_url?: string;
 }
 
 export interface DomainProject {
-  /** 是否开启自动审查 */
   auto_review_enabled?: boolean;
-  /** 协作者列表 */
   collaborators?: DomainCollaborator[];
-  /** 创建时间 */
   created_at?: number;
-  /** 项目描述 */
   description?: string;
-  /** 环境变量 */
   env_variables?: Record<string, any>;
-  /** 仓库 full_name */
   full_name?: string;
-  /** 项目关联的 git identity id */
   git_identity_id?: string;
-  /** 项目ID */
   id?: string;
-  /** 项目关联的镜像ID */
   image_id?: string;
-  /** 问题列表 */
   issues?: DomainProjectIssue[];
-  /** 项目名 */
   name?: string;
-  /** 项目平台 */
   platform?: ConstsGitPlatform;
-  /** 项目仓库URL */
   repo_url?: string;
-  /** 项目相关的任务 */
   tasks?: DomainProjectTask[];
-  /** 更新时间 */
   updated_at?: number;
-  /** 用户信息 */
   user?: DomainUser;
 }
 
 export interface DomainProjectBlob {
-  /** 文件内容 */
   content?: number[];
-  /** 是否为二进制文件 */
   is_binary?: boolean;
   /** SHA */
   sha?: string;
-  /** 文件大小 */
   size?: number;
 }
 
@@ -1097,60 +956,38 @@ export interface DomainProjectCommitUser {
 }
 
 export interface DomainProjectIssue {
-  /** 指派用户信息 */
   assignee?: DomainUser;
-  /** 创建时间 */
   created_at?: number;
-  /** 设计文档 */
   design_document?: string;
-  /** 问题ID */
   id?: string;
-  /** 问题优先级 */
   priority?: ConstsProjectIssuePriority;
-  /** 问题描述 */
   requirement_document?: string;
-  /** 问题状态 */
   status?: ConstsProjectIssueStatus;
-  /** 问题摘要 */
   summary?: string;
-  /** 问题标题 */
   title?: string;
-  /** 用户信息 */
   user?: DomainUser;
 }
 
 export interface DomainProjectIssueComment {
-  /** 评论内容 */
   comment?: string;
-  /** 创建时间 */
   created_at?: number;
-  /** 用户信息 */
   creator?: DomainUser;
-  /** 评论ID */
   id?: string;
-  /** 父级评论信息（用于引用式展示） */
   parent?: DomainProjectIssueComment;
-  /** 子评论列表（用于树形展示） */
   replies?: DomainProjectIssueComment[];
 }
 
 export interface DomainProjectLogs {
-  /** 总数 */
   count?: number;
-  /** 日志条目 */
   entries?: DomainProjectCommitEntry[];
 }
 
 export interface DomainProjectTask {
   branch?: string;
   cli_name?: ConstsCliName;
-  /** 完成时间 */
   completed_at?: number;
-  /** 任务内容 */
   content?: string;
-  /** 创建时间 */
   created_at?: number;
-  /** 额外参数 */
   extra?: DomainTaskExtraConfig;
   full_name?: string;
   id: string;
@@ -1159,19 +996,12 @@ export interface DomainProjectTask {
   model?: DomainModelBrief;
   repo_filename?: string;
   repo_url?: string;
-  /** 统计数据 */
   stats?: DomainTaskStats;
-  /** 任务状态 */
   status?: ConstsTaskStatus;
-  /** 任务子类型 */
   sub_type?: ConstsTaskSubType;
-  /** 任务摘要 */
   summary?: string;
-  /** 任务标题 */
   title?: string;
-  /** 任务类型 */
   type?: ConstsTaskType;
-  /** 虚拟机 */
   virtualmachine?: DomainVirtualMachine;
 }
 
@@ -1194,23 +1024,17 @@ export interface DomainPullRequest {
 }
 
 export interface DomainRechargeReq {
-  /** 积分充值套餐: 2000 / 15000 / 100000 / 500000 */
   credits?: number;
-  /** 购买周期数量，必须大于 0 */
   period_count?: number;
-  /** 购买周期: month | year */
   period_unit?: ConstsSubscriptionPeriodUnit;
-  /** 会员版本: pro | ultra */
   plan?: ConstsSubscriptionPlan;
 }
 
 export interface DomainRechargeResp {
-  /** 支持链接 */
   url?: string;
 }
 
 export interface DomainRecyclePortReq {
-  /** 转发 id */
   forward_id: string;
 }
 
@@ -1226,20 +1050,16 @@ export interface DomainRepositoryItem {
 }
 
 export interface DomainResetUserPasswordEmailReq {
-  /** 验证码Token */
   captcha_token: string;
-  /** 发送重置密码邮件的邮箱列表 */
   emails: string[];
 }
 
 export interface DomainResetUserPasswordReq {
   /**
-   * 新密码
    * @minLength 8
    * @maxLength 32
    */
   new_password: string;
-  /** 令牌 */
   token: string;
 }
 
@@ -1249,60 +1069,44 @@ export interface DomainResource {
 }
 
 export interface DomainSendBindEmailVerificationReq {
-  /** 要绑定的邮箱地址 */
   email: string;
 }
 
 export interface DomainShareGitBotReq {
   /** git bot ID */
   id?: string;
-  /** 成员 ID 列表 */
   user_ids?: string[];
 }
 
 export interface DomainSharePostReq {
-  /** 代码 */
   code?: string;
-  /** 内容 */
   content: string;
-  /** 图片列表 */
   images?: string[];
-  /** 标题 */
   title: string;
 }
 
 export interface DomainSharePostResp {
-  /** 广场帖子ID */
   id?: string;
 }
 
 export interface DomainShareTaskReq {
-  /** 代码 */
   code?: string;
-  /** 内容 */
   content: string;
-  /** 图片列表 */
   images?: string[];
-  /** 标题 */
   title: string;
 }
 
 export interface DomainShareTaskResp {
-  /** 广场帖子ID */
   id?: string;
 }
 
 export interface DomainShareTerminalReq {
-  /** 虚拟机 id */
   id: string;
-  /** 终端模式，只读或读写. 默认为读写 */
   mode?: ConstsTerminalMode;
-  /** 终端 id, 用于唯一标识一个 session */
   terminal_id?: string;
 }
 
 export interface DomainShareTerminalResp {
-  /** 加入终端的密码 */
   password?: string;
 }
 
@@ -1326,41 +1130,31 @@ export interface DomainSkillListItem {
 
 export interface DomainSpeechRecognitionData {
   /**
-   * 错误信息 (仅error类型)
-   * @example "识别失败"
    */
   error?: string;
   /**
-   * 是否为最终结果 (仅result类型)
    * @example false
    */
   is_final?: boolean;
   /**
-   * 识别文本 (仅result类型)
-   * @example "你好"
    */
   text?: string;
   /**
-   * 时间戳 (仅result类型)
    * @example 1640995200000
    */
   timestamp?: number;
   /**
-   * 数据类型: result, end, error
    * @example "result"
    */
   type?: string;
   /**
-   * 用户ID (仅result类型)
    * @example "uuid"
    */
   user_id?: string;
 }
 
 export interface DomainSpeechRecognitionEvent {
-  /** 事件数据 */
   data?: DomainSpeechRecognitionData;
-  /** 事件类型: recognition, end, error */
   event?: string;
 }
 
@@ -1375,7 +1169,6 @@ export interface DomainSubscribeReq {
 
 export interface DomainSubscriptionResp {
   auto_renew?: boolean;
-  /** 免费 Tokens 耗尽后是否继续启用积分消费模型，未配置时默认 true */
   enable_credit_consumption?: boolean;
   expires_at?: string;
   /** "basic" | "pro" | "ultra" */
@@ -1387,13 +1180,9 @@ export interface DomainSubscriptionResp {
 export interface DomainTask {
   branch?: string;
   cli_name?: ConstsCliName;
-  /** 完成时间 */
   completed_at?: number;
-  /** 任务内容 */
   content?: string;
-  /** 创建时间 */
   created_at?: number;
-  /** 额外参数 */
   extra?: DomainTaskExtraConfig;
   full_name?: string;
   id?: string;
@@ -1402,28 +1191,19 @@ export interface DomainTask {
   model?: DomainModelBrief;
   repo_filename?: string;
   repo_url?: string;
-  /** 统计数据 */
   stats?: DomainTaskStats;
-  /** 任务状态 */
   status?: ConstsTaskStatus;
-  /** 任务子类型 */
   sub_type?: ConstsTaskSubType;
-  /** 任务摘要 */
   summary?: string;
-  /** 任务标题 */
   title?: string;
-  /** 任务类型 */
   type?: ConstsTaskType;
-  /** 虚拟机 */
   virtualmachine?: DomainVirtualMachine;
 }
 
 export interface DomainTaskExtraConfig {
   issue_id?: string;
-  /** Plugin IDs 数组（仅 OpenCode 真正下发） */
   plugin_ids?: string[];
   project_id?: string;
-  /** Skill IDs 数组 */
   skill_ids?: string[];
 }
 
@@ -1465,11 +1245,8 @@ export interface DomainTeamImage {
 }
 
 export interface DomainTeamLoginReq {
-  /** 验证码Token */
   captcha_token: string;
-  /** 用户邮箱 */
   email: string;
-  /** 用户密码（MD5加密后的值） */
   password: string;
 }
 
@@ -1535,30 +1312,19 @@ export interface DomainTeamUserPassword {
 }
 
 export interface DomainTerminal {
-  /** 当前连接数 */
   connected_count?: number;
-  /** 创建时间 */
   created_at?: number;
-  /** 终端的 session id */
   id?: string;
-  /** 终端的标题 */
   title?: string;
 }
 
 export interface DomainTransactionLog {
-  /** 总金额 */
   amount?: number;
-  /** 余额变动 */
   amount_balance?: number;
-  /** 当日钱包变动 */
   amount_daily?: number;
-  /** 交易时间 */
   created_at?: number;
-  /** 收支类型 */
   inout_type?: ConstsTransactionInoutType;
-  /** 交易类型 */
   kind?: ConstsTransactionKind;
-  /** 交易简介 */
   remark?: string;
 }
 
@@ -1582,12 +1348,9 @@ export interface DomainUpdateGitIdentityReq {
 }
 
 export interface DomainUpdateHostReq {
-  /** 默认标签 */
   is_default?: boolean;
-  /** 备注 */
   remark?: string;
   /**
-   * 权重, 控制公共主机轮询
    * @min 1
    */
   weight?: number;
@@ -1600,17 +1363,11 @@ export interface DomainUpdateImageReq {
 }
 
 export interface DomainUpdateIssueReq {
-  /** 指派用户ID */
   assignee_id?: string;
-  /** 设计文档 */
   design_document?: string;
-  /** 问题优先级, "one, two, three" */
   priority?: ConstsProjectIssuePriority;
-  /** 问题描述 */
   requirement_document?: string;
-  /** 问题状态 */
   status?: ConstsProjectIssueStatus;
-  /** 问题标题 */
   title?: string;
 }
 
@@ -1641,15 +1398,10 @@ export interface DomainUpdateNotifyChannelReq {
 }
 
 export interface DomainUpdateProjectReq {
-  /** 创建协作者列表 */
   collaborators?: DomainCreateCollaboratorItem[];
-  /** 项目描述 */
   description?: string;
-  /** 环境变量 */
   env_variables?: Record<string, any>;
-  /** 关联的镜像ID */
   image_id?: string;
-  /** 项目名 */
   name?: string;
 }
 
@@ -1703,12 +1455,9 @@ export interface DomainUpdateUserResp {
 }
 
 export interface DomainUpdateVMReq {
-  /** 宿主机 id */
   host_id: string;
-  /** 虚拟机 id */
   id: string;
   /**
-   * 在原有时间上增加过期时间，单位为秒数
    * @min 3600
    */
   life?: number;
@@ -1717,11 +1466,9 @@ export interface DomainUpdateVMReq {
 export interface DomainUser {
   avatar_url?: string;
   email?: string;
-  /** 免费 Tokens 耗尽后是否继续启用积分消费模型，未配置时默认 true */
   enable_credit_consumption?: boolean;
   has_password?: boolean;
   id?: string;
-  /** 用户绑定的身份列表，例如 github, gitlab */
   identities?: DomainUserIdentity[];
   is_blocked?: boolean;
   name?: string;
@@ -1743,26 +1490,18 @@ export interface DomainUserIdentity {
 }
 
 export interface DomainVMPort {
-  /** 错误信息 */
   error_message?: string;
-  /** 转发 id */
   forward_id?: string;
-  /** 端口号，范围 1-65535 */
   port?: number;
-  /** 预览URL（可选） */
   preview_url?: string;
-  /** 端口状态: reserved (仅本地监听), connected (已建立转发) */
   status?: ConstsPortStatus;
-  /** 是否成功 */
   success?: boolean;
-  /** IP 白名单列表 */
   white_list?: string[];
 }
 
 export interface DomainVMResource {
   /** @default 1 */
   core?: number;
-  /** 过期时间: 倒计时时间，以秒为单位, 0 表示永不过期 */
   life?: number;
   /** @default 1024 */
   memory?: number;
@@ -1789,11 +1528,8 @@ export interface DomainVirtualMachine {
 }
 
 export interface DomainWallet {
-  /** 积分余额 */
   balance?: number;
-  /** 每日免费模型剩余 tokens */
   daily_token_balance?: number;
-  /** 每日免费模型 tokens 上限 */
   daily_token_limit?: number;
   id?: string;
 }
@@ -1844,9 +1580,7 @@ export interface GithubComGoYokoWebResp {
 }
 
 export interface GithubComChaitinMonkeyCodeBackendDbCursor {
-  /** 游标 */
   cursor?: string;
-  /** 是否有下一页 */
   has_next_page?: boolean;
 }
 
@@ -1863,7 +1597,6 @@ export enum GithubComChaitinMonkeyCodeBackendDbMcpupstreamScope {
 }
 
 export interface GithubComChaitinMonkeyCodeBackendDomainAddTeamSkillReq {
-  /** SKILL.md 原文 */
   content: string;
   description: string;
   group_ids?: string[];
@@ -1872,8 +1605,6 @@ export interface GithubComChaitinMonkeyCodeBackendDomainAddTeamSkillReq {
   skill_md_path?: string;
   source_label?: string;
   /**
-   * SourceType ∈ {"zip","markdown","text"};SourceLabel 为文件名或 "粘贴文本"。
-   * 纯展示元数据,存进 active version 的 parsed_meta。
    */
   source_type?: string;
   tags?: string[];
@@ -1995,22 +1726,18 @@ export interface GithubComChaitinMonkeyCodeBackendDomainSaveTeamOIDCConfigReq {
 
 export interface GithubComChaitinMonkeyCodeBackendDomainServerConfig {
   /**
-   * CurrentVersion 当前服务版本。
    * @example "v1.2.3"
    */
   current_version?: string;
   /**
-   * Edition 当前产品形态：SaaS 或私有化版本。
    * @example "saas"
    */
   edition?: "saas" | "private";
   /**
-   * LatestVersion 最新可用版本。
    * @example "v1.2.4"
    */
   latest_version?: string;
   /**
-   * Region SaaS 区域，国内 SaaS 返回 cn，海外 SaaS 返回 global。
    * @example "cn"
    */
   region?: "cn" | "global";
@@ -2023,52 +1750,40 @@ export interface GithubComChaitinMonkeyCodeBackendDomainSkillGroupRef {
 
 export interface GithubComChaitinMonkeyCodeBackendDomainSpeechStreamError {
   /**
-   * 错误码;远端 ASR 错误码 (如豆包 45000001),本地校验错误为 0
    * @example 45000001
    */
   code?: number;
   /**
-   * 远端 ASR 服务返回的 trace id (如豆包 X-Tt-Logid),报障必备
    * @example "202407261553070FACFE6D19421815D605"
    */
   logid?: string;
   /**
-   * 错误描述,远端错误为远端 message,本地校验错误为可读原因
-   * @example "请求参数无效"
    */
   message?: string;
   /**
-   * 后端发给远端 ASR 的 X-Api-Request-Id (UUID),便于跟单次请求关联日志
    * @example "67ee89ba-7050-4c04-a3d7-ac61a63499b3"
    */
   request_id?: string;
 }
 
 export interface GithubComChaitinMonkeyCodeBackendDomainSpeechStreamEvent {
-  /** 错误详情;仅 error 事件携带 */
   error?: GithubComChaitinMonkeyCodeBackendDomainSpeechStreamError;
   /**
-   * 句子序号,从 1 开始;partial / final 携带,其余事件省略
    * @example 1
    */
   index?: number;
   /**
-   * 远端 ASR 服务的 trace id;ready / error 事件携带,便于全程关联日志
    * @example "202407261553070FACFE6D19421815D605"
    */
   logid?: string;
   /**
-   * 识别文本;partial(中间结果,会反复变化)/ final(本句定稿)携带
-   * @example "今天天气真不错。"
    */
   text?: string;
   /**
-   * 服务端时间(毫秒),所有事件都有
    * @example 1733299200000
    */
   timestamp?: number;
   /**
-   * 事件类型:ready / partial / final / done / error
    * @example "partial"
    */
   type?: "ready" | "partial" | "final" | "done" | "error";
@@ -2076,18 +1791,14 @@ export interface GithubComChaitinMonkeyCodeBackendDomainSpeechStreamEvent {
 
 export interface GithubComChaitinMonkeyCodeBackendDomainSpeechStreamStartReq {
   /**
-   * 是否启用语义顺滑(过滤"嗯/啊"等口头禅、语义重复词),默认 false
    * @example false
    */
   disfluency?: boolean;
   /**
-   * 音频容器格式,单声道、16-bit、采样率固定 16000Hz。
-   * pcm / wav 内部音频流必须是 pcm_s16le;ogg 必须为 opus 编码;mp3 由服务端解码。
    * @example "pcm"
    */
   format?: "pcm" | "wav" | "ogg" | "mp3";
   /**
-   * 消息类型,固定为 "start"
    * @example "start"
    */
   type: string;
@@ -2098,7 +1809,6 @@ export interface GithubComChaitinMonkeyCodeBackendDomainTaskChunkEntry {
   event?: string;
   kind?: string;
   labels?: Record<string, string>;
-  /** 轮次号，可作为 cursor 翻页；仅日志存储为 ClickHouse 时有值 */
   seq?: number;
   timestamp?: number;
 }
@@ -2106,20 +1816,14 @@ export interface GithubComChaitinMonkeyCodeBackendDomainTaskChunkEntry {
 export interface GithubComChaitinMonkeyCodeBackendDomainTaskRoundsResp {
   chunks?: GithubComChaitinMonkeyCodeBackendDomainTaskChunkEntry[];
   has_more?: boolean;
-  /** 下一页游标 */
   next_cursor?: string;
 }
 
 export interface GithubComChaitinMonkeyCodeBackendDomainTaskUserInputItem {
-  /** 用户输入文本，超过 500 字符截断 */
   content?: string;
-  /** 与前端 message.id 对齐：user-input-{timestamp} */
   id?: string;
-  /** 轮次号，可作为 /rounds 的 cursor 跳转定位；仅日志存储为 ClickHouse 时有值 */
   seq?: number;
-  /** 纳秒，与 chunk.timestamp 对齐 */
   timestamp?: number;
-  /** 是否被截断 */
   truncated?: boolean;
 }
 
@@ -2307,7 +2011,6 @@ export interface GithubComChaitinMonkeyCodeBackendDomainTeamProjectStats {
 export interface GithubComChaitinMonkeyCodeBackendDomainTeamSkill {
   active_version?: string;
   categories?: string[];
-  /** SKILL.md 文本,从 active version 当时入库时记录 */
   content?: string;
   created_at?: number;
   description?: string;
@@ -2381,7 +2084,6 @@ export interface GithubComChaitinMonkeyCodeBackendDomainUpdateTeamSkillReq {
   description?: string;
   group_ids?: string[];
   is_force_delivery?: boolean;
-  /** 当前不允许改 name(unique 索引硬约束),保留位 */
   name?: string;
   skill_md_path?: string;
   source_label?: string;
@@ -2440,27 +2142,20 @@ export enum GithubComChaitinMonkeyCodeBackendPkgTaskflowVirtualMachineStatus {
 
 export interface GocapChallengeData {
   challenge?: GocapChallengeItem;
-  /** 过期时间,毫秒级时间戳 */
   expires?: number;
-  /** 质询令牌 */
   token?: string;
 }
 
 export interface GocapChallengeItem {
-  /** 质询数量 */
   c?: number;
-  /** 质询难度 */
   d?: number;
-  /** 质询大小 */
   s?: number;
 }
 
 export interface GocapVerificationResult {
-  /** 过期时间,毫秒级时间戳 */
   expires?: number;
   message?: string;
   success?: boolean;
-  /** 验证令牌 */
   token?: string;
 }
 
@@ -2684,16 +2379,12 @@ export class HttpClient<SecurityDataType = unknown> {
 export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   api = {
     /**
-     * @description 通过管理后台生成的一次性 token，以只读方式登录指定用户账号
      *
-     * @tags 【用户】认证
      * @name V1AuthImpersonateList
-     * @summary 管理员模拟登录
      * @request GET:/api/v1/auth/impersonate
      */
     v1AuthImpersonateList: (
       query: {
-        /** 一次性模拟登录 token */
         token: string;
       },
       params: RequestParams = {},
@@ -2707,11 +2398,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取 CNB (cnb.cool) OAuth 授权 URL
      *
-     * @tags 【用户】git 身份管理
      * @name V1CnbAuthorizeUrlList
-     * @summary CNB OAuth 授权
      * @request GET:/api/v1/cnb/authorize_url
      * @secure
      */
@@ -2731,11 +2419,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取 Gitea OAuth 授权 URL
      *
-     * @tags 【用户】git 身份管理
      * @name V1GiteaAuthorizeUrlList
-     * @summary Gitea OAuth 授权
      * @request GET:/api/v1/gitea/authorize_url
      * @secure
      */
@@ -2755,11 +2440,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 返回当前用户所有团队合并后的 Gitea 站点列表（团队配置优先，全局配置兜底），不含凭证信息
      *
-     * @tags 站点管理
      * @name V1GiteaSitesList
-     * @summary 获取 Gitea 可用站点列表
      * @request GET:/api/v1/gitea/sites
      * @secure
      */
@@ -2779,11 +2461,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取 Gitee OAuth 授权 URL
      *
-     * @tags 【用户】git 身份管理
      * @name V1GiteeAuthorizeUrlList
-     * @summary Gitee OAuth 授权
      * @request GET:/api/v1/gitee/authorize_url
      * @secure
      */
@@ -2803,17 +2482,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取 GitLab OAuth 授权 URL
      *
-     * @tags 【用户】git 身份管理
      * @name V1GitlabAuthorizeUrlList
-     * @summary GitLab OAuth 授权
      * @request GET:/api/v1/gitlab/authorize_url
      * @secure
      */
     v1GitlabAuthorizeUrlList: (
       query: {
-        /** GitLab 实例 Base URL */
         base: string;
       },
       params: RequestParams = {},
@@ -2834,11 +2509,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 返回当前用户所有团队合并后的 GitLab 站点列表（团队配置优先，全局配置兜底），不含凭证信息
      *
-     * @tags 站点管理
      * @name V1GitlabSitesList
-     * @summary 获取 GitLab 可用站点列表
      * @request GET:/api/v1/gitlab/sites
      * @secure
      */
@@ -2858,18 +2530,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 私有化部署直接上传 license.lic 文件。SaaS 环境仅用于生成 Swagger 文档，实际业务由 MonkeyCodePro 实现。
      *
-     * @tags 【License】License
+     * @tags [License] License
      * @name V1LicenseImportCreate
-     * @summary 导入 license
      * @request POST:/api/v1/license/import
      * @secure
      */
     v1LicenseImportCreate: (
       data: {
         /**
-         * license.lic 文件
          * @format binary
          */
         file: File;
@@ -2892,11 +2561,9 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 私有化部署导出 machine-code.json。SaaS 环境仅用于生成 Swagger 文档，实际业务由 MonkeyCodePro 实现。
      *
-     * @tags 【License】License
+     * @tags [License] License
      * @name V1LicenseMachineCodeList
-     * @summary 导出机器码
      * @request GET:/api/v1/license/machine-code
      * @secure
      */
@@ -2916,11 +2583,9 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 私有化部署查看当前 license 状态。SaaS 环境仅用于生成 Swagger 文档，实际业务由 MonkeyCodePro 实现。
      *
-     * @tags 【License】License
+     * @tags [License] License
      * @name V1LicenseStatusList
-     * @summary 查看 license 状态
      * @request GET:/api/v1/license/status
      * @secure
      */
@@ -2940,11 +2605,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 绑定第三方平台
      *
-     * @tags 【用户】OAuth
      * @name OauthBindUsers
-     * @summary 绑定第三方平台
      * @request GET:/api/v1/oauth/bind
      * @secure
      */
@@ -2963,11 +2625,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前登录用户绑定的百知云平台用户信息，包括百知云账号和对应的MonkeyCode账号详情
      *
-     * @tags 【用户】OAuth
      * @name OauthGetBoundUsers
-     * @summary 获取绑定的平台用户信息
      * @request GET:/api/v1/oauth/bind-users
      * @secure
      */
@@ -2986,18 +2645,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理 CNB OAuth 回调
      *
-     * @tags 【用户】git 身份管理
      * @name V1OauthCnbCallbackList
-     * @summary CNB OAuth 回调
      * @request GET:/api/v1/oauth/cnb/callback
      */
     v1OauthCnbCallbackList: (
       query: {
-        /** 授权码 */
         code: string;
-        /** 状态码 */
         state: string;
       },
       params: RequestParams = {},
@@ -3011,18 +2665,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理 Gitea OAuth 回调
      *
-     * @tags 【用户】git 身份管理
      * @name V1OauthGiteaCallbackList
-     * @summary Gitea OAuth 回调
      * @request GET:/api/v1/oauth/gitea/callback
      */
     v1OauthGiteaCallbackList: (
       query: {
-        /** 授权码 */
         code: string;
-        /** 状态码 */
         state: string;
       },
       params: RequestParams = {},
@@ -3036,18 +2685,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理 Gitee OAuth 回调
      *
-     * @tags 【用户】git 身份管理
      * @name V1OauthGiteeCallbackList
-     * @summary Gitee OAuth 回调
      * @request GET:/api/v1/oauth/gitee/callback
      */
     v1OauthGiteeCallbackList: (
       query: {
-        /** 授权码 */
         code: string;
-        /** 状态码 */
         state: string;
       },
       params: RequestParams = {},
@@ -3061,18 +2705,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理 GitLab OAuth 回调
      *
-     * @tags 【用户】git 身份管理
      * @name V1OauthGitlabCallbackList
-     * @summary GitLab OAuth 回调
      * @request GET:/api/v1/oauth/gitlab/callback
      */
     v1OauthGitlabCallbackList: (
       query: {
-        /** 授权码 */
         code: string;
-        /** 状态码 */
         state: string;
       },
       params: RequestParams = {},
@@ -3086,17 +2725,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 解除当前登录用户与第三方平台（GitHub/GitLab/Gitee/Gitea）账号的绑定关系
      *
-     * @tags 【用户】OAuth
      * @name OauthUnbind
-     * @summary 解绑第三方平台账号
      * @request DELETE:/api/v1/oauth/unbind
      * @secure
      */
     oauthUnbind: (
       query: {
-        /** 第三方平台 */
         platform: "github" | "gitlab" | "gitee" | "gitea";
       },
       params: RequestParams = {},
@@ -3112,21 +2747,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取广场帖子列表，支持游标分页
      *
-     * @tags 【公开】广场
      * @name V1PlaygroundPostsList
-     * @summary 获取广场帖子列表
      * @request GET:/api/v1/playground-posts
      */
     v1PlaygroundPostsList: (
       query?: {
-        /** 内容 */
         content?: string;
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
         kind?: "task" | "project" | "normal";
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -3146,11 +2775,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取广场帖子详情
      *
-     * @tags 【公开】广场
      * @name V1PlaygroundPostsDetail
-     * @summary 获取广场帖子详情
      * @request GET:/api/v1/playground-posts/{id}
      */
     v1PlaygroundPostsDetail: (id: string, params: RequestParams = {}) =>
@@ -3168,11 +2794,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 并集返回 (global ∪ 用户 active team) 两级 scope 下的 plugin,同名 team>global 覆盖;disabled 仍返回但 enabled=false。
      *
-     * @tags 【公共】plugin
      * @name V1PluginsList
-     * @summary 获取 Plugins 列表
      * @request GET:/api/v1/plugins
      * @secure
      */
@@ -3194,7 +2817,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * @description CreateCaptcha
      *
-     * @tags 【验证码】
      * @name V1PublicCaptchaChallengeCreate
      * @summary CreateCaptcha
      * @request POST:/api/v1/public/captcha/challenge
@@ -3211,7 +2833,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * @description RedeemCaptcha
      *
-     * @tags 【验证码】
      * @name V1PublicCaptchaRedeemCreate
      * @summary RedeemCaptcha
      * @request POST:/api/v1/public/captcha/redeem
@@ -3227,11 +2848,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取数据总览
      *
-     * @tags 【公共】欢迎页
      * @name V1PublicStatsList
-     * @summary 获取数据总览
      * @request GET:/api/v1/public/stats
      */
     v1PublicStatsList: (params: RequestParams = {}) =>
@@ -3249,11 +2867,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 返回当前服务的产品形态、SaaS 区域和版本信息，用于前端区分部署形态和升级状态。
      *
-     * @tags 【服务】配置信息
      * @name V1ServerConfigList
-     * @summary 获取服务配置
      * @request GET:/api/v1/server/config
      */
     v1ServerConfigList: (params: RequestParams = {}) =>
@@ -3271,11 +2886,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 并集返回 (global ∪ 用户 active team ∪ 用户个人) 三级 scope 下的 skill，禁用的 skill 返回 enabled=false。
      *
-     * @tags 【用户】任务管理
      * @name V1SkillsList
-     * @summary 获取本用户的 Skill 列表
      * @request GET:/api/v1/skills
      * @secure
      */
@@ -3295,11 +2907,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建团队管理员，将用户添加到团队并设置为管理员角色
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsAdminCreate
-     * @summary 创建团队管理员
      * @request POST:/api/v1/teams/admin
      * @secure
      */
@@ -3320,11 +2929,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 查询审计日志列表，支持条件过滤和分页
      *
-     * @tags 【Team管理员】审计日志
      * @name V1TeamsAuditsList
-     * @summary 查询审计日志
      * @request GET:/api/v1/teams/audits
      * @secure
      */
@@ -3332,9 +2938,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       query?: {
         created_at_end?: string;
         created_at_start?: string;
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
         operation?: string;
         request?: string;
@@ -3356,19 +2960,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前团队任务日志中的 user-input 对话列表
      *
-     * @tags 【Team 管理员】团队对话
      * @name V1TeamsConversationsList
-     * @summary 获取团队对话列表
      * @request GET:/api/v1/teams/conversations
      * @secure
      */
     v1TeamsConversationsList: (
       query?: {
-        /** 分页游标 */
         cursor?: string;
-        /** 每页数量 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -3389,17 +2988,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队活跃、任务、耗时、Token 消耗趋势和洞察列表
      *
-     * @tags 【Team 管理员】团队概览
      * @name V1TeamsDashboardList
-     * @summary 获取团队管理概览
      * @request GET:/api/v1/teams/dashboard
      * @secure
      */
     v1TeamsDashboardList: (
       query?: {
-        /** 时间范围：today、7d、30d */
         range?: string;
       },
       params: RequestParams = {},
@@ -3420,18 +3015,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 上传团队扩展包并导入 Skills 和团队镜像记录
      *
-     * @tags 【Team 管理员】扩展包管理
      * @name V1TeamsExtensionPackagesCreate
-     * @summary 上传团队扩展包
      * @request POST:/api/v1/teams/extension-packages
      * @secure
      */
     v1TeamsExtensionPackagesCreate: (
       data: {
         /**
-         * 扩展包 zip
          * @format binary
          */
         file: File;
@@ -3454,11 +3045,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队分组列表
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsList
-     * @summary 获取团队分组列表
      * @request GET:/api/v1/teams/groups
      * @secure
      */
@@ -3478,11 +3066,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建团队分组
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsCreate
-     * @summary 创建团队分组
      * @request POST:/api/v1/teams/groups
      * @secure
      */
@@ -3503,11 +3088,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队分组
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsUpdate
-     * @summary 更新团队分组
      * @request PUT:/api/v1/teams/groups/{group_id}
      * @secure
      */
@@ -3528,11 +3110,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队分组
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsDelete
-     * @summary 删除团队分组
      * @request DELETE:/api/v1/teams/groups/{group_id}
      * @secure
      */
@@ -3547,11 +3126,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队组成员列表
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsUsersDetail
-     * @summary 获取团队组成员列表
      * @request GET:/api/v1/teams/groups/{group_id}/users
      * @secure
      */
@@ -3571,11 +3147,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 修改团队组成员
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsGroupsUsersUpdate
-     * @summary 修改团队组成员
      * @request PUT:/api/v1/teams/groups/{group_id}/users
      * @secure
      */
@@ -3596,21 +3169,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队宿主机列表
      *
-     * @tags 【Team 管理员】宿主机管理
      * @name V1TeamsHostsList
-     * @summary 获取团队宿主机列表
      * @request GET:/api/v1/teams/hosts
      * @secure
      */
     v1TeamsHostsList: (
       query?: {
-        /** 下一页标识 */
         next_token?: string;
-        /** 分页 */
         page?: number;
-        /** 每页多少条记录 */
         size?: number;
       },
       params: RequestParams = {},
@@ -3631,11 +3198,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取宿主机安装命令
      *
-     * @tags 【Team 管理员】宿主机管理
      * @name V1TeamsHostsInstallCommandList
-     * @summary 获取宿主机安装命令
      * @request GET:/api/v1/teams/hosts/install-command
      * @secure
      */
@@ -3655,11 +3219,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队宿主机
      *
-     * @tags 【Team 管理员】宿主机管理
      * @name V1TeamsHostsUpdate
-     * @summary 更新团队宿主机
      * @request PUT:/api/v1/teams/hosts/{host_id}
      * @secure
      */
@@ -3675,11 +3236,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队宿主机
      *
-     * @tags 【Team 管理员】宿主机管理
      * @name V1TeamsHostsDelete
-     * @summary 删除团队宿主机
      * @request DELETE:/api/v1/teams/hosts/{host_id}
      * @secure
      */
@@ -3694,11 +3252,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队镜像列表
      *
-     * @tags 【Team 管理员】镜像管理
      * @name V1TeamsImagesList
-     * @summary 获取团队镜像列表
      * @request GET:/api/v1/teams/images
      * @secure
      */
@@ -3718,11 +3273,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 添加团队镜像
      *
-     * @tags 【Team 管理员】镜像管理
      * @name V1TeamsImagesCreate
-     * @summary 添加团队镜像
      * @request POST:/api/v1/teams/images
      * @secure
      */
@@ -3743,11 +3295,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队镜像
      *
-     * @tags 【Team 管理员】镜像管理
      * @name V1TeamsImagesUpdate
-     * @summary 更新团队镜像
      * @request PUT:/api/v1/teams/images/{image_id}
      * @secure
      */
@@ -3768,11 +3317,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队镜像
      *
-     * @tags 【Team 管理员】镜像管理
      * @name V1TeamsImagesDelete
-     * @summary 删除团队镜像
      * @request DELETE:/api/v1/teams/images/{image_id}
      * @secure
      */
@@ -3789,9 +3335,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】MCP 配置
      * @name V1TeamsMcpUpstreamsList
-     * @summary 获取团队 MCP Upstream 列表
      * @request GET:/api/v1/teams/mcp/upstreams
      * @secure
      */
@@ -3813,9 +3357,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】MCP 配置
      * @name V1TeamsMcpUpstreamsCreate
-     * @summary 创建团队 MCP Upstream
      * @request POST:/api/v1/teams/mcp/upstreams
      * @secure
      */
@@ -3841,9 +3383,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】MCP 配置
      * @name V1TeamsMcpUpstreamsUpdate
-     * @summary 更新团队 MCP Upstream
      * @request PUT:/api/v1/teams/mcp/upstreams/{upstream_id}
      * @secure
      */
@@ -3870,9 +3410,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】MCP 配置
      * @name V1TeamsMcpUpstreamsDelete
-     * @summary 删除团队 MCP Upstream
      * @request DELETE:/api/v1/teams/mcp/upstreams/{upstream_id}
      * @secure
      */
@@ -3889,9 +3427,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】MCP 配置
      * @name V1TeamsMcpUpstreamsSyncCreate
-     * @summary 同步团队 MCP Upstream
      * @request POST:/api/v1/teams/mcp/upstreams/{upstream_id}/sync
      * @secure
      */
@@ -3906,11 +3442,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队模型配置列表
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsList
-     * @summary 获取团队模型配置列表
      * @request GET:/api/v1/teams/models
      * @secure
      */
@@ -3930,11 +3463,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 添加团队模型配置
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsCreate
-     * @summary 添加团队模型配置
      * @request POST:/api/v1/teams/models
      * @secure
      */
@@ -3955,11 +3485,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 使用提供的配置进行健康检查，不更新数据库
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsHealthCheckCreate
-     * @summary 检查团队模型健康状态（通过配置）
      * @request POST:/api/v1/teams/models/health-check
      * @secure
      */
@@ -3980,11 +3507,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 对指定团队模型进行健康检查，并更新检查结果到数据库
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsHealthCheckDetail
-     * @summary 检查团队模型健康状态（通过ID）
      * @request GET:/api/v1/teams/models/{id}/health-check
      * @secure
      */
@@ -4004,11 +3528,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队模型配置
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsUpdate
-     * @summary 更新团队模型配置
      * @request PUT:/api/v1/teams/models/{model_id}
      * @secure
      */
@@ -4029,11 +3550,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队模型配置
      *
-     * @tags 【Team 管理员】模型管理
      * @name V1TeamsModelsDelete
-     * @summary 删除团队模型配置
      * @request DELETE:/api/v1/teams/models/{model_id}
      * @secure
      */
@@ -4048,11 +3566,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 列出当前团队的所有推送渠道及其订阅配置
      *
-     * @tags 【Team 管理员】通知推送
      * @name V1TeamsNotifyChannelsList
-     * @summary 列出团队推送渠道
      * @request GET:/api/v1/teams/notify/channels
      * @secure
      */
@@ -4072,11 +3587,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建团队推送渠道（钉钉/飞书/企业微信/Webhook），同时配置订阅的事件类型
      *
-     * @tags 【Team 管理员】通知推送
      * @name V1TeamsNotifyChannelsCreate
-     * @summary 创建团队推送渠道
      * @request POST:/api/v1/teams/notify/channels
      * @secure
      */
@@ -4097,11 +3609,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队推送渠道配置及订阅的事件类型
      *
-     * @tags 【Team 管理员】通知推送
      * @name V1TeamsNotifyChannelsUpdate
-     * @summary 更新团队推送渠道
      * @request PUT:/api/v1/teams/notify/channels/{id}
      * @secure
      */
@@ -4122,11 +3631,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队推送渠道及其关联的订阅
      *
-     * @tags 【Team 管理员】通知推送
      * @name V1TeamsNotifyChannelsDelete
-     * @summary 删除团队推送渠道
      * @request DELETE:/api/v1/teams/notify/channels/{id}
      * @secure
      */
@@ -4141,11 +3647,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 发送测试消息验证渠道配置是否正确
      *
-     * @tags 【Team 管理员】通知推送
      * @name V1TeamsNotifyChannelsTestCreate
-     * @summary 测试团队推送渠道
      * @request POST:/api/v1/teams/notify/channels/{id}/test
      * @secure
      */
@@ -4160,11 +3663,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 列出所有支持订阅的事件类型
      *
-     * @tags 通知推送
      * @name V1TeamsNotifyEventTypesList
-     * @summary 列出事件类型
      * @request GET:/api/v1/teams/notify/event-types
      * @secure
      */
@@ -4184,11 +3684,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队 OAuth 站点列表
      *
-     * @tags 【Team 管理员】OAuth 站点管理
      * @name V1TeamsOauthSitesList
-     * @summary 获取团队 OAuth 站点列表
      * @request GET:/api/v1/teams/oauth-sites
      * @secure
      */
@@ -4208,11 +3705,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 添加团队 OAuth 站点
      *
-     * @tags 【Team 管理员】OAuth 站点管理
      * @name V1TeamsOauthSitesCreate
-     * @summary 添加团队 OAuth 站点
      * @request POST:/api/v1/teams/oauth-sites
      * @secure
      */
@@ -4233,11 +3727,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队 OAuth 站点
      *
-     * @tags 【Team 管理员】OAuth 站点管理
      * @name V1TeamsOauthSitesUpdate
-     * @summary 更新团队 OAuth 站点
      * @request PUT:/api/v1/teams/oauth-sites/{site_id}
      * @secure
      */
@@ -4258,11 +3749,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除团队 OAuth 站点
      *
-     * @tags 【Team 管理员】OAuth 站点管理
      * @name V1TeamsOauthSitesDelete
-     * @summary 删除团队 OAuth 站点
      * @request DELETE:/api/v1/teams/oauth-sites/{site_id}
      * @secure
      */
@@ -4277,11 +3765,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前团队企业登录 OIDC 配置
      *
-     * @tags 【Team 管理员】企业登录
      * @name V1TeamsOidcList
-     * @summary 获取团队 OIDC 配置
      * @request GET:/api/v1/teams/oidc
      * @secure
      */
@@ -4301,11 +3786,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 新增或更新当前团队企业登录 OIDC 配置
      *
-     * @tags 【Team 管理员】企业登录
      * @name V1TeamsOidcUpdate
-     * @summary 保存团队 OIDC 配置
      * @request PUT:/api/v1/teams/oidc
      * @secure
      */
@@ -4329,11 +3811,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 拉取 OIDC discovery 文档验证配置可用性
      *
-     * @tags 【Team 管理员】企业登录
      * @name V1TeamsOidcTestCreate
-     * @summary 测试团队 OIDC 配置
      * @request POST:/api/v1/teams/oidc/test
      * @secure
      */
@@ -4357,19 +3836,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前团队成员创建的项目列表
      *
-     * @tags 【Team 管理员】团队项目
      * @name V1TeamsProjectsList
-     * @summary 获取团队项目列表
      * @request GET:/api/v1/teams/projects
      * @secure
      */
     v1TeamsProjectsList: (
       query?: {
-        /** 分页游标 */
         cursor?: string;
-        /** 每页数量 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -4392,9 +3866,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】Skill 管理
      * @name V1TeamsSkillsList
-     * @summary 获取团队 Skill 列表
      * @request GET:/api/v1/teams/skills
      * @secure
      */
@@ -4416,9 +3888,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】Skill 管理
      * @name V1TeamsSkillsCreate
-     * @summary 添加团队 Skill (JSON)
      * @request POST:/api/v1/teams/skills
      * @secure
      */
@@ -4441,28 +3911,19 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @tags 【Team 管理员】Skill 管理
      * @name V1TeamsSkillsPackageCreate
-     * @summary 添加团队 Skill (multipart zip)
      * @request POST:/api/v1/teams/skills/package
      * @secure
      */
     v1TeamsSkillsPackageCreate: (
       data: {
-        /** Skill 名称 */
         name: string;
-        /** Skill 描述 */
         description: string;
-        /** JSON 字符串数组 */
         tags?: string;
-        /** SKILL.md 原文(可选) */
         content?: string;
-        /** JSON 字符串数组 */
         group_ids?: string;
-        /** zip 内 SKILL.md 路径 */
         skill_md_path?: string;
         /**
-         * Skill zip 包
          * @format binary
          */
         file: File;
@@ -4485,11 +3946,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 请求参数的 content 非空时，后端将 SKILL.md 重新打包上传 OSS 并创建新的 agent_skill_versions 并切到 active version 到新版本，否则仅更新当前版本的 description / tags / is_force_delivery / group_ids
      *
-     * @tags 【Team 管理员】Skill 管理
      * @name V1TeamsSkillsUpdate
-     * @summary 更新团队 Skill
      * @request PUT:/api/v1/teams/skills/{skill_id}
      * @secure
      */
@@ -4514,11 +3972,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 从本团队 skill repo 中软删所选 agent skill
      *
-     * @tags 【Team 管理员】Skill 管理
      * @name V1TeamsSkillsDelete
-     * @summary 删除团队 Skill
      * @request DELETE:/api/v1/teams/skills/{skill_id}
      * @secure
      */
@@ -4533,11 +3988,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前团队任务创建开发环境的空闲休眠和回收策略
      *
-     * @tags 【Team 管理员】开发环境管理
      * @name V1TeamsTaskVmIdlePolicyList
-     * @summary 获取任务开发环境空闲策略
      * @request GET:/api/v1/teams/task-vm-idle-policy
      * @secure
      */
@@ -4557,11 +4009,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新当前团队任务创建开发环境的空闲休眠和回收策略
      *
-     * @tags 【Team 管理员】开发环境管理
      * @name V1TeamsTaskVmIdlePolicyUpdate
-     * @summary 更新任务开发环境空闲策略
      * @request PUT:/api/v1/teams/task-vm-idle-policy
      * @secure
      */
@@ -4585,19 +4034,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前团队成员创建的任务列表
      *
-     * @tags 【Team 管理员】团队任务
      * @name V1TeamsTasksList
-     * @summary 获取团队任务列表
      * @request GET:/api/v1/teams/tasks
      * @secure
      */
     v1TeamsTasksList: (
       query?: {
-        /** 分页游标 */
         cursor?: string;
-        /** 每页数量 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -4618,17 +4062,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队成员列表，支持按角色筛选
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersList
-     * @summary 获取团队成员列表
      * @request GET:/api/v1/teams/users
      * @secure
      */
     v1TeamsUsersList: (
       query?: {
-        /** 团队成员角色筛选（可选值：admin, user） */
         role?: string;
       },
       params: RequestParams = {},
@@ -4649,11 +4089,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建团队成员，发送重置密码邮件
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersCreate
-     * @summary 创建团队成员
      * @request POST:/api/v1/teams/users
      * @secure
      */
@@ -4674,11 +4111,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 团队用户登录，password 字段需要传 MD5 加密后的值
      *
-     * @tags 【Team 管理员】认证
      * @name V1TeamsUsersLoginCreate
-     * @summary 团队用户登录
      * @request POST:/api/v1/teams/users/login
      */
     v1TeamsUsersLoginCreate: (req: DomainTeamLoginReq, params: RequestParams = {}) =>
@@ -4697,11 +4131,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 团队用户登出
      *
-     * @tags 【Team 管理员】认证
      * @name V1TeamsUsersLogoutCreate
-     * @summary 团队用户登出
      * @request POST:/api/v1/teams/users/logout
      * @secure
      */
@@ -4716,11 +4147,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 修改当前用户的密码
      *
-     * @tags 【Team 管理员】认证
      * @name V1TeamsUsersPasswordsChangeUpdate
-     * @summary 修改密码
      * @request PUT:/api/v1/teams/users/passwords/change
      * @secure
      */
@@ -4736,11 +4164,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取团队用户登录状态
      *
-     * @tags 【Team 管理员】认证
      * @name V1TeamsUsersStatusList
-     * @summary 获取团队用户登录状态
      * @request GET:/api/v1/teams/users/status
      * @secure
      */
@@ -4760,11 +4185,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建团队成员，后端生成初始密码并只在响应中返回一次
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersWithPasswordCreate
-     * @summary 创建团队成员并返回初始密码
      * @request POST:/api/v1/teams/users/with-password
      * @secure
      */
@@ -4785,11 +4207,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新团队成员信息
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersUpdate
-     * @summary 更新团队成员
      * @request PUT:/api/v1/teams/users/{user_id}
      * @secure
      */
@@ -4810,11 +4229,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 软删除团队成员或管理员，不删除团队成员关系
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersDelete
-     * @summary 删除团队成员
      * @request DELETE:/api/v1/teams/users/{user_id}
      * @secure
      */
@@ -4829,11 +4245,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 管理员为团队成员生成新密码，密码只在响应中返回一次
      *
-     * @tags 【Team 管理员】分组成员管理
      * @name V1TeamsUsersPasswordsResetUpdate
-     * @summary 重置团队成员密码
      * @request PUT:/api/v1/teams/users/{user_id}/passwords/reset
      * @secure
      */
@@ -4853,20 +4266,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 通用文件上传接口，支持图片和文件上传到 OSS。上传成功后返回文件的访问 URL。
      *
-     * @tags 【上传】上传
      * @name V1UploaderCreate
-     * @summary 文件上传
      * @request POST:/api/v1/uploader
      * @secure
      */
     v1UploaderCreate: (
       data: {
-        /** 上传用途，可选值: avatar(头像), spec(规格), repo(仓库) */
         usage: string;
         /**
-         * 要上传的文件
          * @format binary
          */
         file: File;
@@ -4889,11 +4297,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取临时文件上传 URL，客户端使用 `upload_url` 通过 PUT 直传 OSS，上传完成后将 `access_url` 作为任务创建或 user-input 的 `attachment_urls` 使用。 请求只需要 `filename`；旧客户端多传 `usage` 会被忽略。预签名 URL 固定 10 分钟过期，过期只影响 URL 可用性，不代表 OSS 对象自动删除。
      *
-     * @tags 【上传】上传
      * @name V1UploaderPresignCreate
-     * @summary 获取临时文件预签名上传URL
      * @request POST:/api/v1/uploader/presign
      * @secure
      */
@@ -4914,19 +4319,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新用户昵称和头像
      *
-     * @tags 【用户】用户
      * @name V1UsersUpdate
-     * @summary 更新用户信息
      * @request PUT:/api/v1/users
      * @secure
      */
     v1UsersUpdate: (
       data: {
-        /** 昵称 */
         name?: string;
-        /** OSS 头像地址 */
         avatar_url?: string;
       },
       params: RequestParams = {},
@@ -4947,11 +4347,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 永久删除当前账号及关联个人数据，并撤销 Apple 登录授权（仅 Apple 登录的账号可用）
      *
-     * @tags 【用户】认证
      * @name V1UsersAccountDelete
-     * @summary 注销账号
      * @request DELETE:/api/v1/users/account
      * @secure
      */
@@ -4966,11 +4363,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用 Apple 下发的 identity token 登录，首次登录自动建号
      *
-     * @tags 【用户】认证
      * @name V1UsersAppleLoginCreate
-     * @summary Apple 登录
      * @request POST:/api/v1/users/apple-login
      */
     v1UsersAppleLoginCreate: (req: DomainAppleLoginReq, params: RequestParams = {}) =>
@@ -4989,18 +4383,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理百智云登录回调，验证 token 并建立会话
      *
-     * @tags 【用户】认证
      * @name V1UsersBaizhiCallbackList
-     * @summary 百智云登录回调
      * @request GET:/api/v1/users/baizhi/callback
      */
     v1UsersBaizhiCallbackList: (
       query: {
-        /** 百智云返回的授权码 */
         code: string;
-        /** 用户原本想访问的页面 */
         state?: string;
       },
       params: RequestParams = {},
@@ -5014,11 +4403,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用户已登录状态下请求绑定邮箱，系统发送验证邮件
      *
-     * @tags 【用户】邮箱绑定
      * @name V1UsersEmailBindRequestUpdate
-     * @summary 发送邮箱绑定验证邮件
      * @request PUT:/api/v1/users/email/bind-request
      * @secure
      */
@@ -5034,19 +4420,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除文件/目录
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesDelete
-     * @summary 删除文件/目录
      * @request DELETE:/api/v1/users/files
      * @secure
      */
     v1UsersFilesDelete: (
       query: {
-        /** 虚拟机 id */
         id: string;
-        /** 文件/目录路径 */
         path: string;
       },
       params: RequestParams = {},
@@ -5062,11 +4443,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 复制文件/目录
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesCopyCreate
-     * @summary 复制文件/目录
      * @request POST:/api/v1/users/files/copy
      * @secure
      */
@@ -5082,21 +4460,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 下载文件
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesDownloadList
-     * @summary 下载文件
      * @request GET:/api/v1/users/files/download
      * @secure
      */
     v1UsersFilesDownloadList: (
       query: {
-        /** 虚拟机 id */
         id: string;
-        /** 文件/目录路径 */
         path: string;
-        /** 下载文件名 */
         filename?: string;
       },
       params: RequestParams = {},
@@ -5112,11 +4484,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 移动文件/目录
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesMoveUpdate
-     * @summary 移动文件/目录
      * @request PUT:/api/v1/users/files/move
      * @secure
      */
@@ -5132,11 +4501,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 保存文件内容
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesSaveUpdate
-     * @summary 保存文件内容
      * @request PUT:/api/v1/users/files/save
      * @secure
      */
@@ -5152,23 +4518,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 上传文件
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFilesUploadCreate
-     * @summary 上传文件
      * @request POST:/api/v1/users/files/upload
      * @secure
      */
     v1UsersFilesUploadCreate: (
       query: {
-        /** 虚拟机 id */
         id: string;
-        /** 文件上传的绝对地址 */
         path: string;
       },
       data: {
-        /** 文件 */
         file: File;
       },
       params: RequestParams = {},
@@ -5185,19 +4545,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 目录列表
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFoldersList
-     * @summary 目录列表
      * @request GET:/api/v1/users/folders
      * @secure
      */
     v1UsersFoldersList: (
       query: {
-        /** 虚拟机 id */
         id: string;
-        /** 文件/目录路径 */
         path: string;
       },
       params: RequestParams = {},
@@ -5218,11 +4573,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建目录
      *
-     * @tags 【用户】文件管理
      * @name V1UsersFoldersCreate
-     * @summary 创建目录
      * @request POST:/api/v1/users/folders
      * @secure
      */
@@ -5238,11 +4590,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Git Bot 列表
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsList
-     * @summary Git Bot 列表
      * @request GET:/api/v1/users/git-bots
      * @secure
      */
@@ -5262,11 +4611,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新 Git Bot
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsUpdate
-     * @summary 更新 Git Bot
      * @request PUT:/api/v1/users/git-bots
      * @secure
      */
@@ -5282,11 +4628,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建 Git Bot
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsCreate
-     * @summary 创建 Git Bot
      * @request POST:/api/v1/users/git-bots
      * @secure
      */
@@ -5307,11 +4650,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 分享 Git Bot
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsShareCreate
-     * @summary 分享 Git Bot
      * @request POST:/api/v1/users/git-bots/share
      * @secure
      */
@@ -5327,23 +4667,16 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Git Bot 任务列表，支持分页
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsTasksList
-     * @summary Git Bot 任务列表
      * @request GET:/api/v1/users/git-bots/tasks
      * @secure
      */
     v1UsersGitBotsTasksList: (
       query?: {
-        /** 指定 Git Bot ID，不传则查全部 */
         id?: string;
-        /** 下一页标识 */
         next_token?: string;
-        /** 分页 */
         page?: number;
-        /** 每页多少条记录 */
         size?: number;
       },
       params: RequestParams = {},
@@ -5364,11 +4697,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除 Git Bot
      *
-     * @tags 【用户】Git Bot
      * @name V1UsersGitBotsDelete
-     * @summary 删除 Git Bot
      * @request DELETE:/api/v1/users/git-bots/{id}
      * @secure
      */
@@ -5383,11 +4713,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前用户的 Git 身份认证列表
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesList
-     * @summary 列表
      * @request GET:/api/v1/users/git-identities
      * @secure
      */
@@ -5407,11 +4734,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 添加 Git 身份认证
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesCreate
-     * @summary 添加
      * @request POST:/api/v1/users/git-identities
      * @secure
      */
@@ -5432,11 +4756,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 根据 Git 身份获取指定仓库的分支列表
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesBranchesDetail
-     * @summary 获取仓库分支列表
      * @request GET:/api/v1/users/git-identities/{identity_id}/{escaped_repo_full_name}/branches
      * @secure
      */
@@ -5444,9 +4765,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       identityId: string,
       escapedRepoFullName: string,
       query?: {
-        /** 页码（默认1） */
         page?: number;
-        /** 每页数量（默认50，最大100） */
         per_page?: number;
       },
       params: RequestParams = {},
@@ -5467,24 +4786,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取单个 Git 身份认证详情
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesDetail
-     * @summary 详情
      * @request GET:/api/v1/users/git-identities/{id}
      * @secure
      */
     v1UsersGitIdentitiesDetail: (
       id: string,
       query?: {
-        /** 是否刷新缓存 */
         flush?: boolean;
-        /** 页码（>0 时启用分页，目前 GitHub/GitLab 支持） */
         page?: number;
-        /** 每页数量（默认 20，上限 100） */
         size?: number;
-        /** 按仓库名关键字过滤 */
         keyword?: string;
       },
       params: RequestParams = {},
@@ -5505,11 +4817,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新 Git 身份认证
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesUpdate
-     * @summary 更新
      * @request PUT:/api/v1/users/git-identities/{id}
      * @secure
      */
@@ -5525,11 +4834,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除 Git 身份认证
      *
-     * @tags 【用户】git 身份管理
      * @name V1UsersGitIdentitiesDelete
-     * @summary 删除
      * @request DELETE:/api/v1/users/git-identities/{id}
      * @secure
      */
@@ -5544,11 +4850,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取主机列表
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsList
-     * @summary 获取主机列表
      * @request GET:/api/v1/users/hosts
      * @secure
      */
@@ -5568,11 +4871,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取绑定宿主机命令
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsInstallCommandList
-     * @summary 获取绑定宿主机命令
      * @request GET:/api/v1/users/hosts/install-command
      * @secure
      */
@@ -5592,11 +4892,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 修改虚拟机
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsUpdate
-     * @summary 修改虚拟机
      * @request PUT:/api/v1/users/hosts/vms
      * @secure
      */
@@ -5617,11 +4914,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建虚拟机
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsCreate
-     * @summary 创建虚拟机
      * @request POST:/api/v1/users/hosts/vms
      * @secure
      */
@@ -5642,21 +4936,16 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 通过 WebSocket 加入终端
      *
-     * @tags 【用户】终端连接管理
      * @name V1UsersHostsVmsTerminalsJoinList
-     * @summary 通过 WebSocket 加入终端
      * @request GET:/api/v1/users/hosts/vms/terminals/join
      * @secure
      */
     v1UsersHostsVmsTerminalsJoinList: (
       query?: {
         col?: number;
-        /** 加入终端的密码 */
         password?: string;
         row?: number;
-        /** 终端 id, 用于唯一标识一个 session */
         terminal_id?: string;
       },
       params: RequestParams = {},
@@ -5677,11 +4966,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取虚拟机详情
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsDetail
-     * @summary 获取虚拟机详情
      * @request GET:/api/v1/users/hosts/vms/{id}
      * @secure
      */
@@ -5701,11 +4987,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取虚拟机终端session列表
      *
-     * @tags 【用户】终端连接管理
      * @name V1UsersHostsVmsTerminalsDetail
-     * @summary 获取虚拟机终端session列表
      * @request GET:/api/v1/users/hosts/vms/{id}/terminals
      * @secure
      */
@@ -5725,26 +5008,20 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 通过 WebSocket 连接到指定虚拟机的终端，支持双向通信
      *
-     * @tags 【用户】终端连接管理
      * @name V1UsersHostsVmsTerminalsConnectDetail
-     * @summary 连接虚拟机终端
      * @request GET:/api/v1/users/hosts/vms/{id}/terminals/connect
      * @secure
      */
     v1UsersHostsVmsTerminalsConnectDetail: (
       id: string,
       query?: {
-        /** 终端ID */
         terminal_id?: string;
         /**
-         * 终端列数
          * @default 80
          */
         col?: number;
         /**
-         * 终端行数
          * @default 24
          */
         row?: number;
@@ -5761,11 +5038,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 分享终端
      *
-     * @tags 【用户】终端连接管理
      * @name V1UsersHostsVmsTerminalsShareCreate
-     * @summary 分享终端
      * @request POST:/api/v1/users/hosts/vms/{id}/terminals/share
      * @secure
      */
@@ -5786,11 +5060,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 关闭虚拟机终端session
      *
-     * @tags 【用户】终端连接管理
      * @name V1UsersHostsVmsTerminalsDelete
-     * @summary 关闭虚拟机终端session
      * @request DELETE:/api/v1/users/hosts/vms/{id}/terminals/{terminal_id}
      * @secure
      */
@@ -5810,11 +5081,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除虚拟机
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsDelete
-     * @summary 删除虚拟机
      * @request DELETE:/api/v1/users/hosts/{host_id}/vms/{id}
      * @secure
      */
@@ -5829,11 +5097,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 列出开发环境的监听端口
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsPortsDetail
-     * @summary 列出开发环境的监听端口
      * @request GET:/api/v1/users/hosts/{host_id}/vms/{id}/ports
      * @secure
      */
@@ -5854,11 +5119,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为开发环境申请一个端口
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsPortsCreate
-     * @summary 申请端口
      * @request POST:/api/v1/users/hosts/{host_id}/vms/{id}/ports
      * @secure
      */
@@ -5879,11 +5141,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为开发环境回收一个端口
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsVmsPortsDelete
-     * @summary 回收端口
      * @request DELETE:/api/v1/users/hosts/{host_id}/vms/{id}/ports/{port}
      * @secure
      */
@@ -5905,11 +5164,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新宿主机
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsUpdate
-     * @summary 更新宿主机
      * @request PUT:/api/v1/users/hosts/{id}
      * @secure
      */
@@ -5925,11 +5181,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除宿主机
      *
-     * @tags 【用户】主机管理
      * @name V1UsersHostsDelete
-     * @summary 删除宿主机
      * @request DELETE:/api/v1/users/hosts/{id}
      * @secure
      */
@@ -5944,19 +5197,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前登录用户的所有镜像配置
      *
-     * @tags 【用户】镜像管理
      * @name V1UsersImagesList
-     * @summary 获取当前用户的镜像配置列表
      * @request GET:/api/v1/users/images
      * @secure
      */
     v1UsersImagesList: (
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -5977,11 +5225,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为当前用户创建新的镜像配置
      *
-     * @tags 【用户】镜像管理
      * @name V1UsersImagesCreate
-     * @summary 创建镜像配置
      * @request POST:/api/v1/users/images
      * @secure
      */
@@ -6002,11 +5247,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新指定的镜像配置信息
      *
-     * @tags 【用户】镜像管理
      * @name V1UsersImagesUpdate
-     * @summary 更新镜像配置
      * @request PUT:/api/v1/users/images/{id}
      * @secure
      */
@@ -6027,11 +5269,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除指定的镜像配置
      *
-     * @tags 【用户】镜像管理
      * @name V1UsersImagesDelete
-     * @summary 删除镜像配置
      * @request DELETE:/api/v1/users/images/{id}
      * @secure
      */
@@ -6051,22 +5290,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 查询当前用户邀请的用户列表
      *
-     * @tags 【用户】用户
      * @name V1UsersInvitationsList
-     * @summary 邀请用户列表
      * @request GET:/api/v1/users/invitations
      */
     v1UsersInvitationsList: (
       query?: {
         /**
-         * 页码
          * @default 1
          */
         page?: number;
         /**
-         * 每页条数
          * @default 20
          */
         size?: number;
@@ -6087,18 +5321,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 重定向到百智云OAuth授权页面进行登录认证
      *
-     * @tags 【用户】认证
      * @name V1UsersLoginList
-     * @summary 百智云OAuth登录
      * @request GET:/api/v1/users/login
      */
     v1UsersLoginList: (
       query?: {
-        /** 登录成功后跳转的页面路径 */
         redirect?: string;
-        /** 邀请人ID（可选），新用户注册时用于发放邀请奖励 */
         inviter_id?: string;
       },
       params: RequestParams = {},
@@ -6112,11 +5341,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 清除用户会话，登出系统
      *
-     * @tags 【用户】认证
      * @name V1UsersLogoutCreate
-     * @summary 用户登出
      * @request POST:/api/v1/users/logout
      */
     v1UsersLogoutCreate: (params: RequestParams = {}) =>
@@ -6129,11 +5355,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新当前登录用户指定 MCP Tool 的启用状态
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpToolsUpdate
-     * @summary 更新当前用户的 MCP Tool 开关配置
      * @request PUT:/api/v1/users/mcp/tools/{id}
      * @secure
      */
@@ -6153,19 +5376,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前登录用户可管理的 MCP Upstream 列表
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpUpstreamsList
-     * @summary 获取当前用户的 MCP Upstream 列表
      * @request GET:/api/v1/users/mcp/upstreams
      * @secure
      */
     v1UsersMcpUpstreamsList: (
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -6186,11 +5404,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为当前登录用户创建自定义 MCP Upstream
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpUpstreamsCreate
-     * @summary 创建当前用户的 MCP Upstream
      * @request POST:/api/v1/users/mcp/upstreams
      * @secure
      */
@@ -6214,11 +5429,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新当前登录用户指定的 MCP Upstream 配置
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpUpstreamsUpdate
-     * @summary 更新当前用户的 MCP Upstream
      * @request PUT:/api/v1/users/mcp/upstreams/{id}
      * @secure
      */
@@ -6238,11 +5450,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除当前登录用户指定的 MCP Upstream
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpUpstreamsDelete
-     * @summary 删除当前用户的 MCP Upstream
      * @request DELETE:/api/v1/users/mcp/upstreams/{id}
      * @secure
      */
@@ -6257,11 +5466,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 触发当前登录用户指定 MCP Upstream 的工具同步
      *
-     * @tags 【用户】MCP 配置
      * @name V1UsersMcpUpstreamsSyncCreate
-     * @summary 同步当前用户的 MCP Upstream
      * @request POST:/api/v1/users/mcp/upstreams/{id}/sync
      * @secure
      */
@@ -6276,11 +5482,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前用户所在团队的普通成员列表
      *
-     * @tags 【用户】用户
      * @name V1UsersMembersList
-     * @summary 获取团队成员列表
      * @request GET:/api/v1/users/members
      * @secure
      */
@@ -6300,19 +5503,60 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前登录用户的所有模型配置
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsList
-     * @summary 获取当前用户的模型配置列表
      * @request GET:/api/v1/users/models
      * @secure
      */
+    /**
+     *
+     * @name V1UsersAgentSettingsList
+     * @request GET:/api/v1/users/agent-settings
+     * @secure
+     */
+    v1UsersAgentSettingsList: (params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSettings;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-settings`,
+        method: "GET",
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSettingsUpdate
+     * @request PUT:/api/v1/users/agent-settings
+     * @secure
+     */
+    v1UsersAgentSettingsUpdate: (
+      req: DomainUpdateAgentSettingsReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSettings;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-settings`,
+        method: "PUT",
+        body: req,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
     v1UsersModelsList: (
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -6333,11 +5577,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为当前用户创建新的模型配置
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsCreate
-     * @summary 创建模型配置
      * @request POST:/api/v1/users/models
      * @secure
      */
@@ -6358,11 +5599,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取模型列表及定价，模型等级仅用于选择每日模型额度池
      *
-     * @tags 【用户】会员
      * @name V1UsersModelsAvailableList
-     * @summary 获取可用模型列表
      * @request GET:/api/v1/users/models/available
      * @secure
      */
@@ -6382,11 +5620,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 使用提供的配置进行健康检查，不更新数据库
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsHealthCheckCreate
-     * @summary 检查模型健康状态（通过配置）
      * @request POST:/api/v1/users/models/health-check
      * @secure
      */
@@ -6407,11 +5642,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取供应商支持的模型列表
      *
-     * @tags 【用户】模型管理
      * @name GetProviderModelList
-     * @summary 获取供应商支持的模型列表
      * @request GET:/api/v1/users/models/providers
      */
     getProviderModelList: (
@@ -6449,11 +5681,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新指定的模型配置信息
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsUpdate
-     * @summary 更新模型配置
      * @request PUT:/api/v1/users/models/{id}
      * @secure
      */
@@ -6469,11 +5698,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除指定的模型配置
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsDelete
-     * @summary 删除模型配置
      * @request DELETE:/api/v1/users/models/{id}
      * @secure
      */
@@ -6488,11 +5714,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 对指定模型进行健康检查，并更新检查结果到数据库
      *
-     * @tags 【用户】模型管理
      * @name V1UsersModelsHealthCheckDetail
-     * @summary 检查模型健康状态（通过ID）
      * @request GET:/api/v1/users/models/{id}/health-check
      * @secure
      */
@@ -6512,11 +5735,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 列出当前用户的所有推送渠道及其订阅配置
      *
-     * @tags 通知推送
      * @name V1UsersNotifyChannelsList
-     * @summary 列出用户推送渠道
      * @request GET:/api/v1/users/notify/channels
      * @secure
      */
@@ -6536,11 +5756,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建用户推送渠道（钉钉/飞书/企业微信/Webhook），同时配置订阅的事件类型
      *
-     * @tags 通知推送
      * @name V1UsersNotifyChannelsCreate
-     * @summary 创建用户推送渠道
      * @request POST:/api/v1/users/notify/channels
      * @secure
      */
@@ -6561,11 +5778,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新用户推送渠道配置及订阅的事件类型
      *
-     * @tags 通知推送
      * @name V1UsersNotifyChannelsUpdate
-     * @summary 更新用户推送渠道
      * @request PUT:/api/v1/users/notify/channels/{id}
      * @secure
      */
@@ -6586,11 +5800,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除用户推送渠道及其关联的订阅
      *
-     * @tags 通知推送
      * @name V1UsersNotifyChannelsDelete
-     * @summary 删除用户推送渠道
      * @request DELETE:/api/v1/users/notify/channels/{id}
      * @secure
      */
@@ -6605,11 +5816,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 发送测试消息验证渠道配置是否正确
      *
-     * @tags 通知推送
      * @name V1UsersNotifyChannelsTestCreate
-     * @summary 测试用户推送渠道
      * @request POST:/api/v1/users/notify/channels/{id}/test
      * @secure
      */
@@ -6624,11 +5832,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 列出所有支持订阅的事件类型
      *
-     * @tags 通知推送
      * @name V1UsersNotifyEventTypesList
-     * @summary 列出事件类型
      * @request GET:/api/v1/users/notify/event-types
      * @secure
      */
@@ -6648,17 +5853,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 根据 provider 生成第三方授权地址。provider 仅支持 google、github。redirect_url 可选，必须是站内相对路径；登录成功后后端会跳转到该路径，空值默认 /console/。
      *
-     * @tags 【用户】OAuth
      * @name V1UsersOauthLoginDetail
-     * @summary 发起 Google/GitHub OAuth 登录
      * @request GET:/api/v1/users/oauth/{provider}/login
      */
     v1UsersOauthLoginDetail: (
       provider: string,
       query?: {
-        /** 登录成功后的站内跳转路径，例如 /console/tasks；只允许站内相对路径 */
         redirect_url?: string;
       },
       params: RequestParams = {},
@@ -6678,18 +5879,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 处理身份源回调并创建 MonkeyCode 登录会话
      *
-     * @tags 【用户】企业团队成员认证
      * @name V1UsersOidcCallbackList
-     * @summary 处理团队 OIDC 回调
      * @request GET:/api/v1/users/oidc/callback
      */
     v1UsersOidcCallbackList: (
       query: {
-        /** 授权码 */
         code: string;
-        /** 状态 */
         state: string;
       },
       params: RequestParams = {},
@@ -6703,11 +5899,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用于私有化登录页展示第一个已启用团队的企业登录入口
      *
-     * @tags 【用户】企业团队成员认证
      * @name V1UsersOidcDefaultTeamList
-     * @summary 获取默认团队公开 OIDC 登录配置
      * @request GET:/api/v1/users/oidc/default-team
      */
     v1UsersOidcDefaultTeamList: (params: RequestParams = {}) =>
@@ -6725,16 +5918,12 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 根据 team_id 跳转到团队 OIDC 身份源
      *
-     * @tags 【用户】企业团队成员认证
      * @name V1UsersOidcLoginList
-     * @summary 发起团队 OIDC 登录
      * @request GET:/api/v1/users/oidc/login
      */
     v1UsersOidcLoginList: (
       query: {
-        /** 团队 ID */
         team_id: string;
       },
       params: RequestParams = {},
@@ -6748,11 +5937,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用于团队专属登录页展示企业登录入口
      *
-     * @tags 【用户】企业团队成员认证
      * @name V1UsersOidcTeamsDetail
-     * @summary 获取团队公开 OIDC 登录配置
      * @request GET:/api/v1/users/oidc/teams/{team_id}
      */
     v1UsersOidcTeamsDetail: (teamId: string, params: RequestParams = {}) =>
@@ -6770,11 +5956,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 密码登录
      *
-     * @tags 【用户】企业团队成员认证
      * @name V1UsersPasswordLoginCreate
-     * @summary 密码登录
      * @request POST:/api/v1/users/password-login
      */
     v1UsersPasswordLoginCreate: (req: DomainTeamLoginReq, params: RequestParams = {}) =>
@@ -6788,11 +5971,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 通过传入的 token 查询账户信息
      *
-     * @tags 【用户】密码管理
      * @name V1UsersPasswordsAccountsDetail
-     * @summary 通过 token 查询账户信息
      * @request GET:/api/v1/users/passwords/accounts/{token}
      */
     v1UsersPasswordsAccountsDetail: (token: string, params: RequestParams = {}) =>
@@ -6810,11 +5990,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 修改当前用户的密码
      *
-     * @tags 【用户】认证
      * @name V1UsersPasswordsChangeUpdate
-     * @summary 修改密码
      * @request PUT:/api/v1/users/passwords/change
      * @secure
      */
@@ -6830,11 +6007,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 重置当前用户的密码
      *
-     * @tags 【用户】密码管理
      * @name V1UsersPasswordsResetUpdate
-     * @summary 重置密码
      * @request PUT:/api/v1/users/passwords/reset
      */
     v1UsersPasswordsResetUpdate: (req: DomainResetUserPasswordReq, params: RequestParams = {}) =>
@@ -6848,11 +6022,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 重置指定用户的密码，并发送重置邮件
      *
-     * @tags 【用户】密码管理
      * @name V1UsersPasswordsResetRequestUpdate
-     * @summary 发送重置密码邮件
      * @request PUT:/api/v1/users/passwords/reset-request
      */
     v1UsersPasswordsResetRequestUpdate: (req: DomainResetUserPasswordEmailReq, params: RequestParams = {}) =>
@@ -6866,11 +6037,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 百智云支付回调，验证签名后充值积分
      *
-     * @tags 【用户】钱包
      * @name V1UsersPayNotifyList
-     * @summary 支付回调通知
      * @request GET:/api/v1/users/pay/notify
      */
     v1UsersPayNotifyList: (params: RequestParams = {}) =>
@@ -6883,11 +6051,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用户可以将普通帖子分享到广场，需要填写 title/content/image/code 内容
      *
-     * @tags 【用户】广场
      * @name V1UsersPlaygroundNormalPostsCreate
-     * @summary 分享普通帖子到广场
      * @request POST:/api/v1/users/playground-normal-posts
      * @secure
      */
@@ -6908,19 +6073,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取当前用户分享到广场的帖子，支持游标分页
      *
-     * @tags 【用户】广场
      * @name V1UsersPlaygroundPostsList
-     * @summary 获取自己的公开 Po 文列表
      * @request GET:/api/v1/users/playground-posts
      * @secure
      */
     v1UsersPlaygroundPostsList: (
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -6941,11 +6101,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用户可以将任务分享到广场，需要填写 content/image/code 内容
      *
-     * @tags 【用户】广场
      * @name V1UsersPlaygroundTaskPostsCreate
-     * @summary 分享任务到广场
      * @request POST:/api/v1/users/playground-task-posts/{task_id}
      * @secure
      */
@@ -6966,19 +6123,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 项目列表
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsList
-     * @summary 项目列表
      * @request GET:/api/v1/users/projects
      * @secure
      */
     v1UsersProjectsList: (
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -6999,11 +6151,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建项目
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsCreate
-     * @summary 创建项目
      * @request POST:/api/v1/users/projects
      * @secure
      */
@@ -7024,11 +6173,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 项目详情
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsDetail
-     * @summary 项目详情
      * @request GET:/api/v1/users/projects/{id}
      * @secure
      */
@@ -7048,11 +6194,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新项目
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsUpdate
-     * @summary 更新项目
      * @request PUT:/api/v1/users/projects/{id}
      * @secure
      */
@@ -7073,11 +6216,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除项目
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsDelete
-     * @summary 删除项目
      * @request DELETE:/api/v1/users/projects/{id}
      * @secure
      */
@@ -7092,11 +6232,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 开启自动审查
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsAutoReviewCreate
-     * @summary 开启自动审查
      * @request POST:/api/v1/users/projects/{id}/auto-review
      * @secure
      */
@@ -7116,11 +6253,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 关闭自动审查
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsAutoReviewDelete
-     * @summary 关闭自动审查
      * @request DELETE:/api/v1/users/projects/{id}/auto-review
      * @secure
      */
@@ -7135,11 +6269,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 协作者列表
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsCollaboratorsDetail
-     * @summary 协作者列表
      * @request GET:/api/v1/users/projects/{id}/collaborators
      * @secure
      */
@@ -7159,20 +6290,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 问题列表
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesDetail
-     * @summary 问题列表
      * @request GET:/api/v1/users/projects/{id}/issues
      * @secure
      */
     v1UsersProjectsIssuesDetail: (
       id: string,
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -7193,11 +6319,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建问题
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesCreate
-     * @summary 创建问题
      * @request POST:/api/v1/users/projects/{id}/issues
      * @secure
      */
@@ -7218,11 +6341,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新问题
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesUpdate
-     * @summary 更新问题
      * @request PUT:/api/v1/users/projects/{id}/issues/{issue_id}
      * @secure
      */
@@ -7243,11 +6363,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除问题
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesDelete
-     * @summary 删除问题
      * @request DELETE:/api/v1/users/projects/{id}/issues/{issue_id}
      * @secure
      */
@@ -7262,11 +6379,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 问题评论列表
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesCommentsDetail
-     * @summary 问题评论列表
      * @request GET:/api/v1/users/projects/{id}/issues/{issue_id}/comments
      * @secure
      */
@@ -7274,9 +6388,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       issueId: string,
       query?: {
-        /** 游标，首页传空。下一页回传回包中的 cursor */
         cursor?: string;
-        /** 页数 */
         limit?: number;
       },
       params: RequestParams = {},
@@ -7297,11 +6409,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建问题评论
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsIssuesCommentsCreate
-     * @summary 创建问题评论
      * @request POST:/api/v1/users/projects/{id}/issues/{issue_id}/comments
      * @secure
      */
@@ -7327,22 +6436,16 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取项目仓库树
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsTreeDetail
-     * @summary 获取项目仓库树
      * @request GET:/api/v1/users/projects/{id}/tree
      * @secure
      */
     v1UsersProjectsTreeDetail: (
       id: string,
       query?: {
-        /** 是否递归 */
         recursive?: boolean;
-        /** 分支 */
         ref?: string;
-        /** 路径 */
         path?: string;
       },
       params: RequestParams = {},
@@ -7363,18 +6466,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取项目仓库压缩包
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsTreeArchiveDetail
-     * @summary 获取项目仓库压缩包
      * @request GET:/api/v1/users/projects/{id}/tree/archive
      * @secure
      */
     v1UsersProjectsTreeArchiveDetail: (
       id: string,
       query?: {
-        /** 分支 */
         ref?: string;
       },
       params: RequestParams = {},
@@ -7389,20 +6488,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取项目文件内容
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsTreeBlobDetail
-     * @summary 获取项目文件内容
      * @request GET:/api/v1/users/projects/{id}/tree/blob
      * @secure
      */
     v1UsersProjectsTreeBlobDetail: (
       id: string,
       query: {
-        /** 文件路径 */
         path: string;
-        /** 分支 */
         ref?: string;
       },
       params: RequestParams = {},
@@ -7423,28 +6517,19 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取项目仓库日志
      *
-     * @tags 【用户】项目管理
      * @name V1UsersProjectsTreeLogsDetail
-     * @summary 获取项目仓库日志
      * @request GET:/api/v1/users/projects/{id}/tree/logs
      * @secure
      */
     v1UsersProjectsTreeLogsDetail: (
       id: string,
       query?: {
-        /** 分支 */
         ref?: string;
-        /** 路径 */
         path?: string;
-        /** 限制数量 */
         limit?: number;
-        /** 偏移量 */
         offset?: number;
-        /** 起始 SHA */
         since_sha?: string;
-        /** 结束 SHA */
         until_sha?: string;
       },
       params: RequestParams = {},
@@ -7465,11 +6550,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 检查当前用户是否已登录，返回认证状态和用户信息
      *
-     * @tags 【用户】认证
      * @name V1UsersStatusList
-     * @summary 检查用户登录状态
      * @request GET:/api/v1/users/status
      */
     v1UsersStatusList: (params: RequestParams = {}) =>
@@ -7487,11 +6569,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 开源版固定返回基础订阅状态
      *
-     * @tags 【用户】会员
      * @name V1UsersSubscriptionList
-     * @summary 查询当前会员状态
      * @request GET:/api/v1/users/subscription
      * @secure
      */
@@ -7511,11 +6590,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 会员购买请使用钱包充值下单接口，本接口不再作为购买入口
      *
-     * @tags 【用户】会员
      * @name V1UsersSubscriptionCreate
-     * @summary 购买会员
      * @request POST:/api/v1/users/subscription
      * @secure
      */
@@ -7531,11 +6607,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 设置专业会员自动续费开关
      *
-     * @tags 【用户】会员
      * @name V1UsersSubscriptionAutoRenewUpdate
-     * @summary 开关自动续费
      * @request PUT:/api/v1/users/subscription/auto-renew
      * @secure
      */
@@ -7551,11 +6624,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 关闭后，基础/专业/旗舰模型当日免费 Tokens 耗尽时不再消耗积分
      *
-     * @tags 【用户】会员
      * @name V1UsersSubscriptionCreditConsumptionUpdate
-     * @summary 开关免费额度耗尽后的积分消费
      * @request PUT:/api/v1/users/subscription/credit-consumption
      * @secure
      */
@@ -7571,25 +6641,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 获取属于该用户的所有任务，仅支持普通分页
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksList
-     * @summary 任务列表
      * @request GET:/api/v1/users/tasks
      * @secure
      */
     v1UsersTasksList: (
       query?: {
-        /** 下一页标识 */
         next_token?: string;
-        /** 分页 */
         page?: number;
-        /** 用于筛选项目相关的任务 */
         project_id?: string;
-        /** 只筛选快速启动的项目无关任务 */
         quick_start?: boolean;
-        /** 每页多少条记录 */
         size?: number;
         status?: "pending" | "processing" | "error" | "finished";
       },
@@ -7611,11 +6673,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 创建任务 `attachments` 为可选附件列表，最多 10 个；每项包含 `url` 和 `filename`，URL 需要匹配后端配置的附件白名单前缀。创建任务后，首轮 user-input 日志会按 `{ "content": "base64文本", "attachments": [] }` 结构返回。
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksCreate
-     * @summary 创建任务
      * @request POST:/api/v1/users/tasks
      * @secure
      */
@@ -7636,17 +6695,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 数据格式约定：当前仅支持文本帧透传。服务端将 Agent 的原始文本数据包装为如下结构返回给前端（对应 domain.TaskStream）： ```json { "type": "string", "data": "string", "kind": "string", "timestamp": 0 } ``` 独立于 stream 的长生命周期 WebSocket 连接，用于处理 call/call-response（文件浏览、diff 查看等同步请求）。 task 结束后连接不断开，仍可用于文件操作。 支持同一 taskID 多 tab 并发连接。 ## 上行消息 ### Type=call, Kind=repo_file_diff — 获取文件 diff 请求 Data: ```json {"request_id":"string","path":"string","unified":true,"context_lines":3} ``` 响应 Data: ```json {"request_id":"string","path":"string","diff":"string","success":true,"error":"string?"} ``` ### Type=call, Kind=repo_file_list — 列出目录文件 请求 Data: ```json {"request_id":"string","path":"string","glob_pattern":"string?","include_hidden":false} ``` 响应 Data: ```json {"request_id":"string","path":"string","files":[{"name":"string","path":"string","entry_mode":0,"size":0,"modified_at":0}],"success":true,"error":"string?"} ``` ### Type=call, Kind=repo_read_file — 读取文件内容 请求 Data: ```json {"request_id":"string","path":"string","offset":0,"length":0} ``` 响应 Data: ```json {"request_id":"string","path":"string","content":"bytes","total_size":0,"offset":0,"length":0,"is_truncated":false,"success":true,"error":"string?"} ``` ### Type=call, Kind=repo_file_changes — 查询变更文件列表 请求 Data: ```json {"request_id":"string"} ``` 响应 Data: ```json {"request_id":"string","changes":[{"path":"string","status":"string","additions":0,"deletions":0,"old_path":"string?"}],"branch":"string?","commit_hash":"string?","success":true,"error":"string?"} ``` ### Type=call, Kind=port_forward_list — 获取端口转发列表 请求 Data: ```json {"request_id":"string"} ``` 响应 Data: ```json {"request_id":"string","ports":[{"port":0,"status":"string","process":"string","forward_id":"string?","access_url":"string?","label":"string?","error_message":"string?","whitelist_ips":["string"]}]} ``` ### Type=call, Kind=restart — 重启任务 请求 Data: ```json {"request_id":"string","load_session":true} ``` 响应 Data: ```json {"id":"uuid","request_id":"string?","success":true,"message":"string","session_id":"string"} ``` ### Type=call, Kind=switch_model — 切换运行中任务模型 请求 Data: ```json {"request_id":"string","model_id":"uuid","load_session":true} ``` 响应 Data: ```json {"id":"uuid","request_id":"string?","success":true,"message":"string","session_id":"string","model":{}} ``` ### Type=sync-my-ip — 同步 Web 客户端真实 IP 请求 Data: ```json {"client_ip":"string"} ``` ## 下行消息 - Type=call-response: 同步请求响应（Kind 与请求一致）。失败时 Data 为: ```json {"request_id":"string","success":false,"error":"string"} ``` - Type=task-event: 任务事件（从 TaskLive 订阅转发） - Type=ping: 心跳（无 Data）
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksControlList
-     * @summary 任务控制流 WebSocket
      * @request GET:/api/v1/users/tasks/control
      * @secure
      */
     v1UsersTasksControlList: (
       query: {
-        /** 任务 ID */
         id: string;
       },
       params: RequestParams = {},
@@ -7662,17 +6717,13 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 数据格式约定参考任务数据流 WebSocket 接口
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksPublicStreamList
-     * @summary 公开的任务数据流 WebSocket
      * @request GET:/api/v1/users/tasks/public-stream
      * @secure
      */
     v1UsersTasksPublicStreamList: (
       query: {
-        /** 任务 ID */
         id: string;
       },
       params: RequestParams = {},
@@ -7688,25 +6739,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 根据 cursor 翻页查询任务的历史轮次。limit 为轮次数（非条目数）， limit=2 表示返回 2 轮的完整消息。direction=backward（默认）从 cursor 往更早翻，轮间倒序（最新轮在前）； direction=forward 往更新翻，轮间正序（最旧轮在前）；轮内消息始终按时间正序。 即响应中最后一轮总是与 next_cursor 相邻的那一轮。前端应以每条 chunk 的 seq 做分组排序，不依赖数组顺序。 日志存储为 ClickHouse 时 cursor 即轮次号 seq，可配合 inclusive=true 实现"跳转到第 seq 轮"； Loki 仅支持 backward 且不支持 inclusive，违反时返回 err-task-rounds-direction-unsupported。 返回的 user-input.data 统一为 JSON payload 字符串，例如 `{"content":"57un57ut5aSE55CG","attachments":[]}`；content 为用户输入文本的 base64 编码，旧历史裸文本也会按该结构包装返回。
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksRoundsList
-     * @summary 查询任务历史轮次
      * @request GET:/api/v1/users/tasks/rounds
      * @secure
      */
     v1UsersTasksRoundsList: (
       query: {
-        /** 任务 ID */
         id: string;
-        /** 分页游标（ClickHouse 下即轮次号 seq） */
         cursor?: string;
-        /** 轮次数（默认 2，上限 10） */
         limit?: number;
-        /** 翻页方向：backward（默认）/ forward */
         direction?: string;
-        /** 是否包含 cursor 指向的那一轮（跳转定位用） */
         inclusive?: boolean;
       },
       params: RequestParams = {},
@@ -7727,11 +6770,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 上传音频数据进行语音识别，返回Server-Sent Events流式文字结果。响应格式为SSE，每个事件包含event和data字段。
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksSpeechToTextCreate
-     * @summary 语音转文字
      * @request POST:/api/v1/users/tasks/speech-to-text
      * @secure
      */
@@ -7744,11 +6784,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 通过 WebSocket 上传实时音频流并实时返回识别结果。 后端使用豆包流式语音识别 2.0 (bigmodel_async)。完整协议见 docs/speech-to-text-stream.md。 ## 帧类型约定 | 方向 | 帧类型 | 用途 | |---|---|---| | C → S | Text(JSON) | 控制消息:start / stop | | C → S | Binary | 音频字节流,服务端封装为豆包帧透传 | | S → C | Text(JSON) | 所有事件(ready / partial / final / done / error) | ## 客户端 → 服务端 ### 1) start (第一帧必须是它) ```json { "type": "start", "format": "pcm", "disfluency": false } ``` - `format` 可选,默认 `pcm`。支持 `pcm` / `wav` / `ogg` / `mp3`,单声道、16-bit、采样率固定 16000Hz - `pcm` / `wav` 内部音频流必须是 `pcm_s16le`;`ogg` 必须为 `opus` 编码;`mp3` 由远端解码 - `disfluency` 可选,默认 `false`。`true` 时启用语义顺滑(过滤"嗯/啊"等口头禅、语义重复词) - 服务端校验通过 → 与豆包建立 WSS → 收到首个响应后向客户端下发 `ready` 事件(带 `logid`) - **客户端必须在收到 `ready` 之后才能发 Binary 音频帧** - 以下能力默认开启:中间结果(双向流式天然有)、标点预测、ITN(中文数字转阿拉伯数字) ### 2) Binary 音频帧 `ready` 之后,客户端持续发 Binary 帧。**建议每帧 200ms**(豆包推荐值,过碎会影响性能)。 ### 3) stop (主动结束) ```json { "type": "stop" } ``` 服务端收到后向豆包发送"最后一包"标志,等待豆包最终响应后下发 `done` 事件并关闭 WS。客户端直接 close WS 亦可。 ## 服务端 → 客户端 所有事件统一外层结构: ```json { "type": "<event_type>", "timestamp": 1733299200000, ... } ``` ### ready — 远端已就绪 ```json { "type": "ready", "logid": "202407261553070FACFE6D19421815D605", "timestamp": 1733299200000 } ``` 仅推送一次。客户端收到后开始发 Binary 音频帧。`logid` 是豆包返回的 `X-Tt-Logid`,排障必备, 建议前端在 session 期间一直打印它,跟后续 error 事件可以关联。 ### partial — 中间结果(实时滚动,会反复推送) ```json { "type": "partial", "index": 1, "text": "今天天气真", "timestamp": 1733299201500 } ``` - 同一 `index` 的 `partial` 会反复推送,`text` 通常逐渐变长 - **客户端必须用 `text` 覆盖该句显示内容,不要追加** ### final — 一句话定稿 ```json { "type": "final", "index": 1, "text": "今天天气真不错。", "timestamp": 1733299202800 } ``` - 该句识别完成、内容固化,后续不会再变;客户端用 `text` 覆盖 `index` 对应位置 - `final` 之后可能立刻有下一句的 `partial`(`index+1`) ### done — 整个 session 结束 ```json { "type": "done", "logid": "...", "timestamp": 1733299210000 } ``` - 服务端已收到豆包最后一包响应、释放资源,即将关闭 WS;`done` 之后不会再有任何事件 ### error — 错误 豆包远端错误: ```json { "type": "error", "logid": "202407261553070FACFE6D19421815D605", "error": { "code": 45000001, "message": "请求参数无效", "request_id": "67ee89ba-7050-4c04-a3d7-ac61a63499b3", "logid": "202407261553070FACFE6D19421815D605" }, "timestamp": 1733299205000 } ``` 本服务前置校验错误(远端连接前):`code=0`,在 `message` 描述原因: ```json { "type": "error", "error": { "code": 0, "message": "first message must be a 'start' control message" }, "timestamp": 1733299205000 } ``` ## 豆包常见错误码速查 | code | 含义 | 典型原因 | |---|---|---| | `45000001` | 请求参数无效 | 缺字段 / 字段值无效 / 重复请求 | | `45000002` | 空音频 | 录音未采集到声音 | | `45000081` | 等包超时 | 前端没在期限内连续发送音频帧 | | `45000151` | 音频格式不正确 | `format` 与实际音频不匹配 | | `55000031` | 服务器繁忙 | 退避重试 | | `550xxxxx` | 服务内部错误 | 直接重试,持续失败时带 `logid` 联系运维 | ## 时序示例 ``` C → S: WS upgrade (带鉴权) C → S: {"type":"start","format":"pcm"} S → C: {"type":"ready","logid":"..."} C → S: <binary 200ms> <binary 200ms> ... S → C: {"type":"partial","index":1,"text":"今天"} S → C: {"type":"partial","index":1,"text":"今天天气真"} S → C: {"type":"final","index":1,"text":"今天天气真不错。"} C → S: {"type":"stop"} S → C: {"type":"done","logid":"..."} WS close ``` ## 与 POST /speech-to-text 的差异 - POST /speech-to-text:整段录音 → SSE 单段结果,适合短语音 ≤60s - 本接口:WS 双向实时流,支持长语音、句级 final、可被打断,适合 Web/移动端边说边显示
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksSpeechToTextStreamList
-     * @summary 实时语音转写(WebSocket 流式)
      * @request GET:/api/v1/users/tasks/speech-to-text-stream
      * @secure
      */
@@ -7766,11 +6803,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 停止任务
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksStopUpdate
-     * @summary 停止任务
      * @request PUT:/api/v1/users/tasks/stop
      * @secure
      */
@@ -7789,19 +6823,14 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 功能定位：该接口通过 WebSocket 转发任务运行数据。任务对话继续输入使用 `type=user-input`。 数据格式约定：当前仅支持文本帧透传。服务端将 Agent 的原始文本数据包装为如下结构返回给前端（对应 domain.TaskStream）： ```json { "type": "string", "data": "string", "kind": "string", "timestamp": 0 } ``` user-input 上行新格式： ```json { "type": "user-input", "data": "{\"content\":\"57un57ut5aSE55CG6L+Z5Liq6Zeu6aKY\",\"attachments\":[{\"url\":\"https://example-bucket.oss-cn-hangzhou.aliyuncs.com/temp/a.txt\",\"filename\":\"a.txt\"}]}" } ``` user-input 上行旧格式仍兼容： ```json { "type": "user-input", "data": "继续处理这个问题" } ``` user-input 下行和历史返回统一使用新 JSON payload 字符串： ```json { "type": "user-input", "data": "{\"content\":\"57un57ut5aSE55CG6L+Z5Liq6Zeu6aKY\",\"attachments\":[]}", "timestamp": 0 } ``` `attachments` 为可选附件列表，最多 10 个；每项包含 `url` 和 `filename`，URL 需要匹配后端配置的附件白名单前缀。 type 字段说明： - task-started: 本轮任务启动 - task-ended: 本轮任务结束 - task-error: 本轮任务发生错误 - task-running: 任务正在运行 - task-event: 任务临时事件, 不持久化 - file-change: 文件变动事件 - permission-resp: 用户的权限响应 - auto-approve: 开启自动批准 - disable-auto-approve: 关闭自动批准 - user-input: 用户输入 - user-cancel: 取消当前操作，不会终止任务 - reply-question: 回复 AI 的提问 - cursor: 历史游标，用于通过 /rounds 接口加载更早的轮次 cursor 消息结构： ```json { "type": "cursor", "data": { "cursor": "<nextCursor>", "has_more": true }, "timestamp": 0 } ``` - cursor: 当前分页游标，作为 GET /rounds 接口的 cursor 参数向前翻页 - has_more: 是否存在更早的轮次。为 false 时表示当前轮次即为第一轮，无需再翻页
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksStreamList
-     * @summary 任务数据流 WebSocket
      * @request GET:/api/v1/users/tasks/stream
      * @secure
      */
     v1UsersTasksStreamList: (
       query: {
-        /** 任务 ID */
         id: string;
-        /** 模式：new(等待用户输入)|attach(仅拉取当前轮次)，默认 new */
         mode?: string;
       },
       params: RequestParams = {},
@@ -7817,21 +6846,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 查询任务的 user-input 消息（倒序，最新在前），根据 cursor 向更早翻页，用于聊天页侧边栏快速跳转到指定一轮对话。 单条返回的 id 形如 `user-input-{timestamp_ns}`，与前端聊天页消息列表中的 `data-message-id` 对齐。 content 已解码为明文，超出 500 字符会截断并将 truncated 置为 true。 日志存储为 ClickHouse 时每条带 seq（轮次号），可作为 /rounds 接口的 cursor 配合 inclusive=true 跳转定位；Loki 下无 seq。
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksUserInputsList
-     * @summary 查询任务用户输入列表
      * @request GET:/api/v1/users/tasks/user-inputs
      * @secure
      */
     v1UsersTasksUserInputsList: (
       query: {
-        /** 任务 ID */
         id: string;
-        /** 分页游标，第一页留空 */
         cursor?: string;
-        /** 返回条数（默认 20，上限 100） */
         limit?: number;
       },
       params: RequestParams = {},
@@ -7852,11 +6875,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 任务详情
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksDetail
-     * @summary 任务详情
      * @request GET:/api/v1/users/tasks/{id}
      * @secure
      */
@@ -7876,11 +6896,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 更新任务信息（如标题）
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksUpdate
-     * @summary 更新任务
      * @request PUT:/api/v1/users/tasks/{id}
      * @secure
      */
@@ -7900,11 +6917,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 删除任务。任务处于运行中（pending/processing）或虚拟机仍在线时不允许删除。
      *
-     * @tags 【用户】任务管理
      * @name V1UsersTasksDelete
-     * @summary 删除任务
      * @request DELETE:/api/v1/users/tasks/{id}
      * @secure
      */
@@ -7919,11 +6933,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 用户钱包
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletList
-     * @summary 用户钱包
      * @request GET:/api/v1/users/wallet
      * @secure
      */
@@ -7943,11 +6954,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 查询当天是否已签到
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletCheckinList
-     * @summary 查询签到状态
      * @request GET:/api/v1/users/wallet/checkin
      * @secure
      */
@@ -7966,11 +6974,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 每日签到领取积分奖励，每天只能签到一次
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletCheckinCreate
-     * @summary 每日签到
      * @request POST:/api/v1/users/wallet/checkin
      * @secure
      */
@@ -7991,11 +6996,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 兑现兑换码
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletExchangeCreate
-     * @summary 兑现兑换码
      * @request POST:/api/v1/users/wallet/exchange
      * @secure
      */
@@ -8011,11 +7013,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 会员订阅 / 积分充值
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletRechargeCreate
-     * @summary 会员订阅 / 积分充值
      * @request POST:/api/v1/users/wallet/recharge
      * @secure
      */
@@ -8036,27 +7035,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 交易记录
      *
-     * @tags 【用户】钱包
      * @name V1UsersWalletTransactionList
-     * @summary 交易记录
      * @request GET:/api/v1/users/wallet/transaction
      * @secure
      */
     v1UsersWalletTransactionList: (
       query?: {
-        /** 结束时间戳 */
         end?: number;
-        /** 下一页标识 */
         next_token?: string;
-        /** 分页 */
         page?: number;
-        /** 每页多少条记录 */
         size?: number;
-        /** 根据 created_at 排序A；asc/desc；默认为 desc */
         sort?: string;
-        /** 开始时间戳 */
         start?: number;
       },
       params: RequestParams = {},
@@ -8077,11 +7067,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 解除当前用户与微信公众号 OpenID 的绑定关系
      *
-     * @tags 【用户】微信公众号推送
      * @name V1UsersWechatMpBindDelete
-     * @summary 解除公众号绑定
      * @request DELETE:/api/v1/users/wechat-mp/bind
      * @secure
      */
@@ -8096,11 +7083,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description 为当前登录用户创建微信公众号绑定临时二维码，用户扫码关注/扫码后完成绑定
      *
-     * @tags 【用户】微信公众号推送
      * @name V1UsersWechatMpBindQrcodeCreate
-     * @summary 创建公众号绑定二维码
      * @request POST:/api/v1/users/wechat-mp/bind-qrcode
      * @secure
      */

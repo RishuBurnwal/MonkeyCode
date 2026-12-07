@@ -2,7 +2,7 @@
   "name": "monkeycode-desktop",
   "private": true,
   "version": "260323.0.5",
-  "description": "MonkeyCode 桌面客户端（Electron）",
+  "description": "MonkeyCode desktop client (Electron)",
   "author": "MonkeyCode",
   "type": "commonjs",
   "main": "electron/main.cjs",

@@ -8,7 +8,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/biz/git/usecase"
 )
 
-// ProvideGit 注册 git 模块的服务工厂
 func ProvideGit(i *do.Injector) {
 	do.Provide(i, repo.NewGitIdentityRepo)
 	do.Provide(i, usecase.NewGitIdentityUsecase)
@@ -25,7 +24,6 @@ func ProvideGit(i *do.Injector) {
 	do.Provide(i, v1.NewCodeupWebhookHandler)
 }
 
-// InvokeGit 触发 git 模块的 handler 初始化
 func InvokeGit(i *do.Injector) {
 	do.MustInvoke[*v1.GitIdentityHandler](i)
 	do.MustInvoke[*v1.GitBotHandler](i)

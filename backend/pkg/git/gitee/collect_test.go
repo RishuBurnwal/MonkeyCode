@@ -6,8 +6,6 @@ import (
 	"testing"
 )
 
-// fakeFetcher 模拟一个共有 total 个仓库的后端，按 page/perPage 返回对应切片，
-// 并记录被调用的次数，用于验证翻页/截断/上限逻辑。
 func fakeFetcher(total int, calls *int) func(page, perPage int) ([]*Repository, error) {
 	return func(page, perPage int) ([]*Repository, error) {
 		*calls++
@@ -33,9 +31,7 @@ func TestCollectAllRepos(t *testing.T) {
 	}{
 		{name: "empty", total: 0, wantCount: 0, wantCalls: 1},
 		{name: "less than one page", total: 30, wantCount: 30, wantCalls: 1},
-		// 恰好整页：第 1 页满 100 → 继续；第 2 页空 → 停。验证不会漏也不会死循环。
 		{name: "exactly one full page", total: 100, wantCount: 100, wantCalls: 2},
-		// 关键回归点：>100 不再被截断，需翻 3 页（100/100/50）取全。
 		{name: "multiple pages no truncation", total: 250, wantCount: 250, wantCalls: 3},
 	}
 	for _, tc := range cases {
@@ -55,7 +51,6 @@ func TestCollectAllRepos(t *testing.T) {
 	}
 }
 
-// 安全上限：每页都满 100 时，最多翻 50 页（5000 个）后停止，避免无限翻页。
 func TestCollectAllRepos_SafetyCap(t *testing.T) {
 	calls := 0
 	got, err := collectAllRepos(fakeFetcher(10000, &calls))
@@ -70,7 +65,6 @@ func TestCollectAllRepos_SafetyCap(t *testing.T) {
 	}
 }
 
-// 拉取出错时应直接向上传播，不吞错。
 func TestCollectAllRepos_Error(t *testing.T) {
 	wantErr := errors.New("boom")
 	calls := 0
@@ -79,7 +73,7 @@ func TestCollectAllRepos_Error(t *testing.T) {
 		if page == 2 {
 			return nil, wantErr
 		}
-		out := make([]*Repository, perPage) // 满页，强制翻到第 2 页
+		out := make([]*Repository, perPage)
 		for i := range out {
 			out[i] = &Repository{FullName: fmt.Sprintf("o/r%d", i)}
 		}

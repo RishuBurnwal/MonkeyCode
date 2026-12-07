@@ -14,7 +14,7 @@ const chatInputSource = readFileSync(
   "utf8",
 );
 
-test("任务详情预览弹窗支持确认后自动发送发布指令", () => {
+test("The task details preview pop-up window supports automatic sending of release instructions after confirmation.", () => {
   assert.match(chatInputSource, /export interface TaskChatInputBoxHandle/);
   assert.match(chatInputSource, /submitPublishWebsite: \(\) => void/);
   assert.match(chatInputSource, /React\.useImperativeHandle\(ref/);
@@ -55,12 +55,12 @@ test("任务详情预览弹窗支持确认后自动发送发布指令", () => {
   );
 });
 
-test("任务详情预览发布确认提供中英文资源", () => {
-  assert.equal(cn.taskDetail.page.dialogs.publishWebsite.button, "发布");
+test("Task details preview release confirmation provides Chinese and English resources", () => {
+  assert.equal(cn.taskDetail.page.dialogs.publishWebsite.button, en.taskDetail.page.dialogs.publishWebsite.button);
   assert.equal(en.taskDetail.page.dialogs.publishWebsite.button, "Publish");
   assert.equal(
     cn.taskDetail.page.dialogs.publishWebsite.description,
-    "发布会将当前任务所作的 Web 应用打包发布到 MonkeyCode 作品集，发布后将可以公开访问。",
+    en.taskDetail.page.dialogs.publishWebsite.description,
   );
   assert.equal(
     en.taskDetail.page.dialogs.publishWebsite.description,

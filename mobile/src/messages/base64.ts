@@ -1,6 +1,4 @@
 /**
- * 自带的 base64 -> UTF-8 字符串解码，避免依赖 RN/Hermes 不一定提供的
- * 全局 atob / TextDecoder。
  */
 const B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const LOOKUP: Record<string, number> = {};
@@ -29,7 +27,6 @@ export function base64ToBytes(input: string): Uint8Array {
   return bytes;
 }
 
-/** 将 UTF-8 字节序列解码为字符串。 */
 export function bytesToUtf8(bytes: Uint8Array): string {
   let out = '';
   let i = 0;
@@ -60,7 +57,6 @@ export function base64DecodeToString(input: string): string {
   return bytesToUtf8(base64ToBytes(input));
 }
 
-/** 字符串(UTF-16) -> UTF-8 字节序列。 */
 export function utf8ToBytes(str: string): Uint8Array {
   const bytes: number[] = [];
   for (let i = 0; i < str.length; i++) {
@@ -70,7 +66,6 @@ export function utf8ToBytes(str: string): Uint8Array {
     } else if (code < 0x800) {
       bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
     } else if (code >= 0xd800 && code <= 0xdbff) {
-      // 代理对
       const lo = str.charCodeAt(++i);
       code = 0x10000 + ((code - 0xd800) << 10) + (lo - 0xdc00);
       bytes.push(
@@ -100,7 +95,6 @@ export function bytesToBase64(bytes: Uint8Array): string {
   return out;
 }
 
-/** 字符串 -> base64（UTF-8）。 */
 export function base64Encode(str: string): string {
   return bytesToBase64(utf8ToBytes(str));
 }

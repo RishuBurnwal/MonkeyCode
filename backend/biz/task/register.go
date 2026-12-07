@@ -9,7 +9,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/biz/task/usecase"
 )
 
-// ProvideTask 注册 task 模块的服务工厂
 func ProvideTask(i *do.Injector) {
 	do.Provide(i, usecase.NewTaskUsecase)
 	do.Provide(i, usecase.NewGitTaskUsecase)
@@ -20,7 +19,6 @@ func ProvideTask(i *do.Injector) {
 	do.Provide(i, repo.NewGitTaskRepo)
 }
 
-// InvokeTask 触发 task 模块的 handler 初始化
 func InvokeTask(i *do.Injector) {
 	do.MustInvoke[*v1.TaskHandler](i)
 }

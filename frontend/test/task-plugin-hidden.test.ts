@@ -19,7 +19,7 @@ const taskCreationSources = [
   },
 ];
 
-test("创建任务入口暂不开放 Plugins 选择", () => {
+test("The entry for creating tasks is not yet open for Plugins selection.", () => {
   for (const { name, source } of taskCreationSources) {
     assert.doesNotMatch(source, /TaskPluginSelector/, `${name} should not render plugin selector`);
     assert.doesNotMatch(source, /fetchPluginListing/, `${name} should not fetch plugin listing`);

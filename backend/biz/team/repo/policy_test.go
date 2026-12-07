@@ -25,7 +25,7 @@ func TestTeamPolicyRepoUpdateTaskVMIdlePolicyUpdatesTaskConcurrencyLimit(t *test
 	teamID := uuid.New()
 	if _, err := client.Team.Create().
 		SetID(teamID).
-		SetName("研发团队").
+		SetName("R&D team").
 		SetMemberLimit(10).
 		Save(ctx); err != nil {
 		t.Fatal(err)

@@ -8,7 +8,7 @@ import en from "../src/i18n/resources/en.ts";
 const source = readFileSync(new URL("../src/pages/console/user/terminal.tsx", import.meta.url), "utf8");
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("控制台终端页面使用 consoleTerminal i18n key", () => {
+test("The console terminal page uses consoleTerminal i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("consoleTerminal\.actions\.reconnect"\)/);
   assert.match(source, /t\("consoleTerminal\.assist\.copyText"/);
@@ -17,11 +17,11 @@ test("控制台终端页面使用 consoleTerminal i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("控制台终端页面提供中英文资源", () => {
-  assert.equal(cn.consoleTerminal.actions.remoteAssist, "远程协助");
+test("The console terminal page provides resources in Chinese and English", () => {
+  assert.equal(cn.consoleTerminal.actions.remoteAssist, en.consoleTerminal.actions.remoteAssist);
   assert.equal(en.consoleTerminal.actions.remoteAssist, "Remote assistance");
-  assert.equal(cn.consoleTerminal.assist.copyConnection, "复制连接信息");
+  assert.equal(cn.consoleTerminal.assist.copyConnection, en.consoleTerminal.assist.copyConnection);
   assert.equal(en.consoleTerminal.assist.copyConnection, "Copy connection info");
-  assert.equal(cn.consoleTerminal.alerts.hostConnectionFailed, "无法连接主机");
+  assert.equal(cn.consoleTerminal.alerts.hostConnectionFailed, en.consoleTerminal.alerts.hostConnectionFailed);
   assert.equal(en.consoleTerminal.alerts.hostConnectionFailed, "Unable to connect to host");
 });

@@ -11,7 +11,7 @@ const source = readFileSync(
 );
 const cjkPattern = /[\u3400-\u9fff]/;
 
-test("宿主机管理页面使用 managerHosts i18n key", () => {
+test("The host management page uses managerHosts i18n key", () => {
   assert.match(source, /useTranslation/);
   assert.match(source, /t\("managerHosts\.policy\.title"\)/);
   assert.match(source, /t\("managerHosts\.hosts\.title"\)/);
@@ -20,11 +20,11 @@ test("宿主机管理页面使用 managerHosts i18n key", () => {
   assert.doesNotMatch(source, cjkPattern);
 });
 
-test("宿主机管理页面提供中英文资源", () => {
-  assert.equal(cn.managerHosts.policy.title, "任务策略");
+test("The host management page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerHosts.policy.title, en.managerHosts.policy.title);
   assert.equal(en.managerHosts.policy.title, "Task policy");
-  assert.equal(cn.managerHosts.hosts.title, "开发环境宿主机");
+  assert.equal(cn.managerHosts.hosts.title, en.managerHosts.hosts.title);
   assert.equal(en.managerHosts.hosts.title, "Development environment hosts");
-  assert.equal(cn.managerHosts.bind.title, "绑定宿主机");
+  assert.equal(cn.managerHosts.bind.title, en.managerHosts.bind.title);
   assert.equal(en.managerHosts.bind.title, "Bind host");
 });

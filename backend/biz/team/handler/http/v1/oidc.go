@@ -33,11 +33,7 @@ func NewTeamOIDCHandler(i *do.Injector) (*TeamOIDCHandler, error) {
 	return h, nil
 }
 
-// Get 获取团队 OIDC 配置
 //
-//	@Summary		获取团队 OIDC 配置
-//	@Description	获取当前团队企业登录 OIDC 配置
-//	@Tags			【Team 管理员】企业登录
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
@@ -51,15 +47,10 @@ func (h *TeamOIDCHandler) Get(c *web.Context) error {
 	return c.Success(resp)
 }
 
-// Save 保存团队 OIDC 配置
 //
-//	@Summary		保存团队 OIDC 配置
-//	@Description	新增或更新当前团队企业登录 OIDC 配置
-//	@Tags			【Team 管理员】企业登录
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			req	body		domain.SaveTeamOIDCConfigReq	true	"请求参数"
 //	@Success		200	{object}	web.Resp{data=domain.TeamOIDCConfigResp}
 //	@Router			/api/v1/teams/oidc [put]
 func (h *TeamOIDCHandler) Save(c *web.Context, req domain.SaveTeamOIDCConfigReq) error {
@@ -70,15 +61,10 @@ func (h *TeamOIDCHandler) Save(c *web.Context, req domain.SaveTeamOIDCConfigReq)
 	return c.Success(resp)
 }
 
-// Test 测试团队 OIDC 配置
 //
-//	@Summary		测试团队 OIDC 配置
-//	@Description	拉取 OIDC discovery 文档验证配置可用性
-//	@Tags			【Team 管理员】企业登录
 //	@Accept			json
 //	@Produce		json
 //	@Security		MonkeyCodeAITeamAuth
-//	@Param			req	body		domain.SaveTeamOIDCConfigReq	true	"请求参数"
 //	@Success		200	{object}	web.Resp{data=domain.TeamOIDCTestResp}
 //	@Router			/api/v1/teams/oidc/test [post]
 func (h *TeamOIDCHandler) Test(c *web.Context, req domain.SaveTeamOIDCConfigReq) error {

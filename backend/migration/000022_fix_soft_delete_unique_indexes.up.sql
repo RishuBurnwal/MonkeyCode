@@ -1,7 +1,7 @@
 BEGIN;
 
--- agent_skills / agent_plugins 的 (repo_id, name) 唯一索引未带软删过滤,
--- 导致软删旧资源后无法再创建/上传同名资源。改为 partial unique。
+-- The (repo_id, name) unique index of agent_skills / agent_plugins does not have soft deletion filtering,
+-- As a result, resources with the same name cannot be created/uploaded after soft deletion of old resources. Change to partial unique.
 
 DROP INDEX IF EXISTS uniq_agent_skills_repo_name;
 CREATE UNIQUE INDEX IF NOT EXISTS uniq_agent_skills_repo_name
@@ -13,8 +13,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS uniq_agent_plugins_repo_name
   ON agent_plugins (repo_id, name)
   WHERE is_deleted = FALSE;
 
--- mcp_tools 在 000020 中改为 partial unique 时只过滤了 team_id,
--- 没过滤 deleted_at(对照 mcp_upstreams 同次迁移是有的)。补上。
+-- When mcp_tools was changed to partial unique in 000020, only team_id was filtered,
+-- Deleted_at is not filtered (check mcp_upstreams for the same migration). Make up.
 
 DROP INDEX IF EXISTS idx_mcp_tools_scope_user_namespaced_name;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_mcp_tools_scope_user_namespaced_name

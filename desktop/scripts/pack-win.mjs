@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 /**
- * Windows 打包：默认使用 dir（免 NSIS 下载，适合 WSL/弱 GitHub 网络）。
- * 可选参数会原样传给 electron-builder，例如：
  *   node scripts/pack-win.mjs -- --win portable --x64 --publish never
  */
 import { spawnSync } from "node:child_process"
@@ -34,8 +32,8 @@ if (useDefaultDir) {
     cwd: releaseDir,
   })
   if ((z.status ?? 1) !== 0) {
-    console.error("[pack-win] zip 失败，请手动压缩 release/win-unpacked")
+    console.error("[pack-win] zip failed, please compress release/win-unpacked manually")
     process.exit(z.status ?? 1)
   }
-  console.log(`[pack-win] 已生成 ${path.join(releaseDir, zipName)}`)
+  console.log(`[pack-win] created ${path.join(releaseDir, zipName)}`)
 }

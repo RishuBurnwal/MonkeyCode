@@ -16,7 +16,7 @@ function readSource(path: string) {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("Skills 管理页面使用 managerSkills i18n key", () => {
+test("Skills management page uses managerSkills i18n key", () => {
   assert.match(sourceFiles.skills, /useTranslation/);
   assert.match(sourceFiles.skills, /t\("managerSkills\.description"\)/);
   assert.match(sourceFiles.skills, /t\("managerSkills\.actions\.add"\)/);
@@ -26,11 +26,11 @@ test("Skills 管理页面使用 managerSkills i18n key", () => {
   assert.doesNotMatch(combinedSource, cjkPattern);
 });
 
-test("Skills 管理页面提供中英文资源", () => {
-  assert.equal(cn.managerSkills.description, "管理团队可用 Skills、标签、说明和可使用分组。");
+test("Skills management page provides resources in Chinese and English", () => {
+  assert.equal(cn.managerSkills.description, en.managerSkills.description);
   assert.equal(en.managerSkills.description, "Manage team Skills, tags, descriptions, and allowed groups.");
-  assert.equal(cn.managerSkills.actions.add, "添加 Skill");
+  assert.equal(cn.managerSkills.actions.add, en.managerSkills.actions.add);
   assert.equal(en.managerSkills.actions.add, "Add Skill");
-  assert.equal(cn.managerSkills.parse.readingZipMissing, "zip 包中未找到 SKILL.md");
+  assert.equal(cn.managerSkills.parse.readingZipMissing, en.managerSkills.parse.readingZipMissing);
   assert.equal(en.managerSkills.parse.readingZipMissing, "No SKILL.md was found in the zip package");
 });

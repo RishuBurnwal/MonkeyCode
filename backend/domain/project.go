@@ -11,7 +11,6 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/pkg/cvt"
 )
 
-// ProjectUsecase 项目业务逻辑接口
 type ProjectUsecase interface {
 	Get(ctx context.Context, uid, id uuid.UUID) (*Project, error)
 	List(ctx context.Context, uid uuid.UUID, cursor CursorReq) (*ListProjectResp, error)
@@ -35,7 +34,6 @@ type ProjectUsecase interface {
 	GetRepoToken(ctx context.Context, userID, projectID, gitIdentityID uuid.UUID, platform consts.GitPlatform) (string, error)
 }
 
-// ProjectRepo 项目数据仓库接口
 type ProjectRepo interface {
 	Get(ctx context.Context, uid, id uuid.UUID) (*db.Project, error)
 	GetByID(ctx context.Context, id uuid.UUID) (*db.Project, error)
@@ -59,30 +57,25 @@ type ProjectRepo interface {
 	GetUserProjectPerm(ctx context.Context, uid uuid.UUID, projectID uuid.UUID) (consts.ProjectCollaboratorRole, error)
 }
 
-// ListProjectResp 项目列表响应
 type ListProjectResp struct {
 	Projects []*Project `json:"projects"`
 	Page     *db.Cursor `json:"page"`
 }
 
-// ListIssuesResp 问题列表响应
 type ListIssuesResp struct {
 	Issues []*ProjectIssue `json:"issues"`
 	Page   *db.Cursor      `json:"page"`
 }
 
-// ListCollaboratorsResp 协作者列表响应
 type ListCollaboratorsResp struct {
 	Collaborators []*Collaborator `json:"collaborators"`
 }
 
-// ListIssueCommentsResp 问题评论列表响应
 type ListIssueCommentsResp struct {
 	Comments []*ProjectIssueComment `json:"comments"`
 	Page     *db.Cursor             `json:"page"`
 }
 
-// ProjectIssueComment 问题评论
 type ProjectIssueComment struct {
 	ID        uuid.UUID              `json:"id"`
 	Comment   string                 `json:"comment"`
@@ -111,7 +104,6 @@ func (p *ProjectIssueComment) From(src *db.ProjectIssueComment) *ProjectIssueCom
 	return p
 }
 
-// ProjectIssue 项目问题
 type ProjectIssue struct {
 	ID                  uuid.UUID                   `json:"id"`
 	Title               string                      `json:"title"`
@@ -146,7 +138,6 @@ func (p *ProjectIssue) From(src *db.ProjectIssue) *ProjectIssue {
 	return p
 }
 
-// Collaborator 协作者
 type Collaborator struct {
 	User
 	Permission consts.ProjectCollaboratorRole `json:"permission"`
@@ -166,7 +157,6 @@ func (c *Collaborator) From(src *db.ProjectCollaborator) *Collaborator {
 	return c
 }
 
-// Project 项目
 type Project struct {
 	ID                uuid.UUID          `json:"id"`
 	Name              string             `json:"name"`
@@ -183,7 +173,7 @@ type Project struct {
 	GitIdentityID     uuid.UUID          `json:"git_identity_id"`
 	EnvVariables      map[string]any     `json:"env_variables"`
 	Tasks             []*ProjectTask     `json:"tasks"`
-	AutoReviewEnabled bool               `json:"auto_review_enabled"` // 是否开启自动审查
+	AutoReviewEnabled bool               `json:"auto_review_enabled"`
 }
 
 func (p *Project) From(src *db.Project) *Project {
@@ -215,7 +205,6 @@ func (p *Project) From(src *db.Project) *Project {
 	return p
 }
 
-// GetProjectTreeReq 获取项目文件树请求
 type GetProjectTreeReq struct {
 	ID        uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Recursive bool      `query:"recursive" validate:"omitempty"`
@@ -223,14 +212,12 @@ type GetProjectTreeReq struct {
 	Path      string    `query:"path" validate:"omitempty"`
 }
 
-// GetProjectBlobReq 获取项目文件内容请求
 type GetProjectBlobReq struct {
 	ID   uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Path string    `query:"path" validate:"required"`
 	Ref  string    `query:"ref" validate:"omitempty"`
 }
 
-// GetProjectLogsReq 获取项目提交历史请求
 type GetProjectLogsReq struct {
 	ID     uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Ref    string    `query:"ref" validate:"omitempty"`
@@ -239,20 +226,17 @@ type GetProjectLogsReq struct {
 	Offset int       `query:"offset" validate:"omitempty"`
 }
 
-// GetProjectArchiveReq 获取项目压缩包请求
 type GetProjectArchiveReq struct {
 	ID  uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Ref string    `query:"ref" validate:"omitempty"`
 }
 
-// GetProjectArchiveResp 获取项目压缩包响应
 type GetProjectArchiveResp struct {
 	ContentLength int64
 	ContentType   string
 	Reader        io.ReadCloser
 }
 
-// TreeEntryAdapter 文件树节点适配结构体
 type TreeEntryAdapter struct {
 	Mode           int
 	Name           string
@@ -262,7 +246,6 @@ type TreeEntryAdapter struct {
 	LastModifiedAt int64
 }
 
-// ProjectTreeEntry 项目文件树节点
 type ProjectTreeEntry struct {
 	Mode           int    `json:"mode"`
 	Name           string `json:"name"`
@@ -285,10 +268,8 @@ func (p *ProjectTreeEntry) From(src *TreeEntryAdapter) *ProjectTreeEntry {
 	return p
 }
 
-// ProjectTree 项目文件树
 type ProjectTree []*ProjectTreeEntry
 
-// ProjectBlob 项目文件内容
 type ProjectBlob struct {
 	Content  []byte `json:"content"`
 	IsBinary bool   `json:"is_binary"`
@@ -296,14 +277,12 @@ type ProjectBlob struct {
 	Size     int    `json:"size"`
 }
 
-// CommitUserAdapter 提交用户适配结构体
 type CommitUserAdapter struct {
 	Email string
 	Name  string
 	When  int64
 }
 
-// ProjectCommitUser 提交用户信息
 type ProjectCommitUser struct {
 	Email string `json:"email"`
 	Name  string `json:"name"`
@@ -320,7 +299,6 @@ func (p *ProjectCommitUser) From(src *CommitUserAdapter) *ProjectCommitUser {
 	return p
 }
 
-// CommitAdapter 提交信息适配结构体
 type CommitAdapter struct {
 	Author     *CommitUserAdapter
 	Committer  *CommitUserAdapter
@@ -330,7 +308,6 @@ type CommitAdapter struct {
 	TreeSha    string
 }
 
-// ProjectCommit 提交信息
 type ProjectCommit struct {
 	Author     *ProjectCommitUser `json:"author"`
 	Committer  *ProjectCommitUser `json:"committer"`
@@ -357,12 +334,10 @@ func (p *ProjectCommit) From(src *CommitAdapter) *ProjectCommit {
 	return p
 }
 
-// CommitEntryAdapter 单条提交记录适配结构体
 type CommitEntryAdapter struct {
 	Commit *CommitAdapter
 }
 
-// ProjectCommitEntry 单条提交记录
 type ProjectCommitEntry struct {
 	Commit *ProjectCommit `json:"commit"`
 }
@@ -377,13 +352,11 @@ func (p *ProjectCommitEntry) From(src *CommitEntryAdapter) *ProjectCommitEntry {
 	return p
 }
 
-// ProjectLogs 项目提交日志
 type ProjectLogs struct {
 	Count   int                   `json:"count"`
 	Entries []*ProjectCommitEntry `json:"entries"`
 }
 
-// CreateProjectReq 创建项目请求
 type CreateProjectReq struct {
 	Name          string             `json:"name"`
 	Description   string             `json:"description"`
@@ -394,13 +367,11 @@ type CreateProjectReq struct {
 	EnvVariables  map[string]any     `json:"env_variables,omitempty"`
 }
 
-// CreateCollaboratorItem 创建协作者项
 type CreateCollaboratorItem struct {
 	UserID     uuid.UUID                      `json:"user_id"`
 	Permission consts.ProjectCollaboratorRole `json:"permission"`
 }
 
-// UpdateProjectReq 更新项目请求
 type UpdateProjectReq struct {
 	ID           uuid.UUID                 `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Name         string                    `json:"name,omitempty"`
@@ -410,13 +381,11 @@ type UpdateProjectReq struct {
 	EnvVariables map[string]any            `json:"env_variables,omitempty"`
 }
 
-// ListIssuesReq 问题列表请求
 type ListIssuesReq struct {
 	ID uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	CursorReq
 }
 
-// CreateIssueReq 创建问题请求
 type CreateIssueReq struct {
 	ID                  uuid.UUID                   `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	Title               string                      `json:"title"`
@@ -425,20 +394,17 @@ type CreateIssueReq struct {
 	Priority            consts.ProjectIssuePriority `json:"priority,omitempty"`
 }
 
-// UpdateIssueDocReq 更新问题文档请求
 type UpdateIssueDocReq struct {
 	IssueID             uuid.UUID `json:"issue_id" validate:"required"`
 	RequirementDocument string    `json:"requirement_document,omitempty"`
 	DesignDocument      string    `json:"design_document,omitempty"`
 }
 
-// DeleteIssueReq 删除问题请求
 type DeleteIssueReq struct {
 	ID      uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	IssueID uuid.UUID `param:"issue_id" validate:"required" json:"-" swaggerignore:"true"`
 }
 
-// UpdateIssueReq 更新问题请求
 type UpdateIssueReq struct {
 	ID                  uuid.UUID                   `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	IssueID             uuid.UUID                   `param:"issue_id" validate:"required" json:"-" swaggerignore:"true"`
@@ -450,19 +416,16 @@ type UpdateIssueReq struct {
 	Priority            consts.ProjectIssuePriority `json:"priority,omitempty"`
 }
 
-// ListCollaboratorsReq 协作者列表请求
 type ListCollaboratorsReq struct {
 	ID uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 }
 
-// ListIssueCommentsReq 问题评论列表请求
 type ListIssueCommentsReq struct {
 	ID      uuid.UUID `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	IssueID uuid.UUID `param:"issue_id" validate:"required" json:"-" swaggerignore:"true"`
 	CursorReq
 }
 
-// CreateIssueCommentReq 创建问题评论请求
 type CreateIssueCommentReq struct {
 	ID       uuid.UUID  `param:"id" validate:"required" json:"-" swaggerignore:"true"`
 	IssueID  uuid.UUID  `param:"issue_id" validate:"required" json:"-" swaggerignore:"true"`

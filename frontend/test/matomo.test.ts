@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-test("Matomo 在识别用户后记录 Console 页面且避免重复 PV", async () => {
+test("Matomo records the Console page after identifying the user and avoids duplication of PV", async () => {
   const queue: unknown[][] = [];
   const location = new URL("https://monkeycode-ai.com/login");
 

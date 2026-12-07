@@ -32,7 +32,6 @@ func NewTeamExtensionPackageRepo(i *do.Injector) (domain.TeamExtensionPackageRep
 
 func (r *teamExtensionPackageRepo) ImportResources(ctx context.Context, teamID, userID uuid.UUID, req *domain.TeamExtensionImport) (*domain.TeamExtensionImportResult, error) {
 	result := &domain.TeamExtensionImportResult{}
-	// Skill 导入已移到 usecase 层(走 TeamSkillUsecase.Add),这里只处理 images。
 	err := entx.WithTx2(ctx, r.db, func(tx *db.Tx) error {
 		for _, item := range req.Images {
 			if err := r.checkImageNameConflict(ctx, tx, teamID, req.PackageID, item); err != nil {

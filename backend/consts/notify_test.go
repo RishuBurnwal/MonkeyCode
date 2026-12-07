@@ -4,11 +4,11 @@ import "testing"
 
 func TestNotifyEventTypesForRegion(t *testing.T) {
 	cnEvents := NotifyEventTypesForRegion("cn")
-	if got := cnEvents[0].Name; got != "创建任务" {
-		t.Fatalf("cn first event name = %q, want 创建任务", got)
+	if got := cnEvents[0].Name; got != "Task created" {
+		t.Fatalf("cn first event name = %q, want to create a task", got)
 	}
-	if got := cnEvents[4].Name; got != "今日基础模型额度已耗尽" {
-		t.Fatalf("cn quota event name = %q, want 今日基础模型额度已耗尽", got)
+	if got := cnEvents[4].Name; got != "Basic model quota exhausted today" {
+		t.Fatalf("cn quota event name = %q, want Today’s basic model quota has been exhausted", got)
 	}
 
 	globalEvents := NotifyEventTypesForRegion("global")

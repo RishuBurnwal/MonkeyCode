@@ -1,6 +1,4 @@
 /**
- * 领域类型 —— 从 Web 端 `frontend/src/api/Api.ts` 抽取出移动端实际用到的子集。
- * 字段命名与后端 JSON 保持一致。
  */
 
 export type TaskStatus = 'pending' | 'processing' | 'error' | 'finished';
@@ -26,13 +24,12 @@ export interface TaskStats {
   llm_requests?: number;
 }
 
-/** 开发环境（VM）准备过程中的条件，task.virtualmachine.conditions 取最后一项作当前状态。 */
 export type ConditionType =
   | 'Scheduled' | 'ImagePulled' | 'ProjectCloned' | 'ImageBuilt'
   | 'ContainerCreated' | 'ContainerStarted' | 'Ready' | 'Failed';
 export interface Condition {
   type?: ConditionType;
-  status?: number; // 0 未知 / 1 进行中 / 2 完成 / 3 失败
+  status?: number;
   reason?: string;
   message?: string;
   progress?: number; // 0-100
@@ -96,7 +93,6 @@ export interface ListProjectResp {
   page?: Cursor;
 }
 
-/** 任务对话的原始事件块（rounds 接口返回）。data 为 base64 字符串。 */
 export interface TaskChunkEntry {
   event?: string;
   kind?: string;
@@ -123,11 +119,8 @@ export interface UserStatus {
 }
 
 export interface Wallet {
-  /** 积分余额（展示时需 /1000） */
   balance?: number;
-  /** 每日免费模型剩余 tokens */
   daily_token_balance?: number;
-  /** 每日免费模型 tokens 上限 */
   daily_token_limit?: number;
 }
 
@@ -165,7 +158,6 @@ export interface Model {
   access_level?: string;
   weight?: number;
   owner?: { id?: string; name?: string; type?: OwnerType };
-  /** 以下字段仅自有模型（owner.type === 'private'）返回，共享模型会被后端脱敏 */
   base_url?: string;
   api_key?: string;
   interface_type?: ModelInterfaceType;
@@ -177,7 +169,6 @@ export interface Model {
 
 export type ModelInterfaceType = 'openai_chat' | 'openai_responses' | 'anthropic';
 
-/** 创建自有模型请求体（对齐后端 DomainCreateModelReq） */
 export interface CreateModelReq {
   provider: string;
   model: string;
@@ -192,16 +183,13 @@ export interface CreateModelReq {
   is_default?: boolean;
 }
 
-/** 模型健康检查结果（DomainCheckModelResp） */
 export interface CheckModelResp {
   success?: boolean;
   error?: string;
 }
 
-/** 更新自有模型请求体（对齐后端 DomainUpdateModelReq，字段均可选） */
 export type UpdateModelReq = Partial<CreateModelReq>;
 
-/** 供应商可用模型项（DomainProviderModelListItem） */
 export interface ProviderModelItem {
   model?: string;
 }
@@ -222,17 +210,14 @@ export interface Skill {
   tags?: string[];
 }
 
-/** Git 平台类型（对齐后端 consts.GitPlatform）。internal 为系统内部身份，不对用户展示。 */
 export type GitPlatform = 'github' | 'gitlab' | 'gitea' | 'gitee' | 'codeup' | 'cnb' | 'atomgit' | 'internal';
 
-/** Git 身份有权限访问的仓库（git-identities 详情接口返回）。 */
 export interface AuthRepository {
   url?: string;
   full_name?: string;
   description?: string;
 }
 
-/** Git 身份凭证（对齐后端 domain.GitIdentity）。 */
 export interface GitIdentity {
   id?: string;
   platform?: GitPlatform;
@@ -242,14 +227,11 @@ export interface GitIdentity {
   access_token?: string;
   remark?: string;
   organization_id?: string;
-  /** true 表示通过 GitHub App 安装绑定（无需手动 token，编辑时隐藏 token 字段） */
   is_installation_app?: boolean;
   created_at?: string;
-  /** 仅 git-identities 详情接口返回：该身份有权访问的仓库列表 */
   authorized_repositories?: AuthRepository[];
 }
 
-/** 添加 Git 身份请求体（对齐后端 domain.AddGitIdentityReq）。 */
 export interface AddGitIdentityReq {
   platform: GitPlatform;
   base_url: string;
@@ -260,7 +242,6 @@ export interface AddGitIdentityReq {
   organization_id?: string;
 }
 
-/** 更新 Git 身份请求体（对齐后端 domain.UpdateGitIdentityReq，字段均可选，只传需变更的）。 */
 export interface UpdateGitIdentityReq {
   platform?: GitPlatform;
   base_url?: string;
@@ -271,12 +252,10 @@ export interface UpdateGitIdentityReq {
   organization_id?: string;
 }
 
-/** OAuth 授权地址响应（domain.OAuthURLResp）。 */
 export interface OAuthURLResp {
   url?: string;
 }
 
-/** 创建项目请求体（对齐后端 domain.CreateProjectReq，移动端用到的子集）。 */
 export interface CreateProjectReq {
   name?: string;
   description?: string;
@@ -285,7 +264,6 @@ export interface CreateProjectReq {
   repo_url?: string;
 }
 
-/** 创建任务请求体（对齐后端 DomainCreateTaskReq） */
 export interface CreateTaskReq {
   content: string;
   cli_name: string;
