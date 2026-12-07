@@ -89,7 +89,7 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	}
 	const base = "/admin/client-distribution"
 	const oss = "/admin/settings/object-storage"
-	const androidDir = "/client-objects/mobile/apk/"
+	const androidDir = "/client-dl/mobile/apk/"
 	const android = androidDir + "first-build.apk"
 	redirect := func(method, path, want string) {
 		t.Helper()
@@ -161,6 +161,7 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	firstAPK := read.URL + "/" + first["active"].(string) + "/mobile/apk/first-build.apk"
 	redirect("GET", android, firstAPK)
 	redirect("HEAD", "/client-objects/desktop/win/x64/latest.yml", read.URL+"/"+first["active"].(string)+"/desktop/win/x64/latest.yml")
+	redirect("HEAD", "/client-dl/desktop/win/x64/latest.yml", read.URL+"/"+first["active"].(string)+"/desktop/win/x64/latest.yml")
 	call("GET", "/client-objects/mobile/%2e%2e/not-in-package", nil, 404)
 	writer := httptest.NewTLSServer(httputil.NewSingleHostReverseProxy(target))
 	defer writer.Close()
@@ -187,7 +188,7 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	call("POST", oss+"/test", nil, 200)
 	publish("1.0.1", "renamed.apk")
 	ext := call("GET", "/auth/branding", nil, 200)["client_updates"].(map[string]any)["feed_urls"].(map[string]any)
-	if ext["desktop"] != read.URL+"/client-objects/desktop/" || ext["mobile"] != read.URL+"/client-objects/mobile/" || ext["runtime"] != read.URL+"/client-objects/desktop/runtime/" {
+	if ext["desktop"] != read.URL+"/client-dl/desktop/" || ext["mobile"] != read.URL+"/client-dl/mobile/" || ext["runtime"] != read.URL+"/client-dl/desktop/runtime/" {
 		t.Fatal(ext)
 	}
 	second := call("GET", base, nil, 200)
@@ -230,11 +231,11 @@ func TestClientDistributionRoundTrip(t *testing.T) {
 	branding := call("GET", "/auth/branding", nil, 200)
 	updates = branding["client_updates"].(map[string]any)
 	feed := updates["feed_urls"].(map[string]any)["mobile"].(string)
-	if feed != read.URL+"/client-objects/mobile/" {
+	if feed != read.URL+"/client-dl/mobile/" {
 		t.Fatal(feed)
 	}
 	manifest := "/" + first["active"].(string) + "/mobile/release-ios.json"
-	redirect("GET", "/client-objects/mobile/release-ios.json", read.URL+manifest)
+	redirect("GET", strings.TrimPrefix(feed, read.URL)+"release-ios.json", read.URL+manifest)
 	r, _ := http.NewRequest("GET", read.URL+manifest, nil)
 	r.Header.Set("Range", "bytes=0-0")
 	res, e := read.Client().Do(r)

@@ -455,8 +455,8 @@ paths:
       summary: 匿名读取当前模式的下载页配置（不缓存）
       security: []
       responses:
-        '200': {description: 在线为官方链接；离线包内文件保留相对路径并指向 /client-objects/，外部链接不变，无发布时为空对象}
-  /client-objects/{component}/{path}:
+        '200': {description: 在线为官方链接；离线包内文件保留相对路径并指向 /client-dl/，外部链接不变，无发布时为空对象}
+  /client-dl/{component}/{path}:
     parameters:
       - {name: component, in: path, required: true, schema: {type: string, enum: [desktop, mobile]}}
       - {name: path, in: path, required: true, schema: {type: string}, description: 包内组件目录下的文件相对路径，可包含多级目录}

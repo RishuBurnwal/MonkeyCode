@@ -26,6 +26,7 @@ var official json.RawMessage
 
 const vendor = "https://release.monkeycode-ai.com/public/monkeyai/"
 const publicObjects = "/client-objects/"
+const clientDownloads = "/client-dl/"
 
 type Uploads interface {
 	WithClientUpload(context.Context, string, string, bool, func(pgx.Tx, io.ReaderAt, int64, string) error) error
@@ -319,7 +320,7 @@ func (s *Service) Updates(ctx context.Context) (any, error) {
 	if mode == "online" {
 		root = vendor
 	} else if root != "" && validEndpoint(s.public, true) {
-		root = strings.TrimRight(s.public, "/") + publicObjects
+		root = strings.TrimRight(s.public, "/") + clientDownloads
 	}
 	feeds := map[string]string{}
 	if root != "" {
@@ -329,7 +330,7 @@ func (s *Service) Updates(ctx context.Context) (any, error) {
 }
 func (s *Service) RegisterPublic(r chi.Router) {
 	r.Get("/downloads.json", func(w http.ResponseWriter, r *http.Request) {
-		raw, e := sqlc.New(s.db).Downloads(r.Context(), sqlc.DownloadsParams{Official: official, Prefix: publicObjects})
+		raw, e := sqlc.New(s.db).Downloads(r.Context(), sqlc.DownloadsParams{Official: official, Prefix: clientDownloads})
 		v := json.RawMessage(raw)
 		respond(w, r, v, e)
 	})
@@ -337,7 +338,7 @@ func (s *Service) RegisterPublic(r chi.Router) {
 		w.Header().Set("Cache-Control", "no-store")
 		name, ok := strings.CutPrefix(r.URL.Path, publicObjects)
 		if !ok {
-			name = strings.TrimPrefix(r.URL.Path, "/client-dl/")
+			name = strings.TrimPrefix(r.URL.Path, clientDownloads)
 		}
 		if !safeName(name) || (!strings.HasPrefix(name, "desktop/") && !strings.HasPrefix(name, "mobile/")) {
 			resource.Fail(r.Context(), w, resource.NotFound)
@@ -358,6 +359,6 @@ func (s *Service) RegisterPublic(r chi.Router) {
 	}
 	r.Get(publicObjects+"*", redirect)
 	r.Head(publicObjects+"*", redirect)
-	r.Get("/client-dl/*", redirect)
-	r.Head("/client-dl/*", redirect)
+	r.Get(clientDownloads+"*", redirect)
+	r.Head(clientDownloads+"*", redirect)
 }
