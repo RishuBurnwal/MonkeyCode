@@ -25,6 +25,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillgroupbinding"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillrepo"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillversion"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/agentsyncjob"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
@@ -97,6 +98,8 @@ type Client struct {
 	AgentSkillRepo *AgentSkillRepoClient
 	// AgentSkillVersion is the client for interacting with the AgentSkillVersion builders.
 	AgentSkillVersion *AgentSkillVersionClient
+	// AgentSoul is the client for interacting with the AgentSoul builders.
+	AgentSoul *AgentSoulClient
 	// AgentSyncJob is the client for interacting with the AgentSyncJob builders.
 	AgentSyncJob *AgentSyncJobClient
 	// Audit is the client for interacting with the Audit builders.
@@ -207,6 +210,7 @@ func (c *Client) init() {
 	c.AgentSkillGroupBinding = NewAgentSkillGroupBindingClient(c.config)
 	c.AgentSkillRepo = NewAgentSkillRepoClient(c.config)
 	c.AgentSkillVersion = NewAgentSkillVersionClient(c.config)
+	c.AgentSoul = NewAgentSoulClient(c.config)
 	c.AgentSyncJob = NewAgentSyncJobClient(c.config)
 	c.Audit = NewAuditClient(c.config)
 	c.GitBot = NewGitBotClient(c.config)
@@ -353,6 +357,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		AgentSkillGroupBinding:    NewAgentSkillGroupBindingClient(cfg),
 		AgentSkillRepo:            NewAgentSkillRepoClient(cfg),
 		AgentSkillVersion:         NewAgentSkillVersionClient(cfg),
+		AgentSoul:                 NewAgentSoulClient(cfg),
 		AgentSyncJob:              NewAgentSyncJobClient(cfg),
 		Audit:                     NewAuditClient(cfg),
 		GitBot:                    NewGitBotClient(cfg),
@@ -426,6 +431,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		AgentSkillGroupBinding:    NewAgentSkillGroupBindingClient(cfg),
 		AgentSkillRepo:            NewAgentSkillRepoClient(cfg),
 		AgentSkillVersion:         NewAgentSkillVersionClient(cfg),
+		AgentSoul:                 NewAgentSoulClient(cfg),
 		AgentSyncJob:              NewAgentSyncJobClient(cfg),
 		Audit:                     NewAuditClient(cfg),
 		GitBot:                    NewGitBotClient(cfg),
@@ -502,16 +508,17 @@ func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.AgentPlugin, c.AgentPluginRepo, c.AgentPluginVersion, c.AgentRule,
 		c.AgentRuleVersion, c.AgentSkill, c.AgentSkillGroupBinding, c.AgentSkillRepo,
-		c.AgentSkillVersion, c.AgentSyncJob, c.Audit, c.GitBot, c.GitBotTask,
-		c.GitBotUser, c.GitIdentity, c.GitTask, c.Host, c.Image, c.MCPTool,
-		c.MCPToolCall, c.MCPUpstream, c.MCPUserToolSetting, c.Model, c.ModelApiKey,
-		c.ModelPricing, c.NotifyChannel, c.NotifySendLog, c.NotifySubscription,
-		c.Project, c.ProjectCollaborator, c.ProjectGitBot, c.ProjectIssue,
-		c.ProjectIssueComment, c.ProjectTask, c.Task, c.TaskModelSwitch,
-		c.TaskUsageStat, c.TaskVirtualMachine, c.Team, c.TeamExtensionImageArchive,
-		c.TeamGroup, c.TeamGroupHost, c.TeamGroupImage, c.TeamGroupMCPUpstream,
-		c.TeamGroupMember, c.TeamGroupModel, c.TeamHost, c.TeamImage, c.TeamMember,
-		c.TeamModel, c.TeamOIDCConfig, c.User, c.UserIdentity, c.VirtualMachine,
+		c.AgentSkillVersion, c.AgentSoul, c.AgentSyncJob, c.Audit, c.GitBot,
+		c.GitBotTask, c.GitBotUser, c.GitIdentity, c.GitTask, c.Host, c.Image,
+		c.MCPTool, c.MCPToolCall, c.MCPUpstream, c.MCPUserToolSetting, c.Model,
+		c.ModelApiKey, c.ModelPricing, c.NotifyChannel, c.NotifySendLog,
+		c.NotifySubscription, c.Project, c.ProjectCollaborator, c.ProjectGitBot,
+		c.ProjectIssue, c.ProjectIssueComment, c.ProjectTask, c.Task,
+		c.TaskModelSwitch, c.TaskUsageStat, c.TaskVirtualMachine, c.Team,
+		c.TeamExtensionImageArchive, c.TeamGroup, c.TeamGroupHost, c.TeamGroupImage,
+		c.TeamGroupMCPUpstream, c.TeamGroupMember, c.TeamGroupModel, c.TeamHost,
+		c.TeamImage, c.TeamMember, c.TeamModel, c.TeamOIDCConfig, c.User,
+		c.UserIdentity, c.VirtualMachine,
 	} {
 		n.Use(hooks...)
 	}
@@ -523,16 +530,17 @@ func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.AgentPlugin, c.AgentPluginRepo, c.AgentPluginVersion, c.AgentRule,
 		c.AgentRuleVersion, c.AgentSkill, c.AgentSkillGroupBinding, c.AgentSkillRepo,
-		c.AgentSkillVersion, c.AgentSyncJob, c.Audit, c.GitBot, c.GitBotTask,
-		c.GitBotUser, c.GitIdentity, c.GitTask, c.Host, c.Image, c.MCPTool,
-		c.MCPToolCall, c.MCPUpstream, c.MCPUserToolSetting, c.Model, c.ModelApiKey,
-		c.ModelPricing, c.NotifyChannel, c.NotifySendLog, c.NotifySubscription,
-		c.Project, c.ProjectCollaborator, c.ProjectGitBot, c.ProjectIssue,
-		c.ProjectIssueComment, c.ProjectTask, c.Task, c.TaskModelSwitch,
-		c.TaskUsageStat, c.TaskVirtualMachine, c.Team, c.TeamExtensionImageArchive,
-		c.TeamGroup, c.TeamGroupHost, c.TeamGroupImage, c.TeamGroupMCPUpstream,
-		c.TeamGroupMember, c.TeamGroupModel, c.TeamHost, c.TeamImage, c.TeamMember,
-		c.TeamModel, c.TeamOIDCConfig, c.User, c.UserIdentity, c.VirtualMachine,
+		c.AgentSkillVersion, c.AgentSoul, c.AgentSyncJob, c.Audit, c.GitBot,
+		c.GitBotTask, c.GitBotUser, c.GitIdentity, c.GitTask, c.Host, c.Image,
+		c.MCPTool, c.MCPToolCall, c.MCPUpstream, c.MCPUserToolSetting, c.Model,
+		c.ModelApiKey, c.ModelPricing, c.NotifyChannel, c.NotifySendLog,
+		c.NotifySubscription, c.Project, c.ProjectCollaborator, c.ProjectGitBot,
+		c.ProjectIssue, c.ProjectIssueComment, c.ProjectTask, c.Task,
+		c.TaskModelSwitch, c.TaskUsageStat, c.TaskVirtualMachine, c.Team,
+		c.TeamExtensionImageArchive, c.TeamGroup, c.TeamGroupHost, c.TeamGroupImage,
+		c.TeamGroupMCPUpstream, c.TeamGroupMember, c.TeamGroupModel, c.TeamHost,
+		c.TeamImage, c.TeamMember, c.TeamModel, c.TeamOIDCConfig, c.User,
+		c.UserIdentity, c.VirtualMachine,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -559,6 +567,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.AgentSkillRepo.mutate(ctx, m)
 	case *AgentSkillVersionMutation:
 		return c.AgentSkillVersion.mutate(ctx, m)
+	case *AgentSoulMutation:
+		return c.AgentSoul.mutate(ctx, m)
 	case *AgentSyncJobMutation:
 		return c.AgentSyncJob.mutate(ctx, m)
 	case *AuditMutation:
@@ -2040,6 +2050,155 @@ func (c *AgentSkillVersionClient) mutate(ctx context.Context, m *AgentSkillVersi
 		return (&AgentSkillVersionDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
 	default:
 		return nil, fmt.Errorf("db: unknown AgentSkillVersion mutation op: %q", m.Op())
+	}
+}
+
+// AgentSoulClient is a client for the AgentSoul schema.
+type AgentSoulClient struct {
+	config
+}
+
+// NewAgentSoulClient returns a client for the AgentSoul from the given config.
+func NewAgentSoulClient(c config) *AgentSoulClient {
+	return &AgentSoulClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `agentsoul.Hooks(f(g(h())))`.
+func (c *AgentSoulClient) Use(hooks ...Hook) {
+	c.hooks.AgentSoul = append(c.hooks.AgentSoul, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `agentsoul.Intercept(f(g(h())))`.
+func (c *AgentSoulClient) Intercept(interceptors ...Interceptor) {
+	c.inters.AgentSoul = append(c.inters.AgentSoul, interceptors...)
+}
+
+// Create returns a builder for creating a AgentSoul entity.
+func (c *AgentSoulClient) Create() *AgentSoulCreate {
+	mutation := newAgentSoulMutation(c.config, OpCreate)
+	return &AgentSoulCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of AgentSoul entities.
+func (c *AgentSoulClient) CreateBulk(builders ...*AgentSoulCreate) *AgentSoulCreateBulk {
+	return &AgentSoulCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *AgentSoulClient) MapCreateBulk(slice any, setFunc func(*AgentSoulCreate, int)) *AgentSoulCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &AgentSoulCreateBulk{err: fmt.Errorf("calling to AgentSoulClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*AgentSoulCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &AgentSoulCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for AgentSoul.
+func (c *AgentSoulClient) Update() *AgentSoulUpdate {
+	mutation := newAgentSoulMutation(c.config, OpUpdate)
+	return &AgentSoulUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *AgentSoulClient) UpdateOne(_m *AgentSoul) *AgentSoulUpdateOne {
+	mutation := newAgentSoulMutation(c.config, OpUpdateOne, withAgentSoul(_m))
+	return &AgentSoulUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *AgentSoulClient) UpdateOneID(id uuid.UUID) *AgentSoulUpdateOne {
+	mutation := newAgentSoulMutation(c.config, OpUpdateOne, withAgentSoulID(id))
+	return &AgentSoulUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for AgentSoul.
+func (c *AgentSoulClient) Delete() *AgentSoulDelete {
+	mutation := newAgentSoulMutation(c.config, OpDelete)
+	return &AgentSoulDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *AgentSoulClient) DeleteOne(_m *AgentSoul) *AgentSoulDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *AgentSoulClient) DeleteOneID(id uuid.UUID) *AgentSoulDeleteOne {
+	builder := c.Delete().Where(agentsoul.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &AgentSoulDeleteOne{builder}
+}
+
+// Query returns a query builder for AgentSoul.
+func (c *AgentSoulClient) Query() *AgentSoulQuery {
+	return &AgentSoulQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeAgentSoul},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a AgentSoul entity by its id.
+func (c *AgentSoulClient) Get(ctx context.Context, id uuid.UUID) (*AgentSoul, error) {
+	return c.Query().Where(agentsoul.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *AgentSoulClient) GetX(ctx context.Context, id uuid.UUID) *AgentSoul {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// QueryUser queries the user edge of a AgentSoul.
+func (c *AgentSoulClient) QueryUser(_m *AgentSoul) *UserQuery {
+	query := (&UserClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(agentsoul.Table, agentsoul.FieldID, id),
+			sqlgraph.To(user.Table, user.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, true, agentsoul.UserTable, agentsoul.UserColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// Hooks returns the client hooks.
+func (c *AgentSoulClient) Hooks() []Hook {
+	return c.hooks.AgentSoul
+}
+
+// Interceptors returns the client interceptors.
+func (c *AgentSoulClient) Interceptors() []Interceptor {
+	return c.inters.AgentSoul
+}
+
+func (c *AgentSoulClient) mutate(ctx context.Context, m *AgentSoulMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&AgentSoulCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&AgentSoulUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&AgentSoulUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&AgentSoulDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("db: unknown AgentSoul mutation op: %q", m.Op())
 	}
 }
 
@@ -10203,6 +10362,22 @@ func (c *UserClient) QueryMcpUpstreams(_m *User) *MCPUpstreamQuery {
 	return query
 }
 
+// QueryAgentSouls queries the agent_souls edge of a User.
+func (c *UserClient) QueryAgentSouls(_m *User) *AgentSoulQuery {
+	query := (&AgentSoulClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(user.Table, user.FieldID, id),
+			sqlgraph.To(agentsoul.Table, agentsoul.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, user.AgentSoulsTable, user.AgentSoulsColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
 // QueryTeamMembers queries the team_members edge of a User.
 func (c *UserClient) QueryTeamMembers(_m *User) *TeamMemberQuery {
 	query := (&TeamMemberClient{config: c.config}).Query()
@@ -10665,27 +10840,27 @@ type (
 	hooks struct {
 		AgentPlugin, AgentPluginRepo, AgentPluginVersion, AgentRule, AgentRuleVersion,
 		AgentSkill, AgentSkillGroupBinding, AgentSkillRepo, AgentSkillVersion,
-		AgentSyncJob, Audit, GitBot, GitBotTask, GitBotUser, GitIdentity, GitTask,
-		Host, Image, MCPTool, MCPToolCall, MCPUpstream, MCPUserToolSetting, Model,
-		ModelApiKey, ModelPricing, NotifyChannel, NotifySendLog, NotifySubscription,
-		Project, ProjectCollaborator, ProjectGitBot, ProjectIssue, ProjectIssueComment,
-		ProjectTask, Task, TaskModelSwitch, TaskUsageStat, TaskVirtualMachine, Team,
-		TeamExtensionImageArchive, TeamGroup, TeamGroupHost, TeamGroupImage,
-		TeamGroupMCPUpstream, TeamGroupMember, TeamGroupModel, TeamHost, TeamImage,
-		TeamMember, TeamModel, TeamOIDCConfig, User, UserIdentity,
+		AgentSoul, AgentSyncJob, Audit, GitBot, GitBotTask, GitBotUser, GitIdentity,
+		GitTask, Host, Image, MCPTool, MCPToolCall, MCPUpstream, MCPUserToolSetting,
+		Model, ModelApiKey, ModelPricing, NotifyChannel, NotifySendLog,
+		NotifySubscription, Project, ProjectCollaborator, ProjectGitBot, ProjectIssue,
+		ProjectIssueComment, ProjectTask, Task, TaskModelSwitch, TaskUsageStat,
+		TaskVirtualMachine, Team, TeamExtensionImageArchive, TeamGroup, TeamGroupHost,
+		TeamGroupImage, TeamGroupMCPUpstream, TeamGroupMember, TeamGroupModel,
+		TeamHost, TeamImage, TeamMember, TeamModel, TeamOIDCConfig, User, UserIdentity,
 		VirtualMachine []ent.Hook
 	}
 	inters struct {
 		AgentPlugin, AgentPluginRepo, AgentPluginVersion, AgentRule, AgentRuleVersion,
 		AgentSkill, AgentSkillGroupBinding, AgentSkillRepo, AgentSkillVersion,
-		AgentSyncJob, Audit, GitBot, GitBotTask, GitBotUser, GitIdentity, GitTask,
-		Host, Image, MCPTool, MCPToolCall, MCPUpstream, MCPUserToolSetting, Model,
-		ModelApiKey, ModelPricing, NotifyChannel, NotifySendLog, NotifySubscription,
-		Project, ProjectCollaborator, ProjectGitBot, ProjectIssue, ProjectIssueComment,
-		ProjectTask, Task, TaskModelSwitch, TaskUsageStat, TaskVirtualMachine, Team,
-		TeamExtensionImageArchive, TeamGroup, TeamGroupHost, TeamGroupImage,
-		TeamGroupMCPUpstream, TeamGroupMember, TeamGroupModel, TeamHost, TeamImage,
-		TeamMember, TeamModel, TeamOIDCConfig, User, UserIdentity,
+		AgentSoul, AgentSyncJob, Audit, GitBot, GitBotTask, GitBotUser, GitIdentity,
+		GitTask, Host, Image, MCPTool, MCPToolCall, MCPUpstream, MCPUserToolSetting,
+		Model, ModelApiKey, ModelPricing, NotifyChannel, NotifySendLog,
+		NotifySubscription, Project, ProjectCollaborator, ProjectGitBot, ProjectIssue,
+		ProjectIssueComment, ProjectTask, Task, TaskModelSwitch, TaskUsageStat,
+		TaskVirtualMachine, Team, TeamExtensionImageArchive, TeamGroup, TeamGroupHost,
+		TeamGroupImage, TeamGroupMCPUpstream, TeamGroupMember, TeamGroupModel,
+		TeamHost, TeamImage, TeamMember, TeamModel, TeamOIDCConfig, User, UserIdentity,
 		VirtualMachine []ent.Interceptor
 	}
 )

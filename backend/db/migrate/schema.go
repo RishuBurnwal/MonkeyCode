@@ -340,6 +340,31 @@ var (
 			},
 		},
 	}
+	// AgentSoulsColumns holds the columns for the "agent_souls" table.
+	AgentSoulsColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeUUID, Unique: true},
+		{Name: "name", Type: field.TypeString},
+		{Name: "content", Type: field.TypeString, Size: 2147483647, Default: ""},
+		{Name: "is_system", Type: field.TypeBool, Default: false},
+		{Name: "is_default", Type: field.TypeBool, Default: false},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
+		{Name: "user_id", Type: field.TypeUUID},
+	}
+	// AgentSoulsTable holds the schema information for the "agent_souls" table.
+	AgentSoulsTable = &schema.Table{
+		Name:       "agent_souls",
+		Columns:    AgentSoulsColumns,
+		PrimaryKey: []*schema.Column{AgentSoulsColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "agent_souls_users_agent_souls",
+				Columns:    []*schema.Column{AgentSoulsColumns[7]},
+				RefColumns: []*schema.Column{UsersColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+		},
+	}
 	// AgentSyncJobsColumns holds the columns for the "agent_sync_jobs" table.
 	AgentSyncJobsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUUID},
@@ -1974,6 +1999,7 @@ var (
 		AgentSkillGroupBindingsTable,
 		AgentSkillReposTable,
 		AgentSkillVersionsTable,
+		AgentSoulsTable,
 		AgentSyncJobsTable,
 		AuditsTable,
 		GitBotsTable,
@@ -2056,6 +2082,10 @@ func init() {
 	AgentSkillVersionsTable.ForeignKeys[0].RefTable = AgentSkillsTable
 	AgentSkillVersionsTable.Annotation = &entsql.Annotation{
 		Table: "agent_skill_versions",
+	}
+	AgentSoulsTable.ForeignKeys[0].RefTable = UsersTable
+	AgentSoulsTable.Annotation = &entsql.Annotation{
+		Table: "agent_souls",
 	}
 	AgentSyncJobsTable.Annotation = &entsql.Annotation{
 		Table: "agent_sync_jobs",

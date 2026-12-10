@@ -17,6 +17,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillgroupbinding"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillrepo"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillversion"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/agentsyncjob"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
@@ -362,6 +363,33 @@ func (f TraverseAgentSkillVersion) Traverse(ctx context.Context, q db.Query) err
 		return f(ctx, q)
 	}
 	return fmt.Errorf("unexpected query type %T. expect *db.AgentSkillVersionQuery", q)
+}
+
+// The AgentSoulFunc type is an adapter to allow the use of ordinary function as a Querier.
+type AgentSoulFunc func(context.Context, *db.AgentSoulQuery) (db.Value, error)
+
+// Query calls f(ctx, q).
+func (f AgentSoulFunc) Query(ctx context.Context, q db.Query) (db.Value, error) {
+	if q, ok := q.(*db.AgentSoulQuery); ok {
+		return f(ctx, q)
+	}
+	return nil, fmt.Errorf("unexpected query type %T. expect *db.AgentSoulQuery", q)
+}
+
+// The TraverseAgentSoul type is an adapter to allow the use of ordinary function as Traverser.
+type TraverseAgentSoul func(context.Context, *db.AgentSoulQuery) error
+
+// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
+func (f TraverseAgentSoul) Intercept(next db.Querier) db.Querier {
+	return next
+}
+
+// Traverse calls f(ctx, q).
+func (f TraverseAgentSoul) Traverse(ctx context.Context, q db.Query) error {
+	if q, ok := q.(*db.AgentSoulQuery); ok {
+		return f(ctx, q)
+	}
+	return fmt.Errorf("unexpected query type %T. expect *db.AgentSoulQuery", q)
 }
 
 // The AgentSyncJobFunc type is an adapter to allow the use of ordinary function as a Querier.
@@ -1600,6 +1628,8 @@ func NewQuery(q db.Query) (Query, error) {
 		return &query[*db.AgentSkillRepoQuery, predicate.AgentSkillRepo, agentskillrepo.OrderOption]{typ: db.TypeAgentSkillRepo, tq: q}, nil
 	case *db.AgentSkillVersionQuery:
 		return &query[*db.AgentSkillVersionQuery, predicate.AgentSkillVersion, agentskillversion.OrderOption]{typ: db.TypeAgentSkillVersion, tq: q}, nil
+	case *db.AgentSoulQuery:
+		return &query[*db.AgentSoulQuery, predicate.AgentSoul, agentsoul.OrderOption]{typ: db.TypeAgentSoul, tq: q}, nil
 	case *db.AgentSyncJobQuery:
 		return &query[*db.AgentSyncJobQuery, predicate.AgentSyncJob, agentsyncjob.OrderOption]{typ: db.TypeAgentSyncJob, tq: q}, nil
 	case *db.AuditQuery:

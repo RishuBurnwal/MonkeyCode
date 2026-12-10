@@ -79,6 +79,8 @@ const (
 	EdgeGitBots = "git_bots"
 	// EdgeMcpUpstreams holds the string denoting the mcp_upstreams edge name in mutations.
 	EdgeMcpUpstreams = "mcp_upstreams"
+	// EdgeAgentSouls holds the string denoting the agent_souls edge name in mutations.
+	EdgeAgentSouls = "agent_souls"
 	// EdgeTeamMembers holds the string denoting the team_members edge name in mutations.
 	EdgeTeamMembers = "team_members"
 	// EdgeTeamGroupMembers holds the string denoting the team_group_members edge name in mutations.
@@ -207,6 +209,13 @@ const (
 	McpUpstreamsInverseTable = "mcp_upstreams"
 	// McpUpstreamsColumn is the table column denoting the mcp_upstreams relation/edge.
 	McpUpstreamsColumn = "user_id"
+	// AgentSoulsTable is the table that holds the agent_souls relation/edge.
+	AgentSoulsTable = "agent_souls"
+	// AgentSoulsInverseTable is the table name for the AgentSoul entity.
+	// It exists in this package in order to avoid circular dependency with the "agentsoul" package.
+	AgentSoulsInverseTable = "agent_souls"
+	// AgentSoulsColumn is the table column denoting the agent_souls relation/edge.
+	AgentSoulsColumn = "user_id"
 	// TeamMembersTable is the table that holds the team_members relation/edge.
 	TeamMembersTable = "team_members"
 	// TeamMembersInverseTable is the table name for the TeamMember entity.
@@ -618,6 +627,20 @@ func ByMcpUpstreams(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	}
 }
 
+// ByAgentSoulsCount orders the results by agent_souls count.
+func ByAgentSoulsCount(opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborsCount(s, newAgentSoulsStep(), opts...)
+	}
+}
+
+// ByAgentSouls orders the results by agent_souls terms.
+func ByAgentSouls(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newAgentSoulsStep(), append([]sql.OrderTerm{term}, terms...)...)
+	}
+}
+
 // ByTeamMembersCount orders the results by team_members count.
 func ByTeamMembersCount(opts ...sql.OrderTermOption) OrderOption {
 	return func(s *sql.Selector) {
@@ -783,6 +806,13 @@ func newMcpUpstreamsStep() *sqlgraph.Step {
 		sqlgraph.From(Table, FieldID),
 		sqlgraph.To(McpUpstreamsInverseTable, FieldID),
 		sqlgraph.Edge(sqlgraph.O2M, false, McpUpstreamsTable, McpUpstreamsColumn),
+	)
+}
+func newAgentSoulsStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(AgentSoulsInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.O2M, false, AgentSoulsTable, AgentSoulsColumn),
 	)
 }
 func newTeamMembersStep() *sqlgraph.Step {

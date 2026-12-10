@@ -33,6 +33,9 @@ type AgentSkillRepo func(*sql.Selector)
 // AgentSkillVersion is the predicate function for agentskillversion builders.
 type AgentSkillVersion func(*sql.Selector)
 
+// AgentSoul is the predicate function for agentsoul builders.
+type AgentSoul func(*sql.Selector)
+
 // AgentSyncJob is the predicate function for agentsyncjob builders.
 type AgentSyncJob func(*sql.Selector)
 

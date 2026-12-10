@@ -1281,6 +1281,29 @@ func HasMcpUpstreamsWith(preds ...predicate.MCPUpstream) predicate.User {
 	})
 }
 
+// HasAgentSouls applies the HasEdge predicate on the "agent_souls" edge.
+func HasAgentSouls() predicate.User {
+	return predicate.User(func(s *sql.Selector) {
+		step := sqlgraph.NewStep(
+			sqlgraph.From(Table, FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, AgentSoulsTable, AgentSoulsColumn),
+		)
+		sqlgraph.HasNeighbors(s, step)
+	})
+}
+
+// HasAgentSoulsWith applies the HasEdge predicate on the "agent_souls" edge with a given conditions (other predicates).
+func HasAgentSoulsWith(preds ...predicate.AgentSoul) predicate.User {
+	return predicate.User(func(s *sql.Selector) {
+		step := newAgentSoulsStep()
+		sqlgraph.HasNeighborsWith(s, step, func(s *sql.Selector) {
+			for _, p := range preds {
+				p(s)
+			}
+		})
+	})
+}
+
 // HasTeamMembers applies the HasEdge predicate on the "team_members" edge.
 func HasTeamMembers() predicate.User {
 	return predicate.User(func(s *sql.Selector) {

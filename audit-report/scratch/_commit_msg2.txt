@@ -1,0 +1,25 @@
+feat: per-user agent souls + admin panel settings tab
+
+Backend:
+- New agent_souls table (ent schema + migration 000025): per-user system
+  prompts with a single active (default) soul. The built-in soul is seeded
+  lazily and cannot be edited or deleted.
+- GET/POST /api/v1/users/agent-souls, PUT/DELETE /users/agent-souls/{id},
+  POST /users/agent-souls/{id}/activate. Activation is transactional;
+  deleting the active soul falls back to the built-in soul.
+- Task creation prefers the active non-system soul, then the legacy
+  users.system_prompt, then the task hook default.
+- GET /api/v1/users/admin-panel exposes the manager path, edition and the
+  seeded default admin credentials for the self-hosted console.
+
+Frontend:
+- Settings -> Agent: multi-soul manager (activate tick, add, inline edit,
+  delete, protected built-in) with per-row icons and a character limit.
+- Settings -> Admin: live /manager iframe preview, URL copy, refresh,
+  "Open in browser" in the header and below the panel, and an admin
+  credentials card with a show/hide password toggle; shows a hint when the
+  instance has no manager session yet.
+
+Verified live: API harness (24 requests, all assertions pass) and a
+Playwright UI run (13/13 steps, zero uncaught page errors). Evidence saved
+under audit-report/evidence/.

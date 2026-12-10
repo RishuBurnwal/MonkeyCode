@@ -1,0 +1,244 @@
+{
+  "1": {
+    "ok": true,
+    "detail": {
+      "fallback_toggle_present": true,
+      "fallback_model_select_present": true
+    }
+  },
+  "2": {
+    "ok": true,
+    "detail": {
+      "soul_row_count": 1,
+      "active_tick_count": 1,
+      "builtin_row_count": 1,
+      "builtin_has_active_tick": true,
+      "builtin_has_edit_button": false,
+      "builtin_has_delete_button": false
+    }
+  },
+  "3": {
+    "ok": true,
+    "detail": {
+      "editor_present": true,
+      "note": "inline editor appeared",
+      "count_before": 1,
+      "count_after": 2,
+      "row_UI_Soul_A_found": true
+    }
+  },
+  "4": {
+    "ok": true,
+    "detail": {
+      "tick_count_total": 1,
+      "UI_Soul_A_has_tick": true,
+      "builtin_has_tick": false
+    }
+  },
+  "5": {
+    "ok": true,
+    "detail": {
+      "row_UI_Soul_A2_found": true,
+      "UI_Soul_A_still_present": true
+    }
+  },
+  "6": {
+    "ok": true,
+    "detail": {
+      "UI_Soul_A2_persisted": true,
+      "UI_Soul_A2_is_active": true,
+      "tick_count_total": 1
+    }
+  },
+  "7": {
+    "ok": true,
+    "detail": {
+      "UI_Soul_A2_gone": true,
+      "builtin_active_again": true
+    }
+  },
+  "8": {
+    "ok": true,
+    "detail": {
+      "count_before": 1,
+      "count_after": 1,
+      "no_row_created": true,
+      "validation_toast_shown": true
+    }
+  },
+  "preview_hint_visible": true,
+  "preview_hint_text": "The manager panel needs its own administrator session. Use “Open in browser”, sign in with the credentials below, then press refresh to load it here.",
+  "9": {
+    "ok": true,
+    "detail": {
+      "iframe_present": true,
+      "iframe_src": "http://localhost:11180/manager",
+      "src_ends_with_manager": true,
+      "preview_hint_visible": true,
+      "preview_hint_text": "The manager panel needs its own administrator session. Use “Open in browser”, sign in with the credentials below, then press refresh to load it here."
+    }
+  },
+  "10": {
+    "ok": true,
+    "detail": {
+      "email_present": true,
+      "password_masked_initial": true,
+      "plain_password_initial_absent": true,
+      "plain_password_after_show": true,
+      "masked_hidden_after_show": true,
+      "masked_again_after_hide": true
+    }
+  },
+  "11": {
+    "ok": true,
+    "detail": {
+      "copy_button_clicked": true,
+      "captured_clipboard_values": [
+        "http://localhost:11180/manager"
+      ],
+      "expected_manager_url": "http://localhost:11180/manager",
+      "match": true
+    }
+  },
+  "13": {
+    "ok": true,
+    "detail": {
+      "open_in_browser_button_count": 2,
+      "iframe_before_bottom_button_dom_order": true,
+      "iframe_box": {
+        "x": 401,
+        "y": 452,
+        "width": 810,
+        "height": 256
+      },
+      "open_button_box": {
+        "x": 400,
+        "y": 504,
+        "width": 170,
+        "height": 36
+      }
+    }
+  },
+  "12": {
+    "ok": true,
+    "detail": {
+      "identities": {
+        "ok": true,
+        "content_len": 557,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "tools-mcp": {
+        "ok": true,
+        "content_len": 298,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "models": {
+        "ok": true,
+        "content_len": 281,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "agent": {
+        "ok": true,
+        "content_len": 3864,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "admin": {
+        "ok": true,
+        "content_len": 535,
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "page_errors": [],
+        "failed_requests": [
+          "GET http://localhost:11180/ :: net::ERR_ABORTED",
+          "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB",
+          "POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936070222&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=0&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~119404696~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=891 :: net::ERR_ABORTED"
+        ]
+      },
+      "images": {
+        "ok": true,
+        "content_len": 277,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [
+          "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_ABORTED",
+          "POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936071093&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=8&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2F&dr=http%3A%2F%2Flocalhost%3A11180%2Fmanager%2Foverview&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=1345 :: net::ERR_ABORTED"
+        ]
+      },
+      "hosts": {
+        "ok": true,
+        "content_len": 339,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "vms": {
+        "ok": true,
+        "content_len": 393,
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "notifications": {
+        "ok": true,
+        "content_len": 506,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      },
+      "account": {
+        "ok": true,
+        "content_len": 258,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": []
+      }
+    }
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [],
+  "failed_requests": [
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB",
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB",
+    "GET http://localhost:11180/ :: net::ERR_ABORTED",
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_ABORTED",
+    "POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936056742&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=11&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~120213116~120385422~124706729~124706737~124932870&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=992 :: net::ERR_ABORTED",
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB",
+    "GET http://localhost:11180/ :: net::ERR_ABORTED",
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB",
+    "POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936070222&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=0&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~119404696~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=891 :: net::ERR_ABORTED",
+    "GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_ABORTED",
+    "POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936071093&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=8&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2F&dr=http%3A%2F%2Flocalhost%3A11180%2Fmanager%2Foverview&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=1345 :: net::ERR_ABORTED"
+  ],
+  "iframe_src": "http://localhost:11180/manager",
+  "clipboard_captured": [
+    "http://localhost:11180/manager"
+  ]
+}

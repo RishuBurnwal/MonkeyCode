@@ -13,6 +13,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/chaitin/MonkeyCode/backend/consts"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbotuser"
@@ -483,6 +484,21 @@ func (_c *UserCreate) AddMcpUpstreams(v ...*MCPUpstream) *UserCreate {
 		ids[i] = v[i].ID
 	}
 	return _c.AddMcpUpstreamIDs(ids...)
+}
+
+// AddAgentSoulIDs adds the "agent_souls" edge to the AgentSoul entity by IDs.
+func (_c *UserCreate) AddAgentSoulIDs(ids ...uuid.UUID) *UserCreate {
+	_c.mutation.AddAgentSoulIDs(ids...)
+	return _c
+}
+
+// AddAgentSouls adds the "agent_souls" edges to the AgentSoul entity.
+func (_c *UserCreate) AddAgentSouls(v ...*AgentSoul) *UserCreate {
+	ids := make([]uuid.UUID, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _c.AddAgentSoulIDs(ids...)
 }
 
 // AddTeamMemberIDs adds the "team_members" edge to the TeamMember entity by IDs.
@@ -1008,6 +1024,22 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
 				IDSpec: sqlgraph.NewFieldSpec(mcpupstream.FieldID, field.TypeUUID),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges = append(_spec.Edges, edge)
+	}
+	if nodes := _c.mutation.AgentSoulsIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
 			},
 		}
 		for _, k := range nodes {

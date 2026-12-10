@@ -24,6 +24,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/config"
 	"github.com/chaitin/MonkeyCode/backend/consts"
 	"github.com/chaitin/MonkeyCode/backend/db"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/teammember"
 	"github.com/chaitin/MonkeyCode/backend/domain"
 	"github.com/chaitin/MonkeyCode/backend/errcode"
@@ -530,11 +531,22 @@ func (a *TaskUsecase) Create(ctx context.Context, user *domain.User, req domain.
 
 	a.logger.InfoContext(ctx, "resolved git identity for task", slog.Any("git", git))
 
-	// A user-configured system prompt takes precedence over the built-in task
-	// hook prompt. An explicit prompt on the request still wins.
+	// An explicit prompt on the request always wins. Otherwise the user's active
+	// agent soul (a non-system soul marked default) overrides the built-in task
+	// hook prompt. The built-in soul, empty souls, and legacy prompts fall
+	// through to the default path.
 	if req.SystemPrompt == "" && a.dbClient != nil {
-		if u, err := a.dbClient.User.Get(ctx, user.ID); err == nil && strings.TrimSpace(u.SystemPrompt) != "" {
-			req.SystemPrompt = u.SystemPrompt
+		if s, err := a.dbClient.AgentSoul.Query().
+			Where(agentsoul.UserIDEQ(user.ID), agentsoul.IsDefaultEQ(true)).
+			First(ctx); err == nil && !s.IsSystem {
+			if content := strings.TrimSpace(s.Content); content != "" {
+				req.SystemPrompt = content
+			}
+		}
+		if req.SystemPrompt == "" {
+			if u, err := a.dbClient.User.Get(ctx, user.ID); err == nil && strings.TrimSpace(u.SystemPrompt) != "" {
+				req.SystemPrompt = u.SystemPrompt
+			}
 		}
 	}
 

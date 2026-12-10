@@ -21,6 +21,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillgroupbinding"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillrepo"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillversion"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/agentsyncjob"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
@@ -135,6 +136,7 @@ func checkColumn(t, c string) error {
 			agentskillgroupbinding.Table:    agentskillgroupbinding.ValidColumn,
 			agentskillrepo.Table:            agentskillrepo.ValidColumn,
 			agentskillversion.Table:         agentskillversion.ValidColumn,
+			agentsoul.Table:                 agentsoul.ValidColumn,
 			agentsyncjob.Table:              agentsyncjob.ValidColumn,
 			audit.Table:                     audit.ValidColumn,
 			gitbot.Table:                    gitbot.ValidColumn,

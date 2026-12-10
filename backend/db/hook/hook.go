@@ -117,6 +117,18 @@ func (f AgentSkillVersionFunc) Mutate(ctx context.Context, m db.Mutation) (db.Va
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *db.AgentSkillVersionMutation", m)
 }
 
+// The AgentSoulFunc type is an adapter to allow the use of ordinary
+// function as AgentSoul mutator.
+type AgentSoulFunc func(context.Context, *db.AgentSoulMutation) (db.Value, error)
+
+// Mutate calls f(ctx, m).
+func (f AgentSoulFunc) Mutate(ctx context.Context, m db.Mutation) (db.Value, error) {
+	if mv, ok := m.(*db.AgentSoulMutation); ok {
+		return f(ctx, mv)
+	}
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *db.AgentSoulMutation", m)
+}
+
 // The AgentSyncJobFunc type is an adapter to allow the use of ordinary
 // function as AgentSyncJob mutator.
 type AgentSyncJobFunc func(context.Context, *db.AgentSyncJobMutation) (db.Value, error)

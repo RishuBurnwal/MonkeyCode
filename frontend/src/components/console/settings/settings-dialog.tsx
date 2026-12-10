@@ -9,6 +9,7 @@ import {
   HardDrive,
   MonitorCloud,
   Settings,
+  ShieldCheck,
   Sparkles,
   UserRound,
 } from "lucide-react"
@@ -47,6 +48,7 @@ import {
 import Images from "./images"
 import Models from "./models"
 import AgentSettings from "./agent-settings"
+import AdminPanel from "./admin-panel"
 import Hosts from "./hosts"
 import Identities from "./identities"
 import VmsPage from "./vms"
@@ -61,6 +63,7 @@ const SETTINGS_NAV = [
   { id: "tools-mcp", icon: Blocks },
   { id: "models", icon: Bot },
   { id: "agent", icon: Sparkles },
+  { id: "admin", icon: ShieldCheck },
   { id: "images", icon: Box },
   { id: "hosts", icon: HardDrive },
   { id: "vms", icon: MonitorCloud },
@@ -98,6 +101,8 @@ function SettingsContent({ section }: { section: SettingsSectionId }) {
       return <Models />
     case "agent":
       return <AgentSettings />
+    case "admin":
+      return <AdminPanel />
     case "images":
       return <Images />
     case "hosts":

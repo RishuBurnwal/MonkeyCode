@@ -12,6 +12,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/chaitin/MonkeyCode/backend/consts"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbotuser"
@@ -543,6 +544,21 @@ func (_u *UserUpdate) AddMcpUpstreams(v ...*MCPUpstream) *UserUpdate {
 	return _u.AddMcpUpstreamIDs(ids...)
 }
 
+// AddAgentSoulIDs adds the "agent_souls" edge to the AgentSoul entity by IDs.
+func (_u *UserUpdate) AddAgentSoulIDs(ids ...uuid.UUID) *UserUpdate {
+	_u.mutation.AddAgentSoulIDs(ids...)
+	return _u
+}
+
+// AddAgentSouls adds the "agent_souls" edges to the AgentSoul entity.
+func (_u *UserUpdate) AddAgentSouls(v ...*AgentSoul) *UserUpdate {
+	ids := make([]uuid.UUID, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.AddAgentSoulIDs(ids...)
+}
+
 // AddTeamMemberIDs adds the "team_members" edge to the TeamMember entity by IDs.
 func (_u *UserUpdate) AddTeamMemberIDs(ids ...uuid.UUID) *UserUpdate {
 	_u.mutation.AddTeamMemberIDs(ids...)
@@ -969,6 +985,27 @@ func (_u *UserUpdate) RemoveMcpUpstreams(v ...*MCPUpstream) *UserUpdate {
 		ids[i] = v[i].ID
 	}
 	return _u.RemoveMcpUpstreamIDs(ids...)
+}
+
+// ClearAgentSouls clears all "agent_souls" edges to the AgentSoul entity.
+func (_u *UserUpdate) ClearAgentSouls() *UserUpdate {
+	_u.mutation.ClearAgentSouls()
+	return _u
+}
+
+// RemoveAgentSoulIDs removes the "agent_souls" edge to AgentSoul entities by IDs.
+func (_u *UserUpdate) RemoveAgentSoulIDs(ids ...uuid.UUID) *UserUpdate {
+	_u.mutation.RemoveAgentSoulIDs(ids...)
+	return _u
+}
+
+// RemoveAgentSouls removes "agent_souls" edges to AgentSoul entities.
+func (_u *UserUpdate) RemoveAgentSouls(v ...*AgentSoul) *UserUpdate {
+	ids := make([]uuid.UUID, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.RemoveAgentSoulIDs(ids...)
 }
 
 // ClearTeamMembers clears all "team_members" edges to the TeamMember entity.
@@ -2022,6 +2059,51 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
+	if _u.mutation.AgentSoulsCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.RemovedAgentSoulsIDs(); len(nodes) > 0 && !_u.mutation.AgentSoulsCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.AgentSoulsIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
+	}
 	if _u.mutation.TeamMembersCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
@@ -2671,6 +2753,21 @@ func (_u *UserUpdateOne) AddMcpUpstreams(v ...*MCPUpstream) *UserUpdateOne {
 	return _u.AddMcpUpstreamIDs(ids...)
 }
 
+// AddAgentSoulIDs adds the "agent_souls" edge to the AgentSoul entity by IDs.
+func (_u *UserUpdateOne) AddAgentSoulIDs(ids ...uuid.UUID) *UserUpdateOne {
+	_u.mutation.AddAgentSoulIDs(ids...)
+	return _u
+}
+
+// AddAgentSouls adds the "agent_souls" edges to the AgentSoul entity.
+func (_u *UserUpdateOne) AddAgentSouls(v ...*AgentSoul) *UserUpdateOne {
+	ids := make([]uuid.UUID, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.AddAgentSoulIDs(ids...)
+}
+
 // AddTeamMemberIDs adds the "team_members" edge to the TeamMember entity by IDs.
 func (_u *UserUpdateOne) AddTeamMemberIDs(ids ...uuid.UUID) *UserUpdateOne {
 	_u.mutation.AddTeamMemberIDs(ids...)
@@ -3097,6 +3194,27 @@ func (_u *UserUpdateOne) RemoveMcpUpstreams(v ...*MCPUpstream) *UserUpdateOne {
 		ids[i] = v[i].ID
 	}
 	return _u.RemoveMcpUpstreamIDs(ids...)
+}
+
+// ClearAgentSouls clears all "agent_souls" edges to the AgentSoul entity.
+func (_u *UserUpdateOne) ClearAgentSouls() *UserUpdateOne {
+	_u.mutation.ClearAgentSouls()
+	return _u
+}
+
+// RemoveAgentSoulIDs removes the "agent_souls" edge to AgentSoul entities by IDs.
+func (_u *UserUpdateOne) RemoveAgentSoulIDs(ids ...uuid.UUID) *UserUpdateOne {
+	_u.mutation.RemoveAgentSoulIDs(ids...)
+	return _u
+}
+
+// RemoveAgentSouls removes "agent_souls" edges to AgentSoul entities.
+func (_u *UserUpdateOne) RemoveAgentSouls(v ...*AgentSoul) *UserUpdateOne {
+	ids := make([]uuid.UUID, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _u.RemoveAgentSoulIDs(ids...)
 }
 
 // ClearTeamMembers clears all "team_members" edges to the TeamMember entity.
@@ -4173,6 +4291,51 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
 				IDSpec: sqlgraph.NewFieldSpec(mcpupstream.FieldID, field.TypeUUID),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Add = append(_spec.Edges.Add, edge)
+	}
+	if _u.mutation.AgentSoulsCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
+			},
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.RemovedAgentSoulsIDs(); len(nodes) > 0 && !_u.mutation.AgentSoulsCleared() {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
+	}
+	if nodes := _u.mutation.AgentSoulsIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.AgentSoulsTable,
+			Columns: []string{user.AgentSoulsColumn},
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(agentsoul.FieldID, field.TypeUUID),
 			},
 		}
 		for _, k := range nodes {

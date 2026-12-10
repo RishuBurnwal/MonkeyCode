@@ -1,0 +1,67 @@
+=========================================================
+MonkeyCode LIVE UI e2e - Agent souls + Admin panel
+base=http://localhost:11180  time=2026-12-11 02:23:50
+=========================================================
+logged in OK
+
+================ STEP RESULTS ================
+  Step 1: PASS
+  Step 2: PASS
+  Step 3: PASS
+  Step 4: PASS
+  Step 5: PASS
+  Step 6: PASS
+  Step 7: PASS
+  Step 8: PASS
+  Step 9: PASS
+  Step 10: PASS
+  Step 11: PASS
+  Step 12: PASS
+  Step 13: PASS
+console_errors: 14
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+    CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+page_errors: 0
+failed_requests: 11
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB
+    REQ FAILED: GET http://localhost:11180/ :: net::ERR_ABORTED
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_ABORTED
+    REQ FAILED: POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936056742&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=11&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~120213116~120385422~124706729~124706737~124932870&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=992 :: net::ERR_ABORTED
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB
+    REQ FAILED: GET http://localhost:11180/ :: net::ERR_ABORTED
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_BLOCKED_BY_ORB
+    REQ FAILED: POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936070222&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=0&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~119404696~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=891 :: net::ERR_ABORTED
+    REQ FAILED: GET https://stats.monkeycode-ai.com/statloader.js :: net::ERR_ABORTED
+    REQ FAILED: POST https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90v9230282144za200zd9230282144xf1&_p=1796936071093&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=990055875.1796936032&frm=1&ngs=1&pscdl=noapi&rcb=8&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737&sid=1796936031&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2F&dr=http%3A%2F%2Flocalhost%3A11180%2Fmanager%2Foverview&dt=MonkeyCode%20AI%20Development%20Platform&en=scroll&epn.percent_scrolled=90&tfd=1345 :: net::ERR_ABORTED
+iframe_src: http://localhost:11180/manager
+clipboard_captured: ['http://localhost:11180/manager']
+WROTE C:\Users\rishu\Desktop\MonkeyCode\audit-report\evidence\e2e-agent-souls-admin.json
+{
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true
+}
+page_errors: 0 console_errors: 14

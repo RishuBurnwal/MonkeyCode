@@ -15,6 +15,7 @@ import (
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillgroupbinding"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillrepo"
 	"github.com/chaitin/MonkeyCode/backend/db/agentskillversion"
+	"github.com/chaitin/MonkeyCode/backend/db/agentsoul"
 	"github.com/chaitin/MonkeyCode/backend/db/agentsyncjob"
 	"github.com/chaitin/MonkeyCode/backend/db/audit"
 	"github.com/chaitin/MonkeyCode/backend/db/gitbot"
@@ -310,6 +311,34 @@ func init() {
 	agentskillversionDescID := agentskillversionFields[0].Descriptor()
 	// agentskillversion.DefaultID holds the default value on creation for the id field.
 	agentskillversion.DefaultID = agentskillversionDescID.Default.(func() uuid.UUID)
+	agentsoulFields := schema.AgentSoul{}.Fields()
+	_ = agentsoulFields
+	// agentsoulDescName is the schema descriptor for name field.
+	agentsoulDescName := agentsoulFields[2].Descriptor()
+	// agentsoul.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	agentsoul.NameValidator = agentsoulDescName.Validators[0].(func(string) error)
+	// agentsoulDescContent is the schema descriptor for content field.
+	agentsoulDescContent := agentsoulFields[3].Descriptor()
+	// agentsoul.DefaultContent holds the default value on creation for the content field.
+	agentsoul.DefaultContent = agentsoulDescContent.Default.(string)
+	// agentsoulDescIsSystem is the schema descriptor for is_system field.
+	agentsoulDescIsSystem := agentsoulFields[4].Descriptor()
+	// agentsoul.DefaultIsSystem holds the default value on creation for the is_system field.
+	agentsoul.DefaultIsSystem = agentsoulDescIsSystem.Default.(bool)
+	// agentsoulDescIsDefault is the schema descriptor for is_default field.
+	agentsoulDescIsDefault := agentsoulFields[5].Descriptor()
+	// agentsoul.DefaultIsDefault holds the default value on creation for the is_default field.
+	agentsoul.DefaultIsDefault = agentsoulDescIsDefault.Default.(bool)
+	// agentsoulDescCreatedAt is the schema descriptor for created_at field.
+	agentsoulDescCreatedAt := agentsoulFields[6].Descriptor()
+	// agentsoul.DefaultCreatedAt holds the default value on creation for the created_at field.
+	agentsoul.DefaultCreatedAt = agentsoulDescCreatedAt.Default.(func() time.Time)
+	// agentsoulDescUpdatedAt is the schema descriptor for updated_at field.
+	agentsoulDescUpdatedAt := agentsoulFields[7].Descriptor()
+	// agentsoul.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	agentsoul.DefaultUpdatedAt = agentsoulDescUpdatedAt.Default.(func() time.Time)
+	// agentsoul.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	agentsoul.UpdateDefaultUpdatedAt = agentsoulDescUpdatedAt.UpdateDefault.(func() time.Time)
 	agentsyncjobFields := schema.AgentSyncJob{}.Fields()
 	_ = agentsyncjobFields
 	// agentsyncjobDescCreatedAt is the schema descriptor for created_at field.

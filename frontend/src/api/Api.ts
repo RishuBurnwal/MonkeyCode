@@ -695,6 +695,13 @@ export interface DomainListIssuesResp {
   page?: Dbv2Cursor;
 }
 
+export interface DomainAdminPanel {
+  admin_email?: string;
+  admin_password?: string;
+  edition?: string;
+  manager_path?: string;
+}
+
 export interface DomainAgentSettings {
   default_system_prompt?: string;
   fallback_enabled?: boolean;
@@ -706,6 +713,32 @@ export interface DomainUpdateAgentSettingsReq {
   fallback_enabled?: boolean;
   fallback_model_id?: string;
   system_prompt?: string;
+}
+
+export interface DomainAgentSoul {
+  content?: string;
+  created_at?: string;
+  id?: string;
+  is_default?: boolean;
+  is_system?: boolean;
+  name?: string;
+  updated_at?: string;
+}
+
+export interface DomainAgentSoulsResp {
+  default_system_prompt?: string;
+  max_length?: number;
+  souls?: DomainAgentSoul[];
+}
+
+export interface DomainCreateAgentSoulReq {
+  content: string;
+  name: string;
+}
+
+export interface DomainUpdateAgentSoulReq {
+  content?: string;
+  name?: string;
 }
 
 export interface DomainListModelResp {
@@ -5548,6 +5581,134 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/v1/users/agent-settings`,
         method: "PUT",
         body: req,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSoulsList
+     * @request GET:/api/v1/users/agent-souls
+     * @secure
+     */
+    v1UsersAgentSoulsList: (params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSoulsResp;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-souls`,
+        method: "GET",
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSoulsCreate
+     * @request POST:/api/v1/users/agent-souls
+     * @secure
+     */
+    v1UsersAgentSoulsCreate: (req: DomainCreateAgentSoulReq, params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSoulsResp;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-souls`,
+        method: "POST",
+        body: req,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSoulsUpdate
+     * @request PUT:/api/v1/users/agent-souls/{id}
+     * @secure
+     */
+    v1UsersAgentSoulsUpdate: (id: string, req: DomainUpdateAgentSoulReq, params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSoulsResp;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-souls/${id}`,
+        method: "PUT",
+        body: req,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSoulsDelete
+     * @request DELETE:/api/v1/users/agent-souls/{id}
+     * @secure
+     */
+    v1UsersAgentSoulsDelete: (id: string, params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSoulsResp;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-souls/${id}`,
+        method: "DELETE",
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAgentSoulsActivate
+     * @request POST:/api/v1/users/agent-souls/{id}/activate
+     * @secure
+     */
+    v1UsersAgentSoulsActivate: (id: string, params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAgentSoulsResp;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/agent-souls/${id}/activate`,
+        method: "POST",
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     *
+     * @name V1UsersAdminPanelList
+     * @request GET:/api/v1/users/admin-panel
+     * @secure
+     */
+    v1UsersAdminPanelList: (params: RequestParams = {}) =>
+      this.request<
+        GithubComGoYokoWebResp & {
+          data?: DomainAdminPanel;
+        },
+        GithubComGoYokoWebResp
+      >({
+        path: `/api/v1/users/admin-panel`,
+        method: "GET",
         secure: true,
         type: ContentType.Json,
         format: "json",

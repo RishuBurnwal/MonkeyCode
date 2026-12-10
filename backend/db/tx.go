@@ -32,6 +32,8 @@ type Tx struct {
 	AgentSkillRepo *AgentSkillRepoClient
 	// AgentSkillVersion is the client for interacting with the AgentSkillVersion builders.
 	AgentSkillVersion *AgentSkillVersionClient
+	// AgentSoul is the client for interacting with the AgentSoul builders.
+	AgentSoul *AgentSoulClient
 	// AgentSyncJob is the client for interacting with the AgentSyncJob builders.
 	AgentSyncJob *AgentSyncJobClient
 	// Audit is the client for interacting with the Audit builders.
@@ -262,6 +264,7 @@ func (tx *Tx) init() {
 	tx.AgentSkillGroupBinding = NewAgentSkillGroupBindingClient(tx.config)
 	tx.AgentSkillRepo = NewAgentSkillRepoClient(tx.config)
 	tx.AgentSkillVersion = NewAgentSkillVersionClient(tx.config)
+	tx.AgentSoul = NewAgentSoulClient(tx.config)
 	tx.AgentSyncJob = NewAgentSyncJobClient(tx.config)
 	tx.Audit = NewAuditClient(tx.config)
 	tx.GitBot = NewGitBotClient(tx.config)

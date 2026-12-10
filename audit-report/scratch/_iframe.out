@@ -1,0 +1,4786 @@
+{
+  "generated_at": "2026-12-11 02:14:26",
+  "iframe_element_src": "http://localhost:11180/manager",
+  "frame_count": 2,
+  "frame_urls": [
+    "http://localhost:11180/console/tasks",
+    "http://localhost:11180/"
+  ],
+  "frame_url": "http://localhost:11180/",
+  "frame_name": "",
+  "frame_title": "MonkeyCode AI Platform",
+  "frame_body_text_len": 14023,
+  "frame_body_text_head": "You are signed out\n\nYour session has ended. To sign in again, open the console and go to Settings → Account.\n\nOpen console\nMonkeyCode\nShowcase\nClients\nSelf-hosting\nConsole\nMonkeyCode\n\nOnline AI development platform\n\nUse it for free with no installation. MonkeyCode includes a cloud development environment and broad support for leading models. Whether you are building projects, researching, writing docs, analyzing data, or handling tasks, open the browser and let AI keep the work moving.\n\nGet started\nMobile client\nGitHub\nMonkeyCode · Build a web Minecraft-style game\nLIVE\nglm-5.1\n14.2k tokens\nThe plan has 3 steps:\n1. Use terrain.ts to generate block terrain and basic lighting\n2. In chunk.ts handle chunk loading, view culling, and saves\n3. In inventory.ts add inventory, block placement, and hotbar switching\nModified file\nchunk.ts\n+126\n-18\nFor the first playable version, I will build plains terrain, a day-night cycle, and first-person pickup interactions so movement, mining, and placement all work end to end.\n• Drive terrain with a seed so the same map can be reproduced after refresh\n• Use raycast for block interaction: left click to mine, right click to place\n• Leave biome and crafting interfaces ready for later expansion\nContinue by wiring mining animation and the crafting table\nSend\nsrc\nworld\nchunk.ts\nterrain.ts\ninventory.ts\nApp.tsx\nmain.tsx\ntextures\ntests\npackage.json\nREADME.md\ndev@monkey:~/app $ pnpm add three zustand\n+ three 0.181.1\n+ zustand 5.1.0\n✓ 2 packages added in 1.2s",
+  "frame_html_head": "<html lang=\"en\" class=\"light\" style=\"color-scheme: light;\"><head>\n    <script async=\"\" src=\"https://stats.monkeycode-ai.com/statloader.js\"></script><script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" type=\"image/png\" href=\"/logo-light.png\">\n    <script src=\"/iconfont.js\"></script>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.",
+  "frame_input_types": [],
+  "nav_labels_found": [
+    "Members",
+    "Settings",
+    "Admin",
+    "Users",
+    "Teams"
+  ],
+  "auth_prompt_found": [
+    "Sign in"
+  ],
+  "looks_like_login": false,
+  "looks_like_manager": true,
+  "url_changed_from_manager": true,
+  "all_responses_count": 1797,
+  "responses_401": [
+    {
+      "url": "http://localhost:11180/api/v1/teams/users/status",
+      "status": 401,
+      "origin": "localhost:11180"
+    },
+    {
+      "url": "http://localhost:11180/api/v1/teams/users/status",
+      "status": 401,
+      "origin": "localhost:11180"
+    }
+  ],
+  "responses_401_parent": [
+    {
+      "url": "http://localhost:11180/api/v1/teams/users/status",
+      "status": 401,
+      "origin": "localhost:11180"
+    },
+    {
+      "url": "http://localhost:11180/api/v1/teams/users/status",
+      "status": 401,
+      "origin": "localhost:11180"
+    }
+  ],
+  "responses_401_iframe": [],
+  "unique_responses": [
+    {
+      "url": "http://localhost:11180/api/v1/users/admin-panel",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/manager",
+      "status": 200
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-RQQN0BK11M",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/iconfont.js",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/main.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/@react-refresh",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/@vite/client",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-dom_client.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/dayjs.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/dayjs_locale_zh-cn.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/dayjs_plugin_duration.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/dayjs_plugin_relativeTime.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-R55JCWDZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RZ55PUNP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NMOEUOB2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7AQ4CMCC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5ZQCKGV4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TZZ7SV35.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+jetbrains-mono@5.2.8/node_modules/@fontsource-variable/jetbrains-mono/wght.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/index.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/app-runtime-provider.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/wght.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/App.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/index.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/i18next.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-i18next.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/vite@7.3.2_@types+node@24.1_1262cb408559b96fab3ec260e97df53f/node_modules/vite/dist/client/env.mjs",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-router-dom.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XLWWR2MP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2DUQ6QQI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/document-meta.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/theme-provider.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/login.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/welcome.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/page.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/ide-ide.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/git-bots.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/tasks.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sonner.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/terminal.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/shared-terminal.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/members.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/sonner.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/lucide-react.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@tabler_icons-react.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/settings.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/language.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/api/Api.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/resources/cn.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/page.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/logs.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/projects.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/tasks.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/conversations.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/overview.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/team-oidc-login.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/license.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/resetpassword.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/findpassword.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react_jsx-runtime.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/public-task.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/index.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/resources/en.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/mcp.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/privacy-policy.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/user-agreement.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/post-create.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/playground.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/skills.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/tooltip.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/edition.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/matomo-console-tracker.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/self-hosting.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/file-manager.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/uuid.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/task/task-detail.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/recharts.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VVMM4PQZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/jszip.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/radix-ui.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JPWFFCDW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CPDCLRXI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DEX2RCYB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/theme-context.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3GOZZH27.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2TIS44MA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/lib/utils.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/clsx.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/tailwind-merge.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/od-task-import.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/button.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/spinner.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-actions-dropdown.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/field.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/checkbox.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/requestUtils.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/input.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/signed-out-notice.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/separator.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/breadcrumb.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/tabs.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/class-variance-authority.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/manager-sidebar.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/mode-toggle.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/terminal.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sidebar.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/empty.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/common.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/alert-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/badge.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/item.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/terminal-native-page.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/git-bot-tasks.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/select.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/radio-group.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/git-bot-config.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/terminalThemes.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/terminal-connection-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@xterm_xterm.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@xterm_addon-fit.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@xterm_addon-webgl.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@xterm_addon-unicode11.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@xterm_addon-web-links.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@cap__js_widget.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/remark.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/strip-markdown.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/avatar.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-members-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/member-seat.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/manager.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-groups-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-port-forward.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/images.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/create-git-bot-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/models.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/oidc.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/hosts.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/breadcrumb-task-context.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/community-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/user-sidebar.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-input.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/settings-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/settings-dialog-context.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-balance.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/data-provider.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/table.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-data-table-pagination.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/hover-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/metric-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/insight-table.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/manager-list-page.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/time-range-tabs.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-54LJVZ2N.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-INNRINFN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-F5XHXMHE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FO4Y5J7Z.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZW6KONJ6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-R6ZIB5FR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/trend-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/alert.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/project.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/free-model-usage-indicator.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/info-tab.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/project-info.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-mcp-server-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/tasks-tab.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/skeleton.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/switch.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/dropdown-menu.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/legal-page-i18n.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/legal-terminal-page.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/markdown-editor.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/issues-tab.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/command.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/popover.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/footer.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/skill-package.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/extension-package.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/textarea.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/header.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/lib/matomo.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/label.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/Icon.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/self-hosting-resources.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/terminal-chrome.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/copy.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/create-folder.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/create-file.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/upload-file.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/wallet-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/move.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-handler.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-virtual-list.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-preparing-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/chat-inputbox.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-control-client.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/chat-panel.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-preview-panel.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-stream-client.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/file-picker-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/circular-progress.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/resizable.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-user-input-index.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skills-update-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/use-mobile.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/scroll-area.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-file-explorer.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-terminal-panel.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/editor.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-dom.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-content-limit.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/pinyin-pro.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-ace.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_theme-github.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_theme-monokai.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/cmdk.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_theme-terminal.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/@tanstack_react-virtual.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/lib/signed-out-notice.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/css/xterm.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/pricing.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/nav-teams.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sheet.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/nav-manager.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/edit-git-bot-permission-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/edit-git-bot-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-resizable-panels.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-text.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-javascript.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-typescript.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-python.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-json.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-yaml.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-markdown.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-html.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-css.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-sql.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-sh.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-dockerfile.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-c_cpp.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-csharp.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-golang.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-ruby.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-rust.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-perl.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-swift.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-lua.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-php.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_mode-java.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_ext-language_tools.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/add-image.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-image.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TFDBELPX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HPWOYRVR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/add-model.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-model.tsx",
+      "status": 200
+    },
+    {
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90h1v9230282144za208zd9230282144xf1&_p=1796935473825&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1515784917.1796935468&frm=1&ngs=1&pscdl=noapi&rcb=4&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737&sid=1796935468&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2Fmanager&dr=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dt=MonkeyCode%20AI%20Development%20Platform&en=page_view&_ee=1&tfd=98",
+      "status": 204
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-host.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/model-select.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/input-group.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-project.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-checkin.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-community.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-essay.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-concurrent-limit-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useGitHubSetupCallback.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/identity-repo-submenu.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-invite.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/images.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/config.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-dialog-params-storage.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/voice-input-button.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/models.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skill-selection.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/agent-settings.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/hosts.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/admin-panel.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skill-selector.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/identities.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/vms.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/notifications.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/tools-mcp.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/wechat-mp-bind-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/progress.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/subscription-plan-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/auto-review-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/markdown.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-env.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/files.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-image.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-name.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/start-develop-task-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/create-issue.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/drawer.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-list.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-i18n.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-shared.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-virtual-list-model.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/ace-theme.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-detail.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-whiteboard-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-file-upload.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-attachment-preview-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-long-content.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-quick-inputs.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-long-content-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-stream-dedupe.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/collapsible.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-user-input-index-model.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-markdown.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/remark-gfm.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/rehype-raw.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/rehype-sanitize.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-syntax-highlighter.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/react-syntax-highlighter_dist_esm_styles_prism.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/mermaid.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/vaul.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/ace-builds_src-noconflict_ace.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WZ4RHYBO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WWJGIELQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-THX5HH7N.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TAIX7XJQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SW5Q22OS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XX6PNJ2X.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-L2XRVBPW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YRLO6744.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VUWU7DFJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4HO3O6KJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UVWGANDS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GHVDUOKG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KLXRCNK6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HZ52VXQV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VBLPNUK4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TOLYIB2I.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YA3GKNNW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-H65ZI5ZK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FVJYE6XO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HAWJ6LMQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JMBWNAHH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3T7BTNUQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6TUECIUN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OAR5AEV6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-K4PJYE5M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YN4YA6IL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XROILRNF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-S6LSK6OB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KMWUO6SG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-O5KZ3QNT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AIAQET2N.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-I3B3TPMJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PMCPVMBM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HSISBYXN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FP3PBHN6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CY2BOO4B.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SE34462P.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PHHVYPQ4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JNXU3JH5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZDLRN2KG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DKW2RYPK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CNPFJ4WA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SH2OTCL4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MA2JGTCI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-S636MIVT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-F4BEYKZA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OFYNVWHQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IMAGEFPB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-INND7XX4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AMABFLGK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2TSYEP3H.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NENJSS5X.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-N7ZZUGL2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MWZ66NZE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-W4EHVCAY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HQ2RQUDJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SRZPGBPH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZFZD5WYY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-F4C7H4EC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZKPQCAWJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YLW2ZXEJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V4BLOUPW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PGCZRGMN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TE3NDMLX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZZMLVD3Q.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZAE7JMGZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MQDLQAEC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V4PUQ6DU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7AXE2NAP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OAIPIGNV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JR6Q63AV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SZ6ECAXY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JRAWLUH5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HC5NSQGX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DPHZJ3VD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ONOLJE4T.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GH3PROJT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6YB4JE6D.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-32TZXZE3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YN3NIJM6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ES3ZSIZO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QNHDBYJB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CW7BHOSF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RUQFEUIR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QVZASZWC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VH6CK6E5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MOQPSYT7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WXENQNGO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-X44JWGTE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JD3IALVW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V5DJBLX3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-E5J62HI5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IZVRAOIJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SKSFSBAW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZSBGNBO2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GCN6UEKL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-J7UUPZLK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RPNBTKMZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DEDPYVVS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-42AOZHTZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Z26XI3AW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YWNHQJ4R.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Q2CUKNXS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2ZPKSS4P.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KW22WXZR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OGJEGXUP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-L25MTD6T.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6ZDIZWWD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-747VZDET.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OLT6Y2BM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZX6RIPZM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WSRUMQ27.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JXPUOJ3F.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GV7RPT4O.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BTOJLA6C.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PASTTKHV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VADN75VE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UKSITBWF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IVPY6UEI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-64U4EU3H.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CXRW3D7U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LXY5MB2W.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Y5QDR2BK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5WILQYFQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-B52MYZDB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6JAZ42LL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QXLKIKQD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MMR7REMD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UAWEINVF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GOQNN47V.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SVGSCXYK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-THZ2JEFY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NYOERBPU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MQVL3ONK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NHNKODHL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VWNPRIYB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7TG6QEIW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WRPCNP6U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-A7UR7O6L.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XDUNB3SO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HPBXJZ2L.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XIGP737P.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PCKZYILY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BSJEC24L.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AGKCU4QK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JD5TB6ZR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WKJAC2GJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-R345CXG3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QNHVTWGO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QTIGVHZN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AM6CWLMI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EL6AUWAJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-X6442SGF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DZVD2M3A.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NUDM3IQJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SUJ3O2LL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2C7TUG3R.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5VUNXDTK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XB2YZIYC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YUV4DBBP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XGAFORXQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3AFE7TZV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-A7QZMNOZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MMMLWYLK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VW6OXERI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3G3Q27MF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3DLN4UVW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QSPMGIKI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TJBAUCQK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YDTNYSIW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RCM34MM3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6OBQSEFI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OQJEP2HK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6VE63SPQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ID74L6K6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QIIWSNNL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-D6RP47YS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IEGUZCO5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3UC76IC6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SV7UEMKW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TKTII3QG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6KICGBHH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UKLJZAAG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QNANIBNF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LXBBKJ6U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RERO73MG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CORZXO7U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VDDQHQ5U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ECUYHU7Q.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V3PIQRCR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JJFCEQRH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-C4SFMFFK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ACS3MZNL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DZ3M7D6N.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RUQKEHGI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-T2FWIT2Z.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YQADP3FF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-S75KVUJD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VTCDUSQM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YSJCNBCT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YHYSGOUC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JWIVPFYR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KA7ON6BE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-C2Y7U4OL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KPO7CSPJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5LUKT6DN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YWFWYQ2Z.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-D5NTDZJR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DMHD4WKU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NJE33EN2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LEJA25Y3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GXK5X2UQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UAUGL3HV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BGBMZKV7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YOKQDA6Z.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZPD3EEQC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EU5K7DAT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4MREY3AR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4RCCSAWL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NN75DX4L.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FSO7LJLG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RTRLJVZI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-G4ZNZ3WP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GEEAIBHR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PD2EVGWN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-J6OITSSM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LRZMJTY7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Z74KMHCF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LIQAUILP.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KYAVBZBE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Y3JUFEWQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-J7IRQXWH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DXWJYGT2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UFVY5TAF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Z6Z5ENX6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-F6YMLNT7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SAYLYOXY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-C6CCNUIY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BAE4QCSK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7VYENXC7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GHYR2J7A.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WDUHD3ZG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3KZWDTTY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3Y7MISFU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VUMKYSS5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IFTX755Z.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NWW4UY4A.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JSWSI6KY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-P6GERZ7M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4G6IMZ2D.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4RDNMOA2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NUGFJMCK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CIGHAXBS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3WIKG4MV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-275KTFQO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MMRPDHRZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AQYFWJ3B.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6RB7NYMF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VGSYF7WC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3LTNDH5W.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-I6SJKIGF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5TMLX5ID.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LLUK5X7S.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NDNRBU36.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-AVPNUB6P.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UN2HHJHD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ENNRO2VR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WUSKDNKO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XCGAKBPH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KT4O7TS2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-U4I5T5U7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-S5KVZ7B5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SWQXOZGR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Z7PCMWQX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MGUYZCY6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JW66HRND.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7KMYGC7Y.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-I7ONAWMZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UH7ZGIR7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LL4P4EIA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QIRMI2NA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6QBIEROQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-M7TEJBZ2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LQ6EKZLS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GI2KXP57.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-S6LYBWMD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HPR3IS3S.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6RN47WFO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-M7PAMZBW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3CFJCT5U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-54QFW3PV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-P5VVXPT6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GHSG732U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SZQUX4IA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-746HJ3ID.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-55P26FEH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-L3A6YIKQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CIJUR24M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-55K2A6CS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LYI2KTZS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WNWA2ZVW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7HKE5VFU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NMVI5BP4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZK5T66WM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VGGNDFBO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MUOV4QKW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5LVKHNZW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IW6W3PPI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GTNNOXP4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EAM66UDH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NMMNR2ZM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DU3VQ4V2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-B7SHDMI2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KDGYQOY5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NPT6D6UT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IONDXJZ7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-I2DE4IG2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RMS4U6KT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2PLFK3MZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-64NRCIPV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SVN5IOAE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-T2UJ7DQI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5MB7DHKV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MIMRHN55.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ALBOA5XO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UXXICWKF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6Z3DNKWR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EUM32W4D.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UCYHGCLQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2EED2P3E.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-U22FQ5HI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SZFZDCG7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V4EAXM22.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EEGK7X2R.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MMTANSD7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EVWV2FQZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Y5BYLZM7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GFMBGUA7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KBIFKLEV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-U6C4OE7M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YBKDNOJS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IUFVDPCY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PWGNHTOJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-N62D3HQV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-G5AS7XAJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-R2UKK7LD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XD3TAVLI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SORK6D7N.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FDS4HXO7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RBTCTQKX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GX66HFO3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XVC4236B.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GZYBH5KZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LGUQXKCK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TDXJGHES.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EH6IKTPA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SBA6JHFQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2MN277T5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IUC3KJKI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-K5Q4XEZE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YWZXGORE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZX75LCTK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EV4I32DW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZF3P2V5C.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-B6RNZKOG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DHUBF22L.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7WYJ5G6M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LNA5IYLF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EWMQ2COQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KV44Z7LU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V36HDZ5T.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5K2JWO3R.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Z473IPSH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3J34HEFK.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-F63MXDLH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GDLJIZQQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MFSTUC63.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4QKMFJKD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2QB6DEG3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2GXC2Y4K.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MH3NPLVT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VS6PQJHR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HSFIALVI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KSLO67PQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XECFHALQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WCALYM6Q.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IQDIVJ7V.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ECCHSGNJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FINPLD5V.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-H2SZXC2M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QSMPMYCO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZKTP6XIC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RQJTAOSX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JKQHEY2O.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GVPEXA7F.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5C6DCGTN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-G6CMAIXJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WIU5UEMX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BBHANEZH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-J6KVOLEL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HGDA5Q3H.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PDR552UW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HQWPZWIG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-M4VL42YM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4RX3T3ON.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZBRVWO2K.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NKZFOZGU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-REUA3NID.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CADV2NRY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JF5CIMA6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-P66AHUKQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5ZP7QXM6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WIGUL3BD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V5IY6JMN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SRIBZFJB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TH7YQC6V.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KCUDWHSD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-A67YS36K.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UYPAVAI6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NDZ3J4ZC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SGICXIRQ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XW4RJJTX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KBOBNPK3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7QULI7YH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VH22FNZ5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BQXJ4D42.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-CQHVNGJY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DVJU7STM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-FJDPRRJA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UO5QMDCZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-X7NY76B5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Y7JMFXWI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-2V4DBNCC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-D5ZOOPGI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VO4DNHFA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4M6PA43O.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RSFISILC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3E6FDQGU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-T7JB2I2M.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZXFHLOD6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-U3QT57OC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-QNZIUD56.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SBSWQN66.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-VK2QR2VD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OHHAVA7U.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DBPWID3A.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OS267PVX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DDLN3THO.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7E45BRBF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V3QN46PA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KCKNQRYL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-W4X5EITM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PGMNI6B6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BB76TLQW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YDP6PF37.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5WHRW3AR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-6SY4WN47.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KKIVUEI3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MU5H3BB2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MYVPPLYB.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-LHHUSZ7O.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RFYRNJQW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-3VUSPAIF.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ORGGDO3J.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YY3DR26F.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-ZS2GISPV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JSLGZ3HT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YG6FWJXZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-SSEJ52XV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-GYUX2ARD.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EY4QF7IX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PBOYGGUC.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JQDJQ2CT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-U2BZQG2A.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-V2FSKCF2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UQJ2W736.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RYWSYM67.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-JDRQ3U4O.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-T3WJ26L2.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-WP2FUIAJ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5RGCBNAL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OU55UIJL.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-4DWEMUWZ.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XNNXN5FR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-M7O6XQNA.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-YSE6GPAV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-HWXGJUFN.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-54EGWEHR.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-KZHTY5Z3.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-OCADVBLS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RLOEPBL5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-RHNHD3J7.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-MORS6NAH.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-BTLDDYPY.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-H5RTBWN5.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-5WR2HPL6.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-P2XI2H7G.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XU2JKWGM.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-7RUQHVUT.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-T5F3UHCW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-TDDWLPY4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-H4JDSSXE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DCNFKGUG.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-DYIJE4Z4.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-NQKKC4ZW.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-UIUDBFTX.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-PPV4NQHE.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-IQ5NRQYU.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-EX7X32EV.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-XI374TMI.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/chunk-Y3NUKLGS.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/file-actions-dropdown.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/unified-diff-viewer.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/add-project.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/points-activity-visibility.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-image.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-image.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useIdentityRepos.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-identity.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-model.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-model.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-identity.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-renew.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/markdown.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-mcp-server-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useBranches.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-add.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-text.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-card.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/create-default-task-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-error.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-thought.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-system.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-restart-session.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-userinput.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-alert.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-toolcall.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-menu.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/toggle-group.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-ask-user-question.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/file-download-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_search.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-model-selection.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/fallback.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/provider-model-combobox.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_edit.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_read.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/claude_edit.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/claude_read.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_fetch.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/utils/plain-text-markdown.css",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_load_skill.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_report_user_abuse.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_websearch.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/apply_patch.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_image_analysis.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-design-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/toggle.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_imgsearch.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-dev-dialog.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/provider-model-options.ts",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/edit-diff-preview.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.vite/deps/diff.js?v=cf1eb7b1",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-task-dialog-shared.tsx",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/logo-light.png",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+jetbrains-mono@5.2.8/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/api/v1/teams/users/status",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:11180/api/v1/server/config",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/api/v1/users/status",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/@vite/client",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/main.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/@react-refresh",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/vite@7.3.2_@types+node@24.1_1262cb408559b96fab3ec260e97df53f/node_modules/vite/dist/client/env.mjs",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+jetbrains-mono@5.2.8/node_modules/@fontsource-variable/jetbrains-mono/wght.css",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/wght.css",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/index.css",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/App.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/index.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/app-runtime-provider.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/theme-provider.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/login.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/welcome.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/page.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/page.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/tasks.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/ide-ide.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/git-bots.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/terminal.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/file-manager.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sonner.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/shared-terminal.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/members.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/settings.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/logs.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/overview.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/projects.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/tasks.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/conversations.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/license.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/mcp.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/skills.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/team-oidc-login.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/resetpassword.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/findpassword.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/playground.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/public-task.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/post-create.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/index.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/task/task-detail.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/privacy-policy.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/user-agreement.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/self-hosting.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/tooltip.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/edition.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/matomo-console-tracker.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/document-meta.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/language.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/resources/cn.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/i18n/resources/en.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/api/Api.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/theme-context.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/lib/utils.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/button.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/field.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/checkbox.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/input.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/tabs.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/spinner.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/requestUtils.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/common.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/terminal-native-page.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/signed-out-notice.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/breadcrumb-task-context.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/user-sidebar.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/settings-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/breadcrumb.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/separator.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sidebar.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/community-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-balance.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/wallet-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/data-provider.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/free-model-usage-indicator.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/mode-toggle.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/settings-dialog-context.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/manager-sidebar.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-input.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/alert-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/badge.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/hover-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/item.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-actions-dropdown.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/od-task-import.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/empty.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/git-bot-tasks.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/git-bot-config.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/create-git-bot-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/terminal.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/terminalThemes.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/select.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/radio-group.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/terminal-connection-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-port-forward.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/dropdown-menu.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/table.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/editor.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/move.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/copy.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/create-folder.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/create-file.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/upload-file.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/avatar.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-members-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-groups-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/member-seat.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/manager.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/hosts.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/images.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/models.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/oidc.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/insight-table.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/metric-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/time-range-tabs.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/dashboard/trend-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/manager-list-page.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-data-table-pagination.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/alert.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/label.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/team-mcp-server-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/skeleton.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/switch.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/skill-package.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/manager/extension-package.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/textarea.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/header.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/footer.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/markdown-editor.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/command.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/popover.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/files/file-picker-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/project-info.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/project.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/info-tab.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/issues-tab.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/console/user/project/overview/tasks-tab.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/chat-panel.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/chat-inputbox.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-control-client.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-handler.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-virtual-list.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-preparing-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-file-explorer.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-preview-panel.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-stream-client.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-terminal-panel.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skills-update-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-user-input-index.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/circular-progress.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/resizable.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/scroll-area.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/Icon.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/use-mobile.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/legal-terminal-page.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/pages/legal-page-i18n.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/welcome/terminal-chrome.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/self-hosting-resources.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/lib/matomo.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/lib/signed-out-notice.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/pricing.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-checkin.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-community.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-essay.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-invite.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/nav-project.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useGitHubSetupCallback.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/images.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/models.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/agent-settings.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/admin-panel.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/hosts.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/vms.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/identities.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/notifications.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/tools-mcp.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/sheet.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/subscription-plan-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/wechat-mp-bind-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/progress.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/nav-manager.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/nav-teams.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/input-group.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/voice-input-button.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-concurrent-limit-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/config.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-dialog-params-storage.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/identity-repo-submenu.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/model-select.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skill-selector.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-content-limit.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-skill-selection.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/edit-git-bot-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/git-bot/edit-git-bot-permission-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@xterm+xterm@6.0.0/node_modules/@xterm/xterm/css/xterm.css",
+      "status": 304
+    },
+    {
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90h1v9230282144za208zd9230282144xf1&_p=1796935474937&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1515784917.1796935468&frm=1&ngs=1&pscdl=noapi&rcb=13&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737&sid=1796935468&sct=1&seg=1&dl=http%3A%2F%2Flocalhost%2F&dr=http%3A%2F%2Flocalhost%3A11180%2Fmanager%2Foverview&dt=MonkeyCode%20AI%20Development%20Platform&en=page_view&_ee=1&tfd=143",
+      "status": 204
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-host.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/add-image.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-image.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/add-model.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/manager/edit-model.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/drawer.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/ace-theme.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/common/markdown.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/auto-review-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-env.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-image.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/edit-project-name.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/start-develop-task-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/files.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-list.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-detail.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/create-issue.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-file-upload.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-whiteboard-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-attachment-preview-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-quick-inputs.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-long-content.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-long-content-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-shared.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-i18n.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-message-virtual-list-model.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/collapsible.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/file-actions-dropdown.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/toggle-group.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/unified-diff-viewer.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-stream-dedupe.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-user-input-index-model.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/nav/points-activity-visibility.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/add-project.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/create-default-task-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-image.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-image.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-model.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-model.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-add.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/vm/vm-renew.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-identity.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/edit-identity.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/add-mcp-server-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useIdentityRepos.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/markdown.css",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/hooks/useBranches.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-card.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-menu.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-error.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-text.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-thought.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-toolcall.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-ask-user-question.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-userinput.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-system.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-restart-session.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/message-alert.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/file-download-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/ui/toggle.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/task-model-selection.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/provider-model-combobox.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-design-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-dev-dialog.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/utils/plain-text-markdown.css",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/fallback.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_search.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_read.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_edit.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/claude_edit.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/claude_read.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_fetch.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/opencode_load_skill.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/apply_patch.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_report_user_abuse.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_websearch.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_imgsearch.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/internal_image_analysis.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/settings/provider-model-options.ts",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/project/issue-task-dialog-shared.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/src/components/console/task/toolcalls/edit-diff-preview.tsx",
+      "status": 304
+    },
+    {
+      "url": "http://localhost:11180/wechat.png",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/logo-dark.png",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/feishu.png",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/dingtalk.png",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/files/noto-sans-sc-87-wght-normal.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/files/noto-sans-sc-109-wght-normal.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/files/noto-sans-sc-88-wght-normal.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/files/noto-sans-sc-90-wght-normal.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:11180/node_modules/.pnpm/@fontsource-variable+noto-sans-sc@5.2.10/node_modules/@fontsource-variable/noto-sans-sc/files/noto-sans-sc-89-wght-normal.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-RQQN0BK11M&gtm=45je6c90h1v9230282144za200zd9230282144xf1&_p=1796935467125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1515784917.1796935468&frm=0&ngs=1&pscdl=noapi&rcb=2&sr=1440x1000&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=4&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737&dl=http%3A%2F%2Flocalhost%3A11180%2Fconsole%2Ftasks&dr=http%3A%2F%2Flocalhost%3A11180%2Flogin&sid=1796935468&sct=1&seg=1&dt=MonkeyCode%20AI%20Platform&en=page_view&_et=1310&tfd=9150",
+      "status": 204
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-11 02:18:07",
+  "login_response_url": "http://localhost:11180/api/v1/users/password-login",
+  "login_response_status": 200,
+  "login_set_cookie_headers": [],
+  "raw_set_cookie_cdp": [
+    {
+      "url": null,
+      "requestId": "8612.1035",
+      "set-cookie": "monkeycode_ai_session=1dd12c11-92b6-43cd-aa0f-2afa8aeee60f; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax",
+      "statusCode": 200
+    }
+  ],
+  "login_response_header_names": [
+    "access-control-allow-origin",
+    "connection",
+    "content-length",
+    "content-type",
+    "date",
+    "vary"
+  ],
+  "login_interesting_headers": {
+    "content-type": "application/json",
+    "date": "Thu, 10 Dec 2026 20:48:11 GMT"
+  },
+  "tab2": {
+    "final_url": "http://localhost:11180/",
+    "stayed_on_manager": false,
+    "bounced_to_root": true,
+    "title": "MonkeyCode AI Platform",
+    "body_text_len": 14023,
+    "nav_labels_found": [
+      "Members",
+      "Settings",
+      "Conversations"
+    ],
+    "has_signed_out_text": true,
+    "body_head": "You are signed out\n\nYour session has ended. To sign in again, open the console and go to Settings → Account.\n\nOpen console\nMonkeyCode\nShowcase\nClients\nSelf-hosting\nConsole\nMonkeyCode\n\nOnline AI development platform\n\nUse it for free with no installation. MonkeyCode includes a cloud development environment and broad support for leading models. Whether you are building projects, researching, writing docs, analyzing data, or handling tasks, open the browser and let AI keep the work moving.\n\nGet started\nMobile client\nGitHub\nMonkeyCode · Build a web Minecraft-style game\nLIVE\nglm-5.1\n14.2k tokens\nThe plan has 3 steps:\n1. Use terrain.ts to generate block terrain and basic lighting\n2. In chunk.ts handle chunk loading, view culling, and saves\n3. In inventory.ts add inventory, block placement, and ho"
+  },
+  "top_frame_cookie": "_ga=GA1.1.1040115255.1796935690; language=en; _ga_RQQN0BK11M=GS2.1.s1796935689$o1$g1$t1796935703$j46$l0$h0",
+  "top_frame_cookie_len": 106,
+  "top_frame_session_ss": null,
+  "top_frame_session_keys": [],
+  "frame_count": 2,
+  "frame_urls": [
+    "http://localhost:11180/console/tasks",
+    "http://localhost:11180/"
+  ],
+  "iframe_url": "http://localhost:11180/",
+  "iframe_cookie": "_ga=GA1.1.1040115255.1796935690; language=en; _ga_RQQN0BK11M=GS2.1.s1796935689$o1$g1$t1796935703$j46$l0$h0",
+  "iframe_cookie_len": 106,
+  "iframe_session_ss": null,
+  "iframe_contentDocument": "accessible",
+  "iframe_src_attr": "http://localhost:11180/manager",
+  "cookies_in_context": [
+    {
+      "name": "_ga",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "language",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "monkeycode_ai_session",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_ga_RQQN0BK11M",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ]
+}
