@@ -1,0 +1,230 @@
+{
+  "desktop": {
+    "vw": 1440,
+    "scrollW": 1440,
+    "brand": {
+      "l": 200,
+      "r": 340.6,
+      "w": 140.6,
+      "h": 30
+    },
+    "hero": {
+      "l": 180,
+      "r": 1260,
+      "w": 1080,
+      "h": 348.1
+    },
+    "features": {
+      "l": 180,
+      "r": 1260,
+      "w": 1080,
+      "h": 277.9
+    },
+    "generator": {
+      "l": 180,
+      "r": 1260,
+      "w": 1080,
+      "h": 324
+    },
+    "how": {
+      "l": 180,
+      "r": 1260,
+      "w": 1080,
+      "h": 447.4
+    },
+    "toggle": {
+      "l": 1109.7,
+      "r": 1240,
+      "w": 130.3,
+      "h": 44
+    },
+    "cards": 3,
+    "title": "MonkeyCode Live Demo",
+    "headerPad": "14px 20px",
+    "genPad": "34px 26px",
+    "genMaxW": "min(1080px, 100% - 40px)",
+    "bg": "rgb(244, 246, 251)",
+    "theme": "light",
+    "ideas": [
+      "A flashcard app that uses spaced repetition to help you learn a new language in short bursts.",
+      "A budget visualizer that turns your monthly spending into an interactive, color-coded map.",
+      "A flashcard app that uses spaced repetition to help you learn a new language in short bursts.",
+      "A plant care reminder that schedules watering based on the specific species and local weather.",
+      "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home."
+    ],
+    "console": [],
+    "pageerrors": [],
+    "bg_after": "rgb(244, 246, 251)",
+    "stored": "dark",
+    "bg_reload": "rgb(15, 18, 24)",
+    "theme_reload": "dark"
+  },
+  "mobile": {
+    "vw": 390,
+    "scrollW": 390,
+    "brand": {
+      "l": 20,
+      "r": 160.6,
+      "w": 140.6,
+      "h": 30
+    },
+    "hero": {
+      "l": 0,
+      "r": 390,
+      "w": 390,
+      "h": 336.7
+    },
+    "features": {
+      "l": 0,
+      "r": 390,
+      "w": 390,
+      "h": 765.1
+    },
+    "generator": {
+      "l": 20,
+      "r": 370,
+      "w": 350,
+      "h": 323.5
+    },
+    "how": {
+      "l": 0,
+      "r": 390,
+      "w": 390,
+      "h": 910.2
+    },
+    "toggle": {
+      "l": 247.9,
+      "r": 370,
+      "w": 122.1,
+      "h": 44
+    },
+    "cards": 3,
+    "title": "MonkeyCode Live Demo",
+    "headerPad": "14px 20px",
+    "genPad": "28px 18px",
+    "genMaxW": "min(1080px, 100% - 40px)",
+    "bg": "rgb(244, 246, 251)",
+    "theme": "light",
+    "ideas": [
+      "A plant care reminder that schedules watering based on the specific species and local weather.",
+      "A local event finder that shows only activities happening within walking distance this weekend.",
+      "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home.",
+      "A habit tracker that turns daily streaks into a tiny garden that grows with every completed day.",
+      "A plant care reminder that schedules watering based on the specific species and local weather."
+    ],
+    "console": [],
+    "pageerrors": []
+  },
+  "small": {
+    "vw": 320,
+    "scrollW": 320,
+    "brand": {
+      "l": 20,
+      "r": 160.6,
+      "w": 140.6,
+      "h": 30
+    },
+    "hero": {
+      "l": 0,
+      "r": 320,
+      "w": 320,
+      "h": 362.3
+    },
+    "features": {
+      "l": 0,
+      "r": 320,
+      "w": 320,
+      "h": 838.1
+    },
+    "generator": {
+      "l": 20,
+      "r": 300,
+      "w": 280,
+      "h": 323.5
+    },
+    "how": {
+      "l": 0,
+      "r": 320,
+      "w": 320,
+      "h": 981.6
+    },
+    "toggle": {
+      "l": 177.9,
+      "r": 300,
+      "w": 122.1,
+      "h": 44
+    },
+    "cards": 3,
+    "title": "MonkeyCode Live Demo",
+    "headerPad": "14px 20px",
+    "genPad": "28px 18px",
+    "genMaxW": "min(1080px, 100% - 40px)",
+    "bg": "rgb(244, 246, 251)",
+    "theme": "light",
+    "ideas": [
+      "A budget visualizer that turns your monthly spending into an interactive, color-coded map.",
+      "A flashcard app that uses spaced repetition to help you learn a new language in short bursts.",
+      "A local event finder that shows only activities happening within walking distance this weekend.",
+      "A budget visualizer that turns your monthly spending into an interactive, color-coded map.",
+      "A flashcard app that uses spaced repetition to help you learn a new language in short bursts."
+    ],
+    "console": [],
+    "pageerrors": []
+  },
+  "tablet": {
+    "vw": 768,
+    "scrollW": 768,
+    "brand": {
+      "l": 20,
+      "r": 160.6,
+      "w": 140.6,
+      "h": 30
+    },
+    "hero": {
+      "l": 0,
+      "r": 768,
+      "w": 768,
+      "h": 268.7
+    },
+    "features": {
+      "l": 0,
+      "r": 768,
+      "w": 768,
+      "h": 667.9
+    },
+    "generator": {
+      "l": 20,
+      "r": 748,
+      "w": 728,
+      "h": 306.3
+    },
+    "how": {
+      "l": 0,
+      "r": 768,
+      "w": 768,
+      "h": 800.1
+    },
+    "toggle": {
+      "l": 617.7,
+      "r": 748,
+      "w": 130.3,
+      "h": 44
+    },
+    "cards": 3,
+    "title": "MonkeyCode Live Demo",
+    "headerPad": "14px 20px",
+    "genPad": "28px 18px",
+    "genMaxW": "min(1080px, 100% - 40px)",
+    "bg": "rgb(244, 246, 251)",
+    "theme": "light",
+    "ideas": [
+      "A collaborative playlist builder where friends vote on songs in real time.",
+      "A local event finder that shows only activities happening within walking distance this weekend.",
+      "A focus timer that plays a different ambient soundscape for each work session length.",
+      "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home.",
+      "A plant care reminder that schedules watering based on the specific species and local weather."
+    ],
+    "console": [],
+    "pageerrors": []
+  }
+}

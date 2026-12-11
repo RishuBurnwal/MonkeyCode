@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="MonkeyCode Live Demo — a self-contained agency landing page served from 127.0.0.1:8099 with zero external requests.">
+  <title>MonkeyCode Live Demo — Ship a real demo, fast</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234438ca'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='25' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EMC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="MonkeyCode home">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span class="brand-text">MonkeyCode<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#demo">Demo</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"></path>
+        </svg>
+        <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Live at <code>127.0.0.1:8099</code>
+          </p>
+
+          <h1 id="hero-title">
+            Ship a real demo<br>
+            before the coffee<br>
+            goes cold.
+          </h1>
+
+          <p class="hero-sub">
+            MonkeyCode turns a rough idea into a working, self-contained landing page you can
+            serve locally and hand to a client the same afternoon — no CDN, no build step,
+            no last-minute "it works on my machine".
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">
+              Generate an idea
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h13M13 6.5 18.5 12 13 17.5"></path>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#features">See what's inside</a>
+          </div>
+
+          <ul class="hero-stats" aria-label="Delivery facts">
+            <li>
+              <strong>0</strong>
+              <span>external requests</span>
+            </li>
+            <li>
+              <strong>3</strong>
+              <span>files, plain HTML/CSS/JS</span>
+            </li>
+            <li>
+              <strong>100%</strong>
+              <span>works offline</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="terminal" aria-label="Local server output">
+          <div class="terminal-bar">
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title">127.0.0.1:8099</span>
+          </div>
+          <pre class="terminal-body" tabindex="0"><code><span class="t-prompt">$</span> python -m http.server 8099 --bind 127.0.0.1
+<span class="t-dim">Serving HTTP on 127.0.0.1 port 8099 ...</span>
+<span class="t-ok">GET /</span>            <span class="t-dim">200 OK</span>
+<span class="t-ok">GET /styles.css</span>  <span class="t-dim">200 OK · text/css</span>
+<span class="t-ok">GET /app.js</span>      <span class="t-dim">200 OK · text/javascript</span>
+<span class="t-dim">checking console errors ... 0</span>
+<span class="t-dim">checking page errors ...    0</span>
+<span class="t-accent">ready — verified in Chromium</span></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What you get</p>
+          <h2 id="features-title">Everything the demo needs. Nothing it doesn't.</h2>
+          <p class="section-sub">
+            Three deliberate choices that keep this page fast, portable, and easy to audit.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M13 2.5 4.5 13.2h6L10.6 21.5 19.5 10.6h-6L13 2.5Z"></path>
+              </svg>
+            </span>
+            <h3>Instant, boring deploys</h3>
+            <p>
+              One Python process serves the whole site. No container image, no package install,
+              no cache to warm — the exact command is printed right on this page.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3.2 4.4 7.5v9l7.6 4.3 7.6-4.3v-9L12 3.2Z"></path>
+                <path d="m4.8 7.7 7.2 4.1 7.2-4.1M12 11.8v8.6"></path>
+              </svg>
+            </span>
+            <h3>Offline by default</h3>
+            <p>
+              Fonts, styles, icons, and script are all local. Yank the network cable and the
+              page still renders identically, which makes screenshots and client demos reliable.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3.5 5 6.4v5.2c0 4.2 2.9 7.3 7 8.9 4.1-1.6 7-4.7 7-8.9V6.4L12 3.5Z"></path>
+                <path d="m8.8 11.9 2.3 2.3 4.2-4.4"></path>
+              </svg>
+            </span>
+            <h3>Verified, not vibes</h3>
+            <p>
+              Every release is checked in a real Chromium session: zero console errors, three
+              feature cards found, ideas rendering, theme persisted across reloads.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps, about ten minutes</h2>
+          <p class="section-sub">
+            The same loop works for a client teaser, an internal tool, or a bug-bounty findings page.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Pick the story</h3>
+            <p>
+              Decide the single action a visitor should take, then write the headline and the
+              three supporting facts before touching any markup.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Build it in three files</h3>
+            <p>
+              Semantic HTML, one stylesheet with light and dark tokens, and a small script for
+              the interactive bits. No framework, no dependency tree.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Serve, then verify</h3>
+            <p>
+              Serve the folder over HTTP, hit it with curl, then drive Chromium to check errors,
+              interactions, and both viewport sizes before you call it done.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="demo-panel">
+          <div class="demo-copy">
+            <p class="eyebrow">Try it</p>
+            <h2 id="demo-title">Need a project idea?</h2>
+            <p class="section-sub">
+              This button draws from a fixed, hand-written list of ten small projects worth
+              building. The pick happens entirely in your browser.
+            </p>
+            <div class="demo-actions">
+              <button class="btn btn-primary" id="generate-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 3.5v3M12 17.5v3M4.6 7.5l2.6 1.5M16.8 15l2.6 1.5M4.6 16.5l2.6-1.5M16.8 9l2.6-1.5"></path>
+                  <circle cx="12" cy="12" r="3.4"></circle>
+                </svg>
+                Generate idea
+              </button>
+              <p class="demo-hint" id="idea-count" role="status" aria-live="polite">
+                No idea drawn yet — press the button.
+              </p>
+            </div>
+          </div>
+
+          <div class="idea-card" id="idea-card">
+            <p class="idea-kicker" id="idea-tag">Ready when you are</p>
+            <p class="idea-text" id="idea-text">
+              Generate an idea to see a concrete, buildable project drop into this card.
+            </p>
+            <p class="idea-meta">Drawn locally · <span id="idea-total">10</span> ideas in the deck</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <p>
+          <strong>MonkeyCode Live Demo</strong><br>
+          A self-contained landing page, served from a single local process.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <p class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Static server running on <code>127.0.0.1:8099</code>
+        </p>
+        <p class="footer-copy">
+          &copy; <span id="year">2026</span> MonkeyCode. Built for the demo, not for the metrics.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

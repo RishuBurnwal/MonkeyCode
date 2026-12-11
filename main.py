@@ -8,6 +8,7 @@ Starts the whole project with one command:
     python main.py --quick        skip install/build, just start what is already there
     python main.py --frontend-only  only the web dev server (no backend)
     python main.py --docker       use Docker containers for Postgres/Redis (native services are the default)
+    python main.py --offline      run the frontend in offline mode
     python main.py --no-clean     do not stop old processes or free project ports first
     python main.py --no-open      do not open the browser automatically
     python main.py --no-verify    skip the post-start demo checks
@@ -194,16 +195,40 @@ def stop_pid(pid: int) -> None:
             pass
 
 
+SERVICE_PORTS = {"redis": NATIVE_REDIS_PORT, "backend": BACKEND_PORT, "frontend": FRONTEND_PORT}
+
+
+def service_port(name: str) -> int | None:
+    return SERVICE_PORTS.get(name)
+
+
+def reconcile_listener(name: str, port: int) -> None:
+    """Record the real listener pid when the spawned command forked a child."""
+    pids = sorted(listening_pids(port))
+    state = load_state()
+    if name not in state or not pids:
+        return
+    state[name]["listening_pid"] = pids[0]
+    if not pid_alive(int(state[name].get("pid") or -1)):
+        state[name]["pid"] = pids[0]
+    save_state(state)
+
+
 def stop_all() -> None:
     state = load_state()
     if not state:
         log("nothing recorded as running")
-        return
     for name, info in state.items():
         pid = info.get("pid")
         if isinstance(pid, int):
             stop_pid(pid)
             log(f"stopped {name} (pid {pid})")
+    # A spawned wrapper may have forked or died; make the ports really free.
+    for name, port in SERVICE_PORTS.items():
+        if port_open(port):
+            free_port(port)
+            if not port_open(port):
+                log(f"freed {name} port {port}")
     save_state({})
 
 
@@ -264,10 +289,14 @@ def clean_environment() -> None:
     step("Cleaning project ports")
     stop_all()
     # Docker containers from older launcher versions may still hold 5434/6381.
+    # Only touch them when they actually exist; Docker stays fully optional.
     if which("docker"):
-        subprocess.run(
-            ["docker", "stop", "mc-db", "mc-cache"], capture_output=True, text=True
-        )
+        existing = subprocess.run(
+            ["docker", "ps", "-a", "--filter", "name=mc-db", "--filter", "name=mc-cache", "--format", "{{.Names}}"],
+            capture_output=True, text=True,
+        ).stdout.split()
+        if existing:
+            subprocess.run(["docker", "stop", *existing], capture_output=True, text=True)
     for port in (FRONTEND_PORT, BACKEND_PORT, NATIVE_REDIS_PORT, REDIS_PORT, POSTGRES_PORT):
         free_port(port)
     time.sleep(1)
@@ -470,6 +499,7 @@ def ensure_native_redis() -> bool:
         ROOT,
     )
     if wait_port(NATIVE_REDIS_PORT, 30, "redis"):
+        reconcile_listener("redis", NATIVE_REDIS_PORT)
         return True
     log("redis did not start - see .install-logs/redis.log")
     return False
@@ -479,13 +509,76 @@ def ensure_native_postgres() -> bool:
     step(f"Checking PostgreSQL (native, port {NATIVE_POSTGRES_PORT})")
     if port_open(NATIVE_POSTGRES_PORT):
         log(f"postgres already listening on {NATIVE_POSTGRES_PORT}")
-        return True
+        return ensure_database()
     if IS_WINDOWS:
         for service in ("postgresql-x64-16", "postgresql-x64-17"):
             subprocess.run(["sc", "start", service], capture_output=True, text=True)
     if wait_port(NATIVE_POSTGRES_PORT, 45, "postgres"):
-        return True
+        return ensure_database()
     log(f"postgres is not reachable on {NATIVE_POSTGRES_PORT} - start your local instance or run with --docker")
+    return False
+
+
+def find_psql() -> str | None:
+    """Locate psql, including the usual Windows install directories."""
+    found = which("psql")
+    if found:
+        return found
+    if IS_WINDOWS:
+        roots = [os.environ.get("ProgramFiles", r"C:\Program Files"),
+                 os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")]
+        for root in filter(None, roots):
+            pg = Path(root) / "PostgreSQL"
+            if pg.is_dir():
+                for version in sorted(pg.iterdir(), reverse=True):
+                    candidate = version / "bin" / "psql.exe"
+                    if candidate.exists():
+                        return str(candidate)
+    return None
+
+
+def psql(args: list[str], password: str | None = None) -> subprocess.CompletedProcess:
+    psql_bin = find_psql() or "psql"
+    env = dict(os.environ)
+    if password is not None:
+        env["PGPASSWORD"] = password
+    return subprocess.run(
+        [psql_bin, "-h", "localhost", "-p", str(NATIVE_POSTGRES_PORT), *args],
+        capture_output=True, text=True, env=env, timeout=30,
+    )
+
+
+def ensure_database() -> bool:
+    """Make sure the monkeycode role/database exist so the backend can boot."""
+    probe = psql(["-U", "monkeycode", "-d", "monkeycode", "-tAc", "select 1"], password="monkeycode")
+    if probe.returncode == 0:
+        log("database monkeycode is reachable")
+        return True
+    if not find_psql():
+        log("psql not found - create the role/database manually: "
+            "CREATE ROLE monkeycode LOGIN PASSWORD 'monkeycode'; CREATE DATABASE monkeycode OWNER monkeycode;")
+        return False
+
+    log("database is not reachable yet - trying to create role and database")
+    for user, password in (("postgres", None), ("postgres", "postgres")):
+        create_role = psql(
+            ["-U", user, "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c",
+             "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='monkeycode') "
+             "THEN CREATE ROLE monkeycode LOGIN PASSWORD 'monkeycode'; END IF; END $$;"],
+            password=password,
+        )
+        if create_role.returncode != 0:
+            continue
+        psql(["-U", user, "-d", "postgres", "-c",
+              "SELECT 'CREATE DATABASE monkeycode OWNER monkeycode' "
+              "WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname='monkeycode')\\gexec"],
+             password=password)
+        probe = psql(["-U", "monkeycode", "-d", "monkeycode", "-tAc", "select 1"], password="monkeycode")
+        if probe.returncode == 0:
+            log("created role monkeycode and database monkeycode")
+            return True
+    log("could not create the database automatically - create it manually: "
+        "CREATE ROLE monkeycode LOGIN PASSWORD 'monkeycode'; CREATE DATABASE monkeycode OWNER monkeycode;")
     return False
 
 
@@ -517,16 +610,34 @@ def start_backend(native: bool = True) -> bool:
     return False
 
 
-def start_frontend() -> bool:
+def start_frontend(offline: bool = False) -> bool:
     step("Starting frontend")
     if port_open(FRONTEND_PORT):
         log(f"frontend already listening on {FRONTEND_PORT}")
         return True
-    spawn("frontend", "pnpm dev:online", FRONTEND_DIR)
+    spawn("frontend", "pnpm dev:offline" if offline else "pnpm dev:online", FRONTEND_DIR)
     if wait_http(FRONTEND_URL, 180, "frontend"):
         return True
     log("frontend did not start - see .install-logs/frontend.log")
     return False
+
+
+def read_init_team() -> tuple[str, str]:
+    """Read the seeded admin credentials from the backend config (best effort)."""
+    config = BACKEND_DIR / "config" / "server" / "config.yaml"
+    if not config.exists():
+        return "", ""
+    try:
+        text = config.read_text(encoding="utf-8")
+    except OSError:
+        return "", ""
+    block = text.split("init_team:", 1)
+    if len(block) != 2:
+        return "", ""
+    section = block[1].split("\n\n", 1)[0]
+    email = re.search(r"^\s*email:\s*[\"']?([^\"'\n]+)", section, re.MULTILINE)
+    password = re.search(r"^\s*password:\s*[\"']?([^\"'\n]+)", section, re.MULTILINE)
+    return (email.group(1).strip() if email else "", password.group(1).strip() if password else "")
 
 
 def start_desktop() -> None:
@@ -587,6 +698,7 @@ def main() -> int:
     parser.add_argument("--full", action="store_true", help="also run the production builds")
     parser.add_argument("--install", action="store_true", help="install dependencies even if they exist")
     parser.add_argument("--quick", action="store_true", help="skip install and build")
+    parser.add_argument("--offline", action="store_true", help="start the frontend in offline mode")
     parser.add_argument("--frontend-only", action="store_true", help="only start the web dev server")
     parser.add_argument("--docker", action="store_true", help="use Docker containers for Postgres/Redis instead of native services")
     parser.add_argument("--no-docker", action="store_true", help="deprecated: native services are the default")
@@ -613,7 +725,10 @@ def main() -> int:
         for name, info in state.items():
             pid = info.get("pid")
             alive = pid_alive(pid) if isinstance(pid, int) else False
-            log(f"{name}: pid {pid} ({'alive' if alive else 'stopped'}) - {info.get('command')}")
+            port = service_port(name)
+            pids = sorted(listening_pids(port)) if port else []
+            detail = f", listening pid {pids[0]}" if pids else ""
+            log(f"{name}: pid {pid} ({'alive' if alive else 'stopped'}{detail}) - {info.get('command')}")
         log(f"frontend: {'up' if port_open(FRONTEND_PORT) else 'down'} on {FRONTEND_URL}")
         log(f"backend:  {'up' if port_open(BACKEND_PORT) else 'down'} on http://localhost:{BACKEND_PORT}")
         return 0
@@ -643,7 +758,7 @@ def main() -> int:
                 return 1
         if not start_backend(native=not use_docker):
             return 1
-    if not start_frontend():
+    if not start_frontend(offline=args.offline):
         return 1
     if args.desktop:
         start_desktop()
@@ -658,6 +773,12 @@ def main() -> int:
     if not args.frontend_only:
         log(f"api      : http://localhost:{BACKEND_PORT}")
         log(f"console  : {FRONTEND_URL}/console")
+        current_user, current_pass = read_init_team()
+        if current_user:
+            log(f"login    : {current_user} / {current_pass}")
+        if not os.environ.get("TASKFLOW_SERVER"):
+            log("taskflow : not configured - tasks need a taskflow runner "
+                "(set TASKFLOW_SERVER=http://host:7000)")
     log(f"logs     : {LOGS}")
     log(f"stop     : python main.py --stop")
     log(f"started in {time.time() - started:.0f}s")

@@ -1,0 +1,1618 @@
+{
+  "meta": {
+    "target_url": "http://127.0.0.1:8099/",
+    "file": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\artifacts\\mc-site\\index.html",
+    "generated_at_utc": "2026-12-11T02:38:53.520647+00:00",
+    "chrome": "C:\\Users\\rishu\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+    "headless": true,
+    "viewport_desktop": "1440x1000",
+    "viewport_mobile": "390x844 (dpr 3, is_mobile, has_touch, iPhone UA)",
+    "note": "Re-verification after fixes. Server NOT restarted, files NOT edited. Observation only.",
+    "file_size_bytes": 15571,
+    "file_sha256": "ce4ecb102dd56ded278360232c75c157ba6456178ebfb289b2c1222aacc06cbb"
+  },
+  "runs": {
+    "desktop_1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 200,
+        "y": 198.97,
+        "left": 200,
+        "right": 1240,
+        "top": 198.97,
+        "bottom": 258.81,
+        "width": 1040,
+        "height": 59.84
+      },
+      "card": {
+        "x": 200,
+        "y": 429.13,
+        "left": 200,
+        "right": 532,
+        "top": 429.13,
+        "bottom": 675.05,
+        "width": 332,
+        "height": 245.92
+      },
+      "brand": {
+        "x": 180,
+        "y": 21,
+        "left": 180,
+        "right": 320.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 180,
+        "y": 21,
+        "left": 180,
+        "right": 210,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 180,
+        "y": 0,
+        "left": 180,
+        "right": 1260,
+        "top": 0,
+        "bottom": 72,
+        "width": 1080,
+        "height": 72
+      },
+      "hero": {
+        "x": 180,
+        "y": 73,
+        "left": 180,
+        "right": 1260,
+        "top": 73,
+        "bottom": 421.13,
+        "width": 1080,
+        "height": 348.13
+      },
+      "features": {
+        "x": 180,
+        "y": 421.13,
+        "left": 180,
+        "right": 1260,
+        "top": 421.13,
+        "bottom": 699.05,
+        "width": 1080,
+        "height": 277.92
+      },
+      "generator": {
+        "x": 180,
+        "y": 1178.45,
+        "left": 180,
+        "right": 1260,
+        "top": 1178.45,
+        "bottom": 1502.41,
+        "width": 1080,
+        "height": 323.95
+      },
+      "how": {
+        "x": 180,
+        "y": 699.05,
+        "left": 180,
+        "right": 1260,
+        "top": 699.05,
+        "bottom": 1146.45,
+        "width": 1080,
+        "height": 447.41
+      },
+      "steps": {
+        "x": 200,
+        "y": 878.39,
+        "left": 200,
+        "right": 1240,
+        "top": 878.39,
+        "bottom": 1106.45,
+        "width": 1040,
+        "height": 228.06
+      },
+      "genH2": {
+        "x": 207,
+        "y": 1213.45,
+        "left": 207,
+        "right": 1233,
+        "top": 1213.45,
+        "bottom": 1262.09,
+        "width": 1026,
+        "height": 48.64
+      },
+      "ideaOutput": {
+        "x": 400,
+        "y": 1391.41,
+        "left": 400,
+        "right": 1040,
+        "top": 1391.41,
+        "bottom": 1467.41,
+        "width": 640,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 1129.73,
+        "y": 14,
+        "left": 1129.73,
+        "right": 1260,
+        "top": 14,
+        "bottom": 58,
+        "width": 130.27,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 623.09,
+        "y": 1316.41,
+        "left": 623.09,
+        "right": 816.89,
+        "top": 1316.41,
+        "bottom": 1365.41,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 669.63,
+        "y": 145,
+        "left": 669.63,
+        "right": 770.38,
+        "top": 145,
+        "bottom": 176.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 410,
+        "y": 276.81,
+        "left": 410,
+        "right": 1030,
+        "top": 276.81,
+        "bottom": 365.13,
+        "width": 620,
+        "height": 88.31
+      },
+      "footerWrap": {
+        "x": 180,
+        "y": 1609.8,
+        "left": 180,
+        "right": 1260,
+        "top": 1609.8,
+        "bottom": 1632.84,
+        "width": 1080,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px 180px",
+        "heroPadding": "72px 20px 56px",
+        "heroMargin": "0px 180px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px 180px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px 180px",
+        "generatorPadding": "34px 26px",
+        "generatorMargin": "32px 180px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "8px 14px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    },
+    "mobile_390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "bodyScrollWidth": 390,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 20,
+        "y": 178.97,
+        "left": 20,
+        "right": 370,
+        "top": 178.97,
+        "bottom": 249.34,
+        "width": 350,
+        "height": 70.38
+      },
+      "card": {
+        "x": 20,
+        "y": 417.72,
+        "left": 20,
+        "right": 370,
+        "top": 417.72,
+        "bottom": 663.64,
+        "width": 350,
+        "height": 245.92
+      },
+      "brand": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 140.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 30,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "right": 390,
+        "top": 0,
+        "bottom": 72,
+        "width": 390,
+        "height": 72
+      },
+      "hero": {
+        "x": 0,
+        "y": 73,
+        "left": 0,
+        "right": 390,
+        "top": 73,
+        "bottom": 409.72,
+        "width": 390,
+        "height": 336.72
+      },
+      "features": {
+        "x": 0,
+        "y": 409.72,
+        "left": 0,
+        "right": 390,
+        "top": 409.72,
+        "bottom": 1174.86,
+        "width": 390,
+        "height": 765.14
+      },
+      "generator": {
+        "x": 0,
+        "y": 2117.03,
+        "left": 0,
+        "right": 390,
+        "top": 2117.03,
+        "bottom": 2440.5,
+        "width": 390,
+        "height": 323.47
+      },
+      "how": {
+        "x": 0,
+        "y": 1174.86,
+        "left": 0,
+        "right": 390,
+        "top": 1174.86,
+        "bottom": 2085.03,
+        "width": 390,
+        "height": 910.17
+      },
+      "steps": {
+        "x": 20,
+        "y": 1364.44,
+        "left": 20,
+        "right": 370,
+        "top": 1364.44,
+        "bottom": 2045.03,
+        "width": 350,
+        "height": 680.59
+      },
+      "genH2": {
+        "x": 19,
+        "y": 2146.03,
+        "left": 19,
+        "right": 371,
+        "top": 2146.03,
+        "bottom": 2181.88,
+        "width": 352,
+        "height": 35.84
+      },
+      "ideaOutput": {
+        "x": 19,
+        "y": 2335.5,
+        "left": 19,
+        "right": 371,
+        "top": 2335.5,
+        "bottom": 2411.5,
+        "width": 352,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 267.88,
+        "y": 14,
+        "left": 267.88,
+        "right": 390,
+        "top": 14,
+        "bottom": 58,
+        "width": 122.13,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 98.09,
+        "y": 2260.5,
+        "left": 98.09,
+        "right": 291.89,
+        "top": 2260.5,
+        "bottom": 2309.5,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 144.63,
+        "y": 125,
+        "left": 144.63,
+        "right": 245.38,
+        "top": 125,
+        "bottom": 156.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 20,
+        "y": 267.34,
+        "left": 20,
+        "right": 370,
+        "top": 267.34,
+        "bottom": 369.72,
+        "width": 350,
+        "height": 102.38
+      },
+      "footerWrap": {
+        "x": 0,
+        "y": 2547.89,
+        "left": 0,
+        "right": 390,
+        "top": 2547.89,
+        "bottom": 2570.94,
+        "width": 390,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px",
+        "heroPadding": "52px 20px 40px",
+        "heroMargin": "0px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px",
+        "generatorPadding": "28px 18px",
+        "generatorMargin": "32px 0px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "7px 12px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowing": [],
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    },
+    "mobile_360": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollWidth": 360,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 20,
+        "y": 178.97,
+        "left": 20,
+        "right": 340,
+        "top": 178.97,
+        "bottom": 249.34,
+        "width": 320,
+        "height": 70.38
+      },
+      "card": {
+        "x": 20,
+        "y": 417.72,
+        "left": 20,
+        "right": 340,
+        "top": 417.72,
+        "bottom": 663.64,
+        "width": 320,
+        "height": 245.92
+      },
+      "brand": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 140.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 30,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "right": 360,
+        "top": 0,
+        "bottom": 72,
+        "width": 360,
+        "height": 72
+      },
+      "hero": {
+        "x": 0,
+        "y": 73,
+        "left": 0,
+        "right": 360,
+        "top": 73,
+        "bottom": 409.72,
+        "width": 360,
+        "height": 336.72
+      },
+      "features": {
+        "x": 0,
+        "y": 409.72,
+        "left": 0,
+        "right": 360,
+        "top": 409.72,
+        "bottom": 1199.17,
+        "width": 360,
+        "height": 789.45
+      },
+      "generator": {
+        "x": 0,
+        "y": 2165.14,
+        "left": 0,
+        "right": 360,
+        "top": 2165.14,
+        "bottom": 2488.61,
+        "width": 360,
+        "height": 323.47
+      },
+      "how": {
+        "x": 0,
+        "y": 1199.17,
+        "left": 0,
+        "right": 360,
+        "top": 1199.17,
+        "bottom": 2133.14,
+        "width": 360,
+        "height": 933.97
+      },
+      "steps": {
+        "x": 20,
+        "y": 1388.75,
+        "left": 20,
+        "right": 340,
+        "top": 1388.75,
+        "bottom": 2093.14,
+        "width": 320,
+        "height": 704.39
+      },
+      "genH2": {
+        "x": 19,
+        "y": 2194.14,
+        "left": 19,
+        "right": 341,
+        "top": 2194.14,
+        "bottom": 2229.98,
+        "width": 322,
+        "height": 35.84
+      },
+      "ideaOutput": {
+        "x": 19,
+        "y": 2383.61,
+        "left": 19,
+        "right": 341,
+        "top": 2383.61,
+        "bottom": 2459.61,
+        "width": 322,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 237.88,
+        "y": 14,
+        "left": 237.88,
+        "right": 360,
+        "top": 14,
+        "bottom": 58,
+        "width": 122.13,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 83.09,
+        "y": 2308.61,
+        "left": 83.09,
+        "right": 276.89,
+        "top": 2308.61,
+        "bottom": 2357.61,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 129.63,
+        "y": 125,
+        "left": 129.63,
+        "right": 230.38,
+        "top": 125,
+        "bottom": 156.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 20,
+        "y": 267.34,
+        "left": 20,
+        "right": 340,
+        "top": 267.34,
+        "bottom": 369.72,
+        "width": 320,
+        "height": 102.38
+      },
+      "footerWrap": {
+        "x": 0,
+        "y": 2596,
+        "left": 0,
+        "right": 360,
+        "top": 2596,
+        "bottom": 2619.05,
+        "width": 360,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px",
+        "heroPadding": "52px 20px 40px",
+        "heroMargin": "0px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px",
+        "generatorPadding": "28px 18px",
+        "generatorMargin": "32px 0px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "7px 12px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowing": [],
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    },
+    "mobile_320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "bodyScrollWidth": 320,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 20,
+        "y": 178.97,
+        "left": 20,
+        "right": 300,
+        "top": 178.97,
+        "bottom": 249.34,
+        "width": 280,
+        "height": 70.38
+      },
+      "card": {
+        "x": 20,
+        "y": 443.31,
+        "left": 20,
+        "right": 300,
+        "top": 443.31,
+        "bottom": 713.55,
+        "width": 280,
+        "height": 270.23
+      },
+      "brand": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 140.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 30,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "right": 320,
+        "top": 0,
+        "bottom": 72,
+        "width": 320,
+        "height": 72
+      },
+      "hero": {
+        "x": 0,
+        "y": 73,
+        "left": 0,
+        "right": 320,
+        "top": 73,
+        "bottom": 435.31,
+        "width": 320,
+        "height": 362.31
+      },
+      "features": {
+        "x": 0,
+        "y": 435.31,
+        "left": 0,
+        "right": 320,
+        "top": 435.31,
+        "bottom": 1273.39,
+        "width": 320,
+        "height": 838.08
+      },
+      "generator": {
+        "x": 0,
+        "y": 2286.95,
+        "left": 0,
+        "right": 320,
+        "top": 2286.95,
+        "bottom": 2610.42,
+        "width": 320,
+        "height": 323.47
+      },
+      "how": {
+        "x": 0,
+        "y": 1273.39,
+        "left": 0,
+        "right": 320,
+        "top": 1273.39,
+        "bottom": 2254.95,
+        "width": 320,
+        "height": 981.56
+      },
+      "steps": {
+        "x": 20,
+        "y": 1462.97,
+        "left": 20,
+        "right": 300,
+        "top": 1462.97,
+        "bottom": 2214.95,
+        "width": 280,
+        "height": 751.98
+      },
+      "genH2": {
+        "x": 19,
+        "y": 2315.95,
+        "left": 19,
+        "right": 301,
+        "top": 2315.95,
+        "bottom": 2351.8,
+        "width": 282,
+        "height": 35.84
+      },
+      "ideaOutput": {
+        "x": 19,
+        "y": 2505.42,
+        "left": 19,
+        "right": 301,
+        "top": 2505.42,
+        "bottom": 2581.42,
+        "width": 282,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 197.88,
+        "y": 14,
+        "left": 197.88,
+        "right": 320,
+        "top": 14,
+        "bottom": 58,
+        "width": 122.13,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 63.09,
+        "y": 2430.42,
+        "left": 63.09,
+        "right": 256.89,
+        "top": 2430.42,
+        "bottom": 2479.42,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 109.63,
+        "y": 125,
+        "left": 109.63,
+        "right": 210.38,
+        "top": 125,
+        "bottom": 156.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 20,
+        "y": 267.34,
+        "left": 20,
+        "right": 300,
+        "top": 267.34,
+        "bottom": 395.31,
+        "width": 280,
+        "height": 127.97
+      },
+      "footerWrap": {
+        "x": 0,
+        "y": 2717.81,
+        "left": 0,
+        "right": 320,
+        "top": 2717.81,
+        "bottom": 2740.86,
+        "width": 320,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px",
+        "heroPadding": "52px 20px 40px",
+        "heroMargin": "0px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px",
+        "generatorPadding": "28px 18px",
+        "generatorMargin": "32px 0px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "7px 12px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowing": [],
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    },
+    "tablet_768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 20,
+        "y": 178.97,
+        "left": 20,
+        "right": 748,
+        "top": 178.97,
+        "bottom": 229.64,
+        "width": 728,
+        "height": 50.67
+      },
+      "card": {
+        "x": 20,
+        "y": 349.67,
+        "left": 20,
+        "right": 748,
+        "top": 349.67,
+        "bottom": 546.97,
+        "width": 728,
+        "height": 197.3
+      },
+      "brand": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 140.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 30,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "right": 768,
+        "top": 0,
+        "bottom": 72,
+        "width": 768,
+        "height": 72
+      },
+      "hero": {
+        "x": 0,
+        "y": 73,
+        "left": 0,
+        "right": 768,
+        "top": 73,
+        "bottom": 341.67,
+        "width": 768,
+        "height": 268.67
+      },
+      "features": {
+        "x": 0,
+        "y": 341.67,
+        "left": 0,
+        "right": 768,
+        "top": 341.67,
+        "bottom": 1009.56,
+        "width": 768,
+        "height": 667.89
+      },
+      "generator": {
+        "x": 0,
+        "y": 1841.7,
+        "left": 0,
+        "right": 768,
+        "top": 1841.7,
+        "bottom": 2148.02,
+        "width": 768,
+        "height": 306.31
+      },
+      "how": {
+        "x": 0,
+        "y": 1009.56,
+        "left": 0,
+        "right": 768,
+        "top": 1009.56,
+        "bottom": 1809.7,
+        "width": 768,
+        "height": 800.14
+      },
+      "steps": {
+        "x": 20,
+        "y": 1184.3,
+        "left": 20,
+        "right": 748,
+        "top": 1184.3,
+        "bottom": 1769.7,
+        "width": 728,
+        "height": 585.41
+      },
+      "genH2": {
+        "x": 19,
+        "y": 1870.7,
+        "left": 19,
+        "right": 749,
+        "top": 1870.7,
+        "bottom": 1913.7,
+        "width": 730,
+        "height": 43
+      },
+      "ideaOutput": {
+        "x": 64,
+        "y": 2043.02,
+        "left": 64,
+        "right": 704,
+        "top": 2043.02,
+        "bottom": 2119.02,
+        "width": 640,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 637.73,
+        "y": 14,
+        "left": 637.73,
+        "right": 768,
+        "top": 14,
+        "bottom": 58,
+        "width": 130.27,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 287.09,
+        "y": 1968.02,
+        "left": 287.09,
+        "right": 480.89,
+        "top": 1968.02,
+        "bottom": 2017.02,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 333.63,
+        "y": 125,
+        "left": 333.63,
+        "right": 434.38,
+        "top": 125,
+        "bottom": 156.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 74,
+        "y": 247.64,
+        "left": 74,
+        "right": 694,
+        "top": 247.64,
+        "bottom": 301.67,
+        "width": 620,
+        "height": 54.03
+      },
+      "footerWrap": {
+        "x": 0,
+        "y": 2255.41,
+        "left": 0,
+        "right": 768,
+        "top": 2255.41,
+        "bottom": 2278.45,
+        "width": 768,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px",
+        "heroPadding": "52px 20px 40px",
+        "heroMargin": "0px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px",
+        "generatorPadding": "28px 18px",
+        "generatorMargin": "32px 0px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "8px 14px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowing": [],
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    },
+    "laptop_1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "title": "MonkeyCode Live Demo",
+      "lang": "en",
+      "h1": {
+        "x": 20,
+        "y": 198.97,
+        "left": 20,
+        "right": 1004,
+        "top": 198.97,
+        "bottom": 258.81,
+        "width": 984,
+        "height": 59.84
+      },
+      "card": {
+        "x": 20,
+        "y": 429.13,
+        "left": 20,
+        "right": 333.33,
+        "top": 429.13,
+        "bottom": 675.05,
+        "width": 313.33,
+        "height": 245.92
+      },
+      "brand": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 140.63,
+        "top": 21,
+        "bottom": 51,
+        "width": 140.63,
+        "height": 30
+      },
+      "brandMark": {
+        "x": 0,
+        "y": 21,
+        "left": 0,
+        "right": 30,
+        "top": 21,
+        "bottom": 51,
+        "width": 30,
+        "height": 30
+      },
+      "headerInner": {
+        "x": 0,
+        "y": 0,
+        "left": 0,
+        "right": 1024,
+        "top": 0,
+        "bottom": 72,
+        "width": 1024,
+        "height": 72
+      },
+      "hero": {
+        "x": 0,
+        "y": 73,
+        "left": 0,
+        "right": 1024,
+        "top": 73,
+        "bottom": 421.13,
+        "width": 1024,
+        "height": 348.13
+      },
+      "features": {
+        "x": 0,
+        "y": 421.13,
+        "left": 0,
+        "right": 1024,
+        "top": 421.13,
+        "bottom": 699.05,
+        "width": 1024,
+        "height": 277.92
+      },
+      "generator": {
+        "x": 0,
+        "y": 1178.45,
+        "left": 0,
+        "right": 1024,
+        "top": 1178.45,
+        "bottom": 1502.41,
+        "width": 1024,
+        "height": 323.95
+      },
+      "how": {
+        "x": 0,
+        "y": 699.05,
+        "left": 0,
+        "right": 1024,
+        "top": 699.05,
+        "bottom": 1146.45,
+        "width": 1024,
+        "height": 447.41
+      },
+      "steps": {
+        "x": 20,
+        "y": 878.39,
+        "left": 20,
+        "right": 1004,
+        "top": 878.39,
+        "bottom": 1106.45,
+        "width": 984,
+        "height": 228.06
+      },
+      "genH2": {
+        "x": 27,
+        "y": 1213.45,
+        "left": 27,
+        "right": 997,
+        "top": 1213.45,
+        "bottom": 1262.09,
+        "width": 970,
+        "height": 48.64
+      },
+      "ideaOutput": {
+        "x": 192,
+        "y": 1391.41,
+        "left": 192,
+        "right": 832,
+        "top": 1391.41,
+        "bottom": 1467.41,
+        "width": 640,
+        "height": 76
+      },
+      "themeToggle": {
+        "x": 893.73,
+        "y": 14,
+        "left": 893.73,
+        "right": 1024,
+        "top": 14,
+        "bottom": 58,
+        "width": 130.27,
+        "height": 44
+      },
+      "generateBtn": {
+        "x": 415.09,
+        "y": 1316.41,
+        "left": 415.09,
+        "right": 608.89,
+        "top": 1316.41,
+        "bottom": 1365.41,
+        "width": 193.8,
+        "height": 49
+      },
+      "badge": {
+        "x": 461.63,
+        "y": 145,
+        "left": 461.63,
+        "right": 562.38,
+        "top": 145,
+        "bottom": 176.97,
+        "width": 100.75,
+        "height": 31.97
+      },
+      "subtext": {
+        "x": 202,
+        "y": 276.81,
+        "left": 202,
+        "right": 822,
+        "top": 276.81,
+        "bottom": 365.13,
+        "width": 620,
+        "height": 88.31
+      },
+      "footerWrap": {
+        "x": 0,
+        "y": 1609.8,
+        "left": 0,
+        "right": 1024,
+        "top": 1609.8,
+        "bottom": 1632.84,
+        "width": 1024,
+        "height": 23.05
+      },
+      "computed": {
+        "wrapPadding_footer": "0px 20px",
+        "headerInnerPadding": "14px 0px",
+        "headerInnerMargin": "0px",
+        "heroPadding": "72px 20px 56px",
+        "heroMargin": "0px",
+        "featuresPadding": "8px 20px 24px",
+        "featuresMargin": "0px",
+        "howPadding": "56px 20px 40px",
+        "howMargin": "0px",
+        "generatorPadding": "34px 26px",
+        "generatorMargin": "32px 0px 64px",
+        "themeToggleMinHeight": "44px",
+        "themeTogglePadding": "8px 14px",
+        "bodyBg": "rgb(244, 246, 251)",
+        "dataTheme": "light"
+      },
+      "overflowing": [],
+      "overflowCount": 0,
+      "iconHref": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E",
+      "iconIsDataUri": true,
+      "cardsAll": 3,
+      "cardsFeatures": 3,
+      "cardTitles": [
+        "Instant Feedback",
+        "Adaptive Theming",
+        "Responsive by Default"
+      ],
+      "localStorageTheme": null
+    }
+  },
+  "checks": {
+    "1_console": {
+      "desktop": {
+        "console_all": [],
+        "console_error": [],
+        "console_warning": [],
+        "pageerrors": [],
+        "requests": [
+          "http://127.0.0.1:8099/",
+          "http://127.0.0.1:8099/"
+        ],
+        "external_requests": [],
+        "responses": [
+          {
+            "url": "http://127.0.0.1:8099/",
+            "status": 200,
+            "ct": "text/html"
+          },
+          {
+            "url": "http://127.0.0.1:8099/",
+            "status": 200,
+            "ct": "text/html"
+          }
+        ],
+        "non_200_responses": [],
+        "requestfailed": [],
+        "favicon_requests": [],
+        "favicon_responses": [],
+        "favicon_404_responses": [],
+        "favicon_console_mentions": [],
+        "favicon_404_console": [],
+        "favicon_404_present": false,
+        "total_errors": 0,
+        "total_warnings": 0,
+        "pageerror_count": 0
+      },
+      "mobile": {
+        "console_all": [],
+        "console_error": [],
+        "console_warning": [],
+        "pageerrors": [],
+        "requests": [
+          "http://127.0.0.1:8099/"
+        ],
+        "external_requests": [],
+        "responses": [
+          {
+            "url": "http://127.0.0.1:8099/",
+            "status": 200,
+            "ct": "text/html"
+          }
+        ],
+        "non_200_responses": [],
+        "requestfailed": [],
+        "favicon_requests": [],
+        "favicon_responses": [],
+        "favicon_404_responses": [],
+        "favicon_console_mentions": [],
+        "favicon_404_console": [],
+        "favicon_404_present": false,
+        "total_errors": 0,
+        "total_warnings": 0,
+        "pageerror_count": 0
+      },
+      "favicon_404_present": false,
+      "desktop_total_errors": 0,
+      "mobile_total_errors": 0,
+      "pageerrors_total": 0,
+      "icon_is_data_uri": true,
+      "icon_href_prefix": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'"
+    },
+    "2_mobile_gutter": {
+      "assertions": "h1.left>0 AND first .card.left>0 AND .brand.left>0 AND scrollWidth<=innerWidth+1",
+      "390": {
+        "width": 390,
+        "h1_left": 20,
+        "card_left": 20,
+        "brand_left": 0,
+        "brandMark_left": 0,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "no_h_overflow": true,
+        "h1_inset_ok": true,
+        "card_inset_ok": true,
+        "brand_inset_ok": false
+      },
+      "320": {
+        "width": 320,
+        "h1_left": 20,
+        "card_left": 20,
+        "brand_left": 0,
+        "brandMark_left": 0,
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "no_h_overflow": true,
+        "h1_inset_ok": true,
+        "card_inset_ok": true,
+        "brand_inset_ok": false
+      },
+      "adversarial_360": {
+        "width": 360,
+        "h1_left": 20,
+        "card_left": 20,
+        "brand_left": 0,
+        "brandMark_left": 0,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "no_h_overflow": true,
+        "h1_inset_ok": true,
+        "card_inset_ok": true,
+        "brand_inset_ok": false
+      },
+      "adversarial_768": {
+        "width": 768,
+        "h1_left": 20,
+        "card_left": 20,
+        "brand_left": 0,
+        "brandMark_left": 0,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "no_h_overflow": true,
+        "h1_inset_ok": true,
+        "card_inset_ok": true,
+        "brand_inset_ok": false
+      },
+      "adversarial_1024": {
+        "width": 1024,
+        "h1_left": 20,
+        "card_left": 20,
+        "brand_left": 0,
+        "brandMark_left": 0,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "no_h_overflow": true,
+        "h1_inset_ok": true,
+        "card_inset_ok": true,
+        "brand_inset_ok": false
+      },
+      "pass_at_390": false,
+      "pass_at_320": false,
+      "computed_paddings_390": {
+        "header_inner": "14px 0px",
+        "hero": "52px 20px 40px",
+        "features": "8px 20px 24px",
+        "how": "56px 20px 40px",
+        "generator": "28px 18px",
+        "footer_wrap": "0px 20px"
+      },
+      "pass": false
+    },
+    "3_desktop_alignment": {
+      "hero": {
+        "left": 180,
+        "right": 1260,
+        "width": 1080
+      },
+      "features": {
+        "left": 180,
+        "right": 1260,
+        "width": 1080
+      },
+      "generator": {
+        "left": 180,
+        "right": 1260,
+        "width": 1080
+      },
+      "how": {
+        "left": 180,
+        "right": 1260,
+        "width": 1080
+      },
+      "tolerance_px": 2,
+      "generator_vs_hero": {
+        "left_delta": 0,
+        "right_delta": 0
+      },
+      "generator_vs_features": {
+        "left_delta": 0,
+        "right_delta": 0
+      },
+      "generator_vs_how": {
+        "left_delta": 0,
+        "right_delta": 0
+      },
+      "pass": true
+    },
+    "4_tap_target": {
+      "measurements": {
+        "desktop_1440": {
+          "width": 130.27,
+          "height": 44,
+          "height_ok": true
+        },
+        "mobile_390": {
+          "width": 122.13,
+          "height": 44,
+          "height_ok": true
+        },
+        "mobile_360": {
+          "width": 122.13,
+          "height": 44,
+          "height_ok": true
+        },
+        "mobile_320": {
+          "width": 122.13,
+          "height": 44,
+          "height_ok": true
+        },
+        "tablet_768": {
+          "width": 130.27,
+          "height": 44,
+          "height_ok": true
+        },
+        "laptop_1024": {
+          "width": 130.27,
+          "height": 44,
+          "height_ok": true
+        }
+      },
+      "requirement": "height >= 44",
+      "pass": true
+    },
+    "5_regression": {
+      "title": {
+        "expected": "MonkeyCode Live Demo",
+        "desktop": "MonkeyCode Live Demo",
+        "mobile": "MonkeyCode Live Demo",
+        "pass": true
+      },
+      "feature_cards": {
+        "expected": 3,
+        "desktop_features": 3,
+        "mobile_features": 3,
+        "all_cards_desktop": 3,
+        "titles": [
+          "Instant Feedback",
+          "Adaptive Theming",
+          "Responsive by Default"
+        ],
+        "pass": true
+      },
+      "idea_generator": {
+        "clicks": 5,
+        "texts": [
+          "A habit tracker that turns daily streaks into a tiny garden that grows with every completed day.",
+          "A flashcard app that uses spaced repetition to help you learn a new language in short bursts.",
+          "A local event finder that shows only activities happening within walking distance this weekend.",
+          "A plant care reminder that schedules watering based on the specific species and local weather.",
+          "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home."
+        ],
+        "distinct_count": 5,
+        "distinct": [
+          "A flashcard app that uses spaced repetition to help you learn a new language in short bursts.",
+          "A habit tracker that turns daily streaks into a tiny garden that grows with every completed day.",
+          "A local event finder that shows only activities happening within walking distance this weekend.",
+          "A plant care reminder that schedules watering based on the specific species and local weather.",
+          "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home."
+        ],
+        "ok_ge_2": true,
+        "pass": true
+      },
+      "theme": {
+        "bg_before": "rgb(244, 246, 251)",
+        "bg_after": "rgb(15, 18, 24)",
+        "bg_differs": true,
+        "data_theme_before": "light",
+        "data_theme_after": "dark",
+        "localStorage_before": null,
+        "localStorage_after": "dark",
+        "aria_pressed_after": "true",
+        "label_after": "Light mode",
+        "bg_after_reload": "rgb(15, 18, 24)",
+        "data_theme_after_reload": "dark",
+        "localStorage_after_reload": "dark",
+        "persisted": true,
+        "mobile_bg_before": "rgb(244, 246, 251)",
+        "mobile_bg_after": "rgb(15, 18, 24)",
+        "mobile_changed": true,
+        "pass": true
+      },
+      "served_vs_disk": {
+        "file_size": 15571,
+        "served_size": 15571,
+        "size_match": true,
+        "file_sha256": "ce4ecb102dd56ded278360232c75c157ba6456178ebfb289b2c1222aacc06cbb",
+        "served_sha256": "ce4ecb102dd56ded278360232c75c157ba6456178ebfb289b2c1222aacc06cbb",
+        "hash_match": true,
+        "status": 200,
+        "content_type": "text/html",
+        "pass": true
+      },
+      "pass": true
+    },
+    "screenshots": {
+      "site-desktop.png": {
+        "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-desktop.png",
+        "exists": true,
+        "bytes": 68057,
+        "sha256": "5a7b1d74eba4d85bfdc8c793832b47abe2e04aa32f48b1bb181ae1d0c78d3f83"
+      },
+      "site-mobile.png": {
+        "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-mobile.png",
+        "exists": true,
+        "bytes": 576211,
+        "sha256": "a71f1b0bb45f78296315fd542876d3bfb112321050d48ca6dba502cf2aaa27f0"
+      },
+      "site-light.png": {
+        "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-light.png",
+        "exists": true,
+        "bytes": 111315,
+        "sha256": "cf07bb69e622d10c792a81995a4d92746ee3e4f229a27be9048f351243c2a45f"
+      },
+      "site-dark.png": {
+        "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-dark.png",
+        "exists": true,
+        "bytes": 119693,
+        "sha256": "aa738b63e9394bbd6f888fa8cd5cbb636892c7259b1a59348f876ce4424dc7a8"
+      }
+    }
+  },
+  "defects_fixed": {
+    "D1": true,
+    "D2": false,
+    "D3": true,
+    "D4": true
+  },
+  "new_issues": [
+    {
+      "id": "R1-header-gutter",
+      "severity": "moderate (visual)",
+      "summary": ".header-inner still overrides .wrap horizontal padding with `padding: 14px 0`, so the header brand/toggle are flush to the viewport edges at every width below 1080px.",
+      "measured": {
+        "390_brand_left": 0,
+        "390_toggle_right": 390,
+        "320_brand_left": 0,
+        "768_brand_left": 0,
+        "1024_brand_left": 0,
+        "1440_brand_left": 180
+      },
+      "root_cause": "CSS source order: `.wrap{padding:0 20px}` then `.header-inner{padding:14px 0}` (equal specificity, later wins). The patch added 20px shorthand to .hero/.features/.how but did not touch .header-inner."
+    },
+    {
+      "id": "R2-generator-full-bleed",
+      "severity": "minor (visual/consistency)",
+      "summary": ".generator is a .wrap whose own `padding: 34px 26px` replaces the .wrap gutter; below 1080px the panel box is full-bleed (rounded card border/shadow touches the screen edge) while its content is inset 26px.",
+      "measured": {
+        "390_generator_left": 0,
+        "390_generator_right": 390,
+        "390_content_h2_left": 19,
+        "768_generator_left": 0,
+        "768_generator_right": 768,
+        "1024_generator_left": 0,
+        "1024_generator_right": 1024,
+        "1440_generator_left": 180,
+        "1440_generator_right": 1260
+      },
+      "note": "Desktop 1440 alignment itself is correct (generator 180..1260). This is a residual consistency issue, not a D2 assertion failure."
+    }
+  ],
+  "pass": false,
+  "note_on_D2": "D2 is PARTIALLY fixed: h1 and .card now have the 20px gutter (.hero/.features/.how got the 20px shorthand), but the header brand/toggle still have left=0 because .header-inner's `padding: 14px 0` still overrides .wrap. The task's D2 assertion explicitly includes the header brand, so D2 is false."
+}

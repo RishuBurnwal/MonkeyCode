@@ -1,0 +1,71 @@
+{
+  "generated_by": "MonkeyCode /v1/chat/completions",
+  "model_configured": "deepseek-v4.1-flash:free",
+  "model_id": "620376e5-9098-413b-b720-cbff435bc39a",
+  "pass": true,
+  "login": {
+    "http": 200,
+    "code": 0
+  },
+  "health_check": {
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "success": true
+      }
+    }
+  },
+  "runtime_key_masked": "5a794c...4931",
+  "attempt_1": {
+    "http": 200,
+    "content_length": 14607,
+    "checks": {
+      "has_html": true,
+      "has_title": true,
+      "has_button": true,
+      "size_gt_3kb": true
+    },
+    "valid": true,
+    "response_excerpt_4kb": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>MonkeyCode Live Demo</title>\n<style>\n  :root {\n    --bg: #f4f6fb;\n    --surface: #ffffff;\n    --surface-2: #eef1f8;\n    --text: #14181f;\n    --text-muted: #4b5563;\n    --accent: #4f46e5;\n    --accent-strong: #4338ca;\n    --accent-soft: rgba(79, 70, 229, 0.12);\n    --border: #dfe3ee;\n    --shadow: 0 10px 30px rgba(20, 24, 31, 0.08);\n    --radius: 16px;\n  }\n\n  html[data-theme=\"dark\"] {\n    --bg: #0f1218;\n    --surface: #171c26;\n    --surface-2: #1f2633;\n    --text: #f3f5fa;\n    --text-muted: #a9b2c3;\n    --accent: #8b8cf9;\n    --accent-strong: #a5a6ff;\n    --accent-soft: rgba(139, 140, 249, 0.16);\n    --border: #2a3242;\n    --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);\n  }\n\n  * { box-sizing: border-box; }\n\n  html, body { margin: 0; padding: 0; }\n\n  body {\n    background: var(--bg);\n    color: var(--text);\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\n    line-height: 1.6;\n    -webkit-font-smoothing: antialiased;\n    transition: background-color 0.3s ease, color 0.3s ease;\n  }\n\n  .wrap {\n    max-width: 1080px;\n    margin: 0 auto;\n    padding: 0 20px;\n  }\n\n  /* Header */\n  header.site-header {\n    position: sticky;\n    top: 0;\n    z-index: 10;\n    background: color-mix(in srgb, var(--bg) 88%, transparent);\n    backdrop-filter: blur(10px);\n    border-bottom: 1px solid var(--border);\n  }\n\n  .header-inner {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 14px 0;\n  }\n\n  .brand {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n    font-size: 1.05rem;\n  }\n\n  .brand-mark {\n    width: 30px;\n    height: 30px;\n    border-radius: 9px;\n    background: linear-gradient(135deg, var(--accent), var(--accent-strong));\n    display: grid;\n    place-items: center;\n    color: #fff;\n    font-size: 0.95rem;\n    font-weight: 800;\n    flex: none;\n  }\n\n  .theme-toggle {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    background: var(--surface);\n    color: var(--text);\n    border: 1px solid var(--border);\n    border-radius: 999px;\n    padding: 8px 14px;\n    font-size: 0.85rem;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;\n  }\n\n  .theme-toggle:hover { border-color: var(--accent); }\n  .theme-toggle:active { transform: scale(0.97); }\n\n  .theme-toggle .icon { font-size: 1rem; line-height: 1; }\n\n  /* Hero */\n  .hero {\n    padding: 72px 0 56px;\n    text-align: center;\n  }\n\n  .badge {\n    display: inline-block;\n    background: var(--accent-soft);\n    color: var(--accent-strong);\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    padding: 6px 14px;\n    border-radius: 999px;\n    margin-bottom: 22px;\n  }\n\n  html[data-theme=\"dark\"] .badge { color: var(--accent); }\n\n  .hero h1 {\n    font-size: clamp(2rem, 6vw, 3.4rem);\n    line-height: 1.1;\n    letter-spacing: -0.03em;\n    margin: 0 0 18px;\n    font-weight: 800;\n  }\n\n  .hero p.subtext {\n    max-width: 620px;\n    margin: 0 auto;\n    color: var(--text-muted);\n    font-size: clamp(1rem, 2.2vw, 1.15rem);\n  }\n\n  /* Feature cards */\n  .features {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 22px;\n    padding: 8px 0 24px;\n  }\n\n  .card {\n    background: var(--surface);\n    border: 1px solid var(--border);\n    border-radius: var(--radius);\n    padding: 26px 22px;\n    box-shadow: var(--shadow);\n    transition: transform 0.2s ease, border-color 0.2s ease;\n  }\n\n  .card:hover { transform: translateY(-4px); border-color: var(--accent); }\n\n  .card .card-icon {\n    width: 42px;\n    height: 42px;\n    border-radius: 12px;\n    background: var(--accent-soft);\n    color: var(--accent-strong);\n    display: grid;\n    place-items: center;\n    font-size: 1.25rem;\n    margin-bottom: 16px;\n  }\n\n  html[data-theme=\"dark\"] .ca"
+  },
+  "model_returned": "deepseek-v4.1-flash",
+  "usage": {
+    "prompt_tokens": 325,
+    "completion_tokens": 4444,
+    "total_tokens": 4769
+  },
+  "file_size_bytes": 15180,
+  "file": "audit-report\\artifacts\\mc-site\\index.html",
+  "prompt_used": "You are a senior front-end engineer. Write a COMPLETE, self-contained single-page website as ONE HTML file.\n\nHard requirements:\n- Document title (in <title> and as a hero <h1>): \"MonkeyCode Live Demo\"\n- Hero section: a headline plus a short subtext paragraph.\n- Exactly 3 feature cards, each with a real title and 1-2 sentences of genuine copy.\n- A \"How it works\" section with exactly 3 numbered steps and real descriptions.\n- A footer that includes the year 2026 and a copyright line.\n- A button labeled \"Generate idea\" that, when clicked, picks a random entry from a JavaScript array of at least 6 project ideas and renders it visibly on the page.\n- A dark/light theme toggle that switches the visual theme and PERSISTS the choice in localStorage; the page must respect the saved preference on load.\n- All CSS and JavaScript must be INLINE in this single file (a <style> block and a <script> block). No external stylesheets, fonts, or JS libraries.\n- Responsive layout (works on mobile and desktop) and accessible (semantic HTML, labels/aria where appropriate, keyboard usable).\n- Visually polished: use CSS variables for theming, good spacing, and readable contrast.\n\nOutput rules:\n- Return ONLY the raw HTML document, starting with <!DOCTYPE html> and ending with </html>.\n- Do NOT wrap it in markdown code fences. Do NOT add any commentary, explanation, or text before or after the HTML.\n",
+  "response_used_excerpt_4kb": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>MonkeyCode Live Demo</title>\n<style>\n  :root {\n    --bg: #f4f6fb;\n    --surface: #ffffff;\n    --surface-2: #eef1f8;\n    --text: #14181f;\n    --text-muted: #4b5563;\n    --accent: #4f46e5;\n    --accent-strong: #4338ca;\n    --accent-soft: rgba(79, 70, 229, 0.12);\n    --border: #dfe3ee;\n    --shadow: 0 10px 30px rgba(20, 24, 31, 0.08);\n    --radius: 16px;\n  }\n\n  html[data-theme=\"dark\"] {\n    --bg: #0f1218;\n    --surface: #171c26;\n    --surface-2: #1f2633;\n    --text: #f3f5fa;\n    --text-muted: #a9b2c3;\n    --accent: #8b8cf9;\n    --accent-strong: #a5a6ff;\n    --accent-soft: rgba(139, 140, 249, 0.16);\n    --border: #2a3242;\n    --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);\n  }\n\n  * { box-sizing: border-box; }\n\n  html, body { margin: 0; padding: 0; }\n\n  body {\n    background: var(--bg);\n    color: var(--text);\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\n    line-height: 1.6;\n    -webkit-font-smoothing: antialiased;\n    transition: background-color 0.3s ease, color 0.3s ease;\n  }\n\n  .wrap {\n    max-width: 1080px;\n    margin: 0 auto;\n    padding: 0 20px;\n  }\n\n  /* Header */\n  header.site-header {\n    position: sticky;\n    top: 0;\n    z-index: 10;\n    background: color-mix(in srgb, var(--bg) 88%, transparent);\n    backdrop-filter: blur(10px);\n    border-bottom: 1px solid var(--border);\n  }\n\n  .header-inner {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 14px 0;\n  }\n\n  .brand {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n    font-size: 1.05rem;\n  }\n\n  .brand-mark {\n    width: 30px;\n    height: 30px;\n    border-radius: 9px;\n    background: linear-gradient(135deg, var(--accent), var(--accent-strong));\n    display: grid;\n    place-items: center;\n    color: #fff;\n    font-size: 0.95rem;\n    font-weight: 800;\n    flex: none;\n  }\n\n  .theme-toggle {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    background: var(--surface);\n    color: var(--text);\n    border: 1px solid var(--border);\n    border-radius: 999px;\n    padding: 8px 14px;\n    font-size: 0.85rem;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;\n  }\n\n  .theme-toggle:hover { border-color: var(--accent); }\n  .theme-toggle:active { transform: scale(0.97); }\n\n  .theme-toggle .icon { font-size: 1rem; line-height: 1; }\n\n  /* Hero */\n  .hero {\n    padding: 72px 0 56px;\n    text-align: center;\n  }\n\n  .badge {\n    display: inline-block;\n    background: var(--accent-soft);\n    color: var(--accent-strong);\n    font-size: 0.78rem;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    padding: 6px 14px;\n    border-radius: 999px;\n    margin-bottom: 22px;\n  }\n\n  html[data-theme=\"dark\"] .badge { color: var(--accent); }\n\n  .hero h1 {\n    font-size: clamp(2rem, 6vw, 3.4rem);\n    line-height: 1.1;\n    letter-spacing: -0.03em;\n    margin: 0 0 18px;\n    font-weight: 800;\n  }\n\n  .hero p.subtext {\n    max-width: 620px;\n    margin: 0 auto;\n    color: var(--text-muted);\n    font-size: clamp(1rem, 2.2vw, 1.15rem);\n  }\n\n  /* Feature cards */\n  .features {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 22px;\n    padding: 8px 0 24px;\n  }\n\n  .card {\n    background: var(--surface);\n    border: 1px solid var(--border);\n    border-radius: var(--radius);\n    padding: 26px 22px;\n    box-shadow: var(--shadow);\n    transition: transform 0.2s ease, border-color 0.2s ease;\n  }\n\n  .card:hover { transform: translateY(-4px); border-color: var(--accent); }\n\n  .card .card-icon {\n    width: 42px;\n    height: 42px;\n    border-radius: 12px;\n    background: var(--accent-soft);\n    color: var(--accent-strong);\n    display: grid;\n    place-items: center;\n    font-size: 1.25rem;\n    margin-bottom: 16px;\n  }\n\n  html[data-theme=\"dark\"] .ca",
+  "response_used_length": 14607,
+  "checks": {
+    "has_html": true,
+    "has_title": true,
+    "has_button": true,
+    "size_gt_3kb": true
+  },
+  "server": {
+    "running": true,
+    "pid": 18440,
+    "cmd": "python -m http.server 8099 --bind 127.0.0.1 --directory audit-report\\artifacts\\mc-site",
+    "port": 8099,
+    "bind": "127.0.0.1",
+    "live_url": "http://127.0.0.1:8099/",
+    "served_http": 200,
+    "served_checks": {
+      "has_html": true,
+      "has_title": true,
+      "has_generate_button": true,
+      "has_inline_style": true,
+      "has_inline_script": true,
+      "has_localstorage": true,
+      "size_gt_3kb": true
+    },
+    "served_ok": true,
+    "note": "Port 8099 was initially held by a leftover python http.server (PID 14760, started 07:47, serving audit-report\\artifacts\\ai-site) that predated this run. That stray static server was stopped and 8099 was reclaimed for mc-site. The MonkeyCode stack (backend/web/Postgres/Redis) was not touched."
+  },
+  "full_response_stored_at": "audit-report\\artifacts\\mc-site\\index.html"
+}

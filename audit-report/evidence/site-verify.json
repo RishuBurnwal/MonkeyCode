@@ -1,0 +1,399 @@
+{
+  "audit": {
+    "target_url": "http://127.0.0.1:8099/",
+    "file": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\artifacts\\mc-site\\index.html",
+    "generated_at_utc": "2026-12-11T02:33:57Z",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.0",
+    "chrome": "C:\\Users\\rishu\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+    "headless": true,
+    "note": "Site was NOT restarted or modified. Observation only."
+  },
+  "checks": {
+    "1_http": {
+      "pass": true,
+      "status": 200,
+      "content_type": "text/html",
+      "bytes_downloaded": 15180,
+      "content_length_header": "15180",
+      "server_header": "SimpleHTTP Python/3.15.0",
+      "gt_3kb": true,
+      "requirement": "200 + text/html + > 3072 bytes",
+      "curl_exact_command": "curl -s -o NUL -w \"%{http_code} %{content_type} %{size_download}\\n\" http://127.0.0.1:8099/",
+      "curl_exact_output": "200 text/html 15180",
+      "curl_note": "Run from a .bat file with %% escaping because cmd.exe mangles inline %{...} placeholders in this shell; output is the literal curl -w result."
+    },
+    "2_static_no_external_deps": {
+      "pass": true,
+      "patterns_searched": [
+        "src=\"http",
+        "href=\"http",
+        "@import",
+        "url(http",
+        "url(//",
+        "https?:// anywhere",
+        "<link",
+        "<script src=",
+        "<img",
+        "<iframe",
+        "fonts.googleapis/gstatic",
+        "cdn/unpkg/jsdelivr/cdnjs"
+      ],
+      "hits": {
+        "src_http": 0,
+        "href_http": 0,
+        "at_import": 0,
+        "url_http": 0,
+        "any_http_substring": 0,
+        "protocol_relative": 0,
+        "link_tag": 0,
+        "script_with_src": 0,
+        "iframe": 0,
+        "google_fonts": 0,
+        "cdn": 0,
+        "img_tag": 0
+      },
+      "resource_loading_tags_present": [
+        "L451: <script> (inline, no src)"
+      ],
+      "external_stylesheet_links": 0,
+      "script_tags_total": 1,
+      "script_tags_with_src": 0,
+      "img_elements": 0,
+      "rel_icon_links": [],
+      "total_lines": 553,
+      "network_requests_observed_in_browser": [
+        "http://127.0.0.1:8099/",
+        "http://127.0.0.1:8099/"
+      ],
+      "external_requests_observed_in_browser": [],
+      "conclusion": "Zero external runtime dependencies; all CSS/JS inline; self-contained offline."
+    },
+    "3_playwright": {
+      "pass": true,
+      "browsers": {
+        "chromium_executable": "C:\\Users\\rishu\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+        "headless": true
+      },
+      "viewport_desktop": "1440x1000 (dpr 1)",
+      "viewport_mobile": "390x844 (dpr 3, is_mobile, has_touch, iPhone UA)",
+      "title": {
+        "desktop": "MonkeyCode Live Demo",
+        "mobile": "MonkeyCode Live Demo",
+        "expected": "MonkeyCode Live Demo",
+        "pass": true
+      },
+      "feature_cards": {
+        "selector_used": ".features .card  (article elements inside section.features[aria-label='Key features'])",
+        "desktop_count": 3,
+        "mobile_count": 3,
+        "titles": [
+          "Instant Feedback",
+          "Adaptive Theming",
+          "Responsive by Default"
+        ],
+        "all_.card_elements": 3,
+        "pass": true
+      },
+      "idea_generator": {
+        "button_selector": "#generateBtn",
+        "button_inner_text": "🎲\nGenerate idea",
+        "button_match_by_role_name": 1,
+        "clicks": 5,
+        "texts": [
+          "A budget visualizer that turns your monthly spending into an interactive, color-coded map.",
+          "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home.",
+          "A collaborative playlist builder where friends vote on songs in real time.",
+          "A plant care reminder that schedules watering based on the specific species and local weather.",
+          "A local event finder that shows only activities happening within walking distance this weekend."
+        ],
+        "classes": [
+          "idea-output has-idea",
+          "idea-output has-idea",
+          "idea-output has-idea",
+          "idea-output has-idea",
+          "idea-output has-idea"
+        ],
+        "distinct_count": 5,
+        "pass": true,
+        "extra_20_clicks": {
+          "consecutive_duplicates": [],
+          "distinct_in_20": 8,
+          "note": "pickIdea() rejects the previous index, so a repeat is impossible by construction; confirmed 0 repeats over 20 clicks."
+        }
+      },
+      "theme_toggle": {
+        "toggle_selector": "#themeToggle",
+        "bg_before": "rgb(244, 246, 251)",
+        "bg_after": "rgb(15, 18, 24)",
+        "bg_differs": true,
+        "data_theme_before": "light",
+        "data_theme_after": "dark",
+        "localStorage_key": "monkeycode-theme",
+        "localStorage_before": null,
+        "localStorage_after": "dark",
+        "localStorage_after_reload": "dark",
+        "data_theme_after_reload": "dark",
+        "bg_after_reload": "rgb(15, 18, 24)",
+        "persisted": true,
+        "label_after_toggle": "Light mode",
+        "aria_pressed_after_toggle": "true",
+        "aria_label_after_toggle": "Switch to light theme",
+        "toggled_back_to": "light",
+        "toggled_back_bg": "rgb(244, 246, 251)",
+        "body_transition": "background-color 0.3s, color 0.3s",
+        "respects_prefers_color_scheme_when_unset": {
+          "dataTheme": "dark",
+          "bg": "rgb(15, 18, 24)",
+          "lsm": null
+        },
+        "mobile_bg_before": "rgb(244, 246, 251)",
+        "mobile_bg_after": "rgb(15, 18, 24)",
+        "mobile_changed": true,
+        "pass": true
+      },
+      "console": {
+        "desktop_all": [
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+          }
+        ],
+        "desktop_error_or_warning": [
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+          }
+        ],
+        "mobile_all": [
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+          }
+        ],
+        "mobile_error_or_warning": [
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+          }
+        ],
+        "pageerrors_desktop": [],
+        "pageerrors_mobile": [],
+        "requestfailed_desktop": [],
+        "requestfailed_mobile": [],
+        "counts": {
+          "console_error": 1,
+          "console_warning": 0,
+          "pageerror": 0
+        },
+        "clean": false,
+        "explanation": "Single console error in BOTH viewports: 'Failed to load resource: the server responded with a status of 404 (File not found)' for http://127.0.0.1:8099/favicon.ico. Confirmed in server.err.log. No JavaScript/py pageerror, no failed requests, no external requests. This is a missing-favicon 404, not a broken feature."
+      },
+      "mobile_horizontal_overflow": {
+        "innerWidth": 390,
+        "documentElement_scrollWidth": 390,
+        "documentElement_clientWidth": 390,
+        "body_scrollWidth": 390,
+        "assertion": "scrollWidth <= innerWidth + 1",
+        "overflowing_elements": [],
+        "overflowing_element_count": 0,
+        "pass": true,
+        "extra_widths": {
+          "1440x1000": {
+            "innerWidth": 1440,
+            "scrollWidth": 1440,
+            "ok": true
+          },
+          "768x1024": {
+            "innerWidth": 768,
+            "scrollWidth": 768,
+            "ok": true
+          },
+          "390x844": {
+            "innerWidth": 390,
+            "scrollWidth": 390,
+            "ok": true
+          },
+          "360x780": {
+            "innerWidth": 360,
+            "scrollWidth": 360,
+            "ok": true
+          },
+          "320x700": {
+            "innerWidth": 320,
+            "scrollWidth": 320,
+            "ok": true
+          }
+        }
+      },
+      "screenshots": {
+        "site-desktop.png": {
+          "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-desktop.png",
+          "exists": true,
+          "bytes": 110286,
+          "sha256": "b4c66ebca13f69bebcc26f08fe4174da4b4cab13355c8e965be328a12d13bc1e"
+        },
+        "site-mobile.png": {
+          "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-mobile.png",
+          "exists": true,
+          "bytes": 550185,
+          "sha256": "44dcf9a1145e552a6774524dedf01ac7097379f0b97317bb9ee50bd459af73fe"
+        },
+        "site-light.png": {
+          "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-light.png",
+          "exists": true,
+          "bytes": 69258,
+          "sha256": "3591f3ff823f55b28252d85f28f866b3baeb7a298d8cd128ee7838eb33c6ffc7"
+        },
+        "site-dark.png": {
+          "path": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-dark.png",
+          "exists": true,
+          "bytes": 71470,
+          "sha256": "afb21a7e79a6d95bf145a6f98bf484a1fbcfe9fcac01b24522408fdbc36cbf93"
+        }
+      },
+      "css_support": {
+        "color_mix": true,
+        "backdrop_filter": true,
+        "header_computed_bg": "color(srgb 0.956863 0.964706 0.984314 / 0.88)",
+        "header_backdrop": "blur(10px)"
+      },
+      "extra_a11y": {
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "id": "themeToggle",
+            "w": 122,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "id": "generateBtn",
+            "w": 194,
+            "h": 49
+          }
+        ],
+        "public_page_lang": "en",
+        "meta_viewport": "width=device-width, initial-scale=1.0",
+        "idea_output_aria_live": "polite",
+        "observation": "Mobile #themeToggle is 122x32 CSS px, below the 44x44 tap-target guideline."
+      }
+    },
+    "4_served_matches_disk": {
+      "pass": true,
+      "algorithm": "sha256 over raw response body vs raw file bytes",
+      "file_size": 15180,
+      "served_size": 15180,
+      "size_match": true,
+      "file_sha256": "2f8cecd56c1d4a5882ea95f1d3088005b394e886379f61c3f43d3fe3fd7e1003",
+      "served_body_sha256": "2f8cecd56c1d4a5882ea95f1d3088005b394e886379f61c3f43d3fe3fd7e1003",
+      "hash_match": true,
+      "last_modified_header": "Fri, 11 Dec 2026 02:25:30 GMT",
+      "note": "A cached reload returned 304 Not Modified (see server.err.log 08:00:05), consistent with identical bytes."
+    },
+    "5_server_still_up": {
+      "pass": true,
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 15180,
+      "sha256": "2f8cecd56c1d4a5882ea95f1d3088005b394e886379f61c3f43d3fe3fd7e1003",
+      "same_bytes_as_before": true
+    }
+  },
+  "defects": [
+    {
+      "id": "D1-favicon-404",
+      "severity": "minor",
+      "type": "console-error / missing resource",
+      "where": "index.html <head> L3-L7 (no <link rel=\"icon\">); browser auto-requests /favicon.ico",
+      "observed": "GET /favicon.ico -> 404, logged by Chromium as a console error in both desktop and mobile runs",
+      "evidence": "server.err.log: '127.0.0.1 - - [11/Dec/2026 08:00:03] code 404, message File not found' then 'GET /favicon.ico HTTP/1.1\" 404'",
+      "impact": "Cosmetic: red error line in DevTools console, no favicon in the tab. Site functions normally. Fix = inline SVG data: URI favicon (keeps the file offline-safe)."
+    },
+    {
+      "id": "D2-missing-horizontal-gutter",
+      "severity": "moderate (visual)",
+      "type": "CSS specificity/source-order bug",
+      "where": ".wrap L48-L52 sets `padding: 0 20px`, but it is overridden by later shorthand rules of equal specificity: .hero L116, .features L155, .how L197, .header-inner L69 (and media .hero L355)",
+      "observed": "At 390x844 the computed horizontal padding is 0: brand mark box x=0, h1 x=0..390, feature card x=0..390, and card text runs to the screen edge. Same at 768/360/320.",
+      "evidence": "layout probe: 390 -> header_inner padding '14px 0px', hero padding '52px 0px 40px', features padding '8px 0px 24px', card_rect x=0 w=390; site-mobile.png shows text flush to both edges",
+      "impact": "Content touches the viewport edge on phones/tablets (no safe margin). No horizontal overflow is introduced."
+    },
+    {
+      "id": "D3-generator-panel-misaligned",
+      "severity": "moderate (visual)",
+      "type": "CSS shorthand override of centering",
+      "where": ".generator L260 `margin: 32px 0 64px` overrides .wrap L50 `margin: 0 auto`",
+      "observed": "At 1440x1000 the generator section occupies x=0..1080 while hero/features/how/header occupy x=180..1260 -> the panel is shifted 180px left and visually misaligned.",
+      "evidence": "layout probe 1440: generator rect {x:0, right:1080, w:1080} vs features rect {x:180, right:1260, w:1080}; site-desktop.png shows the panel hanging off the left of every other section",
+      "impact": "Clearly visible layout defect on desktop. Fix = `margin: 32px auto 64px`."
+    },
+    {
+      "id": "D4-small-mobile-tap-target",
+      "severity": "minor (a11y)",
+      "type": "accessibility",
+      "where": ".theme-toggle L94+ / media L361",
+      "observed": "At 390x844 the toggle measures 122x32 CSS px (at 1440x1000 it is 130x34); 44x44 is the usual minimum",
+      "evidence": "tap_targets: [{id:'themeToggle', w:122, h:32}, {id:'generateBtn', w:194, h:49}]",
+      "impact": "Slightly harder to tap on phones."
+    }
+  ],
+  "pass": true,
+  "raw_values": {
+    "status": 200,
+    "content_type": "text/html",
+    "size_bytes": 15180,
+    "console_errors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": "{'url': 'http://127.0.0.1:8099/favicon.ico', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+      }
+    ],
+    "console_warnings": [],
+    "pageerrors": [],
+    "idea_texts_5": [
+      "A budget visualizer that turns your monthly spending into an interactive, color-coded map.",
+      "A recipe randomizer that suggests dinner based on whatever ingredients you already have at home.",
+      "A collaborative playlist builder where friends vote on songs in real time.",
+      "A plant care reminder that schedules watering based on the specific species and local weather.",
+      "A local event finder that shows only activities happening within walking distance this weekend."
+    ],
+    "idea_distinct": 5,
+    "bg_before": "rgb(244, 246, 251)",
+    "bg_after": "rgb(15, 18, 24)",
+    "data_theme_after_reload": "dark",
+    "localStorage_after_reload": "dark",
+    "persisted": true,
+    "overflow": {
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "pass": true
+    },
+    "hash_comparison": {
+      "file_sha256": "2f8cecd56c1d4a5882ea95f1d3088005b394e886379f61c3f43d3fe3fd7e1003",
+      "served_sha256": "2f8cecd56c1d4a5882ea95f1d3088005b394e886379f61c3f43d3fe3fd7e1003",
+      "match": true,
+      "file_size": 15180,
+      "served_size": 15180,
+      "size_match": true
+    },
+    "screenshot_paths": {
+      "site-desktop.png": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-desktop.png",
+      "site-mobile.png": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-mobile.png",
+      "site-light.png": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-light.png",
+      "site-dark.png": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\site-dark.png"
+    },
+    "final_server_status": 200
+  }
+}

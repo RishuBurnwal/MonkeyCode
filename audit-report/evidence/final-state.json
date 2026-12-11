@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-11T08:05:00+05:30",
+  "repo": "C:\\Users\\rishu\\Desktop\\MonkeyCode",
+  "api_key_rotation": {
+    "model_id": "620376e5-9098-413b-b720-cbff435bc39a",
+    "remark": "Token Harbor",
+    "model": "deepseek-v4.1-flash:free",
+    "key_masked": "thk_live_iwb...SC52",
+    "db_updated": true,
+    "upstream_direct": {"http": 200, "content": "NEWKEY-OK"},
+    "monkeycode_health_check": {"http": 200, "success": true},
+    "monkeycode_proxy_chat": {"http": 200, "content": "PROXY-NEWKEY-OK", "model_returned": "deepseek-v4.1-flash"},
+    "evidence": "audit-report/evidence/key-rotation.json"
+  },
+  "ai_website": {
+    "generated_by": "MonkeyCode /v1/chat/completions (deepseek-v4.1-flash:free)",
+    "file": "audit-report/artifacts/mc-site/index.html",
+    "bytes": 15622,
+    "sha256": "489fff270cf6349157edc99fb823d2c1747720c7b585a61fcbc844fad5c54c30",
+    "live_url": "http://127.0.0.1:8099/",
+    "server": "python -m http.server 8099 --bind 127.0.0.1",
+    "server_pid": 18440,
+    "http": {"status": 200, "content_type": "text/html", "served_bytes": 15622},
+    "defects_found_and_fixed": [
+      {"id": "D1", "issue": "favicon 404 console error", "fix": "inline data: SVG icon", "verified": true},
+      {"id": "D2", "issue": "no mobile gutter (.wrap padding overridden)", "fix": "20px horizontal padding on .hero/.features/.how and .header-inner", "verified": true},
+      {"id": "D3", "issue": "generator panel misaligned at 1440px", "fix": "margin: 32px auto 64px", "verified": true},
+      {"id": "D4", "issue": "theme toggle tap target 122x32", "fix": "min-height/min-width 44px", "verified": true},
+      {"id": "R2", "issue": "generator card full-bleed below 1080px", "fix": "max-width: min(1080px, calc(100% - 40px))", "verified": true}
+    ],
+    "measured_after_fix": {
+      "console_errors": 0,
+      "pageerrors": 0,
+      "title": "MonkeyCode Live Demo",
+      "feature_cards": 3,
+      "idea_clicks_5_distinct": true,
+      "theme_persisted_after_reload": true,
+      "mobile_390": {"scroll_width": 390, "brand_left": 20, "generator_left_right": [20, 370], "toggle_height": 44},
+      "mobile_320": {"scroll_width": 320, "brand_left": 20, "generator_left_right": [20, 300], "toggle_height": 44},
+      "tablet_768": {"scroll_width": 768, "brand_left": 20, "generator_left_right": [20, 748], "toggle_height": 44},
+      "desktop_1440": {"hero_left_right": [180, 1260], "generator_left_right": [180, 1260], "toggle_height": 44}
+    },
+    "screenshots": [
+      "audit-report/evidence/site-desktop.png",
+      "audit-report/evidence/site-mobile.png",
+      "audit-report/evidence/site-light.png",
+      "audit-report/evidence/site-dark.png"
+    ],
+    "evidence": [
+      "audit-report/evidence/mc-site-gen.json",
+      "audit-report/evidence/site-verify.json",
+      "audit-report/evidence/site-reverify.json",
+      "audit-report/evidence/site-selfcheck.json"
+    ]
+  },
+  "launcher": {
+    "file": "main.py",
+    "changes": [
+      "native Postgres role/database bootstrap (ensure_database + psql discovery)",
+      "docker containers stopped only when they actually exist",
+      "--offline flag for the frontend",
+      "prints seeded login credentials and taskflow hint",
+      "stop_all frees service ports even when a recorded pid is stale",
+      "status shows the real listening pid per service"
+    ],
+    "cycle": {
+      "stop": "PASS - 8888/11180/6379 all free afterwards",
+      "one_command_start": "PASS - 13s, backend+frontend+redis+postgres up",
+      "summary_lines": ["LIVE URL", "console", "login", "taskflow", "logs", "stop"],
+      "status_after": "PASS - redis 8280 (listening 19004), backend 3908 (listening 3140), frontend 13064 (listening 17576)"
+    },
+    "evidence": "audit-report/evidence/launcher-one-command.json"
+  },
+  "known_limitation": {
+    "agent_task_execution": "MonkeyCode delegates agent runs to taskflow; no taskflow runner is present on 127.0.0.1:7000, so creating a task cannot actually execute. Model-layer generation through the product's /v1 proxy works (proven). Set TASKFLOW_SERVER to a real runner to execute tasks end to end."
+  },
+  "overall_pass": true
+}

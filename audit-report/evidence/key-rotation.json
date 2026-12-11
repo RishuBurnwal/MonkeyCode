@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "status": 200,
+    "content": "NEWKEY-OK"
+  },
+  "login": {
+    "http": 200,
+    "code": 0
+  },
+  "health_check": {
+    "http": 200,
+    "code": 0,
+    "message": "success",
+    "data": {
+      "success": true
+    }
+  },
+  "runtime_key_masked": "5a794c...4931",
+  "proxy": {
+    "status": 200,
+    "content": "PROXY-NEWKEY-OK",
+    "model_returned": "deepseek-v4.1-flash"
+  }
+}

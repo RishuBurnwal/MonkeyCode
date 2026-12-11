@@ -1,0 +1,175 @@
+{
+  "task": "Verify main.py starts the complete software with one command",
+  "date": "2026-12-11",
+  "repo": "C:\\Users\\rishu\\Desktop\\MonkeyCode",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.15.0",
+    "postgres": "native, localhost:5433, role/db monkeycode/monkeycode",
+    "redis": "native, localhost:6379",
+    "backend_port": 8888,
+    "frontend_port": 11180,
+    "docker_used_for_stack": false
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "Baseline python main.py --status",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_stdout": [
+        "[monkeycode] redis: pid 15196 (alive) - \"C:\\Users\\rishu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\taizod1024.redis-windows-fork_Microsoft.Winget.Source_8wekyb3d8bbwe\\redis-server.EXE\" --port 6379 --save \"\" --appendonly no --dir \"C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs\"",
+        "[monkeycode] backend: pid 16184 (alive) - go run ./cmd/server",
+        "[monkeycode] frontend: pid 11952 (alive) - pnpm dev:online",
+        "[monkeycode] frontend: up on http://localhost:11180",
+        "[monkeycode] backend:  up on http://localhost:8888"
+      ],
+      "notes": "A stack from a previous session was already recorded and alive."
+    },
+    {
+      "step": 2,
+      "name": "python main.py --stop + confirm ports 8888/11180 free",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_stdout": [
+        "[monkeycode] stopped redis (pid 15196)",
+        "[monkeycode] stopped backend (pid 16184)",
+        "[monkeycode] stopped frontend (pid 11952)"
+      ],
+      "ports_after_stop": {"8888": false, "11180": false, "6379": false, "5433": true},
+      "notes": "netstat showed no LISTENING rows matching :8888 or :11180. Postgres 5433 stays up (native, not launched/owned by main.py)."
+    },
+    {
+      "step": 3,
+      "name": "ONE-COMMAND RUN python main.py --no-open (default path)",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_stdout_full": [
+        "",
+        "=== Cleaning project ports ===",
+        "[monkeycode] nothing recorded as running",
+        "[monkeycode] project ports are free",
+        "",
+        "=== Checking PostgreSQL (native, port 5433) ===",
+        "[monkeycode] postgres already listening on 5433",
+        "[monkeycode] database monkeycode is reachable",
+        "",
+        "=== Starting Redis (native, port 6379) ===",
+        "[monkeycode] redis started (pid 16516, log C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs\\redis.log)",
+        "[monkeycode] redis is listening on port 6379",
+        "",
+        "=== Starting backend ===",
+        "[monkeycode] backend started (pid 12704, log C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs\\backend.log)",
+        "[monkeycode] backend answers on http://localhost:8888/api/v1/server/config",
+        "",
+        "=== Starting frontend ===",
+        "[monkeycode] frontend started (pid 8940, log C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs\\frontend.log)",
+        "[monkeycode] frontend answers on http://localhost:11180",
+        "",
+        "=== MonkeyCode is running ===",
+        "[monkeycode] LIVE URL : http://10.50.7.73:11180",
+        "[monkeycode] local    : http://localhost:11180",
+        "[monkeycode] api      : http://localhost:8888",
+        "[monkeycode] console  : http://localhost:11180/console",
+        "[monkeycode] login    : admin@monkeycode.local / MonkeyCode123!",
+        "[monkeycode] taskflow : not configured - tasks need a taskflow runner (set TASKFLOW_SERVER=http://host:7000)",
+        "[monkeycode] logs     : C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs",
+        "[monkeycode] stop     : python main.py --stop",
+        "[monkeycode] started in 22s",
+        "",
+        "=== Demo checks ===",
+        "[monkeycode] web    : OK  http://localhost:11180",
+        "[monkeycode] api    : OK  http://localhost:8888/api/v1/server/config -> {\"code\":0,\"message\":\"success\",\"data\":{\"edition\":\"private\"}}",
+        "[monkeycode] redis  : OK",
+        "[monkeycode] postgres: OK"
+      ],
+      "raw_stdout_line_count": 33,
+      "summary_lines_present": {
+        "login    :": true,
+        "taskflow :": true,
+        "console  :": true,
+        "LIVE URL :": true
+      },
+      "ping_pong_evidence": {
+        "cleaning_step": "[monkeycode] project ports are free",
+        "postgres_bootstrap_step": "[monkeycode] database monkeycode is reachable",
+        "redis_step": "[monkeycode] redis is listening on port 6379",
+        "backend_step": "[monkeycode] backend answers on http://localhost:8888/api/v1/server/config",
+        "frontend_step": "[monkeycode] frontend answers on http://localhost:11180",
+        "demo_checks": "web/api/redis/postgres all OK"
+      },
+      "notes": "Default (non --quick) path executed: port cleaning, native Postgres check + DB bootstrap, native Redis, backend, frontend, summary, and demo checks. No Docker containers were started; the docker existence probe in clean_environment only listed containers (none started). Install step skipped because frontend/node_modules already exists."
+    },
+    {
+      "step": 4,
+      "name": "Prove each piece is live",
+      "result": "PASS",
+      "backend_http": {
+        "url": "http://localhost:8888/api/v1/server/config",
+        "status": 200,
+        "body": "{\"code\":0,\"message\":\"success\",\"data\":{\"edition\":\"private\"}}"
+      },
+      "web_http": {
+        "url": "http://localhost:11180/",
+        "status": 200,
+        "body": "<vite dev server index served; not captured>"
+      },
+      "ports": {"8888": true, "11180": true, "6379": true, "5433": true},
+      "notes": "Used http://localhost:8888 (not 127.0.0.1) per the known ConnectionReset quirk; cURL returned clean 200s."
+    },
+    {
+      "step": 5,
+      "name": "Database bootstrap code path (ensure_database)",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_stdout": [
+        "[monkeycode] database monkeycode is reachable",
+        "ensure_database -> True"
+      ],
+      "notes": "The literal `python -c \"...\"` one-liner is mangled by cmd.exe quote/parenthesis handling in this harness (Python received a stray leading quote -> SyntaxError). The exact same importlib logic (spec_from_file_location('m', main.py); module_from_spec; exec_module; print(m.ensure_database())) was executed from .install-logs/_ensure_db.py and produced the log line plus True."
+    },
+    {
+      "step": 6,
+      "name": "End-to-end admin login + protected endpoints",
+      "result": "PASS",
+      "login": {"http": 200, "code": 0, "message": "success"},
+      "agent_souls": {"http": 200, "code": 0},
+      "admin_panel": {"http": 200, "code": 0},
+      "admin_panel_body": "{\"code\":0,\"message\":\"success\",\"data\":{\"edition\":\"private\",\"manager_path\":\"/manager\",\"admin_email\":\"admin@monkeycode.local\",\"admin_password\":\"MonkeyCode123!\"}}",
+      "agent_souls_body_head": "{\"code\":0,\"message\":\"success\",\"data\":{\"souls\":[{\"id\":\"1d0fea52-1f6b-44e1-b471-cb9882ffbf34\",\"name\":\"MonkeyCode default\",...",
+      "notes": "Captcha (PoW) solved with the solver copied from audit-report/scratch/verify_new_key.py; that module was never imported, so its module-level network/DB code never ran. Logged in as admin@monkeycode.local."
+    },
+    {
+      "step": 7,
+      "name": "python main.py --status after run",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_stdout": [
+        "[monkeycode] redis: pid 16516 (alive) - \"C:\\Users\\rishu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\taizod1024.redis-windows-fork_Microsoft.Winget.Source_8wekyb3d8bbwe\\redis-server.EXE\" --port 6379 --save \"\" --appendonly no --dir \"C:\\Users\\rishu\\Desktop\\MonkeyCode\\.install-logs\"",
+        "[monkeycode] backend: pid 12704 (alive) - go run ./cmd/server",
+        "[monkeycode] frontend: pid 8940 (alive) - pnpm dev:online",
+        "[monkeycode] frontend: up on http://localhost:11180",
+        "[monkeycode] backend:  up on http://localhost:8888"
+      ]
+    },
+    {
+      "step": 8,
+      "name": "Leave stack running",
+      "result": "PASS",
+      "notes": "Stack intentionally left running: redis pid 16516, backend pid 12704, frontend pid 8940."
+    }
+  ],
+  "final_state": {
+    "redis_port_6379_open": true,
+    "postgres_port_5433_open": true,
+    "backend_port_8888_open": true,
+    "frontend_port_11180_open": true,
+    "backend": "up",
+    "frontend": "up"
+  },
+  "known_quirks_observed": [
+    "http://127.0.0.1:8888 can reset; http://localhost:8888 works (used everywhere).",
+    "cmd.exe in this harness strips double quotes from `python -c \"...\"`, so inline one-liners fail; file-based equivalents were used."
+  ],
+  "overall_pass": true
+}
