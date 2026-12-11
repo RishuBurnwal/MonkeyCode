@@ -931,7 +931,12 @@ const en = {
       copyFailed: "Copy failed",
       openInBrowser: "Open in browser",
       previewHint:
-        "The manager panel needs its own administrator session. Use \u201cOpen in browser\u201d, sign in with the credentials below, then press refresh to load it here.",
+        "The manager panel needs its own administrator session. Sign in below to load it here.",
+      signIn: "Sign in to manager panel",
+      signingIn: "Signing in\u2026",
+      signInSuccess: "Signed in to the manager panel",
+      signInFailed: "Manager sign-in failed: {{message}}",
+      signInCaptchaFailed: "Could not verify the captcha. Try again.",
       refresh: "Refresh",
       credentialsTitle: "Administrator credentials",
       credentialsDescription:

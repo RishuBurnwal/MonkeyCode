@@ -1,0 +1,14 @@
+feat(console): sign in to the manager panel from Settings -> Admin
+
+The manager console keeps its own (team) session, so the embedded /manager
+preview showed the signed-out landing page. The Admin tab now offers a
+"Sign in to manager panel" action that solves the captcha and calls the team
+login with the seeded admin credentials shown on the same screen, then
+reloads the preview. The iframe then renders the real manager console and the
+hint disappears.
+
+Verified live in the browser: before sign-in the hint is shown; after the
+click the iframe lands on /manager/overview with the full manager nav, the
+monkeycode_ai_team_session cookie is set, and there are no uncaught page
+errors. Evidence: audit-report/evidence/e2e-admin-live.{json,png} and
+manager-session-experiment.{json,log}.

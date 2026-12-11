@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Separator } from "@/components/ui/separator"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { apiRequest } from "@/utils/requestUtils"
+import { captchaChallenge } from "@/utils/common"
 import { toast } from "sonner"
 import type { DomainAdminPanel } from "@/api/Api"
 import { useTranslation } from "react-i18next"
@@ -24,6 +25,7 @@ export default function AdminPanel() {
   const [iframeKey, setIframeKey] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
   const [previewNeedsSignIn, setPreviewNeedsSignIn] = useState(false)
+  const [signingIn, setSigningIn] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -60,6 +62,39 @@ export default function AdminPanel() {
     if (url) {
       window.open(url, "_blank", "noopener,noreferrer")
     }
+  }
+
+  // The manager console keeps its own (team) session, separate from the console
+  // session. Signing in here with the seeded admin credentials sets that cookie
+  // in this browser, after which the embedded panel renders for real.
+  const handleSignIn = async () => {
+    if (!data?.admin_email) {
+      toast.error(t("consoleSettings.admin.signInFailed", { message: "-" }))
+      return
+    }
+    setSigningIn(true)
+    const captchaToken = await captchaChallenge()
+    if (!captchaToken) {
+      toast.error(t("consoleSettings.admin.signInCaptchaFailed"))
+      setSigningIn(false)
+      return
+    }
+    apiRequest("v1TeamsUsersLoginCreate", {
+      email: data.admin_email,
+      password: data.admin_password || "",
+      captcha_token: captchaToken,
+    }, [], (resp) => {
+      if (resp.code === 0) {
+        toast.success(t("consoleSettings.admin.signInSuccess"))
+        setPreviewNeedsSignIn(false)
+        setIframeKey((key) => key + 1)
+      } else {
+        toast.error(t("consoleSettings.admin.signInFailed", { message: resp.message }))
+      }
+      setSigningIn(false)
+    }, () => {
+      setSigningIn(false)
+    })
   }
 
   // The manager console needs its own (team) session. When this instance has no
@@ -166,8 +201,20 @@ export default function AdminPanel() {
         </div>
 
         {previewNeedsSignIn && (
-          <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-700 dark:text-amber-300">
-            {t("consoleSettings.admin.previewHint")}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-700 dark:text-amber-300">
+            <span>{t("consoleSettings.admin.previewHint")}</span>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleSignIn}
+              disabled={signingIn}
+            >
+              {signingIn ? <Spinner className="size-4" /> : <ShieldCheck className="size-4" />}
+              {signingIn
+                ? t("consoleSettings.admin.signingIn")
+                : t("consoleSettings.admin.signIn")}
+            </Button>
           </div>
         )}
 

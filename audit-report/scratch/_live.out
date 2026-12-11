@@ -1,0 +1,104 @@
+=========================================================
+Admin tab live sign-in verification
+time=2026-12-11 06:21:20  base=http://localhost:11180
+=========================================================
+console login OK; team session cookie present at start: False
+[step1] iframe_src=http://localhost:11180/manager hint_visible=True signin_visible=True
+[step2] success toast visible=True after 500ms
+[step2] toasts captured: ["Signed in to the manager panel"]
+[step3] hint_gone=True pathname=/manager/overview nav=['Dashboard', 'Members', 'Conversations', 'Settings', 'Projects', 'Tasks'] signed_out_present=False
+[step4] team session cookie present=True cookies=['_ga', 'language', 'monkeycode_ai_session', 'monkeycode_ai_team_session', '_ga_RQQN0BK11M']
+[step5] page_errors=0 console_errors=8
+{
+  "generated_at": "2026-12-11 06:21:20",
+  "step1": {
+    "ok": true,
+    "detail": {
+      "iframe_present": true,
+      "iframe_src": "http://localhost:11180/manager",
+      "src_ends_with_manager": true,
+      "hint_visible": true,
+      "signin_button_visible": true,
+      "team_session_cookie_present_before": false
+    }
+  },
+  "step2": {
+    "ok": true,
+    "detail": {
+      "success_toast_visible": true,
+      "waited_ms": 500,
+      "toast_text": "Signed in to the manager panel"
+    }
+  },
+  "toasts_captured": [
+    "Signed in to the manager panel"
+  ],
+  "step3": {
+    "ok": true,
+    "detail": {
+      "hint_gone": true,
+      "iframe_url": "http://localhost:11180/manager/overview",
+      "iframe_pathname": "/manager/overview",
+      "pathname_starts_with_manager": true,
+      "nav_labels_found": [
+        "Dashboard",
+        "Members",
+        "Conversations",
+        "Settings",
+        "Projects",
+        "Tasks"
+      ],
+      "signed_out_present": false,
+      "iframe_body_len": 1162,
+      "iframe_body_head": "MonkeyCode\nAI Platform\nDashboard\nProjects\nTasks\nConversations\nMembers and permissions\nSkills\nMCP\nSettings\nAudit logs\nL\nLocal Admin - Local Admin\nadmin@monkeycode.local\nToggle Sidebar\nMonkeyCode AI\nDashboard\nRefresh\nToggle theme\nTeam dashboard\nToday\nLast 7 days\nLast 30 days\nTotal tasks\n0\nLast 7 days activity\n0\nToday activity\n0\nTotal projects\n0\nLast 7 days activity\n0\nToday activity\n0\nTotal conversations\n0\nLast 7 days\n0\nToday\n0\nActive members\n0 / 0\nActive rate\n0%\nTotal members\n0\nTask creation trend\nNew tasks by date\nNo data for this period\nProject creation trend\nNew projects by date\nNo data for this period\nConversation creation trend\nNew conversations by date\nNo data for this period\nTask statistics\n\nRuntime status, duration, and model calls\n\nRunning\n0\nFinished\n0\nCompletion rate\n0%\nAverage dur"
+    }
+  },
+  "step4": {
+    "ok": true,
+    "detail": {
+      "monkeycode_ai_team_session_present": true,
+      "cookie_names": [
+        "_ga",
+        "language",
+        "monkeycode_ai_session",
+        "monkeycode_ai_team_session",
+        "_ga_RQQN0BK11M"
+      ],
+      "team_cookie_attrs": {
+        "name": "monkeycode_ai_team_session",
+        "value": "da845cc8-e4a1-40ee-85b4-5a13ff610ccd",
+        "domain": "localhost",
+        "path": "/",
+        "expires": 1799542293.950008,
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    }
+  },
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "step5_page_errors_empty": true,
+  "screenshot": "C:\\Users\\rishu\\Desktop\\MonkeyCode\\audit-report\\evidence\\e2e-admin-live.png",
+  "iframe_pathname": "/manager/overview",
+  "iframe_final_url": "http://localhost:11180/manager/overview",
+  "nav_labels_found": [
+    "Dashboard",
+    "Members",
+    "Conversations",
+    "Settings",
+    "Projects",
+    "Tasks"
+  ],
+  "signed_out_absent": true,
+  "team_cookie_present": true
+}

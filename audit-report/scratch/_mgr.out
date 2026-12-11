@@ -1,0 +1,146 @@
+=========================================================
+manager-session experiment
+time=2026-12-11 06:18:16  base=http://localhost:11180
+=========================================================
+console login OK
+[step1] teams/users/status (no team login) -> {"status": 401, "body": "Unauthorized"}
+[captcha] redeem status=201 token=3f9fd7ce:566...
+[step2] team login (with captcha) -> {"status": 200, "body": {"code": 0, "message": "success", "data": {"id": "132f007e-084c-4265-b376-a0751a1f603d", "name": "Local Admin", "avatar_url": "", "email": "admin@monkeycode.local", "role": "enterprise", "status": "active", "is_blocked": false, "wechat_mp_bound": false, "identities": [], "team": {"id": "19942d10-b3ff-4802-af46-49255923cc7b", "name": "Local Admin"}, "has_password": true}}}
+[step3] team login (empty captcha) -> {"status": 403, "body": {"code": 403, "message": "message \"err-forbidden\" not found in language \"en\" [trace_id: bee0ab73a728a7020a9938e07cc78209]"}}
+[step4] status after team login -> {"status": 200, "body": {"code": 0, "message": "success", "data": {"user": {"id": "132f007e-084c-4265-b376-a0751a1f603d", "name": "Local Admin", "avatar_url": "", "email": "admin@monkeycode.local", "role": "enterprise", "status": "active", "is_blocked": false, "wechat_mp_bound": false, "identities": [], "team": {"id": "19942d10-b3ff-4802-af46-49255923cc7b", "name": "Local Admin"}, "has_password": true}, "team": {"id": "19942d10-b3ff-4802-af46-49255923cc7b", "name": "Local Admin"}}}}
+[step4] /manager tab -> url=http://localhost:11180/manager/overview title=MonkeyCode AI Platform
+        nav_labels=['Dashboard', 'Members', 'Settings', 'Conversations', 'Admin'] signed_out_absent=True
+[cookies] [{"name": "_ga", "domain": "localhost", "path": "/", "httpOnly": false, "secure": false, "sameSite": "Lax"}, {"name": "language", "domain": "localhost", "path": "/", "httpOnly": false, "secure": false, "sameSite": "Lax"}, {"name": "monkeycode_ai_session", "domain": "localhost", "path": "/", "httpOnly": true, "secure": false, "sameSite": "Lax"}, {"name": "monkeycode_ai_team_session", "domain": "localhost", "path": "/", "httpOnly": true, "secure": false, "sameSite": "Lax"}, {"name": "_ga_RQQN0BK11M", "domain": "localhost", "path": "/", "httpOnly": false, "secure": false, "sameSite": "Lax"}]
+WROTE C:\Users\rishu\Desktop\MonkeyCode\audit-report\evidence\manager-session-experiment.json
+{
+  "generated_at": "2026-12-11 06:18:16",
+  "step1_status_before": {
+    "status": 401,
+    "body": "Unauthorized"
+  },
+  "captcha_token": "3f9fd7ce:5663139f5619e18",
+  "captcha_redeem": {
+    "status": 201,
+    "body": {
+      "expires": 1796950402000,
+      "token": "3f9fd7ce:5663139f5619e18",
+      "success": true
+    }
+  },
+  "step2_team_login_with_captcha": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "id": "132f007e-084c-4265-b376-a0751a1f603d",
+        "name": "Local Admin",
+        "avatar_url": "",
+        "email": "admin@monkeycode.local",
+        "role": "enterprise",
+        "status": "active",
+        "is_blocked": false,
+        "wechat_mp_bound": false,
+        "identities": [],
+        "team": {
+          "id": "19942d10-b3ff-4802-af46-49255923cc7b",
+          "name": "Local Admin"
+        },
+        "has_password": true
+      }
+    }
+  },
+  "step3_team_login_empty_captcha": {
+    "status": 403,
+    "body": {
+      "code": 403,
+      "message": "message \"err-forbidden\" not found in language \"en\" [trace_id: bee0ab73a728a7020a9938e07cc78209]"
+    }
+  },
+  "step4_status_after": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "user": {
+          "id": "132f007e-084c-4265-b376-a0751a1f603d",
+          "name": "Local Admin",
+          "avatar_url": "",
+          "email": "admin@monkeycode.local",
+          "role": "enterprise",
+          "status": "active",
+          "is_blocked": false,
+          "wechat_mp_bound": false,
+          "identities": [],
+          "team": {
+            "id": "19942d10-b3ff-4802-af46-49255923cc7b",
+            "name": "Local Admin"
+          },
+          "has_password": true
+        },
+        "team": {
+          "id": "19942d10-b3ff-4802-af46-49255923cc7b",
+          "name": "Local Admin"
+        }
+      }
+    }
+  },
+  "step4_manager_tab": {
+    "final_url": "http://localhost:11180/manager/overview",
+    "stayed_on_manager": false,
+    "title": "MonkeyCode AI Platform",
+    "nav_labels_found": [
+      "Dashboard",
+      "Members",
+      "Settings",
+      "Conversations",
+      "Admin"
+    ],
+    "signed_out_absent": true,
+    "body_text_len": 1162,
+    "body_head": "MonkeyCode\nAI Platform\nDashboard\nProjects\nTasks\nConversations\nMembers and permissions\nSkills\nMCP\nSettings\nAudit logs\nL\nLocal Admin - Local Admin\nadmin@monkeycode.local\nToggle Sidebar\nMonkeyCode AI\nDashboard\nRefresh\nToggle theme\nTeam dashboard\nToday\nLast 7 days\nLast 30 days\nTotal tasks\n0\nLast 7 days activity\n0\nToday activity\n0\nTotal projects\n0\nLast 7 days activity\n0\nToday activity\n0\nTotal conversations\n0\nLast 7 days\n0\nToday\n0\nActive members\n0 / 0\nActive rate\n0%\nTotal members\n0\nTask creation trend\nNew tasks by date\nNo data for this period\nProject creation trend\nNew projects by date\nNo data for this period\nConversation creation trend\nNew conversations by date\nNo data for this period\nTask statistics\n\nRuntime status, duration, and model calls\n\nRunning\n0\nFinished\n0\nCompletion rate\n0%\nAverage dur"
+  },
+  "cookies_in_context": [
+    {
+      "name": "_ga",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "language",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "monkeycode_ai_session",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "monkeycode_ai_team_session",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_ga_RQQN0BK11M",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ]
+}
